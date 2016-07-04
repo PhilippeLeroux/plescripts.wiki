@@ -1,18 +1,29 @@
-Configuration de ~/plescripts/global.cfg :
-Adapter le scripts pour qu'il pose les bonnes questions.
+# Prés-requis :
 
-Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
+* Configuration de ~/plescripts/global.cfg :
+```
+cd ~/plescripts
+./configure_global.cfg.sh
+```
+Le script demandera ou doivent être stockées les VMs crées et le chemin complet sur le premier ISO de l'installation de Oracle Linux 7
+
+Petit bug le répertoire contenant les archives d'installations d'Oracle et du grid n'est pas configurable.
+Donc pour le moment ils doivent se trouver dans $HOME/zips.
+
+* Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
 
 	export PATH=$PATH:~/plescripts/shell
+
+* Le répertoire contenant le binaire VirtualBox doit être dans PATH.
 
 ***
 
 1. Création de la VM orclmaster.
- - Aller dans le répertoire ~plescripts/setup_first_vms/vbox_scripts
+ - Aller dans le répertoire ~/plescripts/setup_first_vms/vbox_scripts
 	
-	`cd ~plescripts/setup_first_vms/vbox_scripts`
+	`cd ~/plescripts/setup_first_vms/vbox_scripts`
 
- - Exécuter le script : `./create_master_vm.sh`
+ - Exécuter le script `./create_master_vm.sh` qui effectuera les actions suivantes :
 
 	- Création de la VM.
 	- L'installation d'Oracle Linux 7 commence une fois la VM crée.
@@ -79,7 +90,8 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_19.png|alt=screen19]]
 
 7. Insertion des "guest additions"
-La machine redémarre :
+
+Une fois le redémarre terminé vous obtenez l'écran suivant :
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_20.png|alt=screen20]]
 Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
 
