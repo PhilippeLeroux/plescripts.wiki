@@ -1,3 +1,12 @@
+# Objectif.
+TODO : parler de ~/plescripts/global.cfg 
+
+Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
+
+	export PATH=$PATH:~/plescripts/shell
+
+***
+
 1. Création de la VM orclmaster.
  - Aller dans le répertoire ~plescripts/setup_first_vms/vbox_scripts
 	
