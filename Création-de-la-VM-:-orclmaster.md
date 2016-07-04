@@ -97,7 +97,7 @@ Une fois le redémarre terminé vous obtenez l'écran suivant :
 Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
 
 ***
-La configuration de la VM master et la suivante :
+La configuration de la VM master est la suivante :
 
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/master_configuration.png|alt=master_configuration]]
 
