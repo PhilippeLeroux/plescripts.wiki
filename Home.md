@@ -54,7 +54,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
   - Saisir l'adresse IP 192.170.100.2
   - Saisir le mask 24
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_13.png|alt=screen13]]
-  - Cliquer sur "Enregistrer" et le réseau et actif :
+  - Cliquer sur "Enregistrer" et le réseau est actif :
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_14.png|alt=screen14]]
   - Cliquer sur "Terminé"
 
@@ -66,3 +66,5 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_17.png|alt=screen17]]
  6.3 Attendre patiemment la fin de l'installation, ne pas créer d'utilisateur.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_18.png|alt=screen18]]
+ 6.4 Cliquer sur "Redémarrer" et vous pouvez passe à la création de K2
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_19.png|alt=screen19]]
