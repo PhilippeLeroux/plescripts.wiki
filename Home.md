@@ -66,5 +66,15 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_17.png|alt=screen17]]
  6.3 Attendre patiemment la fin de l'installation, ne pas créer d'utilisateur.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_18.png|alt=screen18]]
- 6.4 Cliquer sur "Redémarrer" et vous pouvez passer à la création de K2
+ 6.4 Cliquer sur "Redémarrer"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_19.png|alt=screen19]]
+
+7. Insertion des "guest additions"
+La machine redémarre :
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_20.png|alt=screen20]]
+Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
+
+
+
+
+ et vous pouvez passer à la création de K2
