@@ -1,4 +1,5 @@
-TODO : parler de ~/plescripts/global.cfg 
+Configuration de ~/plescripts/global.cfg :
+Adapter le scripts pour qu'il pose les bonnes questions.
 
 Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
 
