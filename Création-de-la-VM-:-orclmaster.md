@@ -1,4 +1,3 @@
-# Objectif.
 TODO : parler de ~/plescripts/global.cfg 
 
 Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
