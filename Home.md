@@ -1,53 +1,56 @@
-## 1. Création de la VM orclmaster.
-- Aller dans le répertoire ~plescripts/setup_first_vms/vbox_scripts
+1. Création de la VM orclmaster.
+ - Aller dans le répertoire ~plescripts/setup_first_vms/vbox_scripts
 	
 	`cd ~plescripts/setup_first_vms/vbox_scripts`
 
-- Exécuter le script : `./create_master_vm.sh`
+ - Exécuter le script : `./create_master_vm.sh`
 
 	- Création de la VM.
 	- L'installation d'Oracle Linux 7 commence une fois la VM crée.
 
-## 2. Sélection du langage :
+2. Sélection du langage :
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_02.png|alt=screen02]]
 Cliquer sur poursuivre.
 
-## 3. Sélection des logiciels
-# 3.1 Cliquer sur "SÉLECTION DE LOGICIELS"
+3. Sélection des logiciels
+
+ 3.1 Cliquer sur "SÉLECTION DE LOGICIELS"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_03.png|alt=screen03]]
 
-# 3.2 Sélection
- - Cocher Serveur d'infrastructure dans la fenêtre de gauche
- - Cocher Client NFS dans la fenêtre de droite.
- - Puis cliquer sur Terminé
+ 3.2 Sélection
+  - Cocher Serveur d'infrastructure dans la fenêtre de gauche
+  - Cocher Client NFS dans la fenêtre de droite.
+  - Puis cliquer sur Terminé
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_04.png|alt=screen04]]
 
-## 4. Choisir le disque ou sera installé l'OS
-# 4.1 Cliquer sur "DESTINATION DE L'INSTALLATION"
+4. Choisir le disque ou sera installé l'OS
+
+ 4.1 Cliquer sur "DESTINATION DE L'INSTALLATION"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_05.png|alt=screen05]]
 
-# 4.2 Cliquer sur Terminé, ça valide la sélection du disque.
+ 4.2 Cliquer sur Terminé, ça valide la sélection du disque.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_06.png|alt=screen06]]
 
-## 5. Configuration du réseau
-# 5.1 Cliquer sur NOM D’HÔTE ET RÉSEAU
+5. Configuration du réseau
+
+ 5.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_07.png|alt=screen07]]
 
-# 5.2 Saisir le nom d'hôte : orclmaster.orcl
+ 5.2 Saisir le nom d'hôte : orclmaster.orcl
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_09.png|alt=screen09]]
 Cliquer sur Configurer...
 
-# 5.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
+ 5.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_10.png|alt=screen10]]
 
-# 5.4 Cocher : Se connecter automatiquement à ce réseau si disponible
+ 5.4 Cocher : Se connecter automatiquement à ce réseau si disponible
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_11.png|alt=screen11]]
-Puis cliquer sur l'ongler "Paramètres IPv4"
+Puis cliquer sur l'onglet "Paramètres IPv4"
 
-# 5.5 Configuration d'une adresse IP statique.
- - Choisir méthode "Manuel"
+ 5.5 Configuration d'une adresse IP statique.
+  - Choisir méthode "Manuel"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_12.png|alt=screen12]]
- - Cliquer sur "Ajouter"
- - Saisir l'adresse IP 192.170.100.2
- - Saisir le mask 24
+  - Cliquer sur "Ajouter"
+  - Saisir l'adresse IP 192.170.100.2
+  - Saisir le mask 24
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_13.png|alt=screen13]]
