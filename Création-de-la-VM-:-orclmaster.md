@@ -10,7 +10,7 @@ Le script demandera ou doivent être stockées les VMs crées et le chemin compl
 Petit bug le répertoire contenant les archives d'installations d'Oracle et du grid n'est pas configurable.
 Donc pour le moment ils doivent se trouver dans $HOME/zips.
 
-* Pour des raisons pratique mettre le répertoire ~/plescripts/shell dans le PATH :
+* Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
 
 	export PATH=$PATH:~/plescripts/shell
 
