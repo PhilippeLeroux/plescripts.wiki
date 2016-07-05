@@ -23,7 +23,7 @@ Donc pour le moment ils doivent se trouver dans $HOME/zips.
 	
 	`cd ~/plescripts/setup_first_vms/vbox_scripts`
 
- - Exécuter le script `./create_master_vm.sh` qui effectuera les actions suivantes :
+ - Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivantes :
 
 	- Création de la VM.
 	- L'installation d'Oracle Linux 7 commence une fois la VM crée.
