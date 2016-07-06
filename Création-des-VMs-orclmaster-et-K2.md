@@ -1,14 +1,15 @@
 # Prés-requis :
 
 * Configuration de ~/plescripts/global.cfg :
-```
-cd ~/plescripts
-./configure_global.cfg.sh
-```
-Le script demandera ou doivent être stockées les VMs crées et le chemin complet sur le premier ISO de l'installation de Oracle Linux 7
+ ```
+ cd ~/plescripts
+ ./configure_global.cfg.sh
+ ```
+ Le script demandera ou doivent être stockées les VMs crées et le chemin complet sur le premier ISO de l'installation de Oracle Linux 7
 
-Petit bug le répertoire contenant les archives d'installations d'Oracle et du grid n'est pas configurable.
-Donc pour le moment ils doivent se trouver dans $HOME/zips.
+ Pour vérifier que la configuration du fichier global.cfg est correcte utiliser le script : `./validate_global.cfg.sh`
+
+ Ne pas continuer s'il y a des sections ko, corriger lès toutes.
 
 * Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
 
