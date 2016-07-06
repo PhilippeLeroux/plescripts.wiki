@@ -96,15 +96,20 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
  Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
 
-8. Finalisation de la configuration du master.
+ ***
+ La configuration de la VM master est la suivante :
+
+ [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/master_configuration.png|alt=master_configuration]]
+
+ ***
+
+8. Création de la VM d'infrastructure.
+
+ Exécuter : `./02_create_infra_vm.sh`
+
+9. Finalisation de la configuration du master.
 
  Exécuter : `./02_create_master_vm.sh`
 
-***
-La configuration de la VM master est la suivante :
 
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/master_configuration.png|alt=master_configuration]]
 
-***
-
-Vous pouvez passer à la création de K2
