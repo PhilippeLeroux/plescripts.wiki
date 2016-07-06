@@ -1,4 +1,11 @@
+
 # Prés-requis :
+
+* Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
+
+	export PATH=$PATH:~/plescripts/shell
+
+* Le répertoire contenant le binaire VirtualBox doit être dans PATH.
 
 * Configuration de ~/plescripts/global.cfg :
  ```
@@ -11,17 +18,11 @@
 
  Ne pas continuer s'il y a des sections ko, corriger lès toutes.
 
-* Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
-
-	export PATH=$PATH:~/plescripts/shell
-
-* Le répertoire contenant le binaire VirtualBox doit être dans PATH.
-
 ***
 
 1. Création de la VM orclmaster.
  - Aller dans le répertoire ~/plescripts/setup_first_vms/vbox_scripts
-	
+
 	`cd ~/plescripts/setup_first_vms/vbox_scripts`
 
  - Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivantes :
@@ -30,89 +31,90 @@
 	- L'installation d'Oracle Linux 7 commence une fois la VM crée.
 
 2. Sélection du langage :
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_02.png|alt=screen02]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_02.png|alt=screen02]]
 Cliquer sur "Poursuivre".
 
 3. Sélection des logiciels
 
  3.1 Cliquer sur "SÉLECTION DE LOGICIELS"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_03.png|alt=screen03]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_03.png|alt=screen03]]
 
  3.2 Sélection
   - Cocher "Serveur d'infrastructure" dans la fenêtre de gauche
   - Cocher "Client NFS" dans la fenêtre de droite.
   - Puis cliquer sur "Terminé"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_04.png|alt=screen04]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_04.png|alt=screen04]]
 
 4. Choisir le disque ou sera installé l'OS
 
  4.1 Cliquer sur "DESTINATION DE L'INSTALLATION"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_05.png|alt=screen05]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_05.png|alt=screen05]]
 
  4.2 Cliquer sur "Terminé", ça valide la sélection du disque.
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_06.png|alt=screen06]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_06.png|alt=screen06]]
 
 5. Configuration du réseau
 
  5.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_07.png|alt=screen07]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_07.png|alt=screen07]]
 
  5.2 Saisir le nom d'hôte : orclmaster.orcl
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_09.png|alt=screen09]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_09.png|alt=screen09]]
 Cliquer sur "Configurer..."
 
  5.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_10.png|alt=screen10]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_10.png|alt=screen10]]
 
  5.4 Cocher : "Se connecter automatiquement à ce réseau si disponible"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_11.png|alt=screen11]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_11.png|alt=screen11]]
 Puis cliquer sur l'onglet "Paramètres IPv4"
 
  5.5 Configuration d'une adresse IP statique.
   - Choisir méthode "Manuel"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_12.png|alt=screen12]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_12.png|alt=screen12]]
   - Cliquer sur "Ajouter"
   - Saisir l'adresse IP 192.170.100.2
   - Saisir le mask 24
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_13.png|alt=screen13]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_13.png|alt=screen13]]
   - Cliquer sur "Enregistrer" et le réseau est actif :
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_14.png|alt=screen14]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_14.png|alt=screen14]]
   - Cliquer sur "Terminé"
 
 6. Cliquer sur "Démarrer l'installation"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_15.png|alt=screen15]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_15.png|alt=screen15]]
+
  6.1 Cliquer sur "MOT DE PASSE ADMINISTRATEUR"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_16.png|alt=screen16]]
- 6.2 Saisir le mot de passe root qui sera souvent demandé par la suite.
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_17.png|alt=screen17]]
- 6.3 Attendre patiemment la fin de l'installation, ne pas créer d'utilisateur.
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_18.png|alt=screen18]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_16.png|alt=screen16]]
+
+ 6.2 Saisir le mot de passe root.
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_17.png|alt=screen17]]
+
+ 6.3 Attendre  la fin de l'installation, ne pas créer d'utilisateur.
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_18.png|alt=screen18]]
+
  6.4 Cliquer sur "Redémarrer"
-[[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_19.png|alt=screen19]]
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_19.png|alt=screen19]]
 
 7. Insertion des "guest additions"
 
  Une fois redémarrée vous obtenez l'écran suivant :
- [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/installation_20.png|alt=screen20]]
+ [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_20.png|alt=screen20]]
 
  Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
 
  ***
  La configuration de la VM master est la suivante :
 
- [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/master_configuration.png|alt=master_configuration]]
+ [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/master_configuration.png|alt=master_configuration]]
 
  ***
  Vérifier, dans la section "Storage", que l'image ISO des "Guest Additions" et bien présente. Si ce n'est pas le cas réinsérer lès.
 
 8. Création de la VM d'infrastructure.
  La VM master n'est pas encore terminée car elle ne peut accéder à internet, on va donc créer la VM K2 qui lui peut se connecter à internet et servira ensuite de passerelle aux autres VMs.
- 
+
  Exécuter : `./02_create_infra_vm.sh`
 
 9. Finalisation de la configuration du master.
 
  Exécuter : `./03_create_master_vm.sh`
-
-
-
