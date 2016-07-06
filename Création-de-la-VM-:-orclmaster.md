@@ -102,14 +102,16 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/SCREENS/install_olinux/master_configuration.png|alt=master_configuration]]
 
  ***
+ Vérifier, dans la section "Storage", que l'image ISO des "Guest Additions" et bien présente. Si ce n'est pas le cas réinsérer lès.
 
 8. Création de la VM d'infrastructure.
-
+ La VM master n'est pas encore terminée car elle ne peut accéder à internet, on va donc créer la VM K2 qui lui peut se connecter à internet et servira ensuite de passerelle aux autres VMs.
+ 
  Exécuter : `./02_create_infra_vm.sh`
 
 9. Finalisation de la configuration du master.
 
- Exécuter : `./02_create_master_vm.sh`
+ Exécuter : `./03_create_master_vm.sh`
 
 
 
