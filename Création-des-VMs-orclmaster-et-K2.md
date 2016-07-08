@@ -121,5 +121,6 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
 10. La mise en place de l'infrastructure est achevée.
 
- En ouvrant VirtualBox Manager on obtient ça :
+ Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
+ 
