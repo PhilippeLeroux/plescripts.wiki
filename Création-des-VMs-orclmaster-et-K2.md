@@ -123,4 +123,8 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
  Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
- 
+
+11. Création du ou dès serveurs Oracle
+
+ [Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
+
