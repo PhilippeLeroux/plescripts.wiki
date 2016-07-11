@@ -1,6 +1,8 @@
 
 # Prés-requis :
 
+Note : Toutes les actions sont effectuées depuis le poste client.
+
 * Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
 
 	export PATH=$PATH:~/plescripts/shell
