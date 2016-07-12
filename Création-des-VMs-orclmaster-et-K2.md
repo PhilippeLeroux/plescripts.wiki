@@ -1,24 +1,19 @@
 
-# Prés-requis :
+# Prés requis :
 
 Note : Toutes les actions sont effectuées depuis le poste client.
 
-* Pour des raisons pratiques mettre le répertoire ~/plescripts/shell dans le PATH :
-
-	export PATH=$PATH:~/plescripts/shell
-
-* Le répertoire contenant le binaire VirtualBox doit être dans PATH.
+* Mettre le répertoire ~/plescripts/shell dans le PATH : `export PATH=$PATH:~/plescripts/shell`
 
 * Configuration de ~/plescripts/global.cfg :
  ```
  cd ~/plescripts
  ./configure_global.cfg.sh
  ```
- Le script demandera ou doivent être stockées les VMs crées et le chemin complet sur le premier ISO de l'installation de Oracle Linux 7
 
- Pour vérifier que la configuration du fichier global.cfg est correcte utiliser le script : `./validate_config.sh`
+* Valider la configuration du poste client exécuter : `./validate_config.sh`
 
- Ne pas continuer s'il y a des sections ko, corriger lès toutes.
+ Ne pas continuer s'il y a des sections en erreur.
 
 ***
 
