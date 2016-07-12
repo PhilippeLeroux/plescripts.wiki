@@ -16,7 +16,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
  ```
  Le script demandera ou doivent être stockées les VMs crées et le chemin complet sur le premier ISO de l'installation de Oracle Linux 7
 
- Pour vérifier que la configuration du fichier global.cfg est correcte utiliser le script : `./validate_global.cfg.sh`
+ Pour vérifier que la configuration du fichier global.cfg est correcte utiliser le script : `./validate_config.sh`
 
  Ne pas continuer s'il y a des sections ko, corriger lès toutes.
 
