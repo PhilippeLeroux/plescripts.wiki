@@ -1,0 +1,146 @@
+# Ajout de disques :
+But ajouter 2 disques au DG DATA et 2 autres au DG FRA
+
+ * Sur le serveur K2
+	* Créer les LVs sur le SAN
+	* Exporter les LVs sur les 2 serveurs.
+
+ * Sur le serveur srvdaisy01
+	* Scanner les nouvelles LUNs
+	* Partitionner les nouveaux disques
+	* Attribuer les partitions à oracleasm
+
+ * Sur le serveur srvdaisy02
+	* Scanner les nouvelles LUNs
+	* Attribuer les partitions à oracleasm
+
+# Se connecter sur le serveur K2
+```
+$ ssh root@K2
+[root@K2:~]$ cd plescripts/san
+[root@K2:~]$ ./add_and_export_lv.sh -export_to="srvdaisy01 srvdaisy02" -vg_name=asm01 -count=4
+[output skipped]
+```
+A ce stade les 4 disques sont créées et visibles par les 2 serveurs.
+```
+[root@K2:san]$ ./show_db_info.sh -db=daisy
+# RAC cluster 2 nodes.
+# LUNs for daisy :
+19h27> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:01/tpg1/acls/iqn.1970-05.com.srvdaisy:01
+o- iqn.1970-05.com.srvdaisy:01 ................................................ [Mapped LUNs: 15]
+  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
+  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
+  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
+  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
+  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
+  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
+  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
+  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
+  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
+  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
+  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
+  o- mapped_lun12 ............................................ [lun12 block/asm01_lvdaisy12 (rw)]
+  o- mapped_lun13 ............................................ [lun13 block/asm01_lvdaisy13 (rw)]
+  o- mapped_lun14 ............................................ [lun14 block/asm01_lvdaisy14 (rw)]
+  o- mapped_lun15 ............................................ [lun15 block/asm01_lvdaisy15 (rw)]
+
+19h27> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:02/tpg1/acls/iqn.1970-05.com.srvdaisy:02
+o- iqn.1970-05.com.srvdaisy:02 ................................................ [Mapped LUNs: 15]
+  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
+  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
+  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
+  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
+  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
+  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
+  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
+  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
+  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
+  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
+  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
+  o- mapped_lun12 ............................................ [lun12 block/asm01_lvdaisy12 (rw)]
+  o- mapped_lun13 ............................................ [lun13 block/asm01_lvdaisy13 (rw)]
+  o- mapped_lun14 ............................................ [lun14 block/asm01_lvdaisy14 (rw)]
+  o- mapped_lun15 ............................................ [lun15 block/asm01_lvdaisy15 (rw)]
+
+alias: srvdaisy01.orcl  sid: 1 type: Normal session-state: LOGGED_IN
+alias: srvdaisy02.orcl  sid: 2 type: Normal session-state: LOGGED_IN
+# Connected !
+```
+On a maintenant 4 nouvelles LUNs de 12 à 15
+
+# Sur le serveur srvdaisy01
+```
+ssh root@srvdaisy01
+[root@srvdaisy01 disk]# cd plescripts/disk
+[root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
+[output skipped]
+```
+Les LUNs sur créés ainsi que leurs partitions.
+```
+[root@srvdaisy01 disk]# ./create_oracle_disk_on_new_part.sh
+[output skipped]
+```
+Maintenant les 4 disques sont visibles par ASM :
+```
+[root@srvdaisy01 disk]# su - grid -c kfod
+--------------------------------------------------------------------------------
+ Disk          Size Path                                     User     Group
+================================================================================
+   1:       8188 Mb ORCL:S1DISKDAISY12
+   2:       8188 Mb ORCL:S1DISKDAISY13
+   3:       8188 Mb ORCL:S1DISKDAISY14
+   4:       8188 Mb ORCL:S1DISKDAISY15
+--------------------------------------------------------------------------------
+ORACLE_SID ORACLE_HOME
+================================================================================
+     +ASM1 /u01/app/12.1.0.2/grid
+     +ASM2 /u01/app/12.1.0.2/grid
+```
+# Sur le serveur srvdaisy02
+```
+ssh root@srvdaisy02
+[root@srvdaisy02 ~]# cd plescripts/disk/
+[root@srvdaisy02 disk]# iscsiadm -m node --rescan
+Rescanning session [sid: 1, target: iqn.1970-05.com.srvdaisy:02, portal: 10.10.10.5,3260]
+[root@srvdaisy02 disk]# oracleasm scandisks
+Reloading disk partitions: done
+Cleaning any stale ASM disks...
+Scanning system for ASM disks...
+Instantiating disk "S1DISKDAISY12"
+Instantiating disk "S1DISKDAISY13"
+Instantiating disk "S1DISKDAISY14"
+Instantiating disk "S1DISKDAISY15"
+[root@srvdaisy02 disk]# su - grid -c kfod
+--------------------------------------------------------------------------------
+ Disk          Size Path                                     User     Group
+================================================================================
+   1:       8188 Mb ORCL:S1DISKDAISY12
+   2:       8188 Mb ORCL:S1DISKDAISY13
+   3:       8188 Mb ORCL:S1DISKDAISY14
+   4:       8188 Mb ORCL:S1DISKDAISY15
+--------------------------------------------------------------------------------
+ORACLE_SID ORACLE_HOME
+================================================================================
+     +ASM1 /u01/app/12.1.0.2/grid
+     +ASM2 /u01/app/12.1.0.2/grid
+```
+Ajout des disques aux DGs
+```
+[root@srvdaisy02 disk]# su - grid
+grid@srvdaisy02:+ASM2:grid> cd plescripts/dg
+grid@srvdaisy02:+ASM2:dg> ./add_disks_to.sh -name=DATA -disks=2
+
+Diskgroup altered.
+
+grid@srvdaisy02:+ASM2:dg> ./add_disks_to.sh -name=FRA -disks=2
+
+Diskgroup altered.
+
+grid@srvdaisy02:+ASM2:dg> kfod
+--------------------------------------------------------------------------------
+ORACLE_SID ORACLE_HOME
+================================================================================
+     +ASM1 /u01/app/12.1.0.2/grid
+     +ASM2 /u01/app/12.1.0.2/grid
+```
+Les 2 DGs ont maintenant 16Gb de plus.
