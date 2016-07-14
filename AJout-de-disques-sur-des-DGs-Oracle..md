@@ -1,6 +1,5 @@
-# Ajout de disques :
-But ajouter 2 disques au DG DATA et 2 autres au DG FRA
-
+# But ajouter 2 disques au DG DATA et 2 autres au DG FRA
+Liste des actions à effectuer :
  * Sur le serveur K2
 	* Créer les LVs sur le SAN
 	* Exporter les LVs sur les 2 serveurs.
@@ -13,6 +12,9 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA
  * Sur le serveur srvdaisy02
 	* Scanner les nouvelles LUNs
 	* Attribuer les partitions à oracleasm
+	* Ajouter 2 disques au DG DATA
+	* Ajouter 2 disques au DG FRA
+
 
 # Se connecter sur le serveur K2
 ```
