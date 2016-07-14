@@ -1,4 +1,5 @@
-# But ajouter 2 disques au DG DATA et 2 autres au DG FRA
+But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdaisy01 et srvdaisy02.
+
 Liste des actions à effectuer :
  * Sur le serveur K2
 	* Créer les LVs sur le SAN
