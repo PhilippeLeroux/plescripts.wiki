@@ -1,6 +1,6 @@
 But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdaisy01 et srvdaisy02.
 
-Liste des actions à effectuer :
+# Récapitulatif des des actions à effectuer :
  * Sur le serveur K2
 	* Créer les LVs sur le SAN
 	* Exporter les LVs sur les 2 serveurs.
@@ -16,20 +16,25 @@ Liste des actions à effectuer :
 	* Ajouter 2 disques au DG DATA
 	* Ajouter 2 disques au DG FRA
 
-# Se connecter sur le serveur srvdaisy01
-```
-ssh root@srvdaisy01
-[root@srvdaisy01 disk]# cd plescripts/disk
-```
+# Liste des étapes :
+ * Se connecter sur le serveur srvdaisy01
+ ```
+ ssh root@srvdaisy01
+ [root@srvdaisy01 disk]# cd plescripts/disk
+ ```
 
-Se connecter sur le serveur K2. Tous les comptes root de tous les serveurs Oracle ont une équivalence ssh avec le compte root de K2. 
+ * Se connecter sur le serveur K2.
+
+Tous les comptes root de tous les serveurs Oracle ont une équivalence ssh avec le compte root de K2. 
 ```
 [root@srvdaisy01 disk]# ssh K2
 [root@K2:~]$ cd plescripts/san
 [root@K2:~]$ ./add_and_export_lv.sh -export_to="srvdaisy01 srvdaisy02" -vg_name=asm01 -count=4
 [output skipped]
 ```
-A ce stade les 4 disques sont créées et visibles par les 2 serveurs.
+Le script add_and_export_lv.sh créée 4 LVs dans le VG asm01 puis les exportes vers les serveurs srvdaisy01 et srvdaisy02.
+
+Visualisation des LUNs créées :
 ```
 [root@K2:san]$ ./show_db_info.sh -db=daisy
 # RAC cluster 2 nodes.
@@ -76,7 +81,9 @@ alias: srvdaisy02.orcl  sid: 2 type: Normal session-state: LOGGED_IN
 ```
 On a maintenant 4 nouvelles LUNs de 12 à 15
 
-# Sur le serveur srvdaisy01
+* Sur le serveur srvdaisy01
+
+Le script create_partitions_on_new_disks.sh scanne les nouvelles LUNs, et créée des partitions sur les disques correspondants.
 ```
 [root@K2:~]$ exit
 déconnexion
@@ -85,12 +92,12 @@ Connection to k2 closed.
 [root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
 [output skipped]
 ```
-Les LUNs sont créés ainsi que leurs partitions.
+Le script create_oracle_disk_on_new_part.sh créée une partition sur les nouveaux disques qui sont ensuite attachées à oracleasm.
 ```
 [root@srvdaisy01 disk]# ./create_oracle_disk_on_new_part.sh
 [output skipped]
 ```
-Maintenant les 4 disques sont visibles par ASM :
+Visualisons les disques disponibles pour ASM :
 ```
 [root@srvdaisy01 disk]# su - grid -c kfod
 --------------------------------------------------------------------------------
@@ -106,7 +113,7 @@ ORACLE_SID ORACLE_HOME
      +ASM1 /u01/app/12.1.0.2/grid
      +ASM2 /u01/app/12.1.0.2/grid
 ```
-# Sur le serveur srvdaisy02
+Sur le serveur srvdaisy02
 ```
 [root@srvdaisy01 disk]# ssh srvdaisy02
 [root@srvdaisy02 ~]# cd plescripts/disk/
@@ -134,7 +141,7 @@ ORACLE_SID ORACLE_HOME
      +ASM1 /u01/app/12.1.0.2/grid
      +ASM2 /u01/app/12.1.0.2/grid
 ```
-Ajout des disques aux DGs
+ * Ajout des disques aux DGs
 ```
 [root@srvdaisy02 disk]# su - grid
 grid@srvdaisy02:+ASM2:grid> cd plescripts/dg
