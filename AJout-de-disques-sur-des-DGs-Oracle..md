@@ -22,8 +22,7 @@ ssh root@srvdaisy01
 [root@srvdaisy01 disk]# cd plescripts/disk
 ```
 
-Se connecter sur le serveur K2. Tous le compte root des tous les serveurs Oracle
-ont une équivalence ssh avec le compte root de K2. 
+Se connecter sur le serveur K2. Tous les comptes root de tous les serveurs Oracle ont une équivalence ssh avec le compte root de K2. 
 ```
 [root@srvdaisy01 disk]# ssh K2
 [root@K2:~]$ cd plescripts/san
