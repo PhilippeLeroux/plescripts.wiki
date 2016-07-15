@@ -78,7 +78,7 @@ ssh root@srvdaisy01
 [root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
 [output skipped]
 ```
-Les LUNs sur créés ainsi que leurs partitions.
+Les LUNs sont créés ainsi que leurs partitions.
 ```
 [root@srvdaisy01 disk]# ./create_oracle_disk_on_new_part.sh
 [output skipped]
