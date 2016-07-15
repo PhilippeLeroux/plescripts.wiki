@@ -16,10 +16,16 @@ Liste des actions à effectuer :
 	* Ajouter 2 disques au DG DATA
 	* Ajouter 2 disques au DG FRA
 
-
-# Se connecter sur le serveur K2
+# Se connecter sur le serveur srvdaisy01
 ```
-$ ssh root@K2
+ssh root@srvdaisy01
+[root@srvdaisy01 disk]# cd plescripts/disk
+```
+
+Se connecter sur le serveur K2. Tous le compte root des tous les serveurs Oracle
+ont une équivalence ssh avec le compte root de K2. 
+```
+[root@srvdaisy01 disk]# ssh K2
 [root@K2:~]$ cd plescripts/san
 [root@K2:~]$ ./add_and_export_lv.sh -export_to="srvdaisy01 srvdaisy02" -vg_name=asm01 -count=4
 [output skipped]
@@ -73,8 +79,10 @@ On a maintenant 4 nouvelles LUNs de 12 à 15
 
 # Sur le serveur srvdaisy01
 ```
-ssh root@srvdaisy01
-[root@srvdaisy01 disk]# cd plescripts/disk
+[root@K2:~]$ exit
+déconnexion
+Connection to k2 closed.
+[root@srvdaisy01 disk]#
 [root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
 [output skipped]
 ```
@@ -101,7 +109,7 @@ ORACLE_SID ORACLE_HOME
 ```
 # Sur le serveur srvdaisy02
 ```
-ssh root@srvdaisy02
+[root@srvdaisy01 disk]# ssh srvdaisy02
 [root@srvdaisy02 ~]# cd plescripts/disk/
 [root@srvdaisy02 disk]# iscsiadm -m node --rescan
 Rescanning session [sid: 1, target: iqn.1970-05.com.srvdaisy:02, portal: 10.10.10.5,3260]
