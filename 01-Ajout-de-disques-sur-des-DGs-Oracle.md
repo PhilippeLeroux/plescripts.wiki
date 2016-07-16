@@ -108,13 +108,18 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 		 +ASM1 /u01/app/12.1.0.2/grid
 		 +ASM2 /u01/app/12.1.0.2/grid
 	```
-	Sur le serveur srvdaisy02
+	Se connecter sur le serveur srvdaisy02
 	```sh
 	[root@srvdaisy01 disk]# ssh srvdaisy02
-	[root@srvdaisy02 ~]# cd plescripts/disk/
-	[root@srvdaisy02 disk]# iscsiadm -m node --rescan
+	```
+	Puis scanner les nouvelles LUNs.
+	```sh
+	[root@srvdaisy02 ~]# iscsiadm -m node --rescan
 	Rescanning session [sid: 1, target: iqn.1970-05.com.srvdaisy:02, portal: 10.10.10.5,3260]
-	[root@srvdaisy02 disk]# oracleasm scandisks
+	```
+	Les nouvelles LUNs sont à présent disponibles, on les attaches à oracleasm.
+	```sh
+	[root@srvdaisy02 ~]# oracleasm scandisks
 	Reloading disk partitions: done
 	Cleaning any stale ASM disks...
 	Scanning system for ASM disks...
@@ -122,7 +127,10 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 	Instantiating disk "S1DISKDAISY13"
 	Instantiating disk "S1DISKDAISY14"
 	Instantiating disk "S1DISKDAISY15"
-	[root@srvdaisy02 disk]# su - grid -c kfod
+	```
+	Vérifions qu'ASM voit correctement ces disques;
+	```sh
+	[root@srvdaisy02 ~]# su - grid -c kfod
 	--------------------------------------------------------------------------------
 	 Disk          Size Path                                     User     Group
 	================================================================================
@@ -136,24 +144,19 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 		 +ASM1 /u01/app/12.1.0.2/grid
 		 +ASM2 /u01/app/12.1.0.2/grid
 	```
- * Ajout des disques aux DGs
+ * Ajout des disques au DG DATA
 	```sh
 	[root@srvdaisy02 disk]# su - grid
 	grid@srvdaisy02:+ASM2:grid> cd plescripts/dg
 	grid@srvdaisy02:+ASM2:dg> ./add_disks_to.sh -name=DATA -disks=2
 
 	Diskgroup altered.
-
+	```
+ * Ajout des disques au DG FRA
+	```sh
 	grid@srvdaisy02:+ASM2:dg> ./add_disks_to.sh -name=FRA -disks=2
 
 	Diskgroup altered.
-
-	grid@srvdaisy02:+ASM2:dg> kfod
-	--------------------------------------------------------------------------------
-	ORACLE_SID ORACLE_HOME
-	================================================================================
-		 +ASM1 /u01/app/12.1.0.2/grid
-		 +ASM2 /u01/app/12.1.0.2/grid
 	```
 	Les 2 DGs ont maintenant 16Gb de plus.
 	```
