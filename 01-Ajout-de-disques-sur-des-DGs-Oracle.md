@@ -87,7 +87,8 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 	[root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
 	[output skipped]
 	```
-	Le script create_oracle_disk_on_new_part.sh créée une partition sur les nouveaux disques qui sont ensuite attachées à oracleasm.
+	Le script create_oracle_disk_on_new_part.sh créée une partition sur les nouveaux
+	disques qui sont ensuite attachés à oracleasm.
 	```sh
 	[root@srvdaisy01 disk]# ./create_oracle_disk_on_new_part.sh
 	[output skipped]
