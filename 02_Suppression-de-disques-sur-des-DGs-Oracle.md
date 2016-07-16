@@ -7,6 +7,7 @@
   Suppression des 2 derniers disques des DG DATA et FRA.
 
   ```sh
+  $ ssh grid@srvdaisy01
   grid@srvdaisy01:+ASM1:grid> sqlplus / as sysasm
   SQL> !asmcmd lsdsk -G DATA
   Path
@@ -86,21 +87,24 @@
        +ASM1 /u01/app/12.1.0.2/grid
        +ASM2 /u01/app/12.1.0.2/grid
   
-  SQL>
+  SQL> exit
   ```
  
 * Suppression des disques d'oracleasm
   ```sh
-  [root@srvdaisy01 disk]# oracleasm deletedisk S1DISKDAISY12
+  grid@srvdaisy01:+ASM1:grid> su - root
+  Password:
+  Last login: Sat Jul 16 15:07:23 CEST 2016 from kangs.orcl on pts/3
+  [root@srvdaisy01 ~]# oracleasm deletedisk S1DISKDAISY12
   Disk "S1DISKDAISY12" defines an unmarked device
   Dropping disk: done
-  [root@srvdaisy01 disk]# oracleasm deletedisk S1DISKDAISY13
+  [root@srvdaisy01 ~]# oracleasm deletedisk S1DISKDAISY13
   Clearing disk header: done
   Dropping disk: done
-  [root@srvdaisy01 disk]# oracleasm deletedisk S1DISKDAISY14
+  [root@srvdaisy01 ~]# oracleasm deletedisk S1DISKDAISY14
   Clearing disk header: done
   Dropping disk: done
-  [root@srvdaisy01 disk]# oracleasm deletedisk S1DISKDAISY15
+  [root@srvdaisy01 ~]# oracleasm deletedisk S1DISKDAISY15
   Clearing disk header: done
   Dropping disk: done
   [root@srvdaisy01 disk]# su - grid -c kfod
@@ -113,6 +117,7 @@
 
   Lister les disques non utilisés.
   ```
+  [root@srvdaisy01 ~]# cd plescripts/disk/
   [root@srvdaisy01 disk]# ./check_disks_type.sh
   # disk /dev/sdb type dos, partitions :
   #       -/dev/sdb1 type oracleasm
@@ -160,6 +165,17 @@
   #       -/dev/sdp1 type unused
   ```
 
+  Suppression des partitons non utilisées
+  ```sh
+  [root@srvdaisy01 disk]# ./remove_unused_partition.sh
+  15h29> fdisk /dev/sdm d
+
+  15h29> fdisk /dev/sdn d
+
+  15h29> fdisk /dev/sdo d
+
+  15h29> fdisk /dev/sdp d
+  ```
 * Suppression des LUNs du serveur K2
 
   Pour déterminer le n° des LUNs à supprimer il suffit de prendre le n° sur les
@@ -170,13 +186,15 @@
   Les n° de LUNs à supprimer sont donc 12, 13, 14 et 15.
 
   ```sh
-  ssh root@K2 "~/plescripts/delete_db_lun.sh -db=daisy -lun=12 -count=4 -vg_name=asm01"
-  ssh root@K2 "~/plescripts/remove_lv.sh -vg_name=asm01 -prefix=daisy -first_no=12 -count=4"
+  ssh root@K2 "~/plescripts/san/delete_db_lun.sh -db=daisy -lun=12 -count=4 -vg_name=asm01"
+  [output skipped]
+  ssh root@K2 "~/plescripts/san/remove_lv.sh -vg_name=asm01 -prefix=daisy -first_no=12 -count=4"
+  [output skipped]
   ```
 
 * Pour un RAC exécuter oracleasm scandisks sur tous les autres nœuds.
   ```sh
-  [root@srvdaisy01 disk]# ssh root@srvdaisy02 oracleasm scandisks
+  [root@srvdaisy01 disk]# ssh srvdaisy02 oracleasm scandisks
   Reloading disk partitions: done
   Cleaning any stale ASM disks...
   Cleaning disk "S1DISKDAISY12"

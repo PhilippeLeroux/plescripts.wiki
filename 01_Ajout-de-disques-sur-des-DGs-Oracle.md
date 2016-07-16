@@ -23,20 +23,18 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 	[root@srvdaisy01 disk]# cd plescripts/disk
 	```
 
- * Se connecter sur le serveur K2.
+ * Création des LUNs sur K2.
 
 	Les comptes root des serveurs Oracle ont une équivalence ssh avec le compte root de K2. 
 	```sh
-	[root@srvdaisy01 disk]# ssh K2
-	[root@K2:~]$ cd plescripts/san
-	[root@K2:~]$ ./add_and_export_lv.sh -export_to="srvdaisy01 srvdaisy02" -vg_name=asm01 -count=4
+	[root@srvdaisy01 disk]# ssh K2 'plescripts/san/add_and_export_lv.sh -export_to="srvdaisy01 srvdaisy02" -vg_name=asm01 -count=4'
 	[output skipped]
 	```
 	Le script add_and_export_lv.sh créée 4 LVs dans le VG asm01 puis les exportes vers les serveurs srvdaisy01 et srvdaisy02.
 
 	Visualisation des LUNs créées :
 	```sh
-	[root@K2:san]$ ./show_db_info.sh -db=daisy
+	[root@srvdaisy01 disk]# ssh K2 -t 'plescripts/san/show_db_info.sh -db=daisy'
 	# RAC cluster 2 nodes.
 	# LUNs for daisy :
 	19h27> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:01/tpg1/acls/iqn.1970-05.com.srvdaisy:01
@@ -85,9 +83,6 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 
 	Le script create_partitions_on_new_disks.sh scanne les nouvelles LUNs, et créée des partitions sur les disques correspondants.
 	```sh
-	[root@K2:~]$ exit
-	déconnexion
-	Connection to k2 closed.
 	[root@srvdaisy01 disk]#
 	[root@srvdaisy01 disk]# ./create_partitions_on_new_disks.sh
 	[output skipped]
@@ -161,3 +156,21 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 		 +ASM2 /u01/app/12.1.0.2/grid
 	```
 	Les 2 DGs ont maintenant 16Gb de plus.
+	```
+	grid@srvdaisy02:+ASM2:dg> asmcmd lsdsk -G DATA
+	Path
+	ORCL:S1DISKDAISY04
+	ORCL:S1DISKDAISY05
+	ORCL:S1DISKDAISY06
+	ORCL:S1DISKDAISY07
+	ORCL:S1DISKDAISY12
+	ORCL:S1DISKDAISY13
+	grid@srvdaisy02:+ASM2:dg> asmcmd lsdsk -G FRA
+	Path
+	ORCL:S1DISKDAISY08
+	ORCL:S1DISKDAISY09
+	ORCL:S1DISKDAISY10
+	ORCL:S1DISKDAISY11
+	ORCL:S1DISKDAISY14
+	ORCL:S1DISKDAISY15
+	```	
