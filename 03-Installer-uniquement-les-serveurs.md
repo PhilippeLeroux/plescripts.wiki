@@ -22,9 +22,6 @@
 	  - Le nom de l'adresse de scan et les VIPs correspondantes.
 	  - Le nom des disques pour charque DGs et leurs tailles.
 	```
-	18h11> mkdir /home/kangs/plescripts/database_servers/toutseul
-
-
 	# Node 1 RAC :
 	#       Server name    : srvtoutseul01     : 192.170.100.33
 	#       vip            : srvtoutseul01-vip : 192.170.100.34
