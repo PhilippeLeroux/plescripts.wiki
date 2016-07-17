@@ -58,23 +58,31 @@
 		cd /mnt/oracle_install/grid
 		./runInstaller -deinstall -home $GRID_HOME
 		```
+
 		Surpprimer les connections iscsi.
+
 		```sh
 		cd plescripts/disk/
 		./logout_sessions.sh
 		```
+
 		Repasser sur le master.
+
 		```sh
 		cd ~/plescrits/databaservers
 		./revert_to_master.sh -doit
 		```
+
 	* Sur le second noeud :
+
 		Surpprimer les connections iscsi.
 		```sh
 		cd plescripts/disk/
 		./logout_sessions.sh
 		```
+
 		Si les opérations distantes étaient en cour il faut forcer le revert du nœud 2
+
 		```sh
 		cd ~/plescrits/databaservers
 		./revert_to_master.sh -doit -force
