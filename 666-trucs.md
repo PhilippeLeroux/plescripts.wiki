@@ -17,6 +17,59 @@
 
 --------------------------------------------------------------------------------
 
+* VIRUALBOX : Le répertoire plescripts disparait après un `yum -y update`
+
+	Si le kernel est mis à jour il y a des risques que les 'Guess Additions' ne
+	fonctionnent plus.
+
+	Dans un premièr temps rebooter la VM, si le problème n'est pas résolu voici
+	la démarche à suivre :
+
+	Note : le cd des 'Guess Additions' doit être présent au niveau de la VM.
+
+	Depuis le poste client aller dans le répertoire ~/plescripts/virtualbox puis
+	exécuter le script :
+	```sh
+	./compile_guest_additions.sh -host=srvdaisy01
+	# ./compile_guest_additions.sh -host=srvdaisy01
+	modinfo: ERROR: Module vboxguest not found.
+	# ============================================================================================
+	# VirtualBox version : 5.0.18
+	# vboxguest version  : 
+	# Le module des 'Guest Additions' n'est pas à jour sur srvdaisy01
+
+	Pseudo-terminal will not be allocated because stdin is not a terminal.
+	yum -y install deltarpm gcc kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64
+	Modules complémentaires chargés : langpacks, ulninfo
+	Le paquet deltarpm-3.6-3.el7.x86_64 est déjà installé dans sa dernière version
+	Le paquet gcc-4.8.5-4.el7.x86_64 est déjà installé dans sa dernière version
+	Le paquet kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64 est déjà installé dans sa dernière version
+	Rien à faire
+	mount /dev/cdrom /media/cdrom
+	mount: /dev/sr0 est protégé en écriture, sera monté en lecture seule
+	cd /media/cdrom && ./VBoxLinuxAdditions.run
+	Verifying archive integrity... All good.
+	Uncompressing VirtualBox 5.0.18 Guest Additions for Linux............
+	VirtualBox Guest Additions installer
+	Removing installed version 5.0.18 of VirtualBox Guest Additions...
+	Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
+	Copying additional installer modules ...
+	Installing additional modules ...
+	Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
+	Building the VirtualBox Guest Additions kernel modules
+	Building the main Guest Additions module[  OK  ]
+	Building the shared folder support module[  OK  ]
+	Building the graphics driver module[  OK  ]
+	Doing non-kernel setup of the Guest Additions[  OK  ]
+	Starting the VirtualBox Guest Additions Installing the Window System drivers
+	Could not find the X.Org or XFree86 Window System, skipping.
+	[  OK  ]
+	```
+
+	Le serveur est rebooté si la compilation se fait.
+
+--------------------------------------------------------------------------------
+
 * Défragmentation de asm01.vdi
 
 	Visualiser la fragmentation :
@@ -34,8 +87,8 @@
 	 101: [122908672..122931199]: 738066384..738088911    1 (195199440..195221967)    22528
 	 102: [122931200..122937343]: 738097616..738103759    1 (195230672..195236815)     6144
 	 103: [122937344..146157567]: 738109456..761329679    1 (195242512..218462735) 23220224
-
 	```
+
 	Défragmenter ```sudo xfs_fsr -v "/home/kangs/VirtualBox VMs/K2/asm01.vdi"```
 
 	Puis être patient...
@@ -91,16 +144,39 @@
 		```
 
 --------------------------------------------------------------------------------
+
 * ACFS & Linux 7
 
-	ACFS pas compatible : en root `acfsdriverstate -orahome $GRID_HOME`
-	
-	Marche pas ignorer la suite pour le moment.
+	ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
+
+	En root `acfsdriverstate -orahome $GRID_HOME` donne :
+	```sh
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
+	ACFS-9204: false
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
+	ACFS-9204: false
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME loaded
+	ACFS-9204: false
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME version
+	ACFS-9129: ADVM/ACFS not installed
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME supported
+	ACFS-9459: ADVM/ACFS is not supported on this OS version: 'unknown'
+	ACFS-9201: Not Supported
+	[root@srvdaisy01 ~]# uname -a
+	Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
+	```
+
+	_Marche pas ignorer la suite pour le moment._
 	- Création d'un FS ACFS
-		root@K2 : ajouter des disques.
-		ACFS n'est pas supporté sur Linux 7
+
+		root@K2 : ajouter des disques
+		
+		Puis créer le DG ACFS sur le serveur.
+
 		https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787
+
 		volcreate -G ACFS -s 10G volume1
+
 		volinfo -G ACFS volume1
 
 		/sbin/mkfs -t acfs /dev/asm/volume1-123
