@@ -14,7 +14,9 @@
 	  root ALL=(ALL) ALL
 	  kangs ALL=(root) NOPASSWD: ALL
 	  ```
+
 --------------------------------------------------------------------------------
+
 * Défragmentation de asm01.vdi
 
 	Visualiser la fragmentation :
@@ -47,8 +49,10 @@
 	   1: [8..2047]:         hole                                                  2040
 	   2: [2048..146157567]: 1295045448..1441200967  2 (209311560..355467079) 146155520
 	```
-	Gains sur les perfs : _Le temps de création d'une base semble vraiment s'améliorer à confirmer__
+	Gains sur les perfs : __Le temps de création d'une base semble vraiment s'améliorer à confirmer__
+
 --------------------------------------------------------------------------------
+
 * Supprimer le Grid Infra.
 
 	Utile quand le serveur freeze durant l'installation par exemple.
