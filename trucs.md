@@ -53,9 +53,7 @@
 
 --------------------------------------------------------------------------------
 
-* Supprimer le Grid Infra.
-
-	Utile quand le serveur freeze durant l'installation par exemple.
+* Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
 
 	* Se connecter sur le nœud 1, puis :
 		```sh
@@ -91,3 +89,18 @@
 		cd ~/plescrits/databaservers
 		./revert_to_master.sh -doit -force
 		```
+
+--------------------------------------------------------------------------------
+* ACFS & Linux 7
+
+	ACFS pas compatible : en root `acfsdriverstate -orahome $GRID_HOME`
+	
+	Marche pas ignorer la suite pour le moment.
+	- Création d'un FS ACFS
+		root@K2 : ajouter des disques.
+		ACFS n'est pas supporté sur Linux 7
+		https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787
+		volcreate -G ACFS -s 10G volume1
+		volinfo -G ACFS volume1
+
+		/sbin/mkfs -t acfs /dev/asm/volume1-123
