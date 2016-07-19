@@ -17,13 +17,62 @@
 
 --------------------------------------------------------------------------------
 
+* RAC Le script /u01/app/12.1.0.2/grid/root.sh plante sur le second noeud.
+
+	Parfois le script sur le nœud 2 peut planter, je ne comprends pas la raison
+	mais c'est rare.
+
+	Exemple :
+	```sh
+	[skipped output]
+	# ==========================================================================
+	# Exécution des 2 scripts post install GI sur le noeud srvbabar01
+	# Attente ~10mn
+	19h02> ssh -t root@srvbabar01 /u01/app/oraInventory/orainstRoot.sh
+	Changing permissions of /u01/app/oraInventory.
+	Adding read,write permissions for group.
+	Removing read,write,execute permissions for world.
+
+	Changing groupname of /u01/app/oraInventory to oinstall.
+	The execution of the script is complete.
+	Connection to srvbabar01 closed.
+
+	19h02> ssh -t root@srvbabar01 /u01/app/12.1.0.2/grid/root.sh
+	Check /u01/app/12.1.0.2/grid/install/root_srvbabar01.orcl_2016-07-19_19-02-44.log for the output of root script
+	Connection to srvbabar01 closed.
+	19h10< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 8mn12s
+
+	# ==========================================================================
+	# Exécution des 2 scripts post install GI sur le noeud srvbabar02
+	# Attente ~10mn
+	19h10> ssh -t root@srvbabar02 /u01/app/oraInventory/orainstRoot.sh
+	Changing permissions of /u01/app/oraInventory.
+	Adding read,write permissions for group.
+	Removing read,write,execute permissions for world.
+
+	Changing groupname of /u01/app/oraInventory to oinstall.
+	The execution of the script is complete.
+	Connection to srvbabar02 closed.
+
+	19h10> ssh -t root@srvbabar02 /u01/app/12.1.0.2/grid/root.sh
+	Check /u01/app/12.1.0.2/grid/install/root_srvbabar02.orcl_2016-07-19_19-10-57.log for the output of root script
+	Connection to srvbabar02 closed.
+	19h12< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 1mn32s
+	* ssh return 25
+	Connection to srvbabar01 closed.
+	Connection to srvbabar02 closed.
+	```
+
+	Exécuter le script ```./install_grid.sh -db=babar -skip_grid_installation```
+	
+	Ca devrait résoudre le problème.
+
+--------------------------------------------------------------------------------
+
 * VIRUALBOX : Le répertoire plescripts disparait après un `yum -y update`
 
 	Si le kernel est mis à jour il y a des risques que les 'Guess Additions' ne
 	fonctionnent plus.
-
-	Dans un premièr temps rebooter la VM, si le problème n'est pas résolu voici
-	la démarche à suivre :
 
 	Note : le cd des 'Guess Additions' doit être présent au niveau de la VM.
 
@@ -35,7 +84,7 @@
 	modinfo: ERROR: Module vboxguest not found.
 	# ============================================================================================
 	# VirtualBox version : 5.0.18
-	# vboxguest version  : 
+	# vboxguest version  :
 	# Le module des 'Guest Additions' n'est pas à jour sur srvdaisy01
 
 	Pseudo-terminal will not be allocated because stdin is not a terminal.
@@ -67,6 +116,76 @@
 	```
 
 	Le serveur est rebooté si la compilation se fait.
+
+--------------------------------------------------------------------------------
+
+* Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
+
+	* Se connecter sur le nœud 1, puis :
+		```sh
+		cd /mnt/oracle_install/grid
+		./runInstaller -deinstall -home $GRID_HOME
+		```
+
+		Surpprimer les connections iscsi.
+
+		```sh
+		cd plescripts/disk/
+		./logout_sessions.sh
+		```
+
+		Repasser sur le master.
+
+		```sh
+		cd ~/plescrits/databaservers
+		./revert_to_master.sh -doit
+		```
+
+	* Sur le second noeud :
+
+		Surpprimer les connections iscsi.
+		```sh
+		cd plescripts/disk/
+		./logout_sessions.sh
+		```
+
+		Repasser sur le master.
+		```sh
+		cd ~/plescrits/databaservers
+		./revert_to_master.sh -doit -force
+		```
+
+--------------------------------------------------------------------------------
+
+* ACFS & Linux 7
+
+	ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
+
+	En root `acfsdriverstate -orahome $GRID_HOME` donne :
+	```sh
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
+	ACFS-9204: false
+	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME supported
+	ACFS-9459: ADVM/ACFS is not supported on this OS version: 'unknown'
+	ACFS-9201: Not Supported
+	[root@srvdaisy01 ~]# uname -a
+	Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
+	```
+
+	_Marche pas ignorer la suite pour le moment._
+	- Création d'un FS ACFS
+
+		root@K2 : ajouter des disques
+
+		Puis créer le DG ACFS sur le serveur.
+
+		https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787
+
+		volcreate -G ACFS -s 10G volume1
+
+		volinfo -G ACFS volume1
+
+		/sbin/mkfs -t acfs /dev/asm/volume1-123
 
 --------------------------------------------------------------------------------
 
@@ -105,78 +224,3 @@
 	Gains sur les perfs : __Le temps de création d'une base semble vraiment s'améliorer à confirmer__
 
 --------------------------------------------------------------------------------
-
-* Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
-
-	* Se connecter sur le nœud 1, puis :
-		```sh
-		cd /mnt/oracle_install/grid
-		./runInstaller -deinstall -home $GRID_HOME
-		```
-
-		Surpprimer les connections iscsi.
-
-		```sh
-		cd plescripts/disk/
-		./logout_sessions.sh
-		```
-
-		Repasser sur le master.
-
-		```sh
-		cd ~/plescrits/databaservers
-		./revert_to_master.sh -doit
-		```
-
-	* Sur le second noeud :
-
-		Surpprimer les connections iscsi.
-		```sh
-		cd plescripts/disk/
-		./logout_sessions.sh
-		```
-
-		Si les opérations distantes étaient en cour il faut forcer le revert du nœud 2
-
-		```sh
-		cd ~/plescrits/databaservers
-		./revert_to_master.sh -doit -force
-		```
-
---------------------------------------------------------------------------------
-
-* ACFS & Linux 7
-
-	ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
-
-	En root `acfsdriverstate -orahome $GRID_HOME` donne :
-	```sh
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
-	ACFS-9204: false
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
-	ACFS-9204: false
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME loaded
-	ACFS-9204: false
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME version
-	ACFS-9129: ADVM/ACFS not installed
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME supported
-	ACFS-9459: ADVM/ACFS is not supported on this OS version: 'unknown'
-	ACFS-9201: Not Supported
-	[root@srvdaisy01 ~]# uname -a
-	Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
-	```
-
-	_Marche pas ignorer la suite pour le moment._
-	- Création d'un FS ACFS
-
-		root@K2 : ajouter des disques
-		
-		Puis créer le DG ACFS sur le serveur.
-
-		https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787
-
-		volcreate -G ACFS -s 10G volume1
-
-		volinfo -G ACFS volume1
-
-		/sbin/mkfs -t acfs /dev/asm/volume1-123
