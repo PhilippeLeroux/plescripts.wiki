@@ -138,57 +138,7 @@
 	     +ASM2 /u01/app/12.1.0.2/grid
 	```
 
-	Lister les disques non utilisés.
-	```
-	[root@srvdaisy01 ~]# cd plescripts/disk/
-	[root@srvdaisy01 disk]# ./check_disks_type.sh
-	# disk /dev/sdb type dos, partitions :
-	#       -/dev/sdb1 type oracleasm
-
-	# disk /dev/sdc type dos, partitions :
-	#       -/dev/sdc1 type oracleasm
-
-	# disk /dev/sdd type dos, partitions :
-	#       -/dev/sdd1 type oracleasm
-
-	# disk /dev/sde type dos, partitions :
-	#       -/dev/sde1 type oracleasm
-
-	# disk /dev/sdf type dos, partitions :
-	#       -/dev/sdf1 type oracleasm
-
-	# disk /dev/sdg type dos, partitions :
-	#       -/dev/sdg1 type oracleasm
-
-	# disk /dev/sdh type dos, partitions :
-	#       -/dev/sdh1 type oracleasm
-
-	# disk /dev/sdi type dos, partitions :
-	#       -/dev/sdi1 type oracleasm
-
-	# disk /dev/sdj type dos, partitions :
-	#       -/dev/sdj1 type oracleasm
-
-	# disk /dev/sdk type dos, partitions :
-	#       -/dev/sdk1 type oracleasm
-
-	# disk /dev/sdl type dos, partitions :
-	#       -/dev/sdl1 type oracleasm
-
-	# disk /dev/sdm type dos, partitions :
-	#       -/dev/sdm1 type unused
-
-	# disk /dev/sdn type dos, partitions :
-	#       -/dev/sdn1 type unused
-
-	# disk /dev/sdo type dos, partitions :
-	#       -/dev/sdo1 type unused
-
-	# disk /dev/sdp type dos, partitions :
-	#       -/dev/sdp1 type unused
-	```
-
-	Suppression des partitons non utilisées
+	Suppression des partitions non utilisées
 	```sh
 	[root@srvdaisy01 disk]# ./remove_unused_partition.sh
 	15h29> fdisk /dev/sdm d
@@ -224,3 +174,10 @@
 	Cleaning disk "S1DISKDAISY15"
 	Scanning system for ASM disks...
 	```
+
+* Alternative pour supprimer les disques.
+	```sh
+	[root@srvdaisy01 disk]# cd ~/plescripts/dg
+	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
+	```
+  Les disques 'oracleasm' seront supprimés sur tous les nœuds et le SAN mise à jour. 
