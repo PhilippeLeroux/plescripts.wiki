@@ -211,8 +211,6 @@
 	```sh
 	ssh root@K2 "~/plescripts/san/delete_db_lun.sh -db=daisy -lun=12 -count=4 -vg_name=asm01"
 	[output skipped]
-	ssh root@K2 "~/plescripts/san/remove_lv.sh -vg_name=asm01 -prefix=daisy -first_no=12 -count=4"
-	[output skipped]
 	```
 
 * Pour un RAC exécuter oracleasm scandisks sur tous les autres nœuds.
