@@ -71,10 +71,10 @@
 
 * VIRUALBOX : Le répertoire plescripts disparait après un `yum -y update`
 
-	Si le kernel est mis à jour il y a des risques que les 'Guess Additions' ne
+	Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
 	fonctionnent plus.
 
-	Note : le cd des 'Guess Additions' doit être présent au niveau de la VM.
+	Note : le cd des 'Guest Additions' doit être présent au niveau de la VM.
 
 	Depuis le poste client aller dans le répertoire ~/plescripts/virtualbox puis
 	exécuter le script :
