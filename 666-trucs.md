@@ -69,7 +69,7 @@
 
 --------------------------------------------------------------------------------
 
-* VIRUALBOX : Le répertoire plescripts disparait après un `yum -y update`
+* VIRTUALBOX : Le répertoire plescripts disparait après un `yum -y update`
 
 	Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
 	fonctionnent plus.
@@ -116,6 +116,15 @@
 	```
 
 	Le serveur est rebooté si la compilation se fait.
+
+--------------------------------------------------------------------------------
+
+* Virer tous les disques.
+	- `cd plescripts/disk`
+	- Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
+	- Supprimer les partitions `./remove_unused_partition.sh`
+	- Nettoyer les disques `./clear_all_iscsi_header.sh -doit`
+	- Vérifier que les disques sont dispo `./check_disks_type.sh`
 
 --------------------------------------------------------------------------------
 
