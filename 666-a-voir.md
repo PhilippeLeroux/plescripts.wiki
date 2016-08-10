@@ -1,4 +1,4 @@
-[Réf](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
+[Référence](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
 
 * 1.18 PDB State Management Across CDB Restart
 	* Comment ca se comporte avec les services ?
