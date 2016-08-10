@@ -136,7 +136,7 @@
 
 		Puis créer le DG ACFS sur le serveur.
 
-		https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787
+		[La doc](https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787)
 
 		volcreate -G ACFS -s 10G volume1
 
