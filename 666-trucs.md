@@ -29,7 +29,7 @@ Table of Contents
 
 --------------------------------------------------------------------------------
 
-# Message d'erreur inadapté : ORA-00845: MEMORY_TARGET not supported on this system
+# Message d'erreur inadapté : ORA-00845
 	```
 	SQL> alter system set memory_target=1024M scope=spfile sid='*';
 
@@ -57,7 +57,7 @@ Table of Contents
 
 --------------------------------------------------------------------------------
 
-# VIRTUALBOX : Le répertoire plescripts disparait après un `yum -y update`
+# VIRTUALBOX : compiler les 'Guest Additions' après un update.
 
 	Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
 	fonctionnent plus.
