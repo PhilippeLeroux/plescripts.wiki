@@ -108,11 +108,11 @@ Table of Contents
 --------------------------------------------------------------------------------
 
 # Virer tous les disques.
-	- `cd plescripts/disk`
-	- Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
-	- Supprimer les partitions `./remove_unused_partition.sh`
-	- Nettoyer les disques `./clear_all_iscsi_header.sh -doit`
-	- Vérifier que les disques sont dispo `./check_disks_type.sh`
+- `cd plescripts/disk`
+- Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
+- Supprimer les partitions `./remove_unused_partition.sh`
+- Nettoyer les disques `./clear_all_iscsi_header.sh -doit`
+- Vérifier que les disques sont dispo `./check_disks_type.sh`
 
 --------------------------------------------------------------------------------
 
