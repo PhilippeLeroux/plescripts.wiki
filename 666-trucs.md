@@ -45,7 +45,7 @@ ORA-00845: MEMORY_TARGET not supported on this system
 
 Contenue de l'alert.log
 ```
-WARNING: You are trying to use the MEMORY_TARGET feature. 
+WARNING: You are trying to use the MEMORY_TARGET feature.
 This feature requires the /dev/shm file system to be mounted for at least 1073741824 bytes.
 /dev/shm is either not mounted or is mounted with available space less than this
 size. Please fix this so that MEMORY_TARGET can work as expected.
