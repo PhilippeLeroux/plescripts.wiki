@@ -13,97 +13,97 @@ Table of Contents
 
 # Ne plus taper le mot de passe root avec sudo
 
-	* Éditer le fichier de configuration : ```sudo visudo```
+* Éditer le fichier de configuration : ```sudo visudo```
 
-	* Rechercher 'User privilege specification'
+* Rechercher 'User privilege specification'
 
-	* Ajouter la ligne : kangs ALL=(root) NOPASSWD: ALL
+* Ajouter la ligne : kangs ALL=(root) NOPASSWD: ALL
 
-	  ```sh
-	  ##
-	  ## User privilege specification
-	  ##
-	  root ALL=(ALL) ALL
-	  kangs ALL=(root) NOPASSWD: ALL
-	  ```
+  ```
+  ##
+  ## User privilege specification
+  ##
+  root ALL=(ALL) ALL
+  kangs ALL=(root) NOPASSWD: ALL
+  ```
 
 --------------------------------------------------------------------------------
 
 # Message d'erreur inadapté : ORA-00845
-	```
-	SQL> alter system set memory_target=1024M scope=spfile sid='*';
+```
+SQL> alter system set memory_target=1024M scope=spfile sid='*';
 
-	System altered.
+System altered.
 
-	SQL> shutdown immediate
-	Database closed.
-	Database dismounted.
-	ORACLE instance shut down.
-	SQL> startup
-	ORA-00845: MEMORY_TARGET not supported on this system
-	```
+SQL> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> startup
+ORA-00845: MEMORY_TARGET not supported on this system
+```
 
-	Contenue de l'alert.log
-	```
-	WARNING: You are trying to use the MEMORY_TARGET feature. 
-	This feature requires the /dev/shm file system to be mounted for at least 1073741824 bytes.
-	/dev/shm is either not mounted or is mounted with available space less than this
-	size. Please fix this so that MEMORY_TARGET can work as expected.
-	Current available is 905179136 and used is 300683264 bytes.
-	Ensure that the mount point is /dev/shm for this directory.
-	Thu Aug 11 19:31:53 2016
-	memory_target needs larger /dev/shm
-	```
+Contenue de l'alert.log
+```
+WARNING: You are trying to use the MEMORY_TARGET feature. 
+This feature requires the /dev/shm file system to be mounted for at least 1073741824 bytes.
+/dev/shm is either not mounted or is mounted with available space less than this
+size. Please fix this so that MEMORY_TARGET can work as expected.
+Current available is 905179136 and used is 300683264 bytes.
+Ensure that the mount point is /dev/shm for this directory.
+Thu Aug 11 19:31:53 2016
+memory_target needs larger /dev/shm
+```
 
 --------------------------------------------------------------------------------
 
 # VIRTUALBOX : compiler les 'Guest Additions' après un update.
 
-	Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
-	fonctionnent plus.
+Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
+fonctionnent plus.
 
-	Note : le cd des 'Guest Additions' doit être présent au niveau de la VM.
+Note : le cd des 'Guest Additions' doit être présent au niveau de la VM.
 
-	Depuis le poste client aller dans le répertoire ~/plescripts/virtualbox puis
-	exécuter le script :
-	```sh
-	./compile_guest_additions.sh -host=srvdaisy01
-	# ./compile_guest_additions.sh -host=srvdaisy01
-	modinfo: ERROR: Module vboxguest not found.
-	# ============================================================================================
-	# VirtualBox version : 5.0.18
-	# vboxguest version  :
-	# Le module des 'Guest Additions' n'est pas à jour sur srvdaisy01
+Depuis le poste client aller dans le répertoire ~/plescripts/virtualbox puis
+exécuter le script :
+```sh
+./compile_guest_additions.sh -host=srvdaisy01
+# ./compile_guest_additions.sh -host=srvdaisy01
+modinfo: ERROR: Module vboxguest not found.
+# ============================================================================================
+# VirtualBox version : 5.0.18
+# vboxguest version  :
+# Le module des 'Guest Additions' n'est pas à jour sur srvdaisy01
 
-	Pseudo-terminal will not be allocated because stdin is not a terminal.
-	yum -y install deltarpm gcc kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64
-	Modules complémentaires chargés : langpacks, ulninfo
-	Le paquet deltarpm-3.6-3.el7.x86_64 est déjà installé dans sa dernière version
-	Le paquet gcc-4.8.5-4.el7.x86_64 est déjà installé dans sa dernière version
-	Le paquet kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64 est déjà installé dans sa dernière version
-	Rien à faire
-	mount /dev/cdrom /media/cdrom
-	mount: /dev/sr0 est protégé en écriture, sera monté en lecture seule
-	cd /media/cdrom && ./VBoxLinuxAdditions.run
-	Verifying archive integrity... All good.
-	Uncompressing VirtualBox 5.0.18 Guest Additions for Linux............
-	VirtualBox Guest Additions installer
-	Removing installed version 5.0.18 of VirtualBox Guest Additions...
-	Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
-	Copying additional installer modules ...
-	Installing additional modules ...
-	Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
-	Building the VirtualBox Guest Additions kernel modules
-	Building the main Guest Additions module[  OK  ]
-	Building the shared folder support module[  OK  ]
-	Building the graphics driver module[  OK  ]
-	Doing non-kernel setup of the Guest Additions[  OK  ]
-	Starting the VirtualBox Guest Additions Installing the Window System drivers
-	Could not find the X.Org or XFree86 Window System, skipping.
-	[  OK  ]
-	```
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+yum -y install deltarpm gcc kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64
+Modules complémentaires chargés : langpacks, ulninfo
+Le paquet deltarpm-3.6-3.el7.x86_64 est déjà installé dans sa dernière version
+Le paquet gcc-4.8.5-4.el7.x86_64 est déjà installé dans sa dernière version
+Le paquet kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64 est déjà installé dans sa dernière version
+Rien à faire
+mount /dev/cdrom /media/cdrom
+mount: /dev/sr0 est protégé en écriture, sera monté en lecture seule
+cd /media/cdrom && ./VBoxLinuxAdditions.run
+Verifying archive integrity... All good.
+Uncompressing VirtualBox 5.0.18 Guest Additions for Linux............
+VirtualBox Guest Additions installer
+Removing installed version 5.0.18 of VirtualBox Guest Additions...
+Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
+Copying additional installer modules ...
+Installing additional modules ...
+Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
+Building the VirtualBox Guest Additions kernel modules
+Building the main Guest Additions module[  OK  ]
+Building the shared folder support module[  OK  ]
+Building the graphics driver module[  OK  ]
+Doing non-kernel setup of the Guest Additions[  OK  ]
+Starting the VirtualBox Guest Additions Installing the Window System drivers
+Could not find the X.Org or XFree86 Window System, skipping.
+[  OK  ]
+```
 
-	Le serveur est rebooté si la compilation se fait.
+Le serveur est rebooté si la compilation se fait.
 
 --------------------------------------------------------------------------------
 
@@ -118,70 +118,70 @@ Table of Contents
 
 # Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
 
-	* Se connecter sur le nœud 1, puis :
-		```sh
-		cd /mnt/oracle_install/grid
-		./runInstaller -deinstall -home $GRID_HOME
-		```
+* Se connecter sur le nœud 1, puis :
+	```sh
+	cd /mnt/oracle_install/grid
+	./runInstaller -deinstall -home $GRID_HOME
+	```
 
-		Surpprimer les connections iscsi.
+	Surpprimer les connections iscsi.
 
-		```sh
-		cd plescripts/disk/
-		./logout_sessions.sh
-		```
+	```sh
+	cd plescripts/disk/
+	./logout_sessions.sh
+	```
 
-		Repasser sur le master.
+	Repasser sur le master.
 
-		```sh
-		cd ~/plescrits/databaservers
-		./revert_to_master.sh -doit
-		```
+	```sh
+	cd ~/plescrits/databaservers
+	./revert_to_master.sh -doit
+	```
 
-	* Sur le second noeud :
+* Sur le second noeud :
 
-		Surpprimer les connections iscsi.
-		```sh
-		cd plescripts/disk/
-		./logout_sessions.sh
-		```
+	Surpprimer les connections iscsi.
+	```sh
+	cd plescripts/disk/
+	./logout_sessions.sh
+	```
 
-		Repasser sur le master.
-		```sh
-		cd ~/plescrits/databaservers
-		./revert_to_master.sh -doit -force
-		```
+	Repasser sur le master.
+	```sh
+	cd ~/plescrits/databaservers
+	./revert_to_master.sh -doit -force
+	```
 
 --------------------------------------------------------------------------------
 
 # ACFS & Linux 7
 
-	ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
+ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
 
-	En root `acfsdriverstate -orahome $GRID_HOME` donne :
-	```sh
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
-	ACFS-9204: false
-	[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME supported
-	ACFS-9459: ADVM/ACFS is not supported on this OS version: 'unknown'
-	ACFS-9201: Not Supported
-	[root@srvdaisy01 ~]# uname -a
-	Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
-	```
+En root `acfsdriverstate -orahome $GRID_HOME` donne :
+```sh
+[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME installed
+ACFS-9204: false
+[root@srvdaisy01 ~]# acfsdriverstate -orahome $GRID_HOME supported
+ACFS-9459: ADVM/ACFS is not supported on this OS version: 'unknown'
+ACFS-9201: Not Supported
+[root@srvdaisy01 ~]# uname -a
+Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
+```
 
-	_Marche pas ignorer la suite pour le moment._
-	- Création d'un FS ACFS
+_Marche pas ignorer la suite pour le moment._
+- Création d'un FS ACFS
 
-		root@K2 : ajouter des disques
+	root@K2 : ajouter des disques
 
-		Puis créer le DG ACFS sur le serveur.
+	Puis créer le DG ACFS sur le serveur.
 
-		[La doc](https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787)
+	[La doc](https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787)
 
-		volcreate -G ACFS -s 10G volume1
+	volcreate -G ACFS -s 10G volume1
 
-		volinfo -G ACFS volume1
+	volinfo -G ACFS volume1
 
-		/sbin/mkfs -t acfs /dev/asm/volume1-123
+	/sbin/mkfs -t acfs /dev/asm/volume1-123
 
 --------------------------------------------------------------------------------
