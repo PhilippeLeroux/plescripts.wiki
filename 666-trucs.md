@@ -1,5 +1,17 @@
-# Trucs
-* Ne plus taper le mot de passe root avec sudo
+
+Table of Contents
+=================
+
+  * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+  * [Message d'erreur inadapté : ORA-00845: MEMORY_TARGET not supported on this system](#message-derreur-inadapté--ora-00845-memory_target-not-supported-on-this-system)
+  * [VIRTUALBOX : Le répertoire plescripts disparait après un yum -y update](#virtualbox--le-répertoire-plescripts-disparait-après-un-yum--y-update)
+  * [Virer tous les disques.](#virer-tous-les-disques)
+  * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+  * [ACFS &amp; Linux 7](#acfs--linux-7)
+
+--------------------------------------------------------------------------------
+
+# Ne plus taper le mot de passe root avec sudo
 
 	* Éditer le fichier de configuration : ```sudo visudo```
 
@@ -17,7 +29,35 @@
 
 --------------------------------------------------------------------------------
 
-* VIRTUALBOX : Le répertoire plescripts disparait après un `yum -y update`
+# Message d'erreur inadapté : ORA-00845: MEMORY_TARGET not supported on this system
+	```
+	SQL> alter system set memory_target=1024M scope=spfile sid='*';
+
+	System altered.
+
+	SQL> shutdown immediate
+	Database closed.
+	Database dismounted.
+	ORACLE instance shut down.
+	SQL> startup
+	ORA-00845: MEMORY_TARGET not supported on this system
+	```
+
+	Contenue de l'alert.log
+	```
+	WARNING: You are trying to use the MEMORY_TARGET feature. 
+	This feature requires the /dev/shm file system to be mounted for at least 1073741824 bytes.
+	/dev/shm is either not mounted or is mounted with available space less than this
+	size. Please fix this so that MEMORY_TARGET can work as expected.
+	Current available is 905179136 and used is 300683264 bytes.
+	Ensure that the mount point is /dev/shm for this directory.
+	Thu Aug 11 19:31:53 2016
+	memory_target needs larger /dev/shm
+	```
+
+--------------------------------------------------------------------------------
+
+# VIRTUALBOX : Le répertoire plescripts disparait après un `yum -y update`
 
 	Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
 	fonctionnent plus.
@@ -67,7 +107,7 @@
 
 --------------------------------------------------------------------------------
 
-* Virer tous les disques.
+# Virer tous les disques.
 	- `cd plescripts/disk`
 	- Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
 	- Supprimer les partitions `./remove_unused_partition.sh`
@@ -76,7 +116,7 @@
 
 --------------------------------------------------------------------------------
 
-* Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
+# Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
 
 	* Se connecter sur le nœud 1, puis :
 		```sh
@@ -114,7 +154,7 @@
 
 --------------------------------------------------------------------------------
 
-* ACFS & Linux 7
+# ACFS & Linux 7
 
 	ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
 
