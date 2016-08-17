@@ -62,23 +62,23 @@ Cliquer sur "Poursuivre".
 
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_05.01.png|alt=screen05.02]]
 
-5. Configuration du réseau
+6. Configuration du réseau
 
- 5.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
+ 6.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_07.png|alt=screen07]]
 
- 5.2 Saisir le nom d'hôte : orclmaster.orcl
+ 6.2 Saisir le nom d'hôte : orclmaster.orcl
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_09.png|alt=screen09]]
 Cliquer sur "Configurer..."
 
- 5.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
+ 6.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_10.png|alt=screen10]]
 
- 5.4 Cocher : "Se connecter automatiquement à ce réseau si disponible"
+ 6.4 Cocher : "Se connecter automatiquement à ce réseau si disponible"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_11.png|alt=screen11]]
 Puis cliquer sur l'onglet "Paramètres IPv4"
 
- 5.5 Configuration d'une adresse IP statique.
+ 6.5 Configuration d'une adresse IP statique.
   - Choisir méthode "Manuel"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_12.png|alt=screen12]]
   - Cliquer sur "Ajouter"
@@ -89,22 +89,22 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_14.png|alt=screen14]]
   - Cliquer sur "Terminé"
 
-6. Cliquer sur "Démarrer l'installation"
+7. Cliquer sur "Démarrer l'installation"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_15.png|alt=screen15]]
 
- 6.1 Cliquer sur "MOT DE PASSE ADMINISTRATEUR"
+ 7.1 Cliquer sur "MOT DE PASSE ADMINISTRATEUR"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_16.png|alt=screen16]]
 
- 6.2 Saisir le mot de passe root.
+ 7.2 Saisir le mot de passe root.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_17.png|alt=screen17]]
 
- 6.3 Attendre  la fin de l'installation, ne pas créer d'utilisateur.
+ 7.3 Attendre  la fin de l'installation, ne pas créer d'utilisateur.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_18.png|alt=screen18]]
 
- 6.4 Cliquer sur "Redémarrer"
+ 7.4 Cliquer sur "Redémarrer"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_19.png|alt=screen19]]
 
-7. Insertion des "guest additions"
+8. Insertion des "guest additions"
 
  Ignorer cette étape si le partage est NFS et non pas VBox, par défaut c'est NFS qui est activé.
 
@@ -123,21 +123,20 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  Si VBox est utilisé :
  Vérifier, dans la section "Storage", que l'image ISO des "Guest Additions" et bien présente. Si ce n'est pas le cas réinsérer lès.
 
-8. Création de la VM d'infrastructure.
+9. Création de la VM d'infrastructure.
  La VM master n'est pas encore terminée car elle ne peut accéder à internet, on va donc créer la VM K2 qui lui peut se connecter à internet et servira ensuite de passerelle aux autres VMs.
 
  Exécuter : `./02_create_infra_vm.sh`
 
-9. Finalisation de la configuration du master.
+10. Finalisation de la configuration du master.
 
  Exécuter : `./03_create_master_vm.sh`
 
-10. La mise en place de l'infrastructure est achevée.
+11. La mise en place de l'infrastructure est achevée.
 
  Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-11. Création du ou dès serveurs Oracle
+12. Création du ou dès serveurs Oracle
 
  [Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
-
