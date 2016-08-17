@@ -55,6 +55,8 @@ Thu Aug 11 19:31:53 2016
 memory_target needs larger /dev/shm
 ```
 
+Il faut simplement ajuster la mémoire.
+
 --------------------------------------------------------------------------------
 
 # VIRTUALBOX : compiler les 'Guest Additions' après un update.

@@ -93,6 +93,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_19.png|alt=screen19]]
 
 7. Insertion des "guest additions"
+ Ignorer cette étape si le partage est NFS et non pas VBox, par défaut c'est NFS qui est activé.
 
  Une fois redémarrée vous obtenez l'écran suivant :
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_20.png|alt=screen20]]
@@ -105,6 +106,8 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/master_configuration.png|alt=master_configuration]]
 
  ***
+
+ Si VBox est utilisé :
  Vérifier, dans la section "Storage", que l'image ISO des "Guest Additions" et bien présente. Si ce n'est pas le cas réinsérer lès.
 
 8. Création de la VM d'infrastructure.
