@@ -52,6 +52,16 @@ Cliquer sur "Poursuivre".
  4.2 Cliquer sur "Terminé", ça valide la sélection du disque.
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_06.png|alt=screen06]]
 
+5. Désactiver KDUMP
+
+	C'est juste pour gagner un peur de mémoire (128Mb je crois me souvenir)
+
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_05.01.png|alt=screen05.01]]
+
+	Puis :
+
+[[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_05.01.png|alt=screen05.02]]
+
 5. Configuration du réseau
 
  5.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
