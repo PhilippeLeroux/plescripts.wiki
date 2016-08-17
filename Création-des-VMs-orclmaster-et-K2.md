@@ -3,7 +3,10 @@
 
 Note : Toutes les actions sont effectuées depuis le poste client.
 
-* Mettre le répertoire ~/plescripts/shell dans le PATH : `export PATH=$PATH:~/plescripts/shell`
+* Ajouter le répertoire ~/plescripts/shell dans le PATH :
+ ```
+ export PATH=$PATH:~/plescripts/shell
+ ```
 
 * Configuration de ~/plescripts/global.cfg :
  ```
