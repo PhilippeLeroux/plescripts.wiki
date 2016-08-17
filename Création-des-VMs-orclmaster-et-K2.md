@@ -95,6 +95,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 [[https://github.com/PhilippeLeroux/plescripts/blob/master/setup_first_vms/screens/install_olinux/installation_19.png|alt=screen19]]
 
 7. Insertion des "guest additions"
+
  Ignorer cette étape si le partage est NFS et non pas VBox, par défaut c'est NFS qui est activé.
 
  Une fois redémarrée vous obtenez l'écran suivant :
