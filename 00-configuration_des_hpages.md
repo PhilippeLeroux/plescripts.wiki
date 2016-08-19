@@ -20,7 +20,7 @@
 
   Le script db/create_db.sh positionne la SGA à 512Mb si 261 hpages sont réservées.
 
-  Une VM avec 2048Mb suffit. (Merde toutes mes VMs sont à 3Gb, il faut que je teste.)
+  Une VM avec 2512Mb suffit, mettre moins fera planter l'installation du grid.
 
 --------------------------------------------------------------------------------
 
