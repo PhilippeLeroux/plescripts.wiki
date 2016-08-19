@@ -59,9 +59,9 @@
   [[https://github.com/PhilippeLeroux/plescripts/wiki/metrics_servers.png]]
 
   Mon poste perso était saturé par l'activité disque, prendre ces screens a vraiment
-  été pénible. Et finalement j'ai tué les serveurs !
+  été pénible. Et finalement j'ai tué les VMs !
 
-* Configuration pour un RAC
+* Configuration pour un RAC 2 nœuds sur une desktop avec 8Gb de RAM.
   - 2 VMs avec 3092Mb de mémoire.
   - 261 hpages de réservées (create_db.sh positionne la SGA à 512Mb avec 261 hpages)
   - laisser tous les hacks actifs.
