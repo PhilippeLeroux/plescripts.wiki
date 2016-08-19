@@ -5,6 +5,14 @@
 
   - Le scripts ./show_pages.sh peut être exécuté en root ou Oracle.
 
+* Pour une SINGLE
+
+  261 hpages conviennent pour une sga_target de 512Mb
+
+  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages sont réservées.
+
+  Une VM avec 2048Mb suffit.
+
 * Pour un RAC :
 
   Si la -MGMTDB est installée il lui faut 377 Hpages soit 754Mb de SGA.
@@ -24,10 +32,6 @@
     Mais si la -MGMTDB n'est pas installée alors il n'est pas nécessaire de préciser
     de taille par la SGA dbca utilisera sga_target et pga_targer.
 
-  TODO :
-    - Tester si /u01/app/12.1.0.2/grid/bin/oclumon existe quand la -MGMTDB n'est
-      pas installée.
-
 * Exemple d'un RAC 2 noeuds ayant chacun 3Gb de RAM et la -MGMTDB installée.
 
   Pour info tfa était désinstallé et beaucoup de services Oracle stoppés (comme cvu
@@ -45,8 +49,21 @@
   Mon poste perso était saturé par l'activité disque, prendre ces screens a vraiment
   été pénible. Et finalement j'ai tué les serveurs !
 
-* Pour une SINGLE
+* Configuration pour un RAC
+  - 2 VMs avec 3092Mb de mémoire.
+  - 261 hpages de réservées
+  - laisser tous les hacks actifs.
 
-  261 hpages conviennent pour une sga_target de 512Mb
+  Grid Status
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/grid_status.png]
 
-  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages sont réservées.
+  Server #1
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/server_philae01.png]]
+
+  Server #2
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/server_philae02.png]]
+
+  Metrics
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/metrics_servers_philaes.png]]
+
+
