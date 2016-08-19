@@ -1,3 +1,10 @@
+* plescripts/memory
+
+  Ce répertoire contient des scripts permettant d'obtenir les informations sur
+  l'utilisation de la shared memory et les huge pages
+
+  - Le scripts ./show_pages.sh peut être exécuté en root ou Oracle.
+
 * Pour un RAC :
 
   Si la -MGMTDB est installée il lui faut 377 Hpages soit 754Mb de SGA.
@@ -6,14 +13,19 @@
 
   Soit un total de 638 Hpages = 1,276Mb de RAM
 
-   419 hpages conviennent pour une RAM de 3Gb, dbca positionne la sga_target=828M (si la -MGMTDB n'est pas installée.)
+  419 hpages conviennent pour une RAM de 3Gb, dbca positionne la sga_target=828M (si la -MGMTDB n'est pas installée.)
 
-   261 hpages conviennent pour une sga_target de 512Mb
+  261 hpages conviennent pour une sga_target de 512Mb
 
-   Le script db/create_db.sh définira une taille de 512Mb si 261 hpages
+  Il faudra impérativement préciser la taille de la SGA au script dbcreate.sh
+  sinon Oracle utilisera memory_target et boum
+
+  TODO :
+    - Tester si /u01/app/12.1.0.2/grid/bin/oclumon existe quand la -MGMTDB n'est
+      pas installée.
 
 * Pour une SINGLE
 
-   261 hpages conviennent pour une sga_target de 512Mb
+  261 hpages conviennent pour une sga_target de 512Mb
 
-   Le script db/create_db.sh définira une taille de 512Mb si 261 hpages
+  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages
