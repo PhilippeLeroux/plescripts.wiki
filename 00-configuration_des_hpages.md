@@ -24,6 +24,20 @@
     - Tester si /u01/app/12.1.0.2/grid/bin/oclumon existe quand la -MGMTDB n'est
       pas installée.
 
+  Exemple d'un RAC 2 noeuds ayant chacun 3Gb de RAM.
+
+  Server #1
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/server_tchouri01.png]]
+
+  Server #2
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/server_tchouri02.png]]
+
+  Metrics
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/metrics_servers.png]]
+
+  Mon poste perso était saturé par l'activité disque, prendre ces screens a vraiment
+  été pénible.
+
 * Pour une SINGLE
 
   261 hpages conviennent pour une sga_target de 512Mb
