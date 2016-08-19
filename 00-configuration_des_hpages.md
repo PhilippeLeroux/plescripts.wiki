@@ -40,6 +40,7 @@
           
     Si la -MGMTDB est installée il faut impérativement préciser la taille de la
     SGA au script create_db.sh, dbca par défaut utilise memrory_target.
+    
     Mais si la -MGMTDB n'est pas installée alors il n'est pas nécessaire de préciser
     de taille pour la SGA, dbca par défaut utilise sga_target et pga_target.
 
