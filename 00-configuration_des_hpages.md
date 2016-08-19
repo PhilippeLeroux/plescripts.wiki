@@ -46,7 +46,7 @@
 
 * Exemple d'un RAC 2 noeuds ayant chacun 3Gb de RAM et la -MGMTDB installée.
 
-  Pour info tfa était désinstallé et beaucoup de services Oracle stoppés (comme cvu
+  Pour info tfa est désinstallé et beaucoup de services Oracle stoppés (comme cvu
   par exemple)
 
   Server #1
