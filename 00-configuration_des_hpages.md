@@ -3,15 +3,26 @@
   Ce répertoire contient des scripts permettant d'obtenir les informations sur
   l'utilisation de la shared memory et les huge pages
 
-  - Le scripts ./show_pages.sh peut être exécuté en root ou Oracle.
+  - `./show_pages.sh` permet de visualiser l'utilisation de la shm. Exécuté avec
+  l'utilisateur Oracle le script donne le nombre hpages à configurer si la base
+  est active.
+
+  - `./compute_sga_hugepages.sh -sga=512M` calcul le nombre de hpages nécessaires
+  pour une taille de SGA.
+
+  - `su -c "./adjust_hpages.sh -nr_hugepages=xxx"` permet d'ajuster le nombre de hpages.
+
+--------------------------------------------------------------------------------
 
 * Pour une SINGLE
 
   261 hpages conviennent pour une sga_target de 512Mb
 
-  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages sont réservées.
+  Le script db/create_db.sh positionne la SGA à 512Mb si 261 hpages sont réservées.
 
-  Une VM avec 2048Mb suffit.
+  Une VM avec 2048Mb suffit. (Merde toutes mes VMs sont à 3Gb, il faut que je teste.)
+
+--------------------------------------------------------------------------------
 
 * Pour un RAC :
 
@@ -28,9 +39,9 @@
   - Remarque à la con :
           
     Si la -MGMTDB est installée il faut impérativement préciser la taille de la
-    SGA au script create_db.sh sinon dbca par défaut utilise memrory_target.
+    SGA au script create_db.sh, dbca par défaut utilise memrory_target.
     Mais si la -MGMTDB n'est pas installée alors il n'est pas nécessaire de préciser
-    de taille par la SGA dbca utilisera sga_target et pga_targer.
+    de taille pour la SGA, dbca par défaut utilise sga_target et pga_target.
 
 * Exemple d'un RAC 2 noeuds ayant chacun 3Gb de RAM et la -MGMTDB installée.
 
@@ -51,8 +62,10 @@
 
 * Configuration pour un RAC
   - 2 VMs avec 3092Mb de mémoire.
-  - 261 hpages de réservées
+  - 261 hpages de réservées (create_db.sh positionne la SGA à 512Mb avec 261 hpages)
   - laisser tous les hacks actifs.
+
+  Le seul point noir à ne pas installer la -MGMTDB est que oclumon n'est pas disponible.
 
   Grid Status
   [[https://github.com/PhilippeLeroux/plescripts/wiki/grid_status.png]
@@ -65,5 +78,3 @@
 
   Metrics
   [[https://github.com/PhilippeLeroux/plescripts/wiki/metrics_servers_philaes.png]]
-
-
