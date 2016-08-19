@@ -17,14 +17,21 @@
 
   261 hpages conviennent pour une sga_target de 512Mb
 
-  Il faudra impérativement préciser la taille de la SGA au script dbcreate.sh
-  sinon Oracle utilisera memory_target et boum
+  - Remarque à la con :
+          
+    Si la -MGMTDB est installée il faut impérativement préciser la taille de la
+    SGA au script create_db.sh sinon dbca par défaut utilise memrory_target.
+    Mais si la -MGMTDB n'est pas installée alors il n'est pas nécessaire de préciser
+    de taille par la SGA dbca utilisera sga_target et pga_targer.
 
   TODO :
     - Tester si /u01/app/12.1.0.2/grid/bin/oclumon existe quand la -MGMTDB n'est
       pas installée.
 
 * Exemple d'un RAC 2 noeuds ayant chacun 3Gb de RAM et la -MGMTDB installée.
+
+  Pour info tfa était désinstallé et beaucoup de services Oracle stoppés (comme cvu
+  par exemple)
 
   Server #1
   [[https://github.com/PhilippeLeroux/plescripts/wiki/server_tchouri01.png]]
@@ -42,4 +49,4 @@
 
   261 hpages conviennent pour une sga_target de 512Mb
 
-  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages
+  Le script db/create_db.sh définira une taille de 512Mb si 261 hpages sont réservées.
