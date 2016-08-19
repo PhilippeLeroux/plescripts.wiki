@@ -68,7 +68,7 @@
   Le seul point noir à ne pas installer la -MGMTDB est que oclumon n'est pas disponible.
 
   Grid Status
-  [[https://github.com/PhilippeLeroux/plescripts/wiki/grid_status.png]
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/grid_status.png]]
 
   Server #1
   [[https://github.com/PhilippeLeroux/plescripts/wiki/server_philae01.png]]
@@ -77,4 +77,4 @@
   [[https://github.com/PhilippeLeroux/plescripts/wiki/server_philae02.png]]
 
   Metrics
-  [[https://github.com/PhilippeLeroux/plescripts/wiki/metrics_servers_philaes.png]]
+  [[https://github.com/PhilippeLeroux/plescripts/wiki/metric_servers_philaes.png]]
