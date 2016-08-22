@@ -1,0 +1,11 @@
+## Mémos :
+
+[Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
+
+[Ajouter des disques.](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+
+[Supprimer des disques.](https://github.com/PhilippeLeroux/plescripts/wiki/02-Suppression-de-disques-sur-des-DGs-Oracle)
+
+[Installer uniquement les serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/03-Installer-uniquement-les-serveurs)
+
+[Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
