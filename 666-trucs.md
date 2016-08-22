@@ -1,17 +1,16 @@
-
 Table of Contents
 =================
 
-  * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
-  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
-  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
-  * [Virer tous les disques.](#virer-tous-les-disques)
-  * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
-  * [ACFS &amp; Linux 7](#acfs--linux-7)
+      * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+      * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
+      * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
+      * [Virer tous les disques.](#virer-tous-les-disques)
+      * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+      * [ACFS &amp; Linux 7](#acfs--linux-7)
 
 --------------------------------------------------------------------------------
 
-# Ne plus taper le mot de passe root avec sudo
+### Ne plus taper le mot de passe root avec sudo
 
 * Éditer le fichier de configuration : ```sudo visudo```
 
@@ -29,7 +28,7 @@ Table of Contents
 
 --------------------------------------------------------------------------------
 
-# Message d'erreur inadapté : ORA-00845
+### Message d'erreur inadapté : ORA-00845
 ```
 SQL> alter system set memory_target=1024M scope=spfile sid='*';
 
@@ -59,7 +58,7 @@ Il faut simplement ajuster la mémoire.
 
 --------------------------------------------------------------------------------
 
-# VIRTUALBOX : compiler les 'Guest Additions' après un update.
+### VIRTUALBOX : compiler les 'Guest Additions' après un update.
 
 Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
 fonctionnent plus.
@@ -109,7 +108,7 @@ Le serveur est rebooté si la compilation se fait.
 
 --------------------------------------------------------------------------------
 
-# Virer tous les disques.
+### Virer tous les disques.
 - `cd plescripts/disk`
 - Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
 - Supprimer les partitions `./remove_unused_partition.sh`
@@ -118,7 +117,7 @@ Le serveur est rebooté si la compilation se fait.
 
 --------------------------------------------------------------------------------
 
-# Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
+### Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
 
 * Se connecter sur le nœud 1, puis :
 	```sh
@@ -156,7 +155,7 @@ Le serveur est rebooté si la compilation se fait.
 
 --------------------------------------------------------------------------------
 
-# ACFS & Linux 7
+### ACFS & Linux 7
 
 ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
 
