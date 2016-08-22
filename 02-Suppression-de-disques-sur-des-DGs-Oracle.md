@@ -1,4 +1,4 @@
-# Suppression de 2 disques dans DATA et 2 disques dans FRA.
+### Suppression de 2 disques dans DATA et 2 disques dans FRA.
 
 * Suppression des disques d'ASM.
 

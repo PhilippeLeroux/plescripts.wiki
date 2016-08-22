@@ -1,4 +1,4 @@
-# Faire soit même l'installation du grid et d'Oracle
+### Faire soit même l'installation du grid et d'Oracle
 
 1. Première solution :
 

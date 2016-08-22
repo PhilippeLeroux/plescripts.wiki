@@ -1,6 +1,6 @@
 But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdaisy01 et srvdaisy02.
 
-# Récapitulatif des des actions à effectuer :
+### Récapitulatif des des actions à effectuer :
  * Sur le serveur K2
 	* Créer les LVs sur le SAN
 	* Exporter les LVs sur les 2 serveurs.
@@ -16,7 +16,7 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 	* Ajouter 2 disques au DG DATA
 	* Ajouter 2 disques au DG FRA
 
-# Liste des étapes :
+### Liste des étapes :
  * Se connecter sur le serveur srvdaisy01
 	```sh
 	ssh root@srvdaisy01

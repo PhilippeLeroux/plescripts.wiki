@@ -1,4 +1,4 @@
-Supprimer toutes les traces d'un serveur.
+### Supprimer toutes les traces d'un serveur.
 --------------------------------------------------------------------------------
 Après avoir supprimé la ou les VMs il faut mettre à niveau le DNS et le SAN.
 
