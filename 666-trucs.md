@@ -1,12 +1,11 @@
-Table of Contents
-=================
+## Table of Contents
 
-      * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
-      * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
-      * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
-      * [Virer tous les disques.](#virer-tous-les-disques)
-      * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
-      * [ACFS &amp; Linux 7](#acfs--linux-7)
+ * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+ * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
+ * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
+ * [Virer tous les disques.](#virer-tous-les-disques)
+ * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+ * [ACFS &amp; Linux 7](#acfs--linux-7)
 
 --------------------------------------------------------------------------------
 
