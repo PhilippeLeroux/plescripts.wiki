@@ -145,7 +145,7 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 		 +ASM1 /u01/app/12.1.0.2/grid
 		 +ASM2 /u01/app/12.1.0.2/grid
 	```
- * Ajout des disques au DG DATA
+* Ajout des disques au DG DATA
 	```sh
 	[root@srvdaisy02 disk]# su - grid
 	grid@srvdaisy02:+ASM2:grid> cd plescripts/dg
@@ -153,7 +153,7 @@ But ajouter 2 disques au DG DATA et 2 autres au DG FRA pour les serveurs srvdais
 
 	Diskgroup altered.
 	```
- * Ajout des disques au DG FRA
+* Ajout des disques au DG FRA
 	```sh
 	grid@srvdaisy02:+ASM2:dg> ./add_disks_to.sh -name=FRA -disks=2
 
