@@ -1,6 +1,7 @@
 ## Table of Contents
 
  * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+ * [sugrid et display](#sugrid-et-display)
  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
  * [Virer tous les disques.](#virer-tous-les-disques)
@@ -11,7 +12,7 @@
 
 ### Ne plus taper le mot de passe root avec sudo
 
-* Éditer le fichier de configuration : ```sudo visudo```
+* Éditer le fichier de configuration : `sudo visudo`
 
 * Rechercher 'User privilege specification'
 
@@ -25,10 +26,18 @@
   kangs ALL=(root) NOPASSWD: ALL
   ```
 
+### sugrid (aka sudo -u grid -i) et display
+
+Avec le compte root :
+
+`xauth -f /home/grid/.Xauthority add $(xauth -f /home/oracle/.Xauthority list)`
+
+Mais il faut le faire à chaque connexion, trouver autre chose.
+
 --------------------------------------------------------------------------------
 
 ### Message d'erreur inadapté : ORA-00845
-```
+```sql
 SQL> alter system set memory_target=1024M scope=spfile sid='*';
 
 System altered.
