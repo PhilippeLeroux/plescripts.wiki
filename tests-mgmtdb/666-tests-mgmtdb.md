@@ -1,6 +1,14 @@
-#### Conclustion du test
+#### Conclusion du test
 Il est impossible d'activer la mgmtdb sur mon desktop, le temps de démarrage
-est incroyablement long 1h donc faire des tests devient impossible.
+est incroyablement long plus de 1 h, faire des tests devient impossible.
+
+La connexion sur le nœud #1 prend plusieurs minutes et souvent échoue. \
+La connexion sur le nœud #2 est plus rapide mais galère.
+
+Je crois que pour la MGMTDB j'ai fait le tour des tests possibles - je n'ai pas
+gardé de traces des autres tests - pour la rendre utilisable.
+
+Remarque : Il n'y avait pas de hpages de free, peut être ou pas ça joue ?
 
 #### Déroulement du test :
 
@@ -468,6 +476,7 @@ est incroyablement long 1h donc faire des tests devient impossible.
 
 	Configuration de hpages maintenant : \
 	Nœud #1
+
 	```
 	oracle@srvdingo01:DINGO1:memory> su -c "./adjust_hpages.sh -nr_hugepages=444"
 	Password:
@@ -500,7 +509,9 @@ est incroyablement long 1h donc faire des tests devient impossible.
 
 	< Reboot OS : systemctl reboot
 	```
+
 	Nœud #2
+
 	```
 	oracle@srvdingo02:DINGO2:memory> su -c "./adjust_hpages.sh -nr_hugepages=444"
 	Password:
@@ -535,4 +546,99 @@ est incroyablement long 1h donc faire des tests devient impossible.
 
 	oracle@srvdingo02:DINGO2:memory>
 	```
-	Maintenant on reboot et grosse galère il faut 1h pour que le RAC démarre totalement.
+	Maintenant on reboot et grosse galère il faut + de 1h pour que le RAC démarre totalement.
+
+	Status :
+
+	```
+	--------------------------------------------------------------------------------
+	Cluster Resources
+	--------------------------------------------------------------------------------
+	ora.LISTENER_SCAN1.lsnr
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.LISTENER_SCAN2.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.LISTENER_SCAN3.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.MGMTLSNR
+		  1        ONLINE  ONLINE       srvdingo01               169.254.216.13,STABL
+																 E
+	ora.cvu
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.dingo.db
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+		  2        ONLINE  ONLINE       srvdingo02               Open,STABLE
+	ora.dingo.pdbdingo01.svc
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+		  2        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.mgmtdb
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+	ora.oc4j
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.scan1.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.scan2.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.scan3.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo01.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo02.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	--------------------------------------------------------------------------------
+	```
+
+	Nœud #1
+
+	```
+	oracle@srvdingo01:DINGO1:memory> ./show_pages.sh
+	# ===========================================================================================
+	# Read from /u01/app/oracle/diag/rdbms/dingo/DINGO1/trace/alert_DINGO1.log
+	# Page size       : 2Mb
+	# Available pages : 257 = 514Mb
+	# Expected pages  : 257 = 514Mb
+	# Allocated pages : 257 = 514Mb
+
+	# ===========================================================================================
+	# Read from /u01/app/grid/diag/rdbms/_mgmtdb/-MGMTDB/trace/alert_-MGMTDB.log
+	# Page size       : 2Mb
+	# Available pages : 444 = 888Mb
+	# Expected pages  : 187 = 374Mb
+	# Allocated pages : 187 = 374Mb
+
+	# ===========================================================================================
+	# Shm size          : 1,506Mb (max : 753 Hpages)
+	# Shm used          : 628Mb
+
+	# Hpage size        : 2Mb
+	# Hpage total       : 444 = 888Mb
+	# Hpage free        : 0 = 0Mb
+	# Hpage used        : 444 = 888Mb
+
+	# Hpages configured : 888Mb (444 pages)
+	```
+
+	Nœud #2
+
+	```
+	oracle@srvdingo02:DINGO2:memory> ./show_pages.sh
+	# ===========================================================================================
+	# Read from /u01/app/oracle/diag/rdbms/dingo/DINGO2/trace/alert_DINGO2.log
+	# Page size       : 2Mb
+	# Available pages : 444 = 888Mb
+	# Expected pages  : 257 = 514Mb
+	# Allocated pages : 257 = 514Mb
+
+	# Pas d'instance -MGMTDB sur ce nœud.
+
+	# ===========================================================================================
+	# Shm size          : 1,506Mb (max : 753 Hpages)
+	# Shm used          : 631Mb
+
+	# Hpage size        : 2Mb
+	# Hpage total       : 444 = 888Mb
+	# Hpage free        : 187 = 374Mb
+	# Hpage used        : 257 = 514Mb
+
+	# Hpages configured : 888Mb (444 pages)
+	```
