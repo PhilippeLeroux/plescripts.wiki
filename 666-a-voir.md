@@ -24,3 +24,22 @@
 Si pour installer un RAC il faut lire tout ça et tout faire, il est clair que sa décourage...
 
 Mais sinon faut lire je viens d'apprendre plein de trucs sur firewalld et iptable (juste en exemple).
+
+A essayer configuration de la SCAN :
+```
+db-oracle-scan	IN A 10.19.142.53
+				IN A  10.19.142.54
+				IN A 10.19.142.55
+```
+Ma méthode à moi est :
+```
+db-oracle-scan	IN A 10.19.142.53
+db-oracle-scan	IN A  10.19.142.54
+db-oracle-scan	IN A 10.19.142.55
+```
+
+Pour le reverse ne rien changer....
+
+Voir si différence ????
+
+Finalement faut la lire la doc on apprend plein de chose sur le fonctionnement de RedHat....
