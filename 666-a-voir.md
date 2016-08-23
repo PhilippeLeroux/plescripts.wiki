@@ -43,3 +43,7 @@
 	Voir si différence ????
 
 	Finalement faut la lire la doc on apprend plein de chose sur le fonctionnement de RedHat....
+
+* ksplice à tester un jour...
+
+  [ici](https://docs.oracle.com/database/121/CWLIN/prelinux.htm#CWLIN469)
