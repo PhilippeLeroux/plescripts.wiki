@@ -10,7 +10,7 @@ gardé de traces des autres tests - pour la rendre utilisable.
 
 Remarque : Il n'y avait pas de hpages de free, peut être ou pas ça joue ?
 
-#### Déroulement du test :
+#### Déroulement du test 1 :
 
 * Ne pas configurer les hpages : dans global.cfg positionner rdbms_alloc_hugepages à 0
 
@@ -642,3 +642,105 @@ Remarque : Il n'y avait pas de hpages de free, peut être ou pas ça joue ?
 
 	# Hpages configured : 888Mb (444 pages)
 	```
+
+#### Finalement j'ai fait d'autres tests.
+* Actions (en gros) :
+  - Poweroff sur la VM #2 pour pouvoir utiliser normallement mon PC.
+  - Désactiver la base : `srvctl stop database -db dingo`
+  - Faire une poweroff de la VM.
+  - Démarrer les VMs
+
+Et la tout ce passe bien : \
+peu de conssomation de ressource démarrage rapide...
+
+* Pour être certains je recommence :
+  - désactivation de la base
+  - arrêt de la base 
+  - arrêt des 2 VMs.
+
+Puis une fois les 2 VMs stoppées je les relance : start_vm
+
+* Test venant d'être faits :
+ - Diminuer la max_memory_target de ASM à 512M mais je ne suis pas convaincu de l'intérêt (à voir plus tard)
+ - Rebooter VM #1
+ - ATTENDRE reboot vm #1 terminé.
+ - Rebooter VM #2
+ - Attendre comme d'hab :p
+
+Tout marche bien donc :
+ - stooper la VM #1
+
+Est surprise :
+
+	```
+	--------------------------------------------------------------------------------
+	Cluster Resources
+	--------------------------------------------------------------------------------
+	ora.LISTENER_SCAN1.lsnr
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.LISTENER_SCAN2.lsnr
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.LISTENER_SCAN3.lsnr
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.MGMTLSNR
+		  1        ONLINE  ONLINE       srvdingo02               169.254.206.76 10.0.
+																 0.28,STABLE
+	ora.cvu
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.dingo.db
+		  1        OFFLINE OFFLINE                               STABLE
+		  2        OFFLINE OFFLINE                               STABLE
+	ora.dingo.pdbdingo01.svc
+		  1        OFFLINE OFFLINE                               STABLE
+		  2        OFFLINE OFFLINE                               STABLE
+	ora.mgmtdb
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.oc4j
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.scan1.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.scan2.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.scan3.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.srvdingo01.vip
+		  1        ONLINE  INTERMEDIATE srvdingo02               FAILED OVER,STABLE
+	ora.srvdingo02.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	-----------------------------------------------------------------------------
+	```
+
+Constat :
+ - MGMTLSNR bascule sur le nœud #2
+ - mgmtdb ne bascule pas sur le nœud #2 et est en OFFLINE OFFLINE
+
+Bug or not bug ?
+
+Démarrage de la VM #1 et rien ne change pour les mgmt*, donc reboot du cluster pour voir :
+```
+crsctl stop cluster -all
+crsctl start cluster -all
+```
+
+MGMTLSNR est revenu sur le #1 mais la base est toujours OFFLINE OFFLINE.
+
+C'est peut être les disable de la base ?
+
+Démarrage de dingo donc :
+```
+[root@srvdingo01 ~]# time srvctl enable database -db dingo
+
+real    0m1.658s
+user    0m0.257s
+sys     0m0.039s
+[root@srvdingo01 ~]# time srvctl start database -db dingo
+
+real    2m10.688s
+user    0m0.337s
+sys     0m0.094s
+[root@srvdingo01 ~]#
+```
+
+Démarrage rapide mais là mgmtb est morte donc normal.
+
+Disable de la base est arrêt du cluster, je tenterais plus tard de ressusciter MGMTB !
