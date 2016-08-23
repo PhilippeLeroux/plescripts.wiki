@@ -1,0 +1,538 @@
+#### Conclustion du test
+Il est impossible d'activer la mgmtdb sur mon desktop, le temps de démarrage
+est incroyablement long 1h donc faire des tests devient impossible.
+
+#### Déroulement du test :
+
+* Ne pas configurer les hpages : dans global.cfg positionner rdbms_alloc_hugepages à 0
+
+* Forcer la création de la -MGMTDB : `./install_grid.sh -force_MGMTDB`
+
+* Sur le client : `reboot_vm`
+
+* Installer le noyau Oracle : `./install_oracle.sh`
+
+* Sur le client : `reboot_vm`
+
+* Créer une base :
+	```sh
+	oracle@srvdingo01:NOSID:db> ./create_db.sh -name=dingo -sga_target=512 -shared_pool_size=250M
+	# Running : ./create_db.sh -name=dingo -sga_target=512 -shared_pool_size=250M
+	# ===========================================================================================
+	# Remove all files on srvdingo01
+	08h59> rm -rf /u01/app/oracle/cfgtoollogs/dbca/*
+	08h59> rm -rf /u01/app/oracle/diag/rdbms/dingo
+
+	08h59> dbca                                   \
+			   -createDatabase -silent            \
+			   -databaseConfType RAC              \
+			   -nodelist srvdingo01,srvdingo02    \
+			   -gdbName DINGO                     \
+			   -characterSet AL32UTF8             \
+			   -storageType ASM                   \
+				   -diskGroupName     DATA        \
+				   -recoveryGroupName FRA         \
+			   -templateName General_Purpose.dbc  \
+			   -createAsContainerDatabase true    \
+				   -numberOfPDBs     1            \
+				   -pdbName          dingo01      \
+				   -pdbAdminPassword Oracle12     \
+			   -sysPassword    Oracle12           \
+			   -systemPassword Oracle12           \
+			   -redoLogFileSize 512               \
+			   -initParams threaded_execution=true,sga_target=512,shared_pool_size=250M,nls_language=FRENCH,NLS_TERRITORY=FRANCE
+	# Continue y/n ? y
+	Copying database files
+	1% complete
+	2% complete
+	23% complete
+	Creating and starting Oracle instance
+	24% complete
+	27% complete
+	28% complete
+	29% complete
+	32% complete
+	35% complete
+	36% complete
+	38% complete
+	Creating cluster database views
+	40% complete
+	54% complete
+	Completing Database Creation
+	56% complete
+	58% complete
+	65% complete
+	72% complete
+	77% complete
+	Creating Pluggable Databases
+	81% complete
+	100% complete
+	Look at the log file "/u01/app/oracle/cfgtoollogs/dbca/DINGO/DINGO.log" for further details.
+	09h49< dbca running time : 50mn09s
+	# dbca [ok]
+
+	# ===========================================================================================
+	09h49> ssh -t oracle@srvdingo01 ". ./.profile; ~/plescripts/db/update_rac_oratab.sh -db=dingo -prefixInstance=DINGO"
+	# Update /etc/oratab on srvdingo01
+	# All instance names are added, useful for Policy Managed and One Node RAC
+	09h49> echo "DINGO1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+	09h49> echo "DINGO2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+	Connection to srvdingo01 closed.
+
+	# ===========================================================================================
+	09h49> ssh -t oracle@srvdingo02 ". ./.profile; ~/plescripts/db/update_rac_oratab.sh -db=dingo -prefixInstance=DINGO"
+	# Update /etc/oratab on srvdingo02
+	# All instance names are added, useful for Policy Managed and One Node RAC
+	09h49> echo "DINGO1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+	09h49> echo "DINGO2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+	Connection to srvdingo02 closed.
+
+	# ===========================================================================================
+	# Create service for pdb dingo01
+	# Create service for RAC Administrator Managed
+	09h49> srvctl add service -db DINGO -service pdbdingo01 -pdb dingo01 -preferred "DINGO1,DINGO2"
+	09h50> srvctl start service -db DINGO -service pdbdingo01
+
+	# ===========================================================================================
+	# Load env for DINGO1
+	The Oracle base remains unchanged with value /u01/app/oracle
+
+	# ===========================================================================================
+	# Enable archivelog :
+	# Instance : DINGO1
+	09h50> ~/plescripts/db/enable_archive_log.sh
+	09h50> srvctl stop database -db DINGO
+	09h51< srvctl running time : 1mn16s
+	09h51> sqlplus sys/Oracle12 as sysdba
+	SQL> startup mount
+	ORACLE instance started.
+
+	Total System Global Area  536870912 bytes
+	Fixed Size                  2926472 bytes
+	Variable Size             411043960 bytes
+	Database Buffers          117440512 bytes
+	Redo Buffers                5459968 bytes
+	Database mounted.
+
+	SQL> alter database archivelog;
+
+	Database altered.
+
+	Elapsed: 00:00:00.31
+
+	SQL> alter database open;
+
+	Database altered.
+
+	Elapsed: 00:01:04.27
+
+	SQL> archive log list
+	Database log mode              Archive Mode
+	Automatic archival             Enabled
+	Archive destination            USE_DB_RECOVERY_FILE_DEST
+	Oldest online log sequence     1
+	Next log sequence to archive   2
+	Current log sequence           2
+
+	SQL> shutdown immediate
+	Database closed.
+	Database dismounted.
+	ORACLE instance shut down.
+
+	09h54> srvctl start database -db DINGO
+	09h56< srvctl running time : 2mn08s
+	09h56< ~/plescripts/db/enable_archive_log.sh running time : 6mn00s
+
+	# ===========================================================================================
+	# Database config :
+	09h56> srvctl config database -db dingo
+	Database unique name: DINGO
+	Database name: DINGO
+	Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
+	Oracle user: oracle
+	Spfile: +DATA/DINGO/PARAMETERFILE/spfile.271.920626621
+	Password file: +DATA/DINGO/PASSWORD/pwddingo.256.920624559
+	Domain:
+	Start options: open
+	Stop options: immediate
+	Database role: PRIMARY
+	Management policy: AUTOMATIC
+	Server pools:
+	Disk Groups: FRA,DATA
+	Mount point paths:
+	Services: pdbdingo01
+	Type: RAC
+	Start concurrency:
+	Stop concurrency:
+	OSDBA group: dba
+	OSOPER group: oper
+	Database instances: DINGO1,DINGO2
+	Configured nodes: srvdingo01,srvdingo02
+	Database is administrator managed
+
+	# ===========================================================================================
+	09h56> crsctl stat res ora.dingo.db -t
+	--------------------------------------------------------------------------------
+	Name           Target  State        Server                   State details
+	--------------------------------------------------------------------------------
+	Cluster Resources
+	--------------------------------------------------------------------------------
+	ora.dingo.db
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+		  2        ONLINE  ONLINE       srvdingo02               Open,STABLE
+	--------------------------------------------------------------------------------
+
+	09h56> ~/plescripts/memory/show_pages.sh
+	# =============================================================================
+	# Read from /u01/app/oracle/diag/rdbms/dingo*/DINGO1/trace/alert_DINGO1.log
+	# Page size       : 2Mb
+	# Available pages : 0 = 0b
+	# Expected pages  : 257 = 514Mb
+	# Allocated pages : 0 = 0b
+
+	< ----------------------------------------------------
+	< Not enougth large pages !
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=257"
+	< ----------------------------------------------------
+
+	# =============================================================================
+	# Shm size          : 1,506Mb (max : 753 Hpages)
+	# Shm used          : 624Mb
+
+	# Hpage size        : 2Mb
+	# Hpage total       : 0 = 0Mb
+	# Hpage free        : 0 = 0Mb
+	# Hpage used        : 0 = 0Mb
+
+	# Hpages configured : 0Mb (0 pages)
+
+
+	# Script : 56mn57s
+	```
+
+	Arrêt des VMs : `stop_vm`
+
+	Noeud #1
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/srvdingo01.png]]
+
+	Noeud #2
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/srvdingo02.png]]
+
+	Démarrage de la première VM : `start_vm -server=dingo01` \
+	Attendre que tout soit démarré... \
+	Il faut être patient, vraiment patient ! \
+	```
+	--------------------------------------------------------------------------------
+	Cluster Resources
+	--------------------------------------------------------------------------------
+	ora.LISTENER_SCAN1.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.LISTENER_SCAN2.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.LISTENER_SCAN3.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.MGMTLSNR
+		  1        ONLINE  ONLINE       srvdingo01               169.254.216.13 10.0.
+																 0.26,STABLE
+	ora.cvu
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.dingo.db
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+		  2        ONLINE  OFFLINE                               STABLE
+	ora.dingo.pdbdingo01.svc
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+		  2        ONLINE  OFFLINE                               STABLE
+	ora.mgmtdb
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+	ora.oc4j
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.scan1.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.scan2.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.scan3.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo01.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo02.vip
+		  1        ONLINE  INTERMEDIATE srvdingo01               FAILED OVER,STABLE
+	--------------------------------------------------------------------------------
+	```
+
+	Se connecter avec le compte oracle. \
+	Et encore un bug, oratab n'est pas à jour ! \
+	Bizarre la log montre que update_rac_oratab.sh a été exécuté et qu'il à bien
+	mis à jour /etc/oratab avec le nom des instances. A vérifier sur le nœud #2.
+ 
+	Exécuter : ```~/plescripts/db/update_rac_oratab.sh -db=dingo -prefixInstance=DINGO``` \
+	Le fichier /etc/oratab est bien à jour, je ne comprends pas !
+
+	Exécuter :
+	```
+	oracle@srvdingo01:DINGO1:memory> ./show_pages.sh
+	# ===========================================================================================
+	# Read from /u01/app/oracle/diag/rdbms/dingo/DINGO1/trace/alert_DINGO1.log
+	# Page size       : 2Mb
+	# Available pages : 0 = 0b
+	# Expected pages  : 257 = 514Mb
+	# Allocated pages : 0 = 0b
+
+	< ----------------------------------------------------
+	< Not enougth large pages !
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=257"
+	< ----------------------------------------------------
+
+	# ===========================================================================================
+	# Read from /u01/app/grid/diag/rdbms/_mgmtdb/-MGMTDB/trace/alert_-MGMTDB.log
+	# Page size       : 2Mb
+	# Available pages : 0 = 0b
+	# Expected pages  : 377 = 754Mb
+	# Allocated pages : 0 = 0b
+
+	< ----------------------------------------------------
+	< Not enougth large pages !
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=377"
+	< ----------------------------------------------------
+
+	# ===========================================================================================
+	< Set large pages :
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=634"
+
+	# ===========================================================================================
+	# Shm size          : 1,506Mb (max : 753 Hpages)
+	# Shm used          : 620Mb
+
+	# Hpage size        : 2Mb
+	# Hpage total       : 0 = 0Mb
+	# Hpage free        : 0 = 0Mb
+	# Hpage used        : 0 = 0Mb
+
+	# Hpages configured : 0Mb (0 pages)
+	```
+	Diminuons la SGA de -MGMTDB
+	```
+	oracle@srvdingo01:DINGO1:memory> sugrid
+	grid@srvdingo01:+ASM1:grid> . oraenv
+	ORACLE_SID = [+ASM1] ? -MGMTDB
+	The Oracle base remains unchanged with value /u01/app/grid
+	grid@srvdingo01:-MGMTDB:grid> sqlplus / as sysdba
+
+	SQL*Plus: Release 12.1.0.2.0 Production on Tue Aug 23 11:36:09 2016
+
+	Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+	Connected to:
+	Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+	With the Partitioning, Automatic Storage Management and Advanced Analytics options
+
+	SQL> show parameter target
+
+	NAME                                 TYPE        VALUE
+	------------------------------------ ----------- ------------------------------
+	archive_lag_target                   integer     0
+	db_big_table_cache_percent_target    string      0
+	db_flashback_retention_target        integer     1440
+	fast_start_io_target                 integer     0
+	fast_start_mttr_target               integer     0
+	memory_max_target                    big integer 0
+	memory_target                        big integer 0
+	parallel_servers_target              integer     32
+	pga_aggregate_target                 big integer 325M
+	sga_target                           big integer 752M
+	SQL> alter system set sga_target=256M scope=spfile sid='*';
+
+	System altered.
+
+	SQL> shutdown immediate
+	Database closed.
+	Database dismounted.
+	ORACLE instance shut down.
+	SQL> startup
+	ORA-00821: Specified value of sga_target 256M is too small, needs to be at least 372M
+	```
+	Effet de bord 12c ???
+	```
+	SQL> shutdown immediate
+	ERROR:
+	ORA-01034: ORACLE not available
+	ORA-27101: shared memory realm does not exist
+	Linux-x86_64 Error: 2: No such file or directory
+	Additional information: 3640
+	Additional information: 388079839
+	Process ID: 0
+	Session ID: 0 Serial number: 0
+
+
+	SQL> startup nomount
+	ORA-00821: Specified value of sga_target 256M is too small, needs to be at least 372M
+	SQL> alter system set sga_target=372M scope=spfile;
+	alter system set sga_target=372M scope=spfile
+	*
+	ERROR at line 1:
+	ORA-01034: ORACLE not available
+	Process ID: 0
+	Session ID: 0 Serial number: 0
+	```
+	Note : c'est l'agent qui vire mes SID de l'oratab !!!!! \
+	Le mettre dans la doc !
+	```
+	oracle@srvdingo01:DINGO1:memory> ./show_pages.sh
+	# ===========================================================================================
+	# Read from /u01/app/oracle/diag/rdbms/dingo/DINGO1/trace/alert_DINGO1.log
+	# Page size       : 2Mb
+	# Available pages : 0 = 0b
+	# Expected pages  : 257 = 514Mb
+	# Allocated pages : 0 = 0b
+
+	< ----------------------------------------------------
+	< Not enougth large pages !
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=257"
+	< ----------------------------------------------------
+
+	# ===========================================================================================
+	# Read from /u01/app/grid/diag/rdbms/_mgmtdb/-MGMTDB/trace/alert_-MGMTDB.log
+	# Page size       : 2Mb
+	# Available pages : 0 = 0b
+	# Expected pages  : 187 = 374Mb
+	# Allocated pages : 0 = 0b
+
+	< ----------------------------------------------------
+	< Not enougth large pages !
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=187"
+	< ----------------------------------------------------
+
+	# ===========================================================================================
+	< Set large pages :
+	< Use : su -c "./adjust_hpages.sh -nr_hugepages=444"
+
+	# ===========================================================================================
+	# Shm size          : 1,506Mb (max : 753 Hpages)
+	# Shm used          : 622Mb
+
+	# Hpage size        : 2Mb
+	# Hpage total       : 0 = 0Mb
+	# Hpage free        : 0 = 0Mb
+	# Hpage used        : 0 = 0Mb
+
+	# Hpages configured : 0Mb (0 pages)
+	```
+
+	Mais d'abord reboot, pour voir si j'ai merdé ou pas dans mes bidouilles avce mgmtdb
+
+	Le temps de démarrage explose :
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/metrics_mgmtdb_et_dingo01.png]]
+
+	Sur une si petite configuration mgmtdb n'est pas une bonne idée :-(
+
+	Au bout de 30mn le load avrage (à 5mn) est de 8 pour 4 CPUs.
+
+	Je démmarre le second nœud. \
+	Et miracle
+	```
+	--------------------------------------------------------------------------------
+	Cluster Resources
+	--------------------------------------------------------------------------------
+	ora.LISTENER_SCAN1.lsnr
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.LISTENER_SCAN2.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.LISTENER_SCAN3.lsnr
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.MGMTLSNR
+		  1        ONLINE  ONLINE       srvdingo01               169.254.216.13,STABLE
+	ora.cvu
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.dingo.db
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+		  2        ONLINE  ONLINE       srvdingo02               Open,STABLE
+	ora.dingo.pdbdingo01.svc
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+		  2        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.mgmtdb
+		  1        ONLINE  ONLINE       srvdingo01               Open,STABLE
+	ora.oc4j
+		  1        OFFLINE OFFLINE                               STABLE
+	ora.scan1.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	ora.scan2.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.scan3.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo01.vip
+		  1        ONLINE  ONLINE       srvdingo01               STABLE
+	ora.srvdingo02.vip
+		  1        ONLINE  ONLINE       srvdingo02               STABLE
+	--------------------------------------------------------------------------------
+	```
+
+	Configuration de hpages maintenant : \
+	Nœud #1
+	```
+	oracle@srvdingo01:DINGO1:memory> su -c "./adjust_hpages.sh -nr_hugepages=444"
+	Password:
+	# Memory configuration before adjustment :
+	13h47> free -m
+				  total        used        free      shared  buff/cache   available
+	Mem:           3010        1402          20        1086        1586         363
+	Swap:          3275           8        3267
+	13h47> df -m /dev/shm
+	Filesystem     1M-blocks  Used Available Use% Mounted on
+	tmpfs               1506   625       881  42% /dev/shm
+
+	# Update hugepages configuration :
+	13h47> sed -i 's/^\(vm.nr_hugepages\s*=\s*\).*/\1444/' /etc/sysctl.conf
+	13h47> sysctl -w vm.nr_hugepages=444
+	vm.nr_hugepages = 444
+	13h47> sysctl vm.nr_hugepages
+	vm.nr_hugepages = 2
+
+	# Memory configuration after adjustment :
+	13h47> free -m
+				  total        used        free      shared  buff/cache   available
+	Mem:           3010        1406          35        1085        1568         360
+	Swap:          3275          10        3265
+	13h47> df -m /dev/shm
+	Filesystem     1M-blocks  Used Available Use% Mounted on
+	tmpfs               1506   625       881  42% /dev/shm
+
+	# RAC update other nodes yourself.
+
+	< Reboot OS : systemctl reboot
+	```
+	Nœud #2
+	```
+	oracle@srvdingo02:DINGO2:memory> su -c "./adjust_hpages.sh -nr_hugepages=444"
+	Password:
+	# Memory configuration before adjustment :
+	13h49> free -m
+				  total        used        free      shared  buff/cache   available
+	Mem:           3010        1195          27        1145        1787         512
+	Swap:          3275           6        3269
+	13h49> df -m /dev/shm
+	Filesystem     1M-blocks  Used Available Use% Mounted on
+	tmpfs               1506   631       875  42% /dev/shm
+
+	# Update hugepages configuration :
+	13h49> sed -i 's/^\(vm.nr_hugepages\s*=\s*\).*/\1444/' /etc/sysctl.conf
+	13h49> sysctl -w vm.nr_hugepages=444
+	vm.nr_hugepages = 444
+	13h49> sysctl vm.nr_hugepages
+	vm.nr_hugepages = 6
+
+	# Memory configuration after adjustment :
+	13h49> free -m
+				  total        used        free      shared  buff/cache   available
+	Mem:           3010        1206          36        1145        1767         501
+	Swap:          3275           8        3267
+	13h49> df -m /dev/shm
+	Filesystem     1M-blocks  Used Available Use% Mounted on
+	tmpfs               1506   631       875  42% /dev/shm
+
+	# RAC update other nodes yourself.
+
+	< Reboot OS : systemctl reboot
+
+	oracle@srvdingo02:DINGO2:memory>
+	```
+	Maintenant on reboot et grosse galère il faut 1h pour que le RAC démarre totalement.
