@@ -18,4 +18,6 @@
 * 1.20 Rapid Home Provisioning
 	* A essayer.
 
-
+* A ne pas lire mais rigolo.
+[Juste pour ceux qui ce demande pourquoi ne pas utiliser Centos à la place)[[https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf]]
+Si pour installer un RAC il faut lire tout ça, il est clair que sa décourage...
