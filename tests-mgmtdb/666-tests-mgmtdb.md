@@ -213,10 +213,10 @@ est incroyablement long 1h donc faire des tests devient impossible.
 	Arrêt des VMs : `stop_vm`
 
 	Noeud #1
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/srvdingo01.png]]
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests-mgmtdb/srvdingo01.png]]
 
 	Noeud #2
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/srvdingo02.png]]
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests-mgmtdb/srvdingo02.png]]
 
 	Démarrage de la première VM : `start_vm -server=dingo01` \
 	Attendre que tout soit démarré... \
@@ -421,7 +421,7 @@ est incroyablement long 1h donc faire des tests devient impossible.
 	Mais d'abord reboot, pour voir si j'ai merdé ou pas dans mes bidouilles avce mgmtdb
 
 	Le temps de démarrage explose :
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests/metrics_mgmtdb_et_dingo01.png]]
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/tests-mgmtdb/metrics_mgmtdb_et_dingo01.png]]
 
 	Sur une si petite configuration mgmtdb n'est pas une bonne idée :-(
 
