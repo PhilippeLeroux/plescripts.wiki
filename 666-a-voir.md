@@ -18,10 +18,7 @@
 * 1.20 Rapid Home Provisioning
 	* A essayer.
 
-* [Doc RedHat](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf))
-	Si pour installer un RAC il faut lire tout ça et tout faire, il est clair que sa décourage...
-
-	Mais sinon faut lire je viens d'apprendre plein de trucs sur firewalld et iptable (juste en exemple, mais il y a plein d'autre sujet.).
+* [Doc RedHat](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
 
 	A essayer configuration de la SCAN :
 	```
@@ -39,8 +36,6 @@
 	Pour le reverse ne rien changer....
 
 	Voir si différence ????
-
-	Finalement faut la lire la doc on apprend plein de chose sur le fonctionnement de RedHat....
 
 * ksplice à tester un jour...
 
