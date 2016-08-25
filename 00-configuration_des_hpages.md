@@ -26,12 +26,11 @@ Table of Contents
 **Comment fonctionne la shared memory sous Linux.**
 - Si memory_target est utilisé alors Oracle utilise shm_open pour créer les segments
   et donc il faut monter /dev/shm.
-- Si sga_target est utilisé alors Oracle utilise shmget pour créer les segments
+- Si sga_target est utilisé alors Oracle utilise mmap pour créer les segments
   et /dev/shm n'est pas utilisé.
 
-Pour faire simple shm_open est POSIX et shmget (& co) c'est du SysV POSIX
-Par contre les hugepages sont sous Linux 7 et inférieur implémentées uniquement
-sur les calls SysV.
+Par contre les hugepages sont - sous Linux 7 et inférieur - implémentées uniquement
+sur mmap (ou shmget)
 
 Pour l'utilisation des hugepages on doit quand même monter /dev/shm car il semble
 que ASM ne veut pas utiliser les hpages.
@@ -39,12 +38,7 @@ que ASM ne veut pas utiliser les hpages.
 Les hpages ne sont que pour les instances Oracle DB, dans le cas d'un RAC la MGMTDB
 utilise les hpages.
 
-Extrait man shmget :
-
-The value shmflg is composed of:
-	SHM_HUGETLB (since Linux 2.6)
-	Allocate the segment using "huge pages."  See the Linux  kernel  source  file
-	Documentation/vm/hugetlbpage.txt for further information.
+man shm_overview pour plus de détails.
 
 cf 666-tests-mgmtdb
 
