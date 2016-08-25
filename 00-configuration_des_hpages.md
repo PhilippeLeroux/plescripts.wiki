@@ -42,7 +42,7 @@ man shm_overview pour plus de détails.
 
 [mmap](http://docs.oracle.com/database/121/LADBI/install_overview.htm#LADBI7443)
 
-[Si j'avais lu ca en premier j'aurais moins galéré](http://docs.oracle.com/database/121/UNXAR/appi_vlm.htm#UNXAR391)
+[Si j'avais lu ça en premier j'aurais moins galéré](http://docs.oracle.com/database/121/UNXAR/appi_vlm.htm#UNXAR391)
 
 cf 666-tests-mgmtdb
 
