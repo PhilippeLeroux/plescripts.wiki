@@ -1,10 +1,13 @@
-
 Table of Contents
 =================
 
-   * [Conclusion du test](#conclusion-du-test)
-   * [Déroulement du test 1 :](#déroulement-du-test-1-)
-   * [Finalement j'ai fait d'autres tests.](#finalement-jai-fait-dautres-tests)
+* [Conclusion du test](#conclusion-du-test)
+* [Déroulement du test 1 :](#déroulement-du-test-1-)
+* [Finalement j'ai fait d'autres tests.](#finalement-jai-fait-dautres-tests)
+* [Temps de démarrage avec et sans la MGMTDB](#temps-de-démarrage-avec-et-sans-la-mgmtdb)
+* [Divers tests sur la shm.](#divers-tests-sur-la-shm)
+
+--------------------------------------------------------------------------------
 
 #### Conclusion du test
 Il est impossible d'activer la mgmtdb sur mon desktop, le temps de démarrage
@@ -749,6 +752,174 @@ sys     0m0.094s
 [root@srvdingo01 ~]#
 ```
 
-Démarrage rapide mais là mgmtb est morte donc normal.
+#### Temps de démarrage avec et sans la MGMTDB
 
-Disable de la base est arrêt du cluster, je tenterais plus tard de ressusciter MGMTB !
+Temps de démarrage de la base après démarrage des VMs.
+
+Protocole :
+
+- srvctl stop database -db dingo
+- stop_vm -wait_os
+- start_vm
+- time srvctl start database -db dingo	\
+  srvctl rend la main quand les 2 instances ont démarrées ainsi que les 2 services PDBs.
+
+MGMTDB est démarrée avec le cluster. 
+```
+oracle@srvdingo01:NOSID:oracle> time srvctl start database -db dingo
+
+real    19m55.814s
+user    0m0.760s
+sys     0m0.364s
+```
+
+1 L'instance #2 est démarré largement plus tôt.	\
+2 Le serveur #1 swap (303Mb bcp de process du grid et ohasd) mais pas le serveur #2 MGMTDB est sur #1.
+
+Second test :
+- srvctl stop database -db dingo
+- srvctl disable mgmtdb
+- stop_vm -wait_os
+- start_vm
+- time srvctl start database -db dingo
+```
+[root@srvdingo01 ~]# time srvctl start database -db dingo
+
+real    1m30.972s
+user    0m0.321s
+sys     0m0.080s
+```
+Il me semble assez évident que la MGMTDB fout la merde dans le démarrage.
+Je me demande ce que sa donne sur des serveurs de productions ?
+
+#### Divers tests sur la shm.
+Quand memory_[max_]target est paramétré c'est shm_open qui est utilisé. POSIX
+Quand sga_[max_]target est paramétré c'est shm* qui est utilisé. SYSV POSIX
+Extrait man shmget :
+The value shmflg is composed of:
+	SHM_HUGETLB (since Linux 2.6)
+	Allocate the segment using "huge pages."  See the Linux  kernel  source  file
+	Documentation/vm/hugetlbpage.txt for further information.
+
+
+Plus de hpages disponible sur l'OS.
+
+Utilisation de la shm :
+sga_target=512m
+shared_pool_size=250M
+
+pga_aggregate_target=300m # C'est dbca qui a décidé.
+
+```
+oracle@srvdingo01:DINGO1:memory> ./show_pages.sh
+[...]
+# ================================================================================================
+# Hpage size        : 2Mb
+# Hpage total       : 0 = 0Mb
+# Hpage free        : 0 = 0Mb
+# Hpage used        : 0 = 0Mb
+
+# ================================================================================================
+# Shm size          : 1,506Mb
+# Shm used          : 275Mb
+
+oracle@srvdingo02:DINGO2:memory> ./show_pages.sh
+# ================================================================================================
+# Hpage size        : 2Mb
+# Hpage total       : 0 = 0Mb
+# Hpage free        : 0 = 0Mb
+# Hpage used        : 0 = 0Mb
+
+# ================================================================================================
+# Shm size          : 1,506Mb
+# Shm used          : 275Mb
+```
+
+Les 275Mb ce n'est que ASM :
+```
+oracle@srvdingo01:DINGO1:memory> ls /dev/shm
+ora_+ASM1_221085699_0   ora_+ASM1_221118468_26  ora_+ASM1_221118468_44  ora_+ASM1_221118468_62
+ora_+ASM1_221118468_0   ora_+ASM1_221118468_27  ora_+ASM1_221118468_45  ora_+ASM1_221118468_63
+ora_+ASM1_221118468_1   ora_+ASM1_221118468_28  ora_+ASM1_221118468_46  ora_+ASM1_221118468_64
+ora_+ASM1_221118468_10  ora_+ASM1_221118468_29  ora_+ASM1_221118468_47  ora_+ASM1_221118468_65
+ora_+ASM1_221118468_11  ora_+ASM1_221118468_3   ora_+ASM1_221118468_48  ora_+ASM1_221118468_66
+ora_+ASM1_221118468_12  ora_+ASM1_221118468_30  ora_+ASM1_221118468_49  ora_+ASM1_221118468_67
+ora_+ASM1_221118468_13  ora_+ASM1_221118468_31  ora_+ASM1_221118468_5   ora_+ASM1_221118468_68
+ora_+ASM1_221118468_14  ora_+ASM1_221118468_32  ora_+ASM1_221118468_50  ora_+ASM1_221118468_69
+ora_+ASM1_221118468_15  ora_+ASM1_221118468_33  ora_+ASM1_221118468_51  ora_+ASM1_221118468_7
+ora_+ASM1_221118468_16  ora_+ASM1_221118468_34  ora_+ASM1_221118468_52  ora_+ASM1_221118468_70
+ora_+ASM1_221118468_17  ora_+ASM1_221118468_35  ora_+ASM1_221118468_53  ora_+ASM1_221118468_71
+ora_+ASM1_221118468_18  ora_+ASM1_221118468_36  ora_+ASM1_221118468_54  ora_+ASM1_221118468_72
+ora_+ASM1_221118468_19  ora_+ASM1_221118468_37  ora_+ASM1_221118468_55  ora_+ASM1_221118468_73
+ora_+ASM1_221118468_2   ora_+ASM1_221118468_38  ora_+ASM1_221118468_56  ora_+ASM1_221118468_74
+ora_+ASM1_221118468_20  ora_+ASM1_221118468_39  ora_+ASM1_221118468_57  ora_+ASM1_221118468_75
+ora_+ASM1_221118468_21  ora_+ASM1_221118468_4   ora_+ASM1_221118468_58  ora_+ASM1_221118468_76
+ora_+ASM1_221118468_22  ora_+ASM1_221118468_40  ora_+ASM1_221118468_59  ora_+ASM1_221118468_8
+ora_+ASM1_221118468_23  ora_+ASM1_221118468_41  ora_+ASM1_221118468_6   ora_+ASM1_221118468_9
+ora_+ASM1_221118468_24  ora_+ASM1_221118468_42  ora_+ASM1_221118468_60
+ora_+ASM1_221118468_25  ora_+ASM1_221118468_43  ora_+ASM1_221118468_61
+
+
+oracle@srvdingo02:DINGO2:memory> ls /dev/shm
+ora_+ASM2_221937667_0   ora_+ASM2_221970436_26  ora_+ASM2_221970436_44  ora_+ASM2_221970436_62
+ora_+ASM2_221970436_0   ora_+ASM2_221970436_27  ora_+ASM2_221970436_45  ora_+ASM2_221970436_63
+ora_+ASM2_221970436_1   ora_+ASM2_221970436_28  ora_+ASM2_221970436_46  ora_+ASM2_221970436_64
+ora_+ASM2_221970436_10  ora_+ASM2_221970436_29  ora_+ASM2_221970436_47  ora_+ASM2_221970436_65
+ora_+ASM2_221970436_11  ora_+ASM2_221970436_3   ora_+ASM2_221970436_48  ora_+ASM2_221970436_66
+ora_+ASM2_221970436_12  ora_+ASM2_221970436_30  ora_+ASM2_221970436_49  ora_+ASM2_221970436_67
+ora_+ASM2_221970436_13  ora_+ASM2_221970436_31  ora_+ASM2_221970436_5   ora_+ASM2_221970436_68
+ora_+ASM2_221970436_14  ora_+ASM2_221970436_32  ora_+ASM2_221970436_50  ora_+ASM2_221970436_69
+ora_+ASM2_221970436_15  ora_+ASM2_221970436_33  ora_+ASM2_221970436_51  ora_+ASM2_221970436_7
+ora_+ASM2_221970436_16  ora_+ASM2_221970436_34  ora_+ASM2_221970436_52  ora_+ASM2_221970436_70
+ora_+ASM2_221970436_17  ora_+ASM2_221970436_35  ora_+ASM2_221970436_53  ora_+ASM2_221970436_71
+ora_+ASM2_221970436_18  ora_+ASM2_221970436_36  ora_+ASM2_221970436_54  ora_+ASM2_221970436_72
+ora_+ASM2_221970436_19  ora_+ASM2_221970436_37  ora_+ASM2_221970436_55  ora_+ASM2_221970436_73
+ora_+ASM2_221970436_2   ora_+ASM2_221970436_38  ora_+ASM2_221970436_56  ora_+ASM2_221970436_74
+ora_+ASM2_221970436_20  ora_+ASM2_221970436_39  ora_+ASM2_221970436_57  ora_+ASM2_221970436_75
+ora_+ASM2_221970436_21  ora_+ASM2_221970436_4   ora_+ASM2_221970436_58  ora_+ASM2_221970436_76
+ora_+ASM2_221970436_22  ora_+ASM2_221970436_40  ora_+ASM2_221970436_59  ora_+ASM2_221970436_8
+ora_+ASM2_221970436_23  ora_+ASM2_221970436_41  ora_+ASM2_221970436_6   ora_+ASM2_221970436_9
+ora_+ASM2_221970436_24  ora_+ASM2_221970436_42  ora_+ASM2_221970436_60
+ora_+ASM2_221970436_25  ora_+ASM2_221970436_43  ora_+ASM2_221970436_61
+```
+
+Utilisation de memory_max_target 
+alter system set memory_max_target=768M scope=spfile sid='*';
+alter system reset sga_target scope=spfile sid='*';
+alter system reset pga_aggregate_target scope=spfile sid='*';
+alter system reset shared_pool_size scope=spfile sid='*';
+
+```
+oracle@srvdingo01:DINGO1:memory> time srvctl start database -db dingo
+
+real    18m48.203s
+user    0m0.749s
+sys     0m0.380s
+
+oracle@srvdingo01:DINGO1:memory> ./show_pages.sh
+# ================================================================================================
+# Hpage size        : 2Mb
+# Hpage total       : 0 = 0Mb
+# Hpage free        : 0 = 0Mb
+# Hpage used        : 0 = 0Mb
+
+# ================================================================================================
+# Shm size          : 1,506Mb
+# Shm used          : 1,040Mb
+oracle@srvdingo01:DINGO1:memory> ls /dev/shm
+ora_+ASM1_221085699_0     ora_DINGO1_322404363_109  ora_DINGO1_322404363_20
+ora_+ASM1_221118468_0     ora_DINGO1_322404363_11   ora_DINGO1_322404363_21
+ora_+ASM1_221118468_1     ora_DINGO1_322404363_110  ora_DINGO1_322404363_22
+ora_+ASM1_221118468_10    ora_DINGO1_322404363_111  ora_DINGO1_322404363_23
+ora_+ASM1_221118468_11    ora_DINGO1_322404363_112  ora_DINGO1_322404363_24
+ora_+ASM1_221118468_12    ora_DINGO1_322404363_113  ora_DINGO1_322404363_25
+ora_+ASM1_221118468_13    ora_DINGO1_322404363_114  ora_DINGO1_322404363_26
+ora_+ASM1_221118468_14    ora_DINGO1_322404363_115  ora_DINGO1_322404363_27
+ora_+ASM1_221118468_15    ora_DINGO1_322404363_116  ora_DINGO1_322404363_28
+ora_+ASM1_221118468_16    ora_DINGO1_322404363_117  ora_DINGO1_322404363_29
+ora_+ASM1_221118468_17    ora_DINGO1_322404363_118  ora_DINGO1_322404363_3
+[...]
+
+SQL> alter system set memory_max_target=512M scope=spfile sid='*';
+```
+
