@@ -39,7 +39,9 @@ Les hpages ne sont que pour les instances Oracle DB, dans le cas d'un RAC la MGM
 utilise les hpages.
 
 man shm_overview pour plus de détails.
+
 [mmap](http://docs.oracle.com/database/121/LADBI/install_overview.htm#LADBI7443)
+
 cf 666-tests-mgmtdb
 
 --------------------------------------------------------------------------------
