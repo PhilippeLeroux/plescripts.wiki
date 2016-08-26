@@ -22,10 +22,7 @@ Par contre les hugepages sont - sous Linux 7 et inférieur - implémentées uniq
 sur mmap (ou shmget)
 
 Pour l'utilisation des hugepages on doit quand même monter /dev/shm car il semble
-que ASM ne veut pas utiliser les hpages.
-
-Les hpages ne sont que pour les instances Oracle DB, dans le cas d'un RAC la MGMTDB
-utilise les hpages.
+que ASM ne veut pas utiliser les hpages. (Ce qui est faux je pense.)
 
 man shm_overview pour plus de détails.
 
