@@ -22,7 +22,7 @@ Par contre les hugepages sont - sous Linux 7 et inférieur - implémentées uniq
 sur mmap (ou shmget)
 
 Pour l'utilisation des hugepages on doit quand même monter /dev/shm car il semble
-que ASM ne veut pas utiliser les hpages. (Ce qui est faux je pense, j'ais, je crois, juste oublié de démonter /dev/shm. A refaire donc)
+que ASM ne veut pas utiliser les hpages. (Ce qui est faux je pense, j'ai, je crois, juste oublié de démonter /dev/shm. A refaire donc)
 
 man shm_overview pour plus de détails.
 
