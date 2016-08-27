@@ -48,12 +48,13 @@ Table of Contents
    Page 35 : adaptation de sysctl.conf : bizarre trouver la justification chez Oracle.
 
    Extrait de ce qui me semble bizarre :
-
+	```
 	vm.swappiness = 1
 	vm.dirty_background_ratio = 3
 	vm.dirty_ratio = 80
 	vm.dirty_expire_centisecs = 500
 	vm.dirty_writeback_centisecs = 100
+	```
 
 # ksplice à tester un jour...
   [ici](https://docs.oracle.com/database/121/CWLIN/prelinux.htm#CWLIN469)
