@@ -35,8 +35,8 @@ Table of Contents
 # Doc RedHat
  [ici](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
 
- * Page 15 2.8 Security: SELinux \
-   Mes souvenirs (donc refaire) : \
+ * Page 15 2.8 Security: SELinux  \
+   Mes souvenirs (donc refaire) :  \
    Mes tests avaient donnés l'installation OK, le DG crée pendans l'installation
    était crée sans pbs. Mais impossible de crééer les DGs suivant.
 
