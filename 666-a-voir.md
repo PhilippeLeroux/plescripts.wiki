@@ -1,8 +1,18 @@
+
+Table of Contents
+=================
+
+  * [A tester : Référence ](#a-tester--référence)
+    * [1.18 PDB State Management Across CDB Restart](#118-pdb-state-management-across-cdb-restart)
+    * [1.13 PDB Logging Clause](#113-pdb-logging-clause)
+    * [1.15 PDB Remote Clone](#115-pdb-remote-clone)
+    * [1.20 Rapid Home Provisioning](#120-rapid-home-provisioning)
+  * [Doc RedHat](#doc-redhat)
+  * [ksplice à tester un jour...](#ksplice-à-tester-un-jour)
+
 --------------------------------------------------------------------------------
 
-# A tester
-
-[Référence](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
+# A tester : [Référence](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
 
 ## 1.18 PDB State Management Across CDB Restart
 	* Comment ca se comporte avec les services ?
