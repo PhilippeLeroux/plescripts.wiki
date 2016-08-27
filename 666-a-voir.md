@@ -56,5 +56,20 @@ Table of Contents
 	vm.dirty_writeback_centisecs = 100
 	```
 
+  La configuration faite par Oracle :
+	```bash
+	[root@srvtchouri01 ~]# sysctl -n vm.swappiness
+	30
+	[root@srvtchouri01 ~]# sysctl -n vm.dirty_background_ratio
+	10
+	[root@srvtchouri01 ~]# sysctl -n vm.dirty_ratio
+	30
+	[root@srvtchouri01 ~]# sysctl -n vm.dirty_expire_centisecs
+	3000
+	[root@srvtchouri01 ~]# sysctl -n vm.dirty_writeback_centisecs
+	500
+	[root@srvtchouri01 ~]#
+	```
+
 # ksplice à tester un jour...
   [ici](https://docs.oracle.com/database/121/CWLIN/prelinux.htm#CWLIN469)
