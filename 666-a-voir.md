@@ -16,8 +16,7 @@ Table of Contents
 
 ## 1.18 PDB State Management Across CDB Restart
 	* Comment ca se comporte avec les services ?
-		* Un service existe sur la PDB, mais le CDB est rebooté alors que le PDB
-		est closed.
+	  Un service existe sur la PDB, mais le CDB est rebooté alors que le PDB est closed.
 
 ## 1.13 PDB Logging Clause
 	* A essayer avec les CDB en dataguard. 
@@ -35,10 +34,15 @@ Table of Contents
 # Doc RedHat
  [ici](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
 
- * Page 15 2.8 Security: SELinux  \
-   Mes souvenirs (donc refaire) :  \
+ * Page 15 2.8 Security: SELinux
+   Mes souvenirs (donc refaire) : 
    Mes tests avaient donnés l'installation OK, le DG crée pendans l'installation
    était crée sans pbs. Mais impossible de crééer les DGs suivant.
+
+ * A faire :
+   Page 28 : yum install ntp
+
+   Page 35 : adaptation de sysctl.conf : bizarre trouver la justification chez Oracle.
 
 # ksplice à tester un jour...
   [ici](https://docs.oracle.com/database/121/CWLIN/prelinux.htm#CWLIN469)
