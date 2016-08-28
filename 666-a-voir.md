@@ -33,7 +33,6 @@ Table of Contents
 
 # Doc RedHat
  [ici](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
- ou [ici](http://docs.oracle.com/database/121/CWLIN/olinrpm.htm#CHDIEGEA)
 
  * Page 15 2.8 Security: SELinux
 
@@ -73,4 +72,4 @@ Table of Contents
 	```
 
 # ksplice à tester un jour...
-  [ici](https://docs.oracle.com/database/121/CWLIN/prelinux.htm#CWLIN469)
+  [ici](http://docs.oracle.com/database/121/CWLIN/olinrpm.htm#CHDIEGEA)
