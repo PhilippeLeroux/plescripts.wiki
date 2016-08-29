@@ -27,14 +27,14 @@ Cette partie n'est pas scriptée car elle dépend trop de l'OS.
 Le poste client héberge donc les VMs :
 ======================================
 
- -----------------------------------------------------
-|    nfsorclmaster : cloné pour nouveau serveur       |
-|                                                     |
-| eth0 192.170.100.X/24 Host-only Adaptater (vboxnet1)|
-|                                                     |
-| eth1 10.0.0.X/8       Internal Network              |
-|                                                     |
- -----------------------------------------------------
+                         -----------------------------------------------------
+                        |    nfsorclmaster : cloné pour nouveau serveur       |
+                        |                                                     |
+                        | eth0 192.170.100.X/24 Host-only Adaptater (vboxnet1)|
+                        |                                                     |
+                        | eth1 10.0.0.X/8       Internal Network              |
+                        |                                                     |
+                         -----------------------------------------------------
 Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
 
                          -----------------------------------------------------
