@@ -80,10 +80,10 @@ Donc l'adressage dans RAC 2 nœuds donnera :
 
   Les nœuds IPs privées match les nœuds IPs public.
 
-Et les VIPs de la SCAN :
-      U+4
-      U+5
-      U+6
+VIPs de la SCAN :
+    U+4
+    U+5
+    U+6
 
 Pour une RAC il faut donc 7 IPs publics et 2 IPs privées.
 
