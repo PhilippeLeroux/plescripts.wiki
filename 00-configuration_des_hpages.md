@@ -15,7 +15,7 @@
 **Comment fonctionne la shared memory sous Linux.**
 - Si memory_target est utilisé alors Oracle utilise shm_open pour créer les segments
   et donc il faut monter /dev/shm.
-- Si sga_target est utilisé alors Oracle utilise mmap pour créer les segments
+- Si sga_target est utilisé alors Oracle utilise mmap/shmget pour créer les segments
   et /dev/shm n'est pas utilisé.
 
 Par contre les hugepages sont - sous Linux 7 et inférieur - implémentées uniquement
@@ -26,7 +26,7 @@ que ASM ne veut pas utiliser les hpages. (Ce qui est faux je pense, j'ai, je cro
 
 man shm_overview pour plus de détails.
 
-[mmap](http://docs.oracle.com/database/121/LADBI/install_overview.htm#LADBI7443)
+[mmap/shmget](http://docs.oracle.com/database/121/LADBI/install_overview.htm#LADBI7443)
 
 [Si j'avais lu ça en premier j'aurais moins galéré](http://docs.oracle.com/database/121/UNXAR/appi_vlm.htm#UNXAR391)
 
