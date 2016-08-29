@@ -1,5 +1,5 @@
-Adressage réseau :
-==================
+Configuration réseau :
+======================
                          -----------------------------------------------------
                         |      Poste client (le host)                         |
                         |                                                     |
@@ -66,6 +66,8 @@ Certain soft reconfigurent vboxnet0 à leur façon sans se préocupper de l'exis
 Les noms des serveurs, les réseaux et les n° des nœuds (X et Y) sont configurables dans global.cfg.
 
 Donc l'adressage dans RAC 2 nœuds donnera :
+===========================================
+
  -----------------------------------------------------     -----------------------------------------------------
 | RAC nœud 1                                          |   | RAC nœud 2                                          |
 |                                                     |   |                                                     |
@@ -85,6 +87,8 @@ VIPs de la SCAN :
     U+5
     U+6
 
+Pour résumer :
+==============
 Pour un RAC 2 nœuds il faut donc 7 IPs publics et 2 IPs privées.
 
 Pour un serveur en standalone il faut 1 IP public et 1 IP privée.
