@@ -85,6 +85,6 @@ VIPs de la SCAN :
     U+5
     U+6
 
-Pour une RAC il faut donc 7 IPs publics et 2 IPs privées.
+Pour un RAC 2 nœuds il faut donc 7 IPs publics et 2 IPs privées.
 
 Pour un serveur en standalone il faut 1 IP public et 1 IP privée.
