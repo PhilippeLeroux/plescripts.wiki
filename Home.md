@@ -9,3 +9,5 @@
 [Installer uniquement les serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/03-Installer-uniquement-les-serveurs)
 
 [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
+
+[Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
