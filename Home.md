@@ -12,4 +12,4 @@
 
 [Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
 
-[Mise à jour de l'OS](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-%C3%A0-jour-de-l%27OS/_edit)
+[Mise à jour de l'OS](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-%C3%A0-Jour-de-lOS)
