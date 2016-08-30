@@ -11,3 +11,5 @@
 [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
 
 [Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
+
+[Mise à jour de l'OS](https://github.com/PhilippeLeroux/plescripts/wiki/06\ Mise\ à\ jour\ de\ l'OS.md)
