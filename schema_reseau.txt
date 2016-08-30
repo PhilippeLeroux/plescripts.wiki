@@ -22,7 +22,12 @@ Pré requis :
 
    Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
-Cette partie n'est pas scriptée car elle dépend trop de l'OS.
+   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts et qui se connecte à qui.
+
+Cette partie n'est pas scriptée car elle dépend trop de l'OS, mais le répertoire myconfig
+permet d'activer certains composants comme le serveur NFS et des screenshots existes permettant
+de se faire une idée de ce qu'il y a à faire.
+Les scripts de ce répertoire sont fait pour tourner sur ma machine et pas ailleurs.
 
 Le poste client héberge donc les VMs :
 ======================================
@@ -61,7 +66,7 @@ Adressage dynamique pour
 Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 (qui est la GATEWAY) pour aller sur le net.
 
 Sur la machine host/cliente l'utilisation de l'iface vboxnet1 est forcée (rendre un jour configurable le n°).
-Certain soft reconfigurent vboxnet0 à leur façon sans se préocupper de l'existant.
+Certains softs reconfigurent vboxnet0 à leur façon sans se préocupper de l'existant.
 
 Les noms des serveurs, les réseaux et les n° des nœuds (X et Y) sont configurables dans global.cfg.
 
