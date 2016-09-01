@@ -37,7 +37,7 @@ Le poste client héberge donc les VMs :
                         |                                                     |
                         | eth0 192.170.100.X/24 Host-only Adaptater (vboxnet1)|
                         |                                                     |
-                        | eth1 10.0.0.X/8       Internal Network              |
+                        | eth1 10.0.0.X/8       Internal Network              | <-- à virer.
                         |                                                     |
                          -----------------------------------------------------
 Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
@@ -78,7 +78,9 @@ Donc l'adressage dans RAC 2 nœuds donnera :
 |                                                     |   |                                                     |
 | eth0 192.170.100.U/24 Host-only Adaptater (vboxnet1)|   | eth0 192.170.100.V/24 Host-only Adaptater (vboxnet1)|
 |                                                     |   |                                                     |
-| eth1 10.0.0.U/8       Internal Network              |   | eth1 10.0.0.V/8       Internal Network              |
+| eth1 10.0.0.U/8       Interconnect iSCSI            |   | eth1 10.0.0.V/8       Interconnect iSCSI            |
+|                                                     |   |                                                     |
+| eth2 20.20.20.U/24    Interconnect RAC              |   | eth2 20.20.20.V/24    Interconnect RAC              |
 |                                                     |   |                                                     |
  -----------------------------------------------------     -----------------------------------------------------
 
@@ -94,6 +96,6 @@ VIPs de la SCAN :
 
 Pour résumer :
 ==============
-Pour un RAC 2 nœuds il faut donc 7 IPs publics et 2 IPs privées.
+Pour un RAC 2 nœuds il faut donc 7 IPs publics et 4 IPs privées.
 
-Pour un serveur en standalone il faut 1 IP public et 1 IP privée.
+Pour un serveur en standalone il faut 1 IP public et 2 IP privée.
