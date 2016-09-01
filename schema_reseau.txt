@@ -98,4 +98,5 @@ Pour résumer :
 ==============
 Pour un RAC 2 nœuds il faut donc 7 IPs publics et 4 IPs privées.
 
-Pour un serveur en standalone il faut 1 IP public et 2 IP privée.
+Pour un serveur en standalone il faut 1 IP public et 1 IP privée.
+La carte eth2 est présente mais non utilisée pour ce type de serveur.
