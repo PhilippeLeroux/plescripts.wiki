@@ -146,7 +146,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
   yum/clone_yum_repository.sh clone le repository OL7 sur K2 et met à jour le
   master pour se synchroniser sur K2.
 
-  Util uniqument si dès mises à jour d'OS seront faite.
+  Util uniqument si dès mises à jour d'OS seront faites.
 
   Le scripts s'exécute en 1h minimum.
 
