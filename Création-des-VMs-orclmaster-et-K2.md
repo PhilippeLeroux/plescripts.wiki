@@ -54,7 +54,7 @@ Cliquer sur "Poursuivre".
 
 5. Désactiver KDUMP
 
-	C'est juste pour gagner un peur de mémoire.
+	C'est juste pour gagner un peur de mémoire (et n'est pas franchement util pour une démo).
 
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_05.01.png|alt=screen05.01]]
 
@@ -128,6 +128,10 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
  Exécuter : `./02_create_infra_vm.sh`
 
+ Le mot de passe root sera demandé juste après le clonage.
+
+ Lorque le script se termine la VM est prête.
+
 10. Finalisation de la configuration du master.
 
  Exécuter : `./03_create_master_vm.sh`
@@ -137,6 +141,15 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-12. Création du ou dès serveurs Oracle
+12. Clonage du repository OL7 (optionnelle)
+
+  yum/clone_yum_repository.sh clone le repository OL7 sur K2 et met à jour le
+  master pour se synchroniser sur K2.
+
+  Util uniqument si dès mises à jour d'OS seront faite.
+
+  Le scripts s'exécute en 1h minimum.
+
+13. Création du ou dès serveurs Oracle
 
  [Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
