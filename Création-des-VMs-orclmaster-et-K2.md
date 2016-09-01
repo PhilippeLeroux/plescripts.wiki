@@ -82,7 +82,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
   - Choisir méthode "Manuel"
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_12.png|alt=screen12]]
   - Cliquer sur "Ajouter"
-  - Saisir l'adresse IP 192.170.100.2
+  - Saisir l'adresse IP 192.170.100.5 (Le 2 sur le screen date d'un ancien screen)
   - Saisir le mask 24
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_13.png|alt=screen13]]
   - Cliquer sur "Enregistrer" et le réseau est actif :
