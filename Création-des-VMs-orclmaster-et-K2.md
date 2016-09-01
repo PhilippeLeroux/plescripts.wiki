@@ -54,7 +54,7 @@ Cliquer sur "Poursuivre".
 
 5. Désactiver KDUMP
 
-	C'est juste pour gagner un peur de mémoire (128Mb je crois me souvenir)
+	C'est juste pour gagner un peur de mémoire.
 
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_05.01.png|alt=screen05.01]]
 
@@ -82,7 +82,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
   - Choisir méthode "Manuel"
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_12.png|alt=screen12]]
   - Cliquer sur "Ajouter"
-  - Saisir l'adresse IP 192.170.100.5 (Le 2 sur le screen date d'un ancien screen)
+  - Saisir l'adresse IP 192.170.100.4 (Le 2 sur le screen date d'un ancien screen)
   - Saisir le mask 24
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_13.png|alt=screen13]]
   - Cliquer sur "Enregistrer" et le réseau est actif :
