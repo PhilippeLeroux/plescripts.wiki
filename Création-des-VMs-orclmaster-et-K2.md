@@ -2,19 +2,127 @@
 
 Note : Toutes les actions sont effectuées depuis le poste client.
 
-* Ajouter le répertoire ~/plescripts/shell dans le PATH :
+* Logiciels :
+	* VirtualBox, la commande VBoxManage doit être dans le PATH.
+	* nc	(from the netcat-openbsd package)
+	* ssh
+	* serveur dns.
+	* git (optionnel)
+	* tmux (optionnel)
 
- `export PATH=$PATH:~/plescripts/shell`
+* Modifier PATH :
 
-* Configuration de ~/plescripts/global.cfg :
- ```
- cd ~/plescripts
- ./configure_global.cfg.sh
- ```
+	Ajouter le répertoire ~/plescripts/shell dans le PATH :
+
+	`export PATH=$PATH:~/plescripts/shell`
+
+* Répertoires :
+	* L'ensemble des scripts doivent être présents dans le répertoire ~/plescripts
+	* ~/oracle_install/12.1/database doit contenir les binaires d'installation Oracle dézippés.
+	* ~/oracle_install/12.1/grid doit contenir les binaires d'installation du Grid Infra dézippés.
+	* Un répertoire doit contenir l'iso V100082-01.iso, par défaut ~/ISO/oracle_linux_7
+
+* Réseaux :
+	* Ajouter un serveur DNS (serveur de nom) :
+		* Adresse 192.170.100.5
+		* Domain orcl
+
+		Sur la majorité des distributions Linux que je connais ce n'est pas une bonne
+		idée de modifier à la main /etc/resolv.conf
+
+	* Démarrer/configurer un serveur DNS, lire pour exemple le script `~/plescripts/enable_nfs_server.sh`
+
+	* Exporter, via NFS, les répertoires :
+		* ~/plescripts
+		* ~/oracle_install/12.1
+		* ~/ISO/oracle_linux_7			(Le nom de ce répertoire peut facilement être changé, cf plus bas)
+
+		Exemple de configuration :
+		```
+		[kangs<<philae>>~]$ cat /etc/exports
+		/home/kangs/plescripts  192.170.100.0/24(rw,async,no_root_squash,no_subtree_check)
+		/home/kangs/oracle_install/12.1 192.170.100.0/24(ro,async,no_root_squash,no_subtree_check)
+		/home/kangs/ISO/oracle_linux_7 192.170.100.0/24(ro,async,no_root_squash,no_subtree_check)
+		```
+		Pour rendre l'export effectif : `exportfs -a`
+
+		Lire le scripts `~/plescripts/enable_nfs_server.sh` pour information.
+		
+* Exécuter le script `configure_global.cfg.sh` :
+
+	Le script posera des questions (3 pour le moment) et mettra à jour certaines
+	variable du fichier global.cfg
+
+	```
+	[kangs<<philae>>plescripts]$ ./configure_global.cfg.sh
+	# Select hypervisor :
+	#       1 : vbox for linux
+	#       2 : vbox for windows
+	#       x : other
+
+	# ==> VirtualBox for Linux
+
+	# Localisation des VMs :
+	# Press <enter> to select : /home/kangs/VirtualBox VMs
+
+	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
+	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+
+	# ===========================================================================================
+	16h01> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+
+	16h01> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+
+	16h01> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+
+	16h01> sed -i 's~vm_path=.*$~vm_path="/home/kangs/VirtualBox VMs"~g' ~/plescripts/global.cfg
+
+	16h01> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="/home/kangs/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+	16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+	```
 
 * Valider la configuration du poste client exécuter : `./validate_config.sh`
+Exemple de sortie :
+	```
+	[kangs<<philae>>plescripts]$ ./validate_config.sh
+	# Running : ./validate_config.sh
+	# ===========================================================================================
+	# Test l'existence de '/home/kangs/plescripts' [ok]
+	# Test l'existence de '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+	# Test l'existence de '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
 
- Ne pas continuer s'il y a des sections en erreur.
+	# kangs doit exporter via NFS les répertoires :
+	#       - /home/kangs/plescripts [ok]
+	#       - /home/kangs/oracle_install/12.1 [ok]
+
+	# ===========================================================================================
+	# Test l'existence de /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+
+	# ===========================================================================================
+	# Validation de resolv.conf [ok]
+
+	# ===========================================================================================
+	# ~/plescripts/shell dans le path [ok]
+
+	# ===========================================================================================
+	# VBoxManage [ok]
+	# nc         [ok]
+	# ssh        [ok]
+	# git        [ok]
+	# tmux       [ok]
+
+	# ===========================================================================================
+	# Positionne les acls sur ~/plescripts
+	15h49> setfacl -Rm d:g:users:rwx /home/kangs/plescripts
+
+	# ===========================================================================================
+	# Script configure_global.cfg.sh exécuté [ok]
+
+	# ===========================================================================================
+	# Configuration conforme.
+	```
+
+	Ne pas continuer s'il y a des sections en erreur.
 
 --------------------------------------------------------------------------------
 

@@ -53,7 +53,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                         | eth0 192.170.100.Y/24 Host-only Adaptater (vboxnet1)|
                         |      est le réseau public des VMs.                  |
                         |                                                     |
-                        | eth1 10.10.10.Y/24 Internal Network                 |
+                        | eth1 66.60.20.Y/24 Internal Network                 |
                         |      est le réseau privé iSCSI des VMs.             |
                         |                                                     |
                         | eth2 192.168.1.Z/24   Bride Adaptater               |
@@ -63,7 +63,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
 
 Adressage statique pour
   eth0 correspond au réseau 192.170.100
-  eth1 correspond au réseau 10.10.10
+  eth1 correspond au réseau 66.60.20
 
 Adressage dynamique pour
   eth2 correspond au réseau 192.168.1 de la box internet.
@@ -83,9 +83,9 @@ Donc l'adressage dans RAC 2 nœuds donnera :
 |                                                     |   |                                                     |
 | eth0 192.170.100.U/24 Host-only Adaptater (vboxnet1)|   | eth0 192.170.100.V/24 Host-only Adaptater (vboxnet1)|
 |                                                     |   |                                                     |
-| eth1 10.10.10.U/24    Interconnect iSCSI            |   | eth1 10.10.10.V/24    Interconnect iSCSI            |
+| eth1 66.60.20.U/24    Interconnect iSCSI            |   | eth1 66.60.20.V/24    Interconnect iSCSI            |
 |                                                     |   |                                                     |
-| eth2 20.20.20.U/24    Interconnect RAC              |   | eth2 20.20.20.V/24    Interconnect RAC              |
+| eth2 66.60.60.U/24    Interconnect RAC              |   | eth2 66.60.60.V/24    Interconnect RAC              |
 |                                                     |   |                                                     |
  -----------------------------------------------------     -----------------------------------------------------
 
