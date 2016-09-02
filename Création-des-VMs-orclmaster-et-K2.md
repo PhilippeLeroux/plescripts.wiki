@@ -1,4 +1,3 @@
-
 ### Prés requis :
 
 Note : Toutes les actions sont effectuées depuis le poste client.
@@ -17,7 +16,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 
  Ne pas continuer s'il y a des sections en erreur.
 
-***
+--------------------------------------------------------------------------------
 
 1. Création de la VM orclmaster.
  - Aller dans le répertoire ~/plescripts/setup_first_vms/vbox_scripts
@@ -104,26 +103,13 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  7.4 Cliquer sur "Redémarrer"
 [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_19.png|alt=screen19]]
 
-8. Insertion des "guest additions"
-
- Ignorer cette étape si le partage est NFS et non pas VBox, par défaut c'est NFS qui est activé.
-
- Une fois redémarrée vous obtenez l'écran suivant :
- [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_20.png|alt=screen20]]
-
- Cliquer sur le menu "Devices" puis "Insert Guest Additions CD Image"
-
- ***
  La configuration de la VM master est la suivante :
 
  [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/master_configuration.png|alt=master_configuration]]
 
- ***
+--------------------------------------------------------------------------------
 
- Si VBox est utilisé :
- Vérifier, dans la section "Storage", que l'image ISO des "Guest Additions" et bien présente. Si ce n'est pas le cas réinsérer lès.
-
-9. Création de la VM d'infrastructure.
+8. Création de la VM d'infrastructure.
  La VM master n'est pas encore terminée car elle ne peut accéder à internet, on va donc créer la VM K2 qui lui peut se connecter à internet et servira ensuite de passerelle aux autres VMs.
 
  Exécuter : `./02_create_infra_vm.sh`
@@ -132,16 +118,16 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
  Lorque le script se termine la VM est prête.
 
-10. Finalisation de la configuration du master.
+9. Finalisation de la configuration du master.
 
  Exécuter : `./03_create_master_vm.sh`
 
-11. La mise en place de l'infrastructure est achevée.
+10. La mise en place de l'infrastructure est achevée.
 
  Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-12. Clonage du dépôt OL7 (Facultatif)
+11. Clonage du dépôt OL7 (Facultatif)
 
   yum/clone_yum_repository.sh clone le dépôt OL7 sur K2 et met à jour le
   master pour se synchroniser sur K2.
@@ -150,6 +136,6 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
   Le scripts s'exécute en 1h minimum.
 
-13. Création du ou dès serveurs Oracle
+12. Création du ou dès serveurs Oracle
 
  [Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
