@@ -13,7 +13,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	Pour préparer les serveurs tous les scripts sont exécutés depuis le poste client.
 	* ssh est utilisé pour se connecter sur les serveurs.
 	* nc est principallement utilisé pour vérifier si la connexion sur un serveur est possible car la commande VBoxManage
-	rendant la main après le démarrage de la VM mais pas de l'OS.
+	rend la main après le démarrage de la VM mais pas de l'OS.
 	* VBoxManage est utilisée pour cloner, stopper et démarrer les VMs.
 
 * Modifier PATH :
