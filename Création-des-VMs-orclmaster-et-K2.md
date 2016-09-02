@@ -141,9 +141,9 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
  Visualisation des VMs avec VirtualBox Manager :
  [[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-12. Clonage du repository OL7 (Facultatif)
+12. Clonage du dépôt OL7 (Facultatif)
 
-  yum/clone_yum_repository.sh clone le repository OL7 sur K2 et met à jour le
+  yum/clone_yum_repository.sh clone le dépôt OL7 sur K2 et met à jour le
   master pour se synchroniser sur K2.
 
   Util uniqument si dès mises à jour d'OS seront faites.
