@@ -1,10 +1,13 @@
 Configuration réseau :
 ======================
+
+vbox abréviation de VirtualBox
+
                          -----------------------------------------------------
                         |      Poste client (le host)                         |
                         |                                                     |
                         | enp3s0   192.168.1.H/24 carte réelle                |
-                        |      est le réseau privé de la boxe internet        |
+                        |      est le réseau privé de la box internet         |
                         |                                                     |
                         | vboxnet1 192.170.100.1/24 carte virtuelle vbox      |
                         |      est le réseau public des VMs.                  |
@@ -54,7 +57,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                         |      est le réseau privé iSCSI des VMs.             |
                         |                                                     |
                         | eth2 192.168.1.Z/24   Bride Adaptater               |
-                        |      réseau boxe internet privé.                    |
+                        |      réseau box internet privé.                     |
                         |                                                     |
                          -----------------------------------------------------
 
