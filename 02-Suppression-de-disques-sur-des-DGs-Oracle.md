@@ -110,7 +110,7 @@
 	SQL> exit
 	```
 
-* Suppression des disques d'oraclasm scriptée.
+* Suppression des disques d'oraclasm.
 	```sh
 	[root@srvdaisy01 disk]# cd ~/plescripts/dg
 	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
@@ -122,7 +122,9 @@
 
 --------------------------------------------------------------------------------
 
-### SUPPRESSIONS manuelle des disques
+### SUPPRESSIONS manuelle des disques pour documentation.
+
+Le script drop_oracleasm_disks.sh a été fait en se basant sur cette doc.
 
 * Suppression des disques d'oracleasm manuelle.
 	```sh
