@@ -110,7 +110,21 @@
 	SQL> exit
 	```
 
-* Suppression des disques d'oracleasm
+* Suppression des disques d'oraclasm scriptée.
+	```sh
+	[root@srvdaisy01 disk]# cd ~/plescripts/dg
+	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
+	```
+
+ Note le script a été fait après la description manuelle ci dessous.
+
+ Je conserve la méthode manuelle pour la correction de bugs dans le script.
+
+--------------------------------------------------------------------------------
+
+### SUPPRESSIONS manuelle des disques
+
+* Suppression des disques d'oracleasm manuelle.
 	```sh
 	grid@srvdaisy01:+ASM1:grid> su - root
 	Password:
@@ -174,10 +188,3 @@
 	Cleaning disk "S1DISKDAISY15"
 	Scanning system for ASM disks...
 	```
-
-* Alternative pour supprimer les disques.
-	```sh
-	[root@srvdaisy01 disk]# cd ~/plescripts/dg
-	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
-	```
-  Les disques 'oracleasm' seront supprimés sur tous les nœuds et le SAN mise à jour. 
