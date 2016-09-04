@@ -111,8 +111,10 @@
 	```
 
 * Suppression des disques d'oraclasm.
+
+	Se connecter avec le compte root :
 	```sh
-	[root@srvdaisy01 disk]# cd ~/plescripts/dg
+	[root@srvdaisy01 ~]# cd ~/plescripts/dg
 	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
 	```
 
