@@ -85,7 +85,7 @@ Donc l'adressage dans RAC 2 nœuds donnera :
 |                                                     |   |                                                     |
 | eth1 66.60.60.U/24    Interconnect iSCSI            |   | eth1 66.60.60.V/24    Interconnect iSCSI            |
 |                                                     |   |                                                     |
-| eth2 66.60.20.U/24    Interconnect RAC              |   | eth2 66.60.60.V/24    Interconnect RAC              |
+| eth2 66.60.20.U/24    Interconnect RAC              |   | eth2 66.60.20.V/24    Interconnect RAC              |
 |                                                     |   |                                                     |
  -----------------------------------------------------     -----------------------------------------------------
 
