@@ -10,9 +10,9 @@
 
 [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
 
-[Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/master/db/stby/README.md)
+[Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
 
-[Faileover](https://github.com/PhilippeLeroux/plescripts/blob/wiki/dataguard/faileover.md)
+[Faileover](https://github.com/PhilippeLeroux/plescripts/wiki/dataguard/faileover.md)
 
 [Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
 
