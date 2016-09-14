@@ -1,4 +1,11 @@
 ### Mémos :
+--------------------------------------------------------------------------------
+
+[Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
+
+[Effectuer un faileover](https://github.com/PhilippeLeroux/plescripts/wiki/faileover)
+
+--------------------------------------------------------------------------------
 
 [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
 
@@ -13,12 +20,6 @@
 [Installer uniquement les serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/03-Installer-uniquement-les-serveurs)
 
 [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
-
---------------------------------------------------------------------------------
-
-[Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
-
-[Faileover](https://github.com/PhilippeLeroux/plescripts/wiki/faileover)
 
 --------------------------------------------------------------------------------
 
