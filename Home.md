@@ -2,18 +2,28 @@
 
 [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
 
+--------------------------------------------------------------------------------
+
 [Ajouter des disques.](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
 
 [Supprimer des disques.](https://github.com/PhilippeLeroux/plescripts/wiki/02-Suppression-de-disques-sur-des-DGs-Oracle)
+
+--------------------------------------------------------------------------------
 
 [Installer uniquement les serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/03-Installer-uniquement-les-serveurs)
 
 [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/04-Supprimer-serveurs)
 
+--------------------------------------------------------------------------------
+
 [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
 
 [Faileover](https://github.com/PhilippeLeroux/plescripts/wiki/faileover)
 
+--------------------------------------------------------------------------------
+
 [Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
+
+--------------------------------------------------------------------------------
 
 [Mise à jour de l'OS](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-%C3%A0-Jour-de-lOS)
