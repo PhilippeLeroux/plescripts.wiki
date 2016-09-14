@@ -12,7 +12,7 @@
 
 [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
 
-[Faileover](https://github.com/PhilippeLeroux/plescripts/wiki/dataguard/faileover)
+[Faileover](https://github.com/PhilippeLeroux/plescripts/wiki/faileover)
 
 [Schéma réseau ascii art](https://github.com/PhilippeLeroux/plescripts/wiki/schema_reseau.txt)
 
