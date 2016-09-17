@@ -48,7 +48,7 @@ Table of Contents
    Page 35 : adaptation de sysctl.conf
 
    Paramètres appliqués : ca marche vraiment mieux !!!
-   Sur un serveur de prod mettre swappiness = 0, si mes serveurs de démo l'instance
+   Sur un serveur de prod mettre swappiness = 0, sur mes serveurs de démo l'instance
    du master peut planter assez souvent.
 
    Mise en œuvre avec les "tuned profile"
