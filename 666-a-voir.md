@@ -32,7 +32,7 @@ Table of Contents
  * A essayer.
 
 # Doc RedHat
- [ici](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
+ [Redhat 7 Best Practices](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
 
  * Page 15 2.8 Security: SELinux
 
@@ -47,28 +47,14 @@ Table of Contents
 
    Page 35 : adaptation de sysctl.conf : bizarre trouver la justification chez Oracle.
 
-   Extrait de ce qui me semble bizarre :
+   Paramètres appliqués : ca marche vraiment mieux !!!
+
 	```
 	vm.swappiness = 1
 	vm.dirty_background_ratio = 3
 	vm.dirty_ratio = 80
 	vm.dirty_expire_centisecs = 500
 	vm.dirty_writeback_centisecs = 100
-	```
-
-  La configuration faite par Oracle :
-	```bash
-	[root@srvtchouri01 ~]# sysctl -n vm.swappiness
-	30
-	[root@srvtchouri01 ~]# sysctl -n vm.dirty_background_ratio
-	10
-	[root@srvtchouri01 ~]# sysctl -n vm.dirty_ratio
-	30
-	[root@srvtchouri01 ~]# sysctl -n vm.dirty_expire_centisecs
-	3000
-	[root@srvtchouri01 ~]# sysctl -n vm.dirty_writeback_centisecs
-	500
-	[root@srvtchouri01 ~]#
 	```
 
 # ksplice à tester un jour...
