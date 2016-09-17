@@ -2,6 +2,7 @@
 
  * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
  * [sugrid et display](#sugrid-et-display)
+ * [RedHat Best Practices](#redhat-best-practices)
  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
  * [Virer tous les disques.](#virer-tous-les-disques)
@@ -33,6 +34,36 @@ Avec le compte root :
 `xauth -f /home/grid/.Xauthority add $(xauth -f /home/oracle/.Xauthority list)`
 
 Mais il faut le faire à chaque connexion, trouver autre chose.
+
+--------------------------------------------------------------------------------
+
+### RedHat Best Practices
+[Redhat 7 Best Practices](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
+
+* Page 15 2.8 Security: SELinux
+
+  Mes souvenirs (donc refaire) : 
+
+  Mes tests avaient donné l'installation OK, le DG crée pendans l'installation
+  était créé sans pbs. Mais impossible de crééer les DGs suivant.
+
+* Page 28 : yum install ntp
+
+* Page 35 : adaptation de sysctl.conf
+
+  Paramètres appliqués : ca marche vraiment mieux !!!
+  Sur un serveur de prod mettre swappiness = 0, sur mes serveurs de démo l'instance
+  du master peut planter assez souvent.
+
+  Remarque : Mise en œuvre avec les "tuned profile"
+
+	```
+	vm.swappiness = 1
+	vm.dirty_background_ratio = 3
+	vm.dirty_ratio = 80
+	vm.dirty_expire_centisecs = 500
+	vm.dirty_writeback_centisecs = 100
+	```
 
 --------------------------------------------------------------------------------
 

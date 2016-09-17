@@ -31,35 +31,5 @@ Table of Contents
 ## 1.20 Rapid Home Provisioning
  * A essayer.
 
-# Doc RedHat
- [Redhat 7 Best Practices](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
-
- * Page 15 2.8 Security: SELinux
-
-   Mes souvenirs (donc refaire) : 
-
-   Mes tests avaient donné l'installation OK, le DG crée pendans l'installation
-   était créé sans pbs. Mais impossible de crééer les DGs suivant.
-
- * A faire :
-
-   Page 28 : yum install ntp
-
-   Page 35 : adaptation de sysctl.conf
-
-   Paramètres appliqués : ca marche vraiment mieux !!!
-   Sur un serveur de prod mettre swappiness = 0, sur mes serveurs de démo l'instance
-   du master peut planter assez souvent.
-
-   Mise en œuvre avec les "tuned profile"
-
-	```
-	vm.swappiness = 1
-	vm.dirty_background_ratio = 3
-	vm.dirty_ratio = 80
-	vm.dirty_expire_centisecs = 500
-	vm.dirty_writeback_centisecs = 100
-	```
-
 # ksplice à tester un jour...
   [ici](http://docs.oracle.com/database/121/CWLIN/olinrpm.htm#CHDIEGEA)
