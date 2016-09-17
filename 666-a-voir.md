@@ -19,7 +19,7 @@ Table of Contents
    Un service existe sur la PDB, mais le CDB est rebooté alors que le PDB est closed.
 
 ## 1.13 PDB Logging Clause
- * A essayer avec les CDB en dataguard. 
+ * À essayer avec les CDB en dataguard. 
  * cf aussi "1.17 PDB STANDBYS Clause"
 
 ## 1.15 PDB Remote Clone
@@ -38,16 +38,20 @@ Table of Contents
 
    Mes souvenirs (donc refaire) : 
 
-   Mes tests avaient donnés l'installation OK, le DG crée pendans l'installation
-   était crée sans pbs. Mais impossible de crééer les DGs suivant.
+   Mes tests avaient donné l'installation OK, le DG crée pendans l'installation
+   était créé sans pbs. Mais impossible de crééer les DGs suivant.
 
  * A faire :
 
    Page 28 : yum install ntp
 
-   Page 35 : adaptation de sysctl.conf : bizarre trouver la justification chez Oracle.
+   Page 35 : adaptation de sysctl.conf
 
    Paramètres appliqués : ca marche vraiment mieux !!!
+   Sur un serveur de prod mettre swappiness = 0, si mes serveurs de démo l'instance
+   du master peut planter assez souvent.
+
+   Mise en œuvre avec les "tuned profile"
 
 	```
 	vm.swappiness = 1
