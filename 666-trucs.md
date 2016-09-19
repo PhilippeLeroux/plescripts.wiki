@@ -1,7 +1,8 @@
 ## Table of Contents
 
  * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
- * [sugrid et display](#sugrid-et-display)
+ * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
+ * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
  * [RedHat Best Practices](#redhat-best-practices)
  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
@@ -26,6 +27,13 @@
   root ALL=(ALL) ALL
   kangs ALL=(root) NOPASSWD: ALL
   ```
+
+### Limiter la taille du journal de systemd
+Editer /etc/systemd/journald.conf positionner :
+```
+SystemMaxUse=16M
+ForwardToSyslog=no
+```
 
 ### sugrid (aka sudo -u grid -i) et display
 
