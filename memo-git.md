@@ -9,7 +9,7 @@ Table of Contents
   * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
   * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
 
-#	Création d'un dépôt
+##	Création d'un dépôt
 
 ```
 cd ~/plescripts
@@ -20,7 +20,7 @@ git config --global user.email philippe.lrx@gmail.com
 git commit -a -m "Création du dépôt"
 ```
 
-#	Ajouter le dépôt sur GitHub
+##	Ajouter le dépôt sur GitHub
 
 ```
 git remote add origin https://github.com/PhilippeLeroux/plescripts.git
@@ -30,7 +30,7 @@ git push -u origin master
 Pour Ignorer des fichiers [documentation GitHub](http://www.perhonen.fr/blog/2015/03/exclure-fichiers-depot-git-gitignore-1476)
 
 
-#	Réinitialiser un dépôt
+##	Réinitialiser un dépôt
 
 ```
 cd ~/plescripts
@@ -44,11 +44,11 @@ git remote add origin https://github.com/PhilippeLeroux/plescripts.git
 git push --force --set-upstream origin master
 ```
 
-#	Pousser les commit locaux sur GitHug
+##	Pousser les commit locaux sur GitHug
 
 	Commande : `git push`
 
-#	Corriger le message d'un commit.
+##	Corriger le message d'un commit.
  * Premier cas : les commit n'ont pas été poussé sur GitHub.
    * Annuler le dernier commit : `git reset --soft HEAD^`
    * Annuler les N derniers commit, ex N=3 : `git reset --soft HEAD~3`
@@ -78,10 +78,10 @@ git push --force --set-upstream origin master
 
    Une fois terminé taper la commande `git stash pop`
 
-#	Annuler les modifications apportées au fichier
+##	Annuler les modifications apportées au fichier
 
 	Commande : `git checkout le_fichier_qui_va`
 
-#	Supprimer un fichier de l'index mais pas sur le disque
+##	Supprimer un fichier de l'index mais pas sur le disque
 
 	Commande : `git rm --cached`
