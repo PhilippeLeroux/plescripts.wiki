@@ -1,0 +1,87 @@
+Table of Contents
+=================
+
+  * [Création d'un dépôt](#création-dun-dépôt)
+  * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
+  * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
+  * [Pousser les commit locaux sur GitHug](#pousser-les-commit-locaux-sur-githug)
+  * [Corriger le message d'un commit.](#corriger-le-message-dun-commit)
+  * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
+  * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
+
+#	Création d'un dépôt
+
+```
+cd ~/plescripts
+git init
+git add .
+git config --global user.name "PhilippeLeroux"
+git config --global user.email philippe.lrx@gmail.com
+git commit -a -m "Création du dépôt"
+```
+
+#	Ajouter le dépôt sur GitHub
+
+```
+git remote add origin https://github.com/PhilippeLeroux/plescripts.git
+git push -u origin master
+```
+
+Pour Ignorer des fichiers [documentation GitHub](http://www.perhonen.fr/blog/2015/03/exclure-fichiers-depot-git-gitignore-1476)
+
+
+#	Réinitialiser un dépôt
+
+```
+cd ~/plescripts
+rm -rf .git
+git init
+git config --global user.name "PhilippeLeroux"
+git config --global user.email philippe.lrx@gmail.com
+git add .
+git commit -a -m "Reset repository"
+git remote add origin https://github.com/PhilippeLeroux/plescripts.git
+git push --force --set-upstream origin master
+```
+
+#	Pousser les commit locaux sur GitHug
+
+	Commande : `git push`
+
+#	Corriger le message d'un commit.
+ * Premier cas : les commit n'ont pas été poussé sur GitHub.
+   * Annuler le dernier commit : `git reset --soft HEAD^`
+   * Annuler les N derniers commit, ex N=3 : `git reset --soft HEAD~3`
+
+   Les modifications effectuées sont conservées, il suffit de commiter de nouveau
+   pour changer le message de commit.
+
+ * Second cas : les commit sont sur le dépôt central et il n'y a pas de modifications locales.
+	
+	Annulation :
+
+	`git rebase -i HEAD^	ou git rebase -i HEAD~N ou N est le nombre de commit à modifier.`
+	
+	Suive les indications, pour plus de détails [voir ici](http://stackoverflow.com/questions/179123/edit-an-incorrect-commit-message-in-git)
+
+	Ensuite :
+
+	```
+	git commit --amend
+	git rebase --continue
+	```
+
+ * Troisième cas : il y a des modifications locales.
+
+   Il suffit de taper la commande `git stash` puis de suivre les instructions du
+   second cas.
+
+   Une fois terminé taper la commande `git stash pop`
+
+#	Annuler les modifications apportées au fichier
+
+	Commande : `git checkout le_fichier_qui_va`
+
+#	Supprimer un fichier de l'index mais pas sur le disque
+
+	Commande : `git rm --cached`
