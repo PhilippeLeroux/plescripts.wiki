@@ -1,13 +1,13 @@
 Table of Contents
 =================
 
-  * [Création d'un dépôt](#création-dun-dépôt)
-  * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
-  * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
-  * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-githug)
-  * [Corriger le message d'un commit.](#corriger-le-message-dun-commit)
-  * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
-  * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
+ * [Création d'un dépôt](#création-dun-dépôt)
+ * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
+ * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
+ * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
+ * [Corriger le message d'un commit.](#corriger-le-message-dun-commit)
+ * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
+ * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
 
 ##	Création d'un dépôt
 
