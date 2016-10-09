@@ -1,5 +1,5 @@
-Test OCFS2 pour stoker les binaires Oracle.
-===========================================
+Test OCFS2 pour stocker les binaires Oracle.
+============================================
 
 ##	Conclusion
 
