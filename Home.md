@@ -23,11 +23,11 @@
 
 --------------------------------------------------------------------------------
 
-[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/ocfs2/ocfs2_notes.md)
+[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/ocfs2/ocfs2_notes)
 
 --------------------------------------------------------------------------------
 
-[Aide mémoire git](https://github.com/PhilippeLeroux/plescripts/wiki/memo-git.md)
+[Aide mémoire git](https://github.com/PhilippeLeroux/plescripts/wiki/memo-git)
 
 --------------------------------------------------------------------------------
 
