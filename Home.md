@@ -23,6 +23,11 @@
 
 --------------------------------------------------------------------------------
 
+[Benchs Vbox VS iSCSI](https://github.com/PhilippeLeroux/plescripts/wiki/bench_vbox_iscsi)
+
+--------------------------------------------------------------------------------
+
+
 [Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/ocfs2_notes)
 
 --------------------------------------------------------------------------------
