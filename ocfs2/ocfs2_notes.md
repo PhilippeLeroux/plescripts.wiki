@@ -3,19 +3,17 @@ Test OCFS2 pour stocker les binaires Oracle.
 
 ##	Conclusion
 
-Le temps de réponse de srvctl augmente de ~70% en utilisant ocfs2.
+Le temps de réponse de la commande `srvctl` augmente de ~70% en utilisant ocfs2.
 
 Actuellement OCFS2 n'est pas activé par défaut, peut être un jour je trouverais
 la raison des dégradations de perfs...
 
 ##	Description de la configuration.
 
-* Le paramètre, du fichier global.cfg, rac_u01_fs permet d'installer les binaires
+* Le paramètre, du fichier global.cfg, `rac_u01_fs` permet d'installer les binaires
 Oracle dans un répertoire OCFS2 en mode cluster.
 
- * Le point de montage /u01 est formaté en OCFS2 en contient les binaires Oracle.
-   
-   OCFS2 est formaté pour un usage général.
+ * Le point de montage /u01 est formaté en OCFS2, pour un usage général, et contient les binaires Oracle.
 
  * Le point de montage /u02 est formaté en XFS et contient les binaires Grid.
 
@@ -33,7 +31,7 @@ Oracle dans un répertoire OCFS2 en mode cluster.
 		srvctl start database -db							 3mn48s		10mn44s
 		```
 
-	Les temps d'exécution des commandes srvctl semblent vraiment plus lentes sur ocfs2.
+	Les temps d'exécution de la commande `srvctl` est vraiment plus lente sur ocfs2.
 
 	Globalement toutes les commandes sont plus lentes même un scp
 
@@ -45,4 +43,4 @@ Oracle dans un répertoire OCFS2 en mode cluster.
 	14h17< scp running time : 1mn05s
 	```
 
-	* Sans ocfs2 : < 1mn
+	* Sans ocfs2 : < 1mn (instantané)
