@@ -33,7 +33,7 @@ Oracle dans un répertoire OCFS2 en mode cluster.
 		srvctl start database -db							 3mn48s		10mn44s
 		```
 
-	Les temps d'exécution de la commande `srvctl` est vraiment plus lente sur OCFS2.
+	Le temps d'exécution de la commande `srvctl` est vraiment plus lent sur OCFS2.
 
 	Globalement toutes les commandes sont plus lentes même un scp
 
