@@ -243,7 +243,7 @@ Puis cliquer sur l'onglet "Paramètres IPv4"
 
 11. Clonage du dépôt OL7 (Facultatif)
 
-  yum/clone_yum_repository.sh clone le dépôt OL7 sur K2 et met à jour le
+  yum/clone_ol_repository_on_infra_server.sh clone le dépôt OL7 sur K2 et met à jour le
   master pour se synchroniser sur K2.
 
   Util uniqument si dès mises à jour d'OS seront faites.
