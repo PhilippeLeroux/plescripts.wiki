@@ -1,0 +1,414 @@
+# Running : ./clean_up_infra.sh -db=iscsi
+
+# ============================================================================================
+17h39> ~/plescripts/shell/delete_vm -db=iscsi -y
+# Running : /home/kangs/plescripts/shell/delete_vm -db=iscsi -y
+
+# =============================================================================
+# 2 server(s) found for pattern srviscsi : srviscsi01 srviscsi02
+# Stop all VMs...
+17h39> VBoxManage controlvm srviscsi01 poweroff
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+17h39> VBoxManage controlvm srviscsi02 poweroff
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+
+# Delete all VMs..
+17h39> VBoxManage unregistervm srviscsi01 --delete
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+17h39> VBoxManage unregistervm srviscsi02 --delete
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+
+
+# ============================================================================================
+# Supprime srviscsi01 du fichier .ssh/known_hosts
+# Remove srviscsi01 from ~/.ssh/known_hosts
+17h39> sed -i /^srviscsi01/d /home/kangs/.ssh/known_hosts
+
+# Remove 192.170.100.33 from ~/.ssh/known_hosts
+17h39> sed -i /^192.170.100.33/d /home/kangs/.ssh/known_hosts
+
+
+# Supprime srviscsi02 du fichier .ssh/known_hosts
+# Remove srviscsi02 from ~/.ssh/known_hosts
+17h39> sed -i /^srviscsi02/d /home/kangs/.ssh/known_hosts
+
+
+# ============================================================================================
+# Mise à jour du dns :
+17h39> ssh -t root@K2 plescripts/dns/remove_db_from_dns.sh -db=iscsi
+17h39> /root/plescripts/dns/remove_server.sh -name=srviscsi01 -no_restart
+
+17h39> sed -i '/srviscsi01 /d' /var/named/named.orcl
+
+17h39> sed -i '/srviscsi01.orcl/d' /var/named/reverse.orcl
+
+17h39> /root/plescripts/dns/remove_server.sh -name=srviscsi01-vip -no_restart
+
+17h39> sed -i '/srviscsi01-vip /d' /var/named/named.orcl
+
+17h39> sed -i '/srviscsi01-vip.orcl/d' /var/named/reverse.orcl
+
+
+17h39> /root/plescripts/dns/remove_server.sh -name=srviscsi02 -no_restart
+
+17h39> sed -i '/srviscsi02 /d' /var/named/named.orcl
+
+17h39> sed -i '/srviscsi02.orcl/d' /var/named/reverse.orcl
+
+17h39> /root/plescripts/dns/remove_server.sh -name=srviscsi02-vip -no_restart
+
+17h39> sed -i '/srviscsi02-vip /d' /var/named/named.orcl
+
+17h39> sed -i '/srviscsi02-vip.orcl/d' /var/named/reverse.orcl
+
+
+17h39> /root/plescripts/dns/remove_server.sh -name=iscsi-scan -no_restart
+
+17h39> sed -i '/iscsi-scan /d' /var/named/named.orcl
+
+17h39> sed -i '/iscsi-scan.orcl/d' /var/named/reverse.orcl
+
+
+17h39> systemctl restart named.service
+
+Connection to k2 closed.
+
+# ============================================================================================
+# Mise à jour des clefs
+17h39> ssh -t root@K2 plescripts/dns/clean_up_ssh_authorized_keys.sh
+# Running : plescripts/dns/clean_up_ssh_authorized_keys.sh
+
+# kangs              [ok]
+
+# srvdonald01.orcl   [ok]
+
+# srvdaisy01.orcl    [ok]
+
+# srvmercure01.orcl  [ok]
+
+# srvmercure02.orcl  [ok]
+
+# srvjupiter01.orcl  [ok]
+
+# srvjupiter02.orcl  [ok]
+
+# srvshared01.orcl   [ok]
+
+# srvshared02.orcl   [ok]
+
+# srviscsi01.orcl   [removed]
+17h39> sed -i /srviscsi01.orcl/d /root/.ssh/authorized_keys
+
+# 1 hosts removed.
+Connection to k2 closed.
+
+# ============================================================================================
+# Mise à jour du san :
+17h39> ssh -t root@K2 plescripts/san/reset_all_for_db.sh -db=iscsi
+# Delete iscsi initiator :
+17h39> targetcli /iscsi/ delete iqn.1970-05.com.srviscsi:01
+[?1034hDeleted Target iqn.1970-05.com.srviscsi:01.
+17h39> targetcli bookmarks del srviscsi01
+[?1034hDeleted bookmark srviscsi01.
+# Delete iscsi initiator :
+17h39> targetcli /iscsi/ delete iqn.1970-05.com.srviscsi:02
+No such Target in configfs: /sys/kernel/config/target/iscsi/iqn.1970-05.com.srviscsi:02
+[?1034h* targetcli return 1
+17h39> targetcli bookmarks del srviscsi02
+No such bookmark srviscsi02.
+[?1034h< targetcli return 1
+
+17h39> /root/plescripts/san/delete_backstore.sh -vg_name=asm01 -prefix=iscsi -all
+# /backstores/block/ delete asm01_lviscsi01
+17h39> targetcli /backstores/block/ delete asm01_lviscsi01
+[?1034hDeleted storage object asm01_lviscsi01.
+
+# /backstores/block/ delete asm01_lviscsi02
+17h39> targetcli /backstores/block/ delete asm01_lviscsi02
+[?1034hDeleted storage object asm01_lviscsi02.
+
+# /backstores/block/ delete asm01_lviscsi03
+17h39> targetcli /backstores/block/ delete asm01_lviscsi03
+[?1034hDeleted storage object asm01_lviscsi03.
+
+# /backstores/block/ delete asm01_lviscsi04
+17h39> targetcli /backstores/block/ delete asm01_lviscsi04
+[?1034hDeleted storage object asm01_lviscsi04.
+
+# /backstores/block/ delete asm01_lviscsi05
+17h39> targetcli /backstores/block/ delete asm01_lviscsi05
+[?1034hDeleted storage object asm01_lviscsi05.
+
+# /backstores/block/ delete asm01_lviscsi06
+17h39> targetcli /backstores/block/ delete asm01_lviscsi06
+[?1034hDeleted storage object asm01_lviscsi06.
+
+# /backstores/block/ delete asm01_lviscsi07
+17h39> targetcli /backstores/block/ delete asm01_lviscsi07
+[?1034hDeleted storage object asm01_lviscsi07.
+
+# /backstores/block/ delete asm01_lviscsi08
+17h39> targetcli /backstores/block/ delete asm01_lviscsi08
+[?1034hDeleted storage object asm01_lviscsi08.
+
+# /backstores/block/ delete asm01_lviscsi09
+17h39> targetcli /backstores/block/ delete asm01_lviscsi09
+[?1034hDeleted storage object asm01_lviscsi09.
+
+# /backstores/block/ delete asm01_lviscsi10
+17h39> targetcli /backstores/block/ delete asm01_lviscsi10
+[?1034hDeleted storage object asm01_lviscsi10.
+
+# /backstores/block/ delete asm01_lviscsi11
+17h39> targetcli /backstores/block/ delete asm01_lviscsi11
+[?1034hDeleted storage object asm01_lviscsi11.
+
+# /backstores/block/ delete asm01_lviscsi12
+17h39> targetcli /backstores/block/ delete asm01_lviscsi12
+[?1034hDeleted storage object asm01_lviscsi12.
+
+# /backstores/block/ delete asm01_lviscsi13
+17h39> targetcli /backstores/block/ delete asm01_lviscsi13
+[?1034hDeleted storage object asm01_lviscsi13.
+
+# /backstores/block/ delete asm01_lviscsi14
+17h39> targetcli /backstores/block/ delete asm01_lviscsi14
+[?1034hDeleted storage object asm01_lviscsi14.
+
+# /backstores/block/ delete asm01_lviscsi15
+17h39> targetcli /backstores/block/ delete asm01_lviscsi15
+[?1034hDeleted storage object asm01_lviscsi15.
+
+# /backstores/block/ delete asm01_lviscsi16
+17h39> targetcli /backstores/block/ delete asm01_lviscsi16
+[?1034hDeleted storage object asm01_lviscsi16.
+
+# /backstores/block/ delete asm01_lviscsi17
+17h39> targetcli /backstores/block/ delete asm01_lviscsi17
+[?1034hDeleted storage object asm01_lviscsi17.
+
+# /backstores/block/ delete asm01_lviscsi18
+17h39> targetcli /backstores/block/ delete asm01_lviscsi18
+[?1034hDeleted storage object asm01_lviscsi18.
+
+# /backstores/block/ delete asm01_lviscsi19
+17h39> targetcli /backstores/block/ delete asm01_lviscsi19
+[?1034hDeleted storage object asm01_lviscsi19.
+
+< La configuration n'est pas sauvergardée.
+< Sauvegarde : targetcli / saveconfig
+
+
+17h39> /root/plescripts/san/remove_lv.sh -vg_name=asm01 -prefix=iscsi -all
+# clear device /dev/asm01/lviscsi01 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi01 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 2.99826 s, 35.0 MB/s
+
+# remove : lviscsi01
+17h39> lvremove -y asm01/lviscsi01
+  Logical volume "lviscsi01" successfully removed
+
+# clear device /dev/asm01/lviscsi02 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi02 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.241324 s, 435 MB/s
+
+# remove : lviscsi02
+17h39> lvremove -y asm01/lviscsi02
+  Logical volume "lviscsi02" successfully removed
+
+# clear device /dev/asm01/lviscsi03 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi03 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 1.76081 s, 59.6 MB/s
+
+# remove : lviscsi03
+17h39> lvremove -y asm01/lviscsi03
+  Logical volume "lviscsi03" successfully removed
+
+# clear device /dev/asm01/lviscsi04 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi04 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.21087 s, 497 MB/s
+
+# remove : lviscsi04
+17h39> lvremove -y asm01/lviscsi04
+  Logical volume "lviscsi04" successfully removed
+
+# clear device /dev/asm01/lviscsi05 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi05 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.174845 s, 600 MB/s
+
+# remove : lviscsi05
+17h39> lvremove -y asm01/lviscsi05
+  Logical volume "lviscsi05" successfully removed
+
+# clear device /dev/asm01/lviscsi06 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi06 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.192001 s, 546 MB/s
+
+# remove : lviscsi06
+17h39> lvremove -y asm01/lviscsi06
+  Logical volume "lviscsi06" successfully removed
+
+# clear device /dev/asm01/lviscsi07 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi07 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.188088 s, 557 MB/s
+
+# remove : lviscsi07
+17h39> lvremove -y asm01/lviscsi07
+  Logical volume "lviscsi07" successfully removed
+
+# clear device /dev/asm01/lviscsi08 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi08 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.166487 s, 630 MB/s
+
+# remove : lviscsi08
+17h39> lvremove -y asm01/lviscsi08
+  Logical volume "lviscsi08" successfully removed
+
+# clear device /dev/asm01/lviscsi09 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi09 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.174633 s, 600 MB/s
+
+# remove : lviscsi09
+17h39> lvremove -y asm01/lviscsi09
+  Logical volume "lviscsi09" successfully removed
+
+# clear device /dev/asm01/lviscsi10 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi10 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.200129 s, 524 MB/s
+
+# remove : lviscsi10
+17h39> lvremove -y asm01/lviscsi10
+  Logical volume "lviscsi10" successfully removed
+
+# clear device /dev/asm01/lviscsi11 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi11 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.204611 s, 512 MB/s
+
+# remove : lviscsi11
+17h39> lvremove -y asm01/lviscsi11
+  Logical volume "lviscsi11" successfully removed
+
+# clear device /dev/asm01/lviscsi12 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi12 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.257292 s, 408 MB/s
+
+# remove : lviscsi12
+17h39> lvremove -y asm01/lviscsi12
+  Logical volume "lviscsi12" successfully removed
+
+# clear device /dev/asm01/lviscsi13 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi13 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.174899 s, 600 MB/s
+
+# remove : lviscsi13
+17h39> lvremove -y asm01/lviscsi13
+  Logical volume "lviscsi13" successfully removed
+
+# clear device /dev/asm01/lviscsi14 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi14 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.18272 s, 574 MB/s
+
+# remove : lviscsi14
+17h39> lvremove -y asm01/lviscsi14
+  Logical volume "lviscsi14" successfully removed
+
+# clear device /dev/asm01/lviscsi15 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi15 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.205044 s, 511 MB/s
+
+# remove : lviscsi15
+17h39> lvremove -y asm01/lviscsi15
+  Logical volume "lviscsi15" successfully removed
+
+# clear device /dev/asm01/lviscsi16 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi16 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.183533 s, 571 MB/s
+
+# remove : lviscsi16
+17h39> lvremove -y asm01/lviscsi16
+  Logical volume "lviscsi16" successfully removed
+
+# clear device /dev/asm01/lviscsi17 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi17 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.154699 s, 678 MB/s
+
+# remove : lviscsi17
+17h39> lvremove -y asm01/lviscsi17
+  Logical volume "lviscsi17" successfully removed
+
+# clear device /dev/asm01/lviscsi18 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi18 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.191676 s, 547 MB/s
+
+# remove : lviscsi18
+17h39> lvremove -y asm01/lviscsi18
+  Logical volume "lviscsi18" successfully removed
+
+# clear device /dev/asm01/lviscsi19 : 100.00Mb
+17h39> dd if=/dev/zero of=/dev/asm01/lviscsi19 bs=104857600 count=1
+1+0 records in
+1+0 records out
+104857600 bytes (105 MB) copied, 0.188365 s, 557 MB/s
+
+# remove : lviscsi19
+17h39> lvremove -y asm01/lviscsi19
+  Logical volume "lviscsi19" successfully removed
+
+17h39> /root/plescripts/san/catch_vg_links.sh -vg_name=asm01
+17h39> ls -rtl /dev/asm01 > ~/plescripts/san/asm01.link
+17h39> chown kangs:users ~/plescripts/san/asm01.link
+
+
+17h39> ~/plescripts/san/save_targetcli_config.sh -name="reset_all_iscsi"
+# Backup file : /root/plescripts/san/targetcli_backup/20161017_17h39mn51_reset_all_iscsi.json
+17h39> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161017_17h39mn51_reset_all_iscsi.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161017_17h39mn51_reset_all_iscsi.json
+17h39> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+17h39> chown kangs:users /root/plescripts/san/targetcli_backup/20161017_17h39mn51_reset_all_iscsi.json
+Connection to k2 closed.
+
+# ============================================================================================
+17h39> sudo systemctl restart nscd.service
+
+# ============================================================================================
+# Remove /home/kangs/plescripts/database_servers/iscsi
+17h39> rm -rf /home/kangs/plescripts/database_servers/iscsi
+

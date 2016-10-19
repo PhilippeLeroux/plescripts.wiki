@@ -1,0 +1,505 @@
+# Running : ./install_grid.sh -db=onsan
+
+# ==========================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/onsan/node1
+# Server name is srvonsan01
+# Load node 2 from /home/kangs/plescripts/database_servers/onsan/node2
+# Server name is srvonsan02
+# Total nodes #2
+# ==> scan name     = onsan-scan
+# ==> clusterNodes  = srvonsan01:srvonsan01-vip,srvonsan02:srvonsan02-vip
+
+# ORACLE_HOME = '/u01/app/12.1.0.2/grid'
+# ORACLE_BASE = '/u01/app/grid'
+# ==========================================================================================
+# Create /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp for grid installation.
+20h55> cp -f template_grid.rsp /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+
+20h55> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvonsan01/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u01\/app\/grid/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u01\/app\/12.1.0.2\/grid/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u01\/app\/oraInventory/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.asm.SYSASMPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.asm.monitorPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1CRS_CONFIG/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.asm.diskGroup.name\s*=\s*\).*/\1CRS/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.gpnp.scanName\s*=\s*\).*/\1onsan-scan/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.gpnp.scanPort\s*=\s*\).*/\11521/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.clusterName\s*=\s*\).*/\1onsan-scan/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.clusterNodes\s*=\s*\).*/\1srvonsan01:srvonsan01-vip,srvonsan02:srvonsan02-vip/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.networkInterfaceList\s*=\s*\).*/\1eth0:192.170.100.0:1,eth2:66.60.20.0:2/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.crs.config.storageOption\s*=\s*\).*/\1LOCAL_ASM_STORAGE/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+20h55> sed -i 's/^\(oracle.install.asm.diskGroup.disks\s*=\s*\).*/\1ORCL:S1DISKONSAN01,ORCL:S1DISKONSAN02,ORCL:S1DISKONSAN03/' /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+
+
+# Create property file ConfigTool : /home/kangs/plescripts/database_servers/onsan/grid_onsan.properties
+
+# ==========================================================================================
+# Response file   : /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp
+# Properties file : /home/kangs/plescripts/database_servers/onsan/grid_onsan.properties
+# Copy files to srvonsan01:/home/grid/
+20h55> scp /home/kangs/plescripts/database_servers/onsan/grid_onsan.rsp /home/kangs/plescripts/database_servers/onsan/grid_onsan.properties grid@srvonsan01:/home/grid/
+
+# ==========================================================================================
+# Mount install directory :
+20h55> ssh root@srvonsan01 mount /mnt/oracle_install
+
+# ==========================================================================================
+# Start grid installation (~17mn).
+20h55> ssh -t grid@srvonsan01 "LANG=C /mnt/oracle_install/grid/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/grid/grid_onsan.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 415 MB.   Actual 26960 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3275 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-18_08-55-01PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /tmp/OraInstall2016-10-18_08-55-01PM/installActions2016-10-18_08-55-01PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /tmp/OraInstall2016-10-18_08-55-01PM/installActions2016-10-18_08-55-01PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u01/app/oraInventory/logs/installActions2016-10-18_08-55-01PM.log
+
+Prepare in progress.
+..................................................   7% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   14% Done.
+..................................................   19% Done.
+..................................................   25% Done.
+..................................................   30% Done.
+..................................................   35% Done.
+..................................................   40% Done.
+....................
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+..................................................   51% Done.
+
+Setup files in progress.
+
+Setup files successful.
+..................................................   56% Done.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+..................................................   62% Done.
+
+Finish Setup successful.
+
+Perform remote operations in progress.
+
+Perform remote operations successful.
+..................................................   68% Done.
+
+Saving Cluster Inventory in progress.
+..................................................   73% Done.
+
+Saving Cluster Inventory successful.
+The installation of Oracle Grid Infrastructure 12c was successful.
+Please check '/u01/app/oraInventory/logs/silentInstall2016-10-18_08-55-01PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   82% Done.
+
+Prepare for configuration steps in progress.
+
+Prepare for configuration steps successful.
+..........
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u01/app/oraInventory/orainstRoot.sh
+	2. /u01/app/12.1.0.2/grid/root.sh
+
+Execute /u01/app/oraInventory/orainstRoot.sh on the following nodes: 
+[srvonsan01, srvonsan02]
+Execute /u01/app/12.1.0.2/grid/root.sh on the following nodes: 
+[srvonsan01, srvonsan02]
+
+Run the script on the local node first. After successful completion, you can start the script in parallel on all other nodes.
+
+..................................................   100% Done.
+Successfully Setup Software.
+As install user, execute the following script to complete the configuration.
+	1. /u01/app/12.1.0.2/grid/cfgtoollogs/configToolAllCommands RESPONSE_FILE=<response_file>
+
+ 	Note:
+	1. This script must be run on the same host from where installer was run. 
+	2. This script needs a small password properties file for configuration assistants that require passwords (refer to install guide documentation).
+
+
+Connection to srvonsan01 closed.
+21h06< /mnt/oracle_install/grid/runInstaller (ssh) running time : 11mn45s
+< ssh return 6
+
+
+# ==========================================================================================
+# Run post install scripts on node srvonsan01 (~10mn)
+21h06> ssh -t root@srvonsan01 "/u01/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u01/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u01/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvonsan01 closed.
+
+21h06> ssh -t -t root@srvonsan01 "/u01/app/12.1.0.2/grid/root.sh"
+Check /u01/app/12.1.0.2/grid/install/root_srvonsan01.orcl_2016-10-18_21-06-47.log for the output of root script
+Connection to srvonsan01 closed.
+21h14< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 7mn57s
+
+# Be patient... : 30/30s
+
+# ==========================================================================================
+# Run post install scripts on node srvonsan02 (~10mn)
+21h15> ssh -t root@srvonsan02 "/u01/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u01/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u01/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvonsan02 closed.
+
+21h15> ssh -t -t root@srvonsan02 "/u01/app/12.1.0.2/grid/root.sh"
+Check /u01/app/12.1.0.2/grid/install/root_srvonsan02.orcl_2016-10-18_21-15-16.log for the output of root script
+Connection to srvonsan02 closed.
+21h21< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 6mn27s
+
+# ==========================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+21h21> ssh -t root@srvonsan01 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvonsan01: 
+
+Removing TFA from srvonsan01 only
+Please remove TFA locally on any other configured nodes
+
+Notifying Other Nodes about TFA Uninstall...
+Sleeping for 10 seconds...
+Stopping TFA in srvonsan01...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvonsan01:
+Removing /u01/app/grid/tfa/srvonsan01/database...
+Removing /u01/app/grid/tfa/srvonsan01/log...
+Removing /u01/app/grid/tfa/srvonsan01/output...
+Removing /u01/app/grid/tfa/srvonsan01...
+Removing /u01/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u01/app/12.1.0.2/grid/bin/tfactl...
+Removing /u01/app/12.1.0.2/grid/tfa/bin...
+Removing /u01/app/12.1.0.2/grid/tfa/srvonsan01...
+
+Connection to srvonsan01 closed.
+21h23< tfactl (ssh) running time : 1mn55s
+21h23> ssh -t root@srvonsan02 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvonsan02: 
+
+Removing TFA from srvonsan02...
+
+Stopping TFA in srvonsan02...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvonsan02:
+Removing /u01/app/grid/tfa/srvonsan02/database...
+Removing /u01/app/grid/tfa/srvonsan02/log...
+Removing /u01/app/grid/tfa/srvonsan02/output...
+Removing /u01/app/grid/tfa/srvonsan02...
+Removing /u01/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u01/app/12.1.0.2/grid/bin/tfactl...
+Removing /u01/app/12.1.0.2/grid/tfa/bin...
+Removing /u01/app/12.1.0.2/grid/tfa/srvonsan02...
+
+Connection to srvonsan02 closed.
+21h25< tfactl (ssh) running time : 1mn42s
+
+# ==========================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+21h25> ssh -t root@srvonsan01 . /root/.bash_profile \; srvctl stop cvu
+Connection to srvonsan01 closed.
+21h25> ssh -t root@srvonsan01 . /root/.bash_profile \; srvctl disable cvu
+Connection to srvonsan01 closed.
+21h25> ssh -t root@srvonsan01 . /root/.bash_profile \; srvctl stop oc4j
+Connection to srvonsan01 closed.
+21h25> ssh -t root@srvonsan01 . /root/.bash_profile \; srvctl disable oc4j
+Connection to srvonsan01 closed.
+
+# ==========================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+21h25> ssh grid@srvonsan01 ". .profile; ~/plescripts/database_servers/set_ASM_memory_target_low.sh"
+21h25> sqlplus -s sys/Oracle12 as sysasm
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+
+
+21h25> ssh -t root@srvonsan01 ". .bash_profile; crsctl stop cluster -all"
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvonsan01'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN3.lsnr' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN2.lsnr' on 'srvonsan01'
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.srvonsan01.vip' on 'srvonsan01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN3.lsnr' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.scan3.vip' on 'srvonsan01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN2.lsnr' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.scan2.vip' on 'srvonsan01'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvonsan01'
+CRS-2677: Stop of 'ora.asm' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvonsan02'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvonsan02'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN1.lsnr' on 'srvonsan02'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvonsan02'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvonsan02'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvonsan02'
+CRS-2677: Stop of 'ora.asm' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.LISTENER_SCAN1.lsnr' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.scan1.vip' on 'srvonsan02'
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.srvonsan02.vip' on 'srvonsan02'
+CRS-2677: Stop of 'ora.srvonsan01.vip' on 'srvonsan01' succeeded
+CRS-2677: Stop of 'ora.scan1.vip' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.scan3.vip' on 'srvonsan01' succeeded
+CRS-2677: Stop of 'ora.srvonsan02.vip' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.scan2.vip' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvonsan02'
+CRS-2673: Attempting to stop 'ora.ons' on 'srvonsan01'
+CRS-2677: Stop of 'ora.ons' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvonsan02'
+CRS-2677: Stop of 'ora.net1.network' on 'srvonsan02' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvonsan02' has completed
+CRS-2677: Stop of 'ora.ons' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvonsan01'
+CRS-2677: Stop of 'ora.net1.network' on 'srvonsan01' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvonsan01' has completed
+CRS-2677: Stop of 'ora.crsd' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvonsan02'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvonsan02'
+CRS-2677: Stop of 'ora.crsd' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvonsan01'
+CRS-2677: Stop of 'ora.storage' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvonsan02'
+CRS-2677: Stop of 'ora.storage' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvonsan02'
+CRS-2677: Stop of 'ora.evmd' on 'srvonsan01' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvonsan01' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.evmd' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvonsan02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvonsan01'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvonsan01' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvonsan01'
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvonsan02'
+CRS-2677: Stop of 'ora.cssd' on 'srvonsan01' succeeded
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvonsan02' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvonsan02'
+CRS-2677: Stop of 'ora.cssd' on 'srvonsan02' succeeded
+Connection to srvonsan01 closed.
+# Be patient... : 5/5s
+
+21h25> ssh -t root@srvonsan01 ". .bash_profile; crsctl start cluster -all"
+CRS-2672: Attempting to start 'ora.evmd' on 'srvonsan01'
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvonsan01'
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvonsan02'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvonsan02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvonsan02' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvonsan02'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvonsan02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvonsan01' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvonsan01'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvonsan01'
+CRS-2676: Start of 'ora.diskmon' on 'srvonsan01' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvonsan01' succeeded
+CRS-2676: Start of 'ora.diskmon' on 'srvonsan02' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvonsan02' succeeded
+CRS-2676: Start of 'ora.cssd' on 'srvonsan02' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvonsan02'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvonsan02'
+CRS-2676: Start of 'ora.cssd' on 'srvonsan01' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvonsan01'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvonsan01'
+CRS-2676: Start of 'ora.ctssd' on 'srvonsan02' succeeded
+CRS-2676: Start of 'ora.ctssd' on 'srvonsan01' succeeded
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvonsan02' succeeded
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvonsan01' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvonsan01'
+CRS-2672: Attempting to start 'ora.asm' on 'srvonsan02'
+CRS-2676: Start of 'ora.asm' on 'srvonsan01' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvonsan01'
+CRS-2676: Start of 'ora.storage' on 'srvonsan01' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvonsan01'
+CRS-2676: Start of 'ora.asm' on 'srvonsan02' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvonsan02'
+CRS-2676: Start of 'ora.storage' on 'srvonsan02' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvonsan02'
+CRS-2676: Start of 'ora.crsd' on 'srvonsan01' succeeded
+CRS-2676: Start of 'ora.crsd' on 'srvonsan02' succeeded
+Connection to srvonsan01 closed.
+21h27< crsctl (ssh) running time : 1mn08s
+
+
+# La base -MGMTDB n'est pas créée.
+# ==========================================================================================
+# Create DG : DATA
+21h27> ssh -t grid@srvonsan01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=DATA -disks=8 -nomount"
+21h27> sqlplus -s / as sysasm
+create diskgroup DATA external redundancy
+disk
+    'ORCL:S1DISKONSAN04'
+,   'ORCL:S1DISKONSAN05'
+,   'ORCL:S1DISKONSAN06'
+,   'ORCL:S1DISKONSAN07'
+,   'ORCL:S1DISKONSAN08'
+,   'ORCL:S1DISKONSAN09'
+,   'ORCL:S1DISKONSAN10'
+,   'ORCL:S1DISKONSAN11'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:10.96
+
+Connection to srvonsan01 closed.
+# Create DG : FRA
+21h27> ssh -t grid@srvonsan01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=FRA -disks=8 -nomount"
+21h27> sqlplus -s / as sysasm
+create diskgroup FRA external redundancy
+disk
+    'ORCL:S1DISKONSAN12'
+,   'ORCL:S1DISKONSAN13'
+,   'ORCL:S1DISKONSAN14'
+,   'ORCL:S1DISKONSAN15'
+,   'ORCL:S1DISKONSAN16'
+,   'ORCL:S1DISKONSAN17'
+,   'ORCL:S1DISKONSAN18'
+,   'ORCL:S1DISKONSAN19'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.19
+
+Connection to srvonsan01 closed.
+# mount DG DATA on srvonsan02
+21h27> ssh -t grid@srvonsan02 ". .profile; asmcmd mount DATA"
+Connection to srvonsan02 closed.
+
+# mount DG FRA on srvonsan02
+21h27> ssh -t grid@srvonsan02 ". .profile; asmcmd mount FRA"
+Connection to srvonsan02 closed.
+
+# Installation status :
+21h27> ssh grid@srvonsan01 ". .profile; crsctl stat res -t"
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Local Resources
+--------------------------------------------------------------------------------
+ora.CRS.dg
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+ora.DATA.dg
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+ora.FRA.dg
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+ora.LISTENER.lsnr
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+ora.asm
+               ONLINE  ONLINE       srvonsan01               Started,STABLE
+               ONLINE  ONLINE       srvonsan02               Started,STABLE
+ora.net1.network
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+ora.ons
+               ONLINE  ONLINE       srvonsan01               STABLE
+               ONLINE  ONLINE       srvonsan02               STABLE
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.LISTENER_SCAN1.lsnr
+      1        ONLINE  ONLINE       srvonsan02               STABLE
+ora.LISTENER_SCAN2.lsnr
+      1        ONLINE  ONLINE       srvonsan02               STABLE
+ora.LISTENER_SCAN3.lsnr
+      1        ONLINE  ONLINE       srvonsan01               STABLE
+ora.MGMTLSNR
+      1        OFFLINE OFFLINE                               STABLE
+ora.cvu
+      1        OFFLINE OFFLINE                               STABLE
+ora.oc4j
+      1        OFFLINE OFFLINE                               STABLE
+ora.scan1.vip
+      1        ONLINE  ONLINE       srvonsan02               STABLE
+ora.scan2.vip
+      1        ONLINE  ONLINE       srvonsan02               STABLE
+ora.scan3.vip
+      1        ONLINE  ONLINE       srvonsan01               STABLE
+ora.srvonsan01.vip
+      1        ONLINE  ONLINE       srvonsan01               STABLE
+ora.srvonsan02.vip
+      1        ONLINE  ONLINE       srvonsan02               STABLE
+--------------------------------------------------------------------------------
+
+# script install_grid.sh running time : 32mn35s
+
+# Oracle software can be installed.
+# ./install_oracle.sh -db=onsan
+

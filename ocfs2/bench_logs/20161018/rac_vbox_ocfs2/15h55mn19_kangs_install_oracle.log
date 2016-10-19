@@ -1,0 +1,149 @@
+# Running : ./install_oracle.sh -db=shared
+
+# ============================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/shared/node1
+# Server name is srvshared01
+
+# Load node 2 from /home/kangs/plescripts/database_servers/shared/node2
+# Server name is srvshared02
+
+# Total nodes #2
+# ==> clusterNodes  = srvshared01:srvshared01-vip,srvshared02:srvshared02-vip
+
+# ============================================================================================
+# Create response file for the Oracle software.
+15h55> cp -f template_oracle.rsp /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+
+15h55> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1INSTALL_DB_SWONLY/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvshared01/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(UNIX_GROUP_NAME\s*=\s*\).*/\1oinstall/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u02\/app\/oraInventory/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u01\/app\/oracle\/12.1.0.2\/dbhome_1/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u01\/app\/oracle/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.CLUSTER_NODES\s*=\s*\).*/\1/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.InstallEdition\s*=\s*\).*/\1EE/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.DBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.OPER_GROUP\s*=\s*\).*/\1oper/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.BACKUPDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.DGDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.KMDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+15h55> sed -i 's/^\(oracle.install.db.CLUSTER_NODES\s*=\s*\).*/\1srvshared01,srvshared02/' /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp
+
+# ============================================================================================
+# Copy response file to srvshared01:/home/oracle/
+15h55> scp /home/kangs/plescripts/database_servers/shared/oracle_shared.rsp oracle@srvshared01:/home/oracle/
+
+# ============================================================================================
+# Mount install directory :
+15h55> ssh root@srvshared01 mount /mnt/oracle_install
+mount.nfs: /mnt/oracle_install is busy or already mounted
+< ssh return 32
+
+# ============================================================================================
+# Start Oracle installation (~30mn)
+# Log here : /u02/app/oraInventory/logs
+15h55> ssh oracle@srvshared01 "LANG=C /mnt/oracle_install/database/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/oracle/oracle_shared.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 500 MB.   Actual 26931 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3275 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-17_03-55-20PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /u02/app/oraInventory/logs/installActions2016-10-17_03-55-20PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /u02/app/oraInventory/logs/installActions2016-10-17_03-55-20PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u02/app/oraInventory/logs/installActions2016-10-17_03-55-20PM.log
+
+Prepare in progress.
+..................................................   8% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   15% Done.
+..................................................   20% Done.
+..................................................   25% Done.
+..................................................   30% Done.
+..................................................   35% Done.
+..................................................   41% Done.
+..................................................   46% Done.
+..................................................   51% Done.
+..................................................   56% Done.
+..................................................   61% Done.
+..................................................   66% Done.
+..........
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+
+Setup files in progress.
+........................................
+Setup files successful.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+
+Finish Setup successful.
+
+Saving Cluster Inventory in progress.
+..................................................   76% Done.
+
+Saving Cluster Inventory successful.
+The installation of Oracle Database 12c was successful.
+Please check '/u02/app/oraInventory/logs/silentInstall2016-10-17_03-55-20PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   86% Done.
+
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u01/app/oracle/12.1.0.2/dbhome_1/root.sh
+
+Execute /u01/app/oracle/12.1.0.2/dbhome_1/root.sh on the following nodes: 
+[srvshared01, srvshared02]
+
+
+..................................................   100% Done.
+Successfully Setup Software.
+16h10< /mnt/oracle_install/database/runInstaller (ssh) running time : 14mn46s
+< ssh return 6
+
+# ============================================================================================
+16h10> ssh -t -t root@srvshared01 "LANG=C /u01/app/oracle/12.1.0.2/dbhome_1/root.sh" </dev/null
+Check /u01/app/oracle/12.1.0.2/dbhome_1/install/root_srvshared01.orcl_2016-10-17_16-10-07.log for the output of root script
+Connection to srvshared01 closed.
+
+# Backup the root.sh script to /home/oracle/root.sh.backup_install
+
+
+# ============================================================================================
+16h10> ssh -t -t root@srvshared02 "LANG=C /u01/app/oracle/12.1.0.2/dbhome_1/root.sh" </dev/null
+Check /u01/app/oracle/12.1.0.2/dbhome_1/install/root_srvshared02.orcl_2016-10-17_16-10-08.log for the output of root script
+Connection to srvshared02 closed.
+
+# Backup the root.sh script to /home/oracle/root.sh.backup_install
+
+
+# script install_oracle.sh running time : 14mn51s
+
+# ============================================================================================
+# Database can be created :
+
+# $ ssh oracle@srvshared01
+
+  oracle@srvshared01:NOSID:oracle> cd db
+
+  oracle@srvshared01:NOSID:db> ./create_db.sh -db=shared
+  or
+  oracle@srvshared01:NOSID:db> ./create_db.sh -db=shared -policyManaged
+  or
+  oracle@srvshared01:NOSID:db> ./create_db.sh -db=shared -db_type=RACONENODE
+

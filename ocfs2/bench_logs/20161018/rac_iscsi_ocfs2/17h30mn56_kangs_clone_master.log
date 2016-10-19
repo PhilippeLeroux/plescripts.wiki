@@ -1,0 +1,90 @@
+# Running : ./clone_master.sh -db=iscsi -node=2 -vmGroup=
+
+# Test if srviscsi01 is up : ok
+
+17h30> /home/kangs/plescripts/virtualbox/start_vm srviscsi02
+# Running : /home/kangs/plescripts/virtualbox/start_vm srviscsi02
+
+# 1 server(s) found for pattern srviscsi02 : srviscsi02
+17h30> VBoxManage startvm srviscsi02 --type headless
+Waiting for VM "srviscsi02" to power on...
+VM "srviscsi02" has been successfully started.
+
+
+# ============================================================================================
+# Add to /home/kangs/.ssh/know_hosts server : nfsorclmaster
+
+17h31> sed -i '/^nfsorclmaster.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+17h31> echo "nfsorclmaster,192.170.100.4 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+# ============================================================================================
+17h31> ssh -t root@nfsorclmaster 'yum check-update >/dev/null 2>&1'
+Connection to nfsorclmaster closed.
+< ssh return 100
+17h31> ssh -t root@nfsorclmaster "yum -y update"
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package kernel.x86_64 0:3.10.0-327.36.2.el7 will be installed
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package python-perf.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package python-perf.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package tzdata.noarch 0:2016f-1.el7 will be updated
+---> Package tzdata.noarch 0:2016g-2.el7 will be an update
+--> Finished Dependency Resolution
+--> Running transaction check
+---> Package kernel.x86_64 0:3.10.0-327.el7 will be erased
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+===============================================================================================
+ Package                  Arch          Version                     Repository            Size
+===============================================================================================
+Installing:
+ kernel                   x86_64        3.10.0-327.36.2.el7         ol7_latest            33 M
+Updating:
+ bind-libs                x86_64        32:9.9.4-29.el7_2.4         ol7_latest           1.0 M
+ bind-libs-lite           x86_64        32:9.9.4-29.el7_2.4         ol7_latest           723 k
+ bind-license             noarch        32:9.9.4-29.el7_2.4         ol7_latest            81 k
+ bind-utils               x86_64        32:9.9.4-29.el7_2.4         ol7_latest           200 k
+ kernel-tools             x86_64        3.10.0-327.36.2.el7         ol7_latest           2.4 M
+ kernel-tools-libs        x86_64        3.10.0-327.36.2.el7         ol7_latest           2.3 M
+ openssl                  x86_64        1:1.0.1e-51.el7_2.7         ol7_latest           712 k
+ openssl-libs             x86_64        1:1.0.1e-51.el7_2.7         ol7_latest           953 k
+ python-perf              x86_64        3.10.0-327.36.2.el7         ol7_latest           2.4 M
+ tzdata                   noarch        2016g-2.el7                 ol7_latest           440 k
+Removing:
+ kernel                   x86_64        3.10.0-327.el7              @anaconda/7.2        136 M
+
+Transaction Summary
+===============================================================================================
+Install   1 Package
+Upgrade  10 Packages
+Remove    1 Package
+
+Total download size: 44 M
+Downloading packages:
+
+
+Error downloading packages:
+  kernel-3.10.0-327.36.2.el7.x86_64: [Errno 256] No more mirrors to try.
+
+Connection to nfsorclmaster closed.
+* ssh return 1

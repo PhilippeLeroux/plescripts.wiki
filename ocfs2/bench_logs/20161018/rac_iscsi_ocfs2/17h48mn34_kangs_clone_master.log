@@ -1,0 +1,1002 @@
+# Running : ./clone_master.sh -db=iscsi -node=1 -vmGroup=
+
+17h48> /home/kangs/plescripts/virtualbox/clone_vm.sh -db=iscsi -vm_memory_mb=2354 -vmGroup=""
+# Running : /home/kangs/plescripts/virtualbox/clone_vm.sh -db=iscsi -vm_memory_mb=2354 -vmGroup=
+
+# Clone srviscsi01 from nfsorclmaster
+17h48> VBoxManage clonevm nfsorclmaster --name srviscsi01 --basefolder "/home/kangs/VirtualBox VMs" --register
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "srviscsi01"
+
+17h48> VBoxManage modifyvm srviscsi01 --memory 2354
+17h48> VBoxManage modifyvm srviscsi01 --cpus 2
+17h48> VBoxManage modifyvm srviscsi01 --description "# Node #1 RAC : 
+# Server name srviscsi01 : 192.170.100.33
+# VIP srviscsi01-vip : 192.170.100.34
+# Interco RAC srviscsi01-rac : 66.60.20.33
+# Interco iSCSI srviscsi01-iscsi : 66.60.60.33
+# Node #2 RAC : 
+# Server name srviscsi02 : 192.170.100.35
+# VIP srviscsi02-vip : 192.170.100.36
+# Interco RAC srviscsi02-rac : 66.60.20.35
+# Interco iSCSI srviscsi02-iscsi : 66.60.60.35
+# scan : iscsi-scan
+# 192.170.100.37
+# 192.170.100.38
+# 192.170.100.39
+# DG CRS :
+# S1DISKISCSI01 6Gb
+# S1DISKISCSI02 6Gb
+# S1DISKISCSI03 6Gb
+# 3 disks 18Gb
+# DG DATA :
+# S1DISKISCSI04 4Gb
+# S1DISKISCSI05 4Gb
+# S1DISKISCSI06 4Gb
+# S1DISKISCSI07 4Gb
+# S1DISKISCSI08 4Gb
+# S1DISKISCSI09 4Gb
+# S1DISKISCSI10 4Gb
+# S1DISKISCSI11 4Gb
+# 8 disks 32Gb
+# DG FRA :
+# S1DISKISCSI12 4Gb
+# S1DISKISCSI13 4Gb
+# S1DISKISCSI14 4Gb
+# S1DISKISCSI15 4Gb
+# S1DISKISCSI16 4Gb
+# S1DISKISCSI17 4Gb
+# S1DISKISCSI18 4Gb
+# S1DISKISCSI19 4Gb
+# 8 disks 32Gb
+# Note :
+# Le n° des disques est informatif, il se peut, dans certains cas,
+# qu'ils soient différents.
+# Par exemple si un FS est créée sur une LUN avant les disques pour ASM.
+# Les n° des disques correspondront au n° de leurs LUNs."
+
+# Test pour voir si perf réseau meilleurs :
+17h48> VBoxManage modifyvm srviscsi01 --hpet on
+
+# Move srviscsi01 to group /RAC Iscsi
+17h48> VBoxManage modifyvm srviscsi01 --groups "/RAC Iscsi"
+
+# Create disk srviscsi01_u02 for mount point /u02 for grid
+17h48> /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi01 -disk_name=srviscsi01_u02 -disk_mb=10240 -fixed_size
+# Running : /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi01 -disk_name=srviscsi01_u02 -disk_mb=10240 -fixed_size
+
+# =============================================================================
+# Create disk : '/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u02.vdi'
+17h48> VBoxManage createhd --filename "/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u02.vdi" --size 10240 --variant=Fixed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Medium created. UUID: b9a5526c-c21b-457a-b4c5-59636b0496af
+
+# Attach disk to srviscsi01 on port '1'
+17h48> VBoxManage storageattach srviscsi01 --storagectl SATA --port 1 --device 0 --type hdd --mtype normal --medium "/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u02.vdi"
+
+17h48> VBoxManage setextradata srviscsi01 GUI/GuruMeditationHandler PowerOff
+
+# Clone srviscsi02 from nfsorclmaster
+17h48> VBoxManage clonevm nfsorclmaster --name srviscsi02 --basefolder "/home/kangs/VirtualBox VMs" --register
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "srviscsi02"
+
+17h49> VBoxManage modifyvm srviscsi02 --memory 2354
+17h49> VBoxManage modifyvm srviscsi02 --cpus 2
+17h49> VBoxManage modifyvm srviscsi02 --description "# Node #1 RAC : 
+# Server name srviscsi01 : 192.170.100.33
+# VIP srviscsi01-vip : 192.170.100.34
+# Interco RAC srviscsi01-rac : 66.60.20.33
+# Interco iSCSI srviscsi01-iscsi : 66.60.60.33
+# Node #2 RAC : 
+# Server name srviscsi02 : 192.170.100.35
+# VIP srviscsi02-vip : 192.170.100.36
+# Interco RAC srviscsi02-rac : 66.60.20.35
+# Interco iSCSI srviscsi02-iscsi : 66.60.60.35
+# scan : iscsi-scan
+# 192.170.100.37
+# 192.170.100.38
+# 192.170.100.39
+# DG CRS :
+# S1DISKISCSI01 6Gb
+# S1DISKISCSI02 6Gb
+# S1DISKISCSI03 6Gb
+# 3 disks 18Gb
+# DG DATA :
+# S1DISKISCSI04 4Gb
+# S1DISKISCSI05 4Gb
+# S1DISKISCSI06 4Gb
+# S1DISKISCSI07 4Gb
+# S1DISKISCSI08 4Gb
+# S1DISKISCSI09 4Gb
+# S1DISKISCSI10 4Gb
+# S1DISKISCSI11 4Gb
+# 8 disks 32Gb
+# DG FRA :
+# S1DISKISCSI12 4Gb
+# S1DISKISCSI13 4Gb
+# S1DISKISCSI14 4Gb
+# S1DISKISCSI15 4Gb
+# S1DISKISCSI16 4Gb
+# S1DISKISCSI17 4Gb
+# S1DISKISCSI18 4Gb
+# S1DISKISCSI19 4Gb
+# 8 disks 32Gb
+# Note :
+# Le n° des disques est informatif, il se peut, dans certains cas,
+# qu'ils soient différents.
+# Par exemple si un FS est créée sur une LUN avant les disques pour ASM.
+# Les n° des disques correspondront au n° de leurs LUNs."
+
+# Test pour voir si perf réseau meilleurs :
+17h49> VBoxManage modifyvm srviscsi02 --hpet on
+
+# Move srviscsi02 to group /RAC Iscsi
+17h49> VBoxManage modifyvm srviscsi02 --groups "/RAC Iscsi"
+
+# Create disk srviscsi02_u02 for mount point /u02 for grid
+17h49> /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi02 -disk_name=srviscsi02_u02 -disk_mb=10240 -fixed_size
+# Running : /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi02 -disk_name=srviscsi02_u02 -disk_mb=10240 -fixed_size
+
+# =============================================================================
+# Create disk : '/home/kangs/VirtualBox VMs/srviscsi02/srviscsi02_u02.vdi'
+17h49> VBoxManage createhd --filename "/home/kangs/VirtualBox VMs/srviscsi02/srviscsi02_u02.vdi" --size 10240 --variant=Fixed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Medium created. UUID: bd93f2c9-908d-4071-8057-b079f7d8435e
+
+# Attach disk to srviscsi02 on port '1'
+17h49> VBoxManage storageattach srviscsi02 --storagectl SATA --port 1 --device 0 --type hdd --mtype normal --medium "/home/kangs/VirtualBox VMs/srviscsi02/srviscsi02_u02.vdi"
+
+17h49> VBoxManage setextradata srviscsi02 GUI/GuruMeditationHandler PowerOff
+
+# Create shared disk srviscsi01_u01 for mount point /u01 for oracle
+17h49> /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi01 -disk_name=srviscsi01_u01 -disk_mb=10240 -attach_to='srviscsi02' -fixed_size
+# Running : /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srviscsi01 -disk_name=srviscsi01_u01 -disk_mb=10240 -attach_to=srviscsi02 -fixed_size
+
+# =============================================================================
+# Create disk : '/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u01.vdi'
+17h49> VBoxManage createhd --filename "/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u01.vdi" --size 10240 --variant=Fixed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Medium created. UUID: d2e3ae6c-8c49-414c-94a5-b279609da0f9
+
+# Attach disk to srviscsi01 on port '2'
+17h49> VBoxManage storageattach srviscsi01 --storagectl SATA --port 2 --device 0 --type hdd --mtype shareable --medium "/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u01.vdi"
+
+# Attach disk to srviscsi02 on port '2'
+17h49> VBoxManage storageattach srviscsi02 --storagectl SATA --port 2 --device 0 --type hdd --mtype shareable --medium "/home/kangs/VirtualBox VMs/srviscsi01/srviscsi01_u01.vdi"
+
+
+17h49> /home/kangs/plescripts/virtualbox/start_vm srviscsi01
+# Running : /home/kangs/plescripts/virtualbox/start_vm srviscsi01
+
+# 1 server(s) found for pattern srviscsi01 : srviscsi01
+17h49> VBoxManage startvm srviscsi01 --type headless
+Waiting for VM "srviscsi01" to power on...
+VM "srviscsi01" has been successfully started.
+
+
+# ============================================================================================
+# Add to /home/kangs/.ssh/know_hosts server : nfsorclmaster
+
+17h49> sed -i '/^nfsorclmaster.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+17h49> echo "nfsorclmaster,192.170.100.4 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+# ============================================================================================
+17h49> ssh -t root@nfsorclmaster 'yum check-update >/dev/null 2>&1'
+Connection to nfsorclmaster closed.
+< ssh return 100
+17h49> ssh -t root@nfsorclmaster "yum -y update"
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package kernel.x86_64 0:3.10.0-327.36.2.el7 will be installed
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package python-perf.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package python-perf.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package tzdata.noarch 0:2016f-1.el7 will be updated
+---> Package tzdata.noarch 0:2016g-2.el7 will be an update
+--> Finished Dependency Resolution
+--> Running transaction check
+---> Package kernel.x86_64 0:3.10.0-327.el7 will be erased
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+===============================================================================================
+ Package                  Arch          Version                     Repository            Size
+===============================================================================================
+Installing:
+ kernel                   x86_64        3.10.0-327.36.2.el7         ol7_latest            33 M
+Updating:
+ bind-libs                x86_64        32:9.9.4-29.el7_2.4         ol7_latest           1.0 M
+ bind-libs-lite           x86_64        32:9.9.4-29.el7_2.4         ol7_latest           723 k
+ bind-license             noarch        32:9.9.4-29.el7_2.4         ol7_latest            81 k
+ bind-utils               x86_64        32:9.9.4-29.el7_2.4         ol7_latest           200 k
+ kernel-tools             x86_64        3.10.0-327.36.2.el7         ol7_latest           2.4 M
+ kernel-tools-libs        x86_64        3.10.0-327.36.2.el7         ol7_latest           2.3 M
+ openssl                  x86_64        1:1.0.1e-51.el7_2.7         ol7_latest           712 k
+ openssl-libs             x86_64        1:1.0.1e-51.el7_2.7         ol7_latest           953 k
+ python-perf              x86_64        3.10.0-327.36.2.el7         ol7_latest           2.4 M
+ tzdata                   noarch        2016g-2.el7                 ol7_latest           440 k
+Removing:
+ kernel                   x86_64        3.10.0-327.el7              @anaconda/7.2        136 M
+
+Transaction Summary
+===============================================================================================
+Install   1 Package
+Upgrade  10 Packages
+Remove    1 Package
+
+Total download size: 44 M
+Downloading packages:
+-----------------------------------------------------------------------------------------------
+Total                                                           44 MB/s |  44 MB  00:00:01     
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [                                   ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#                                  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##                                 ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [###                                ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [####                               ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#####                              ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [######                             ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#######                            ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [########                           ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#########                          ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##########                         ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [###########                        ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [############                       ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#############                      ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##############                     ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [###############                    ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [################                   ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#################                  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##################                 ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [###################                ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [####################               ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#####################              ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [######################             ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#######################            ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [########################           ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#########################          ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##########################         ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [############################       ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#############################      ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [##############################     ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [###############################    ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [################################   ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [#################################  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x8 [################################## ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x86_64                                    1/22 
+  Updating   : 32:bind-license-9.9.4-29.el7_2.4.no [                                   ]  2/22  Updating   : 32:bind-license-9.9.4-29.el7_2.4.no [################################## ]  2/22  Updating   : 32:bind-license-9.9.4-29.el7_2.4.noarch                                    2/22 
+  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [                                   ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#                                  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##                                 ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###                                ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [####                               ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#####                              ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [######                             ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#######                            ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [########                           ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#########                          ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##########                         ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###########                        ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [############                       ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#############                      ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##############                     ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###############                    ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [################                   ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#################                  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##################                 ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###################                ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [####################               ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#####################              ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [######################             ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#######################            ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [########################           ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#########################          ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##########################         ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###########################        ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [############################       ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#############################      ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [##############################     ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [###############################    ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [################################   ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [#################################  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_6 [################################## ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_64                                       3/22 
+  Updating   : kernel-tools-libs-3.10.0-327.36.2.e [                                   ]  4/22  Updating   : kernel-tools-libs-3.10.0-327.36.2.e [################################## ]  4/22  Updating   : kernel-tools-libs-3.10.0-327.36.2.el7.x86_64                               4/22 
+  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [                                   ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [##########                         ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [###########                        ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [################                   ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [########################           ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [##########################         ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [###########################        ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [############################       ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [#############################      ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [##############################     ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [################################   ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [#################################  ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x8 [################################## ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x86_64                                    5/22 
+  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [                                   ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [####                               ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [##########                         ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [###############                    ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [###################                ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [########################           ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [############################       ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [#################################  ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_ [################################## ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_64                                      6/22 
+  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [                                   ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#                                  ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##                                 ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [###                                ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [####                               ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [######                             ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#######                            ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [########                           ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##########                         ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [###########                        ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [############                       ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##############                     ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [###############                    ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [################                   ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#################                  ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##################                 ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [####################               ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#####################              ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [######################             ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [########################           ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#########################          ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##########################         ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [############################       ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#############################      ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [##############################     ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [###############################    ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [################################   ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [#################################  ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4. [################################## ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4.x86_64                                  7/22 
+  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [                                    ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#                                   ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##                                  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [####                                ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#####                               ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#######                             ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [########                            ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##########                          ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###########                         ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [############                        ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##############                      ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###############                     ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#################                   ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##################                  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [####################                ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#####################               ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [######################              ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#######################             ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [########################            ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#########################           ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###########################         ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [############################        ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##############################      ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###############################     ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [################################    ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#################################   ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##################################  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [################################### ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64                                         8/22 
+  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [                                     ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#                                    ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##                                   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###                                  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [####                                 ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#####                                ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [######                               ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#######                              ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [########                             ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#########                            ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##########                           ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###########                          ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [############                         ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#############                        ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##############                       ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###############                      ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [################                     ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#################                    ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##################                   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###################                  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [####################                 ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#####################                ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [######################               ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#######################              ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [########################             ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#########################            ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##########################           ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###########################          ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [############################         ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#############################        ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##############################       ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###############################      ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [################################     ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#################################    ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##################################   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###################################  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#################################### ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64                                          9/22 
+  Updating   : tzdata-2016g-2.el7.noarch [                                             ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#                                            ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##                                           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###                                          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####                                         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####                                        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######                                       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######                                      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########                                     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########                                    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##########                                   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###########                                  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [############                                 ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#############                                ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##############                               ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###############                              ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [################                             ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#################                            ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##################                           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###################                          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####################                         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####################                        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######################                       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######################                      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########################                     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########################                    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##########################                   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###########################                  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [############################                 ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#############################                ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##############################               ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###############################              ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [################################             ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#################################            ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##################################           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###################################          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####################################         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####################################        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######################################       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######################################      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########################################     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########################################    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##########################################   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###########################################  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [############################################ ] 10/22  Updating   : tzdata-2016g-2.el7.noarch                                                 10/22 
+  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [                                   ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [########                           ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [################                   ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [########################           ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [################################   ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86 [################################## ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86_64                                    11/22 
+  Cleanup    : tzdata-2016f-1.el7.noarch                                                 12/22 
+  Cleanup    : kernel-3.10.0-327.el7.x86_64                                              13/22 
+  Cleanup    : 32:bind-utils-9.9.4-29.el7_2.3.x86_64                                     14/22 
+  Cleanup    : 32:bind-libs-9.9.4-29.el7_2.3.x86_64                                      15/22 
+  Cleanup    : 32:bind-libs-lite-9.9.4-29.el7_2.3.x86_64                                 16/22 
+  Cleanup    : kernel-tools-3.10.0-327.36.1.el7.x86_64                                   17/22 
+  Cleanup    : 1:openssl-1.0.1e-51.el7_2.5.x86_64                                        18/22 
+  Cleanup    : 32:bind-license-9.9.4-29.el7_2.3.noarch                                   19/22 
+  Cleanup    : 1:openssl-libs-1.0.1e-51.el7_2.5.x86_64                                   20/22 
+  Cleanup    : kernel-tools-libs-3.10.0-327.36.1.el7.x86_64                              21/22 
+  Cleanup    : python-perf-3.10.0-327.36.1.el7.x86_64                                    22/22 
+  Verifying  : 32:bind-license-9.9.4-29.el7_2.4.noarch                                    1/22 
+  Verifying  : kernel-tools-libs-3.10.0-327.36.2.el7.x86_64                               2/22 
+  Verifying  : 1:openssl-libs-1.0.1e-51.el7_2.7.x86_64                                    3/22 
+  Verifying  : python-perf-3.10.0-327.36.2.el7.x86_64                                     4/22 
+  Verifying  : 1:openssl-1.0.1e-51.el7_2.7.x86_64                                         5/22 
+  Verifying  : 32:bind-libs-9.9.4-29.el7_2.4.x86_64                                       6/22 
+  Verifying  : tzdata-2016g-2.el7.noarch                                                  7/22 
+  Verifying  : 32:bind-libs-lite-9.9.4-29.el7_2.4.x86_64                                  8/22 
+  Verifying  : 32:bind-utils-9.9.4-29.el7_2.4.x86_64                                      9/22 
+  Verifying  : kernel-3.10.0-327.36.2.el7.x86_64                                         10/22 
+  Verifying  : kernel-tools-3.10.0-327.36.2.el7.x86_64                                   11/22 
+  Verifying  : kernel-tools-3.10.0-327.36.1.el7.x86_64                                   12/22 
+  Verifying  : tzdata-2016f-1.el7.noarch                                                 13/22 
+  Verifying  : 1:openssl-libs-1.0.1e-51.el7_2.5.x86_64                                   14/22 
+  Verifying  : 32:bind-license-9.9.4-29.el7_2.3.noarch                                   15/22 
+  Verifying  : 32:bind-utils-9.9.4-29.el7_2.3.x86_64                                     16/22 
+  Verifying  : kernel-3.10.0-327.el7.x86_64                                              17/22 
+  Verifying  : 32:bind-libs-9.9.4-29.el7_2.3.x86_64                                      18/22 
+  Verifying  : python-perf-3.10.0-327.36.1.el7.x86_64                                    19/22 
+  Verifying  : 1:openssl-1.0.1e-51.el7_2.5.x86_64                                        20/22 
+  Verifying  : 32:bind-libs-lite-9.9.4-29.el7_2.3.x86_64                                 21/22 
+  Verifying  : kernel-tools-libs-3.10.0-327.36.1.el7.x86_64                              22/22 
+
+Removed:
+  kernel.x86_64 0:3.10.0-327.el7                                                               
+
+Installed:
+  kernel.x86_64 0:3.10.0-327.36.2.el7                                                          
+
+Updated:
+  bind-libs.x86_64 32:9.9.4-29.el7_2.4        bind-libs-lite.x86_64 32:9.9.4-29.el7_2.4       
+  bind-license.noarch 32:9.9.4-29.el7_2.4     bind-utils.x86_64 32:9.9.4-29.el7_2.4           
+  kernel-tools.x86_64 0:3.10.0-327.36.2.el7   kernel-tools-libs.x86_64 0:3.10.0-327.36.2.el7  
+  openssl.x86_64 1:1.0.1e-51.el7_2.7          openssl-libs.x86_64 1:1.0.1e-51.el7_2.7         
+  python-perf.x86_64 0:3.10.0-327.36.2.el7    tzdata.noarch 0:2016g-2.el7                     
+
+Complete!
+Connection to nfsorclmaster closed.
+
+# ============================================================================================
+# Register server to DNS
+17h50> ~/plescripts/configure_network/setup_dns.sh -db=iscsi -node=1
+# =============================================================================
+# DNS : ajout du serveur et de sa vip
+17h50> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=srviscsi01 -ip=192.170.100.33"
+
+# Update /var/named/named.orcl
+17h50> printf "%-19s IN A %s
+" srviscsi01 192.170.100.33 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+17h50> printf "%-3s IN PTR %s.%s.
+" 33 srviscsi01 orcl >> /var/named/reverse.orcl
+
+# Restart named
+17h50> systemctl restart named.service
+Connection to k2 closed.
+17h50> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=srviscsi01-vip -ip=192.170.100.34"
+
+# Update /var/named/named.orcl
+17h50> printf "%-19s IN A %s
+" srviscsi01-vip 192.170.100.34 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+17h50> printf "%-3s IN PTR %s.%s.
+" 34 srviscsi01-vip orcl >> /var/named/reverse.orcl
+
+# Restart named
+17h50> systemctl restart named.service
+Connection to k2 closed.
+
+# =============================================================================
+# DNS : ajout des scan vips.
+17h50> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=iscsi-scan -ip=192.170.100.37"
+
+# Update /var/named/named.orcl
+17h50> printf "%-19s IN A %s
+" iscsi-scan 192.170.100.37 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+17h50> printf "%-3s IN PTR %s.%s.
+" 37 iscsi-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+17h50> systemctl restart named.service
+Connection to k2 closed.
+17h50> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=iscsi-scan -ip=192.170.100.38"
+
+# Update /var/named/named.orcl
+17h50> printf "%-19s IN A %s
+" iscsi-scan 192.170.100.38 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+17h50> printf "%-3s IN PTR %s.%s.
+" 38 iscsi-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+17h50> systemctl restart named.service
+Connection to k2 closed.
+17h50> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=iscsi-scan -ip=192.170.100.39"
+
+# Update /var/named/named.orcl
+17h50> printf "%-19s IN A %s
+" iscsi-scan 192.170.100.39 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+17h50> printf "%-3s IN PTR %s.%s.
+" 39 iscsi-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+17h50> systemctl restart named.service
+Connection to k2 closed.
+
+
+# ============================================================================================
+# Setup initiator name :
+17h50> ssh -t root@nfsorclmaster "echo InitiatorName=iqn.1970-05.com.srviscsi:01 > /etc/iscsi/initiatorname.iscsi"
+Connection to nfsorclmaster closed.
+
+# ============================================================================================
+# Configure network...
+17h50> ssh -t root@nfsorclmaster plescripts/configure_network/setup_iface_and_hostename.sh -db=iscsi -node=1; exit
+# ============================================================================================
+# Configure node 
+# 	server     : srviscsi01 / 192.170.100.33
+# 	vip        : srviscsi01-vip / 192.170.100.34
+# 	ip rac     : srviscsi01-rac / 66.60.20.33
+# 	ip iscsi   : srviscsi01-iscsi / 66.60.60.33
+
+# ============================================================================================
+# Update /etc/hostname
+17h50> echo "srviscsi01.orcl" > /etc/hostname
+
+# ============================================================================================
+# Configure interface eth0 :
+17h50> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(IPADDR\s*=\s*\).*/\1192.170.100.33/' /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(DNS1\s*=\s*\).*/\1192.170.100.5/' /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(USERCTL\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(PREFIX\s*=\s*\).*/\124/' /etc/sysconfig/network-scripts/ifcfg-eth0
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> echo "HWADDR=08:00:27:1f:38:3f" >> /etc/sysconfig/network-scripts/ifcfg-eth0
+17h50> sed -i 's/^\(ZONE\s*=\s*\).*/\1trusted/' /etc/sysconfig/network-scripts/ifcfg-eth0
+
+# ============================================================================================
+# Configure interface eth1 :
+17h50> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "IPADDR=66.60.60.33" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "USERCTL=yes" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "PREFIX=24" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "MTU=9000" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "HWADDR=08:00:27:2f:ba:56" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "ZONE=trusted" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> echo "ETHTOOL_OPTS="speed 1000 duplex full autoneg off"" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+17h50> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth1
+
+# ============================================================================================
+# Configure interface eth2 :
+17h50> cp /etc/sysconfig/network-scripts/ifcfg-eth1 /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(NAME\s*=\s*\).*/\1eth2/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(DEVICE\s*=\s*\).*/\1eth2/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(IPADDR\s*=\s*\).*/\166.60.20.33/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(USERCTL\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(PREFIX\s*=\s*\).*/\124/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(MTU\s*=\s*\).*/\19000/' /etc/sysconfig/network-scripts/ifcfg-eth2
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(HWADDR\s*=\s*\).*/\108:00:27:8e:2d:0c/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(ZONE\s*=\s*\).*/\1trusted/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth2
+17h50> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth2
+
+# ============================================================================================
+# Update /etc/hosts
+17h50> echo "" >> /etc/hosts
+17h50> echo "#This node." >> /etc/hosts
+17h50> echo "192.170.100.33 srviscsi01" >> /etc/hosts
+17h50> echo "192.170.100.34 srviscsi01-vip" >> /etc/hosts
+17h50> echo "#66.60.20.33 srviscsi01-rac" >> /etc/hosts
+17h50> echo "#66.60.60.33 srviscsi01-iscsi" >> /etc/hosts
+17h50> echo "" >> /etc/hosts
+17h50> echo "#Other nodes :" >> /etc/hosts
+17h50> echo "192.170.100.35 srviscsi02" >> /etc/hosts
+17h50> echo "192.170.100.36 srviscsi02-vip" >> /etc/hosts
+17h50> echo "#66.60.20.35 srviscsi02-rac" >> /etc/hosts
+17h50> echo "#66.60.60.35 srviscsi02-iscsi" >> /etc/hosts
+
+# ============================================================================================
+# Update scan /etc/hosts
+17h50> echo "" >> /etc/hosts
+17h50> echo "#Scan Adress" >> /etc/hosts
+17h50> echo "#iscsi-scan 192.170.100.37" >> /etc/hosts
+17h50> echo "#iscsi-scan 192.170.100.38" >> /etc/hosts
+17h50> echo "#iscsi-scan 192.170.100.39" >> /etc/hosts
+Connection to nfsorclmaster closed.
+
+# Reboot server srviscsi01...
+17h50> /home/kangs/plescripts/virtualbox/reboot_vm srviscsi01
+# Running : /home/kangs/plescripts/virtualbox/reboot_vm srviscsi01
+
+17h50> stop_vm -server=srviscsi01 -wait_os
+# Running : /home/kangs/plescripts/shell/stop_vm -server=srviscsi01 -wait_os
+
+# 1 server(s) found for pattern srviscsi01 : srviscsi01
+# =============================================================================
+17h50> VBoxManage controlvm srviscsi01 acpipowerbutton
+
+# =============================================================================
+# Server srviscsi01 stopping....
+# Total wait : 3s.
+# Be patient... : [?25l1/2s2/2s[?12l[?25h
+
+
+17h50> start_vm srviscsi01 -wait_os=no
+# Running : /home/kangs/plescripts/shell/start_vm srviscsi01 -wait_os=no
+
+# 1 server(s) found for pattern srviscsi01 : srviscsi01
+17h50> VBoxManage startvm srviscsi01 --type headless
+Waiting for VM "srviscsi01" to power on...
+VM "srviscsi01" has been successfully started.
+
+
+
+# ============================================================================================
+# Add to /home/kangs/.ssh/know_hosts server : srviscsi01
+
+17h50> sed -i '/^srviscsi01.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+17h50> echo "srviscsi01,192.170.100.33 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+
+# ============================================================================================
+17h50> ssh -t root@srviscsi01 "sed -i '/K2,192.170.100.5 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz\/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=/d' ~/.ssh/known_hosts 1>/dev/null"
+sed: can't read /root/.ssh/known_hosts: No such file or directory
+Connection to srviscsi01 closed.
+< ssh return 2
+17h50> ssh -t root@srviscsi01 "echo "K2,192.170.100.5 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts"
+Connection to srviscsi01 closed.
+
+17h50> ssh -t root@srviscsi01 "[ ! -f ~/.ssh/id_rsa ] && ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa" || true
+Generating public/private rsa key pair.
+Your identification has been saved in /root/.ssh/id_rsa.
+Your public key has been saved in /root/.ssh/id_rsa.pub.
+The key fingerprint is:
+d9:5a:d1:07:3f:f5:9a:b5:ce:5e:05:8b:1b:05:4a:ad root@srviscsi01.orcl
+The key's randomart image is:
++--[ RSA 2048]----+
+|          ..o   .|
+|         . o.+ ..|
+|          o.. * o|
+|         oE. + B.|
+|        S o o +..|
+|         o   oo .|
+|        .   .  o.|
+|              . .|
+|               . |
++-----------------+
+Connection to srviscsi01 closed.
+
+17h50> scp root@srviscsi01:/root/.ssh/id_rsa.pub /tmp/id_rsa_srviscsi01.pub
+17h50> scp /tmp/id_rsa_srviscsi01.pub root@K2:/root/.ssh/id_rsa_srviscsi01.pub
+17h50> rm /tmp/id_rsa_srviscsi01.pub
+
+17h50> ssh root@K2 sed -i '/srviscsi01/d' /root/.ssh/authorized_keys
+
+17h50> ssh root@K2 "cat /root/.ssh/id_rsa_srviscsi01.pub >> /root/.ssh/authorized_keys"
+
+17h50> ssh root@K2 rm /root/.ssh/id_rsa_srviscsi01.pub
+
+
+# ============================================================================================
+# Install ocfs2
+17h50> ssh -t root@srviscsi01 "yum -y install ocfs2-tools"
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package ocfs2-tools.x86_64 0:1.8.6-7.el7 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+===============================================================================================
+ Package                Arch              Version                  Repository             Size
+===============================================================================================
+Installing:
+ ocfs2-tools            x86_64            1.8.6-7.el7              ol7_latest            709 k
+
+Transaction Summary
+===============================================================================================
+Install  1 Package
+
+Total download size: 709 k
+Installed size: 4.9 M
+Downloading packages:
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [                                          ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#                                         ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##                                        ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###                                       ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [####                                      ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#####                                     ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [######                                    ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#######                                   ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [########                                  ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#########                                 ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##########                                ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###########                               ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [############                              ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#############                             ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##############                            ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###############                           ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [################                          ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#################                         ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##################                        ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###################                       ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [####################                      ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#####################                     ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [######################                    ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#######################                   ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [########################                  ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#########################                 ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##########################                ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###########################               ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [############################              ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#############################             ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##############################            ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###############################           ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [################################          ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#################################         ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [##################################        ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [###################################       ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [####################################      ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#####################################     ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [######################################    ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [#######################################   ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [########################################  ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64 [######################################### ] 1/1  Installing : ocfs2-tools-1.8.6-7.el7.x86_64                                              1/1 
+  Verifying  : ocfs2-tools-1.8.6-7.el7.x86_64                                              1/1 
+
+Installed:
+  ocfs2-tools.x86_64 0:1.8.6-7.el7                                                             
+
+Complete!
+Connection to srviscsi01 closed.
+
+17h50> ssh -t root@srviscsi01 plescripts/disk/create_cluster_ocfs2.sh -db=iscsi
+# Running : plescripts/disk/create_cluster_ocfs2.sh -db=iscsi
+
+# Create cluster OCFS iscsi
+17h50> o2cb add-cluster iscsi
+
+# ============================================================================================
+# Make configuration :
+17h50> o2cb add-node iscsi srviscsi01 --ip 66.60.60.33
+
+17h50> o2cb add-node iscsi srviscsi02 --ip 66.60.60.35
+
+# ============================================================================================
+# Configure o2cb
+17h50> /sbin/o2cb.init configure CR CR iscsi CR CR CR CR
+Configuring the O2CB driver.
+
+This will configure the on-boot properties of the O2CB driver.
+The following questions will determine whether the driver is loaded on
+boot.  The current values will be shown in brackets ('[]').  Hitting
+<ENTER> without typing an answer will keep that current value.  Ctrl-C
+will abort.
+
+Load O2CB driver on boot (y/n) [n]: Cluster stack backing O2CB [o2cb]: Cluster to start on boot (Enter "none" to clear) [ocfs2]: Specify heartbeat dead threshold (>=7) [31]: Specify network idle timeout in ms (>=5000) [30000]: Specify network keepalive delay in ms (>=1000) [2000]: Specify network reconnect delay in ms (>=2000) [2000]: Writing O2CB configuration: OK
+stat: cannot read file system information for '/dlm': No such file or directory
+
+17h50> o2cb heartbeat-mode iscsi global
+
+17h50> systemctl enable o2cb
+Created symlink from /etc/systemd/system/multi-user.target.wants/o2cb.service to /usr/lib/systemd/system/o2cb.service.
+
+17h50> systemctl enable ocfs2
+Created symlink from /etc/systemd/system/multi-user.target.wants/ocfs2.service to /usr/lib/systemd/system/ocfs2.service.
+
+17h50> systemctl start o2cb
+
+17h50> systemctl start ocfs2
+
+17h50> /sbin/o2cb.init enable
+checking debugfs...
+Setting cluster stack "o2cb": OK
+Registering O2CB cluster "iscsi": OK
+Setting O2CB cluster timeouts : OK
+Starting global heartbeat for cluster "iscsi": OK
+
+17h50> /sbin/o2cb.init status
+Driver for "configfs": Loaded
+Filesystem "configfs": Mounted
+Stack glue driver: Loaded
+Stack plugin "o2cb": Loaded
+Driver for "ocfs2_dlmfs": Loaded
+Filesystem "ocfs2_dlmfs": Mounted
+Checking O2CB cluster "iscsi": Offline
+Debug file system at /sys/kernel/debug: mounted
+
+Connection to srviscsi01 closed.
+
+17h50> ssh -t root@srviscsi01 plescripts/disk/create_fs_ocfs2.sh -db=iscsi -mount_point=/u01 -device=/dev/sdc -action=create
+# Running : plescripts/disk/create_fs_ocfs2.sh -db=iscsi -mount_point=/u01 -device=/dev/sdc -action=create
+
+17h50> mkdir /u01
+
+17h50> mkfs.ocfs2 -L ocfs2_u01 /dev/sdc
+mkfs.ocfs2 1.8.6
+Cluster stack: o2cb
+Cluster name: iscsi
+Stack Flags: 0x1
+NOTE: Feature extended slot map may be enabled
+Label: ocfs2_u01
+Features: sparse extended-slotmap backup-super unwritten inline-data strict-journal-super xattr indexed-dirs refcount discontig-bg
+Block size: 4096 (12 bits)
+Cluster size: 4096 (12 bits)
+Volume size: 10737418240 (2621440 clusters) (2621440 blocks)
+Cluster groups: 82 (tail covers 8704 clusters, rest cover 32256 clusters)
+Extent allocator size: 4194304 (1 groups)
+Journal size: 67108864
+Node slots: 8
+Creating bitmaps: done
+Initializing superblock: done
+Writing system files: done
+Writing superblock: done
+Writing backup superblock: 2 block(s)
+Formatting Journals: done
+Growing extent allocator: done
+Formatting slot map: done
+Formatting quota files: done
+Writing lost+found: done
+mkfs.ocfs2 successful
+
+
+17h50> o2cb add-heartbeat iscsi /dev/sdc
+
+17h50> /sbin/o2cb.init enable
+checking debugfs...
+Setting cluster stack "o2cb": OK
+Registering O2CB cluster "iscsi": OK
+Setting O2CB cluster timeouts : OK
+Starting global heartbeat for cluster "iscsi": OK
+
+17h51> echo "/dev/sdc /u01 ocfs2 _netdev,defaults 0 0" >> /etc/fstab
+
+17h51> mount /u01
+
+Connection to srviscsi01 closed.
+
+# Create mount point /u02 for grid
+17h51> ssh -t root@srviscsi01 plescripts/disk/create_fs.sh -mount_point=/u02 -suffix_vglv=grid -type_fs=xfs
+# Running : plescripts/disk/create_fs.sh -mount_point=/u02 -suffix_vglv=grid -type_fs=xfs
+
+# Search unused disk :
+# Create fs xfs on device /dev/sdb : mount point /u02
+
+# add partition to /dev/sdb
+17h51> fdisk /dev/sdb n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x9dea0f86.
+17h51> pvcreate /dev/sdb1
+  Physical volume "/dev/sdb1" successfully created
+17h51> vgcreate vggrid /dev/sdb1
+  Volume group "vggrid" successfully created
+17h51> lvcreate -y -l 100%FREE -n lvgrid vggrid
+  Logical volume "lvgrid" created.
+17h51> mkfs -t xfs /dev/vggrid/lvgrid
+meta-data=/dev/vggrid/lvgrid     isize=256    agcount=4, agsize=655104 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=0        finobt=0
+data     =                       bsize=4096   blocks=2620416, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0 ftype=0
+log      =internal log           bsize=4096   blocks=2560, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+17h51> mkdir -p /u02
+17h51> echo "/dev/mapper/vggrid-lvgrid /u02 xfs defaults 0 0" >> /etc/fstab
+17h51> mount /u02
+Connection to srviscsi01 closed.
+
+# ============================================================================================
+# Run oracle preinstall...
+17h51> ssh -t root@srviscsi01 plescripts/oracle_preinstall/run_all.sh rac
+17h51> ./01_create_oracle_users.sh -release=12.1.0.2 -db_type=rac
+# Create grid profile.
+17h51> cp ~/plescripts/oracle_preinstall/grid_env.template ~/plescripts/oracle_preinstall/grid_env
+
+17h51> sed -i "s!GRID_ROOT=.*!GRID_ROOT=/u02!" ~/plescripts/oracle_preinstall/grid_env
+17h51> sed -i "s!ORCL_ROOT=.*!ORCL_ROOT=/u01!" ~/plescripts/oracle_preinstall/grid_env
+
+17h51> sed -i "s!GRID_HOME=!GRID_HOME=$\GRID_ROOT/app/12.1.0.2/grid!" ~/plescripts/oracle_preinstall/grid_env
+
+# Create oracle profile.
+17h51> sed "s/RELEASE_ORACLE/12.1.0.2/g" ~/plescripts/oracle_preinstall/template_profile.oracle | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /tmp/profile_oracle
+
+17h51> ~/plescripts/oracle_preinstall/remove_oracle_users_and_groups.sh
+# Running : /root/plescripts/oracle_preinstall/remove_oracle_users_and_groups.sh
+
+# ============================================================================================
+# delete users oracle & grid
+17h51> userdel -r oracle
+userdel: user 'oracle' does not exist
+< userdel return 6
+17h51> userdel -r grid
+userdel: user 'grid' does not exist
+< userdel return 6
+
+# ============================================================================================
+# delete all groups
+17h51> groupdel oinstall
+groupdel: group 'oinstall' does not exist
+< groupdel return 6
+17h51> groupdel dba
+groupdel: group 'dba' does not exist
+< groupdel return 6
+17h51> groupdel oper
+groupdel: group 'oper' does not exist
+< groupdel return 6
+17h51> groupdel asmadmin
+groupdel: group 'asmadmin' does not exist
+< groupdel return 6
+17h51> groupdel asmdba
+groupdel: group 'asmdba' does not exist
+< groupdel return 6
+17h51> groupdel asmoper
+groupdel: group 'asmoper' does not exist
+< groupdel return 6
+
+# ============================================================================================
+# create all groups
+17h51> groupadd -g 1000 oinstall
+17h51> groupadd -g 1200 asmadmin
+17h51> groupadd -g 1201 asmdba
+17h51> groupadd -g 1202 asmoper
+17h51> groupadd -g 1203 oper
+17h51> groupadd -g 1250 dba
+
+# ============================================================================================
+# remove /u02/
+17h51> rm -rf /u02/*
+# remove /u01/
+17h51> rm -rf /u01/*
+
+# Copy vim config
+17h51> cp ~/plescripts/myconfig/vimrc /root/.vimrc
+17h51> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /root
+# ============================================================================================
+# create users grid
+17h51> useradd -u 1100 -g oinstall -G dba,asmadmin,asmdba,asmoper -s /bin/bash -c "Grid Infrastructure Owner" grid
+17h51> cp /root/plescripts/oracle_preinstall/grid_env /home/grid/grid_env
+17h51> cp /root/plescripts/oracle_preinstall/rlwrap.alias /home/grid/rlwrap.alias
+17h51> sed "s/RELEASE_ORACLE/12.1.0.2/g" ./template_profile.grid | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /home/grid/profile.grid
+17h51> echo " " >> /home/grid/.bash_profile
+17h51> echo ". /home/grid/profile.grid" >> /home/grid/.bash_profile
+17h51> ln -s /home/grid/.bash_profile /home/grid/.profile
+# Copy vim config
+17h51> cp ~/plescripts/myconfig/vimrc /home/grid/.vimrc
+17h51> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /home/grid
+17h51> find /home/grid | xargs chown grid:oinstall
+
+# ============================================================================================
+# create user oracle
+17h51> useradd -u 1050 -g oinstall -G dba,asmdba,oper -s /bin/bash -c "Oracle Software Owner" oracle
+17h51> cp /root/plescripts/oracle_preinstall/grid_env /home/oracle/grid_env
+17h51> cp /root/plescripts/oracle_preinstall/rlwrap.alias /home/oracle/rlwrap.alias
+17h51> sed "s/RELEASE_ORACLE/12.1.0.2/g" ./template_profile.oracle | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /home/oracle/profile.oracle
+17h51> echo " " >> /home/oracle/.bash_profile
+17h51> echo ". /home/oracle/profile.oracle" >> /home/oracle/.bash_profile
+17h51> ln -s /home/oracle/.bash_profile /home/oracle/.profile
+# Copy vim config
+17h51> cp ~/plescripts/myconfig/vimrc /home/oracle/.vimrc
+17h51> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /home/oracle
+17h51> find /home/oracle | xargs chown oracle:oinstall
+
+# ============================================================================================
+# grid directories
+17h51> mkdir -p /u02/app/grid
+17h51> mkdir -p /u02/app/12.1.0.2/grid
+17h51> chown -R grid:oinstall /u02
+
+# ============================================================================================
+# oracle directories
+17h51> mkdir -p /u01/app/oracle
+17h51> mkdir -p /u01/app/oracle/12.1.0.2/dbhome_1
+17h51> chown -R oracle:oinstall /u01
+
+# ============================================================================================
+# set full permission for owner & group on /u02
+17h51> chmod -R 775 /u02
+17h51> chmod -R 775 /u01
+
+# ============================================================================================
+# Update .bash_profile for root
+
+17h51> cp /root/plescripts/oracle_preinstall/rlwrap.alias /root/rlwrap.alias
+# ============================================================================================
+# set password for users oracle & grid
+17h51> printf "oracle
+oracle
+" | passwd oracle >/dev/null 2>&1
+17h51> printf "grid
+grid
+" | passwd grid >/dev/null 2>&1
+
+# ============================================================================================
+17h51> rm ~/plescripts/oracle_preinstall/grid_env
+
+# ============================================================================================
+# Config sudo for user oracle
+17h51> cp /etc/sudoers /tmp/suoracle
+17h51> echo "oracle ALL=(grid) NOPASSWD:ALL" >> /tmp/suoracle
+17h51> echo "grid ALL=(oracle) NOPASSWD:ALL" >> /tmp/suoracle
+17h51> visudo -c -f /tmp/suoracle
+/tmp/suoracle: parsed OK
+17h51> mv /tmp/suoracle /etc/sudoers
+
+
+17h51> ./02_install_some_rpms.sh
+# ============================================================================================
+# NFS problem workaround
+17h51> umount /mnt/repo/ol7/os/x86_64
+# Be patient... : [?25l1/1s[?12l[?25h
+
+17h51> mount /mnt/repo/ol7/os/x86_64
+# Be patient... : [?25l1/1s[?12l[?25h
+
+# ============================================================================================
+# Install Oracle rdbms rpm
+17h51> yum -y install oracle-rdbms-server-12cR1-preinstall
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package oracle-rdbms-server-12cR1-preinstall.x86_64 0:1.0-5.el7 will be installed
+--> Processing Dependency: xorg-x11-xauth for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: xorg-x11-utils for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: psmisc for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: libstdc++-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: libaio-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: ksh for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: glibc-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: gcc-c++ for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: gcc for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: compat-libstdc++-33 for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: compat-libcap1 for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Running transaction check
+---> Package compat-libcap1.x86_64 0:1.10-7.el7 will be installed
+---> Package compat-libstdc++-33.x86_64 0:3.2.3-72.el7 will be installed
+---> Package gcc.x86_64 0:4.8.5-4.el7 will be installed
+--> Processing Dependency: cpp = 4.8.5-4.el7 for package: gcc-4.8.5-4.el7.x86_64
+--> Processing Dependency: libmpfr.so.4()(64bit) for package: gcc-4.8.5-4.el7.x86_64
+--> Processing Dependency: libmpc.so.3()(64bit) for package: gcc-4.8.5-4.el7.x86_64
+---> Package gcc-c++.x86_64 0:4.8.5-4.el7 will be installed
+---> Package glibc-devel.x86_64 0:2.17-106.0.1.el7_2.8 will be installed
+--> Processing Dependency: glibc-headers = 2.17-106.0.1.el7_2.8 for package: glibc-devel-2.17-106.0.1.el7_2.8.x86_64
+--> Processing Dependency: glibc-headers for package: glibc-devel-2.17-106.0.1.el7_2.8.x86_64
+---> Package ksh.x86_64 0:20120801-22.el7_1.3 will be installed
+---> Package libaio-devel.x86_64 0:0.3.109-13.el7 will be installed
+---> Package libstdc++-devel.x86_64 0:4.8.5-4.el7 will be installed
+---> Package psmisc.x86_64 0:22.20-9.el7 will be installed
+---> Package xorg-x11-utils.x86_64 0:7.5-13.1.el7 will be installed
+--> Processing Dependency: libdmx.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86vm.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86misc.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86dga.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXv.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXtst.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXrender.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXrandr.so.2()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXinerama.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXi.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXext.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+---> Package xorg-x11-xauth.x86_64 1:1.0.9-1.el7 will be installed
+--> Processing Dependency: libXmuu.so.1()(64bit) for package: 1:xorg-x11-xauth-1.0.9-1.el7.x86_64
+--> Running transaction check
+---> Package cpp.x86_64 0:4.8.5-4.el7 will be installed
+---> Package glibc-headers.x86_64 0:2.17-106.0.1.el7_2.8 will be installed
+--> Processing Dependency: kernel-headers >= 2.2.1 for package: glibc-headers-2.17-106.0.1.el7_2.8.x86_64
+--> Processing Dependency: kernel-headers for package: glibc-headers-2.17-106.0.1.el7_2.8.x86_64
+---> Package libXext.x86_64 0:1.3.3-3.el7 will be installed
+---> Package libXi.x86_64 0:1.7.4-2.el7 will be installed
+---> Package libXinerama.x86_64 0:1.1.3-2.1.el7 will be installed
+---> Package libXmu.x86_64 0:1.1.2-2.el7 will be installed
+--> Processing Dependency: libXt.so.6()(64bit) for package: libXmu-1.1.2-2.el7.x86_64
+---> Package libXrandr.x86_64 0:1.4.2-2.el7 will be installed
+---> Package libXrender.x86_64 0:0.9.8-2.1.el7 will be installed
+---> Package libXtst.x86_64 0:1.2.2-2.1.el7 will be installed
+---> Package libXv.x86_64 0:1.0.10-2.el7 will be installed
+---> Package libXxf86dga.x86_64 0:1.1.4-2.1.el7 will be installed
+---> Package libXxf86misc.x86_64 0:1.0.3-7.1.el7 will be installed
+---> Package libXxf86vm.x86_64 0:1.1.3-2.1.el7 will be installed
+---> Package libdmx.x86_64 0:1.1.3-3.el7 will be installed
+---> Package libmpc.x86_64 0:1.0.1-3.el7 will be installed
+---> Package mpfr.x86_64 0:3.1.1-4.el7 will be installed
+--> Running transaction check
+---> Package kernel-headers.x86_64 0:3.10.0-327.36.2.el7 will be installed
+---> Package libXt.x86_64 0:1.1.4-6.1.el7 will be installed
+--> Processing Dependency: libSM.so.6()(64bit) for package: libXt-1.1.4-6.1.el7.x86_64
+--> Processing Dependency: libICE.so.6()(64bit) for package: libXt-1.1.4-6.1.el7.x86_64
+--> Running transaction check
+---> Package libICE.x86_64 0:1.0.9-2.el7 will be installed
+---> Package libSM.x86_64 0:1.2.2-2.el7 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+===============================================================================================
+ Package                                 Arch      Version                 Repository     Size
+===============================================================================================
+Installing:
+ oracle-rdbms-server-12cR1-preinstall    x86_64    1.0-5.el7               ol7_latest     18 k
+Installing for dependencies:
+ compat-libcap1                          x86_64    1.10-7.el7              ol7_latest     17 k
+ compat-libstdc++-33                     x86_64    3.2.3-72.el7            ol7_latest    190 k
+ cpp                                     x86_64    4.8.5-4.el7             ol7_latest    5.9 M
+ gcc                                     x86_64    4.8.5-4.el7             ol7_latest     16 M
+ gcc-c++                                 x86_64    4.8.5-4.el7             ol7_latest    7.2 M
+ glibc-devel                             x86_64    2.17-106.0.1.el7_2.8    ol7_latest    1.0 M
+ glibc-headers                           x86_64    2.17-106.0.1.el7_2.8    ol7_latest    662 k
+ kernel-headers                          x86_64    3.10.0-327.36.2.el7     ol7_latest    3.2 M
+ ksh                                     x86_64    20120801-22.el7_1.3     ol7_latest    880 k
+ libICE                                  x86_64    1.0.9-2.el7             ol7_latest     64 k
+ libSM                                   x86_64    1.2.2-2.el7             ol7_latest     39 k
+ libXext                                 x86_64    1.3.3-3.el7             ol7_latest     38 k
+ libXi                                   x86_64    1.7.4-2.el7             ol7_latest     39 k
+ libXinerama                             x86_64    1.1.3-2.1.el7           ol7_latest     13 k
+ libXmu                                  x86_64    1.1.2-2.el7             ol7_latest     70 k
+ libXrandr                               x86_64    1.4.2-2.el7             ol7_latest     25 k
+ libXrender                              x86_64    0.9.8-2.1.el7           ol7_latest     24 k
+ libXt                                   x86_64    1.1.4-6.1.el7           ol7_latest    167 k
+ libXtst                                 x86_64    1.2.2-2.1.el7           ol7_latest     19 k
+ libXv                                   x86_64    1.0.10-2.el7            ol7_latest     17 k
+ libXxf86dga                             x86_64    1.1.4-2.1.el7           ol7_latest     18 k
+ libXxf86misc                            x86_64    1.0.3-7.1.el7           ol7_latest     19 k
+ libXxf86vm                              x86_64    1.1.3-2.1.el7           ol7_latest     17 k
+ libaio-devel                            x86_64    0.3.109-13.el7          ol7_latest     12 k
+ libdmx                                  x86_64    1.1.3-3.el7             ol7_latest     15 k
+ libmpc                                  x86_64    1.0.1-3.el7             ol7_latest     49 k
+ libstdc++-devel                         x86_64    4.8.5-4.el7             ol7_latest    1.5 M
+ mpfr                                    x86_64    3.1.1-4.el7             ol7_latest    198 k
+ psmisc                                  x86_64    22.20-9.el7             ol7_latest    140 k
+ xorg-x11-utils                          x86_64    7.5-13.1.el7            ol7_latest    110 k
+ xorg-x11-xauth                          x86_64    1:1.0.9-1.el7           ol7_latest     29 k
+
+Transaction Summary
+===============================================================================================
+Install  1 Package (+31 Dependent packages)
+
+Total download size: 38 M
+Installed size: 90 M
+Downloading packages:
+
+
+Error downloading packages:
+  gcc-c++-4.8.5-4.el7.x86_64: [Errno 256] No more mirrors to try.
+
+* yum return 1
+* ./02_install_some_rpms.sh return 1
+Connection to srviscsi01 closed.
+* ssh return 1

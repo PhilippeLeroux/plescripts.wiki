@@ -1,0 +1,505 @@
+# Running : ./install_grid.sh -db=grumm
+
+# ============================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/grumm/node1
+# Server name is srvgrumm01
+# Load node 2 from /home/kangs/plescripts/database_servers/grumm/node2
+# Server name is srvgrumm02
+# Total nodes #2
+# ==> scan name     = grumm-scan
+# ==> clusterNodes  = srvgrumm01:srvgrumm01-vip,srvgrumm02:srvgrumm02-vip
+
+# ORACLE_HOME = '/u02/app/12.1.0.2/grid'
+# ORACLE_BASE = '/u02/app/grid'
+# ============================================================================================
+# Create /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp for grid installation.
+18h12> cp -f template_grid.rsp /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+
+18h12> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvgrumm01/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u02\/app\/grid/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u02\/app\/12.1.0.2\/grid/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u02\/app\/oraInventory/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.asm.SYSASMPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.asm.monitorPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1CRS_CONFIG/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.asm.diskGroup.name\s*=\s*\).*/\1CRS/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.gpnp.scanName\s*=\s*\).*/\1grumm-scan/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.gpnp.scanPort\s*=\s*\).*/\11521/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.clusterName\s*=\s*\).*/\1grumm-scan/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.clusterNodes\s*=\s*\).*/\1srvgrumm01:srvgrumm01-vip,srvgrumm02:srvgrumm02-vip/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.networkInterfaceList\s*=\s*\).*/\1eth0:192.170.100.0:1,eth2:66.60.20.0:2/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.crs.config.storageOption\s*=\s*\).*/\1LOCAL_ASM_STORAGE/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+18h12> sed -i 's/^\(oracle.install.asm.diskGroup.disks\s*=\s*\).*/\1ORCL:S1DISKGRUMM01,ORCL:S1DISKGRUMM02,ORCL:S1DISKGRUMM03/' /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+
+
+# Create property file ConfigTool : /home/kangs/plescripts/database_servers/grumm/grid_grumm.properties
+
+# ============================================================================================
+# Response file   : /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp
+# Properties file : /home/kangs/plescripts/database_servers/grumm/grid_grumm.properties
+# Copy files to srvgrumm01:/home/grid/
+18h12> scp /home/kangs/plescripts/database_servers/grumm/grid_grumm.rsp /home/kangs/plescripts/database_servers/grumm/grid_grumm.properties grid@srvgrumm01:/home/grid/
+
+# ============================================================================================
+# Mount install directory :
+18h12> ssh root@srvgrumm01 mount /mnt/oracle_install
+
+# ============================================================================================
+# Start grid installation (~17mn).
+18h12> ssh -t grid@srvgrumm01 "LANG=C /mnt/oracle_install/grid/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/grid/grid_grumm.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 415 MB.   Actual 26955 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3275 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-17_06-12-47PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /tmp/OraInstall2016-10-17_06-12-47PM/installActions2016-10-17_06-12-47PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /tmp/OraInstall2016-10-17_06-12-47PM/installActions2016-10-17_06-12-47PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u02/app/oraInventory/logs/installActions2016-10-17_06-12-47PM.log
+
+Prepare in progress.
+..................................................   7% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   14% Done.
+..................................................   19% Done.
+..................................................   25% Done.
+..................................................   30% Done.
+..................................................   35% Done.
+..................................................   40% Done.
+....................
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+..................................................   51% Done.
+
+Setup files in progress.
+
+Setup files successful.
+..................................................   56% Done.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+..................................................   62% Done.
+
+Finish Setup successful.
+
+Perform remote operations in progress.
+
+Perform remote operations successful.
+..................................................   68% Done.
+
+Saving Cluster Inventory in progress.
+..................................................   73% Done.
+
+Saving Cluster Inventory successful.
+The installation of Oracle Grid Infrastructure 12c was successful.
+Please check '/u02/app/oraInventory/logs/silentInstall2016-10-17_06-12-47PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   82% Done.
+
+Prepare for configuration steps in progress.
+
+Prepare for configuration steps successful.
+..........
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u02/app/oraInventory/orainstRoot.sh
+	2. /u02/app/12.1.0.2/grid/root.sh
+
+Execute /u02/app/oraInventory/orainstRoot.sh on the following nodes: 
+[srvgrumm01, srvgrumm02]
+Execute /u02/app/12.1.0.2/grid/root.sh on the following nodes: 
+[srvgrumm01, srvgrumm02]
+
+Run the script on the local node first. After successful completion, you can start the script in parallel on all other nodes.
+
+..................................................   100% Done.
+Successfully Setup Software.
+As install user, execute the following script to complete the configuration.
+	1. /u02/app/12.1.0.2/grid/cfgtoollogs/configToolAllCommands RESPONSE_FILE=<response_file>
+
+ 	Note:
+	1. This script must be run on the same host from where installer was run. 
+	2. This script needs a small password properties file for configuration assistants that require passwords (refer to install guide documentation).
+
+
+Connection to srvgrumm01 closed.
+18h22< /mnt/oracle_install/grid/runInstaller (ssh) running time : 9mn52s
+< ssh return 6
+
+
+# ============================================================================================
+# Run post install scripts on node srvgrumm01 (~10mn)
+18h22> ssh -t root@srvgrumm01 "/u02/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u02/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u02/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvgrumm01 closed.
+
+18h22> ssh -t -t root@srvgrumm01 "/u02/app/12.1.0.2/grid/root.sh"
+Check /u02/app/12.1.0.2/grid/install/root_srvgrumm01.orcl_2016-10-17_18-22-40.log for the output of root script
+Connection to srvgrumm01 closed.
+18h30< /u02/app/12.1.0.2/grid/root.sh (ssh) running time : 7mn44s
+
+# Be patient... : 30/30s
+
+# ============================================================================================
+# Run post install scripts on node srvgrumm02 (~10mn)
+18h30> ssh -t root@srvgrumm02 "/u02/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u02/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u02/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvgrumm02 closed.
+
+18h30> ssh -t -t root@srvgrumm02 "/u02/app/12.1.0.2/grid/root.sh"
+Check /u02/app/12.1.0.2/grid/install/root_srvgrumm02.orcl_2016-10-17_18-30-56.log for the output of root script
+Connection to srvgrumm02 closed.
+18h37< /u02/app/12.1.0.2/grid/root.sh (ssh) running time : 6mn32s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+18h37> ssh -t root@srvgrumm01 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvgrumm01: 
+
+Removing TFA from srvgrumm01 only
+Please remove TFA locally on any other configured nodes
+
+Notifying Other Nodes about TFA Uninstall...
+Sleeping for 10 seconds...
+Stopping TFA in srvgrumm01...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvgrumm01:
+Removing /u02/app/grid/tfa/srvgrumm01/database...
+Removing /u02/app/grid/tfa/srvgrumm01/log...
+Removing /u02/app/grid/tfa/srvgrumm01/output...
+Removing /u02/app/grid/tfa/srvgrumm01...
+Removing /u02/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u02/app/12.1.0.2/grid/bin/tfactl...
+Removing /u02/app/12.1.0.2/grid/tfa/bin...
+Removing /u02/app/12.1.0.2/grid/tfa/srvgrumm01...
+
+Connection to srvgrumm01 closed.
+18h39< tfactl (ssh) running time : 1mn54s
+18h39> ssh -t root@srvgrumm02 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvgrumm02: 
+
+Removing TFA from srvgrumm02...
+
+Stopping TFA in srvgrumm02...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvgrumm02:
+Removing /u02/app/grid/tfa/srvgrumm02/database...
+Removing /u02/app/grid/tfa/srvgrumm02/log...
+Removing /u02/app/grid/tfa/srvgrumm02/output...
+Removing /u02/app/grid/tfa/srvgrumm02...
+Removing /u02/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u02/app/12.1.0.2/grid/bin/tfactl...
+Removing /u02/app/12.1.0.2/grid/tfa/bin...
+Removing /u02/app/12.1.0.2/grid/tfa/srvgrumm02...
+
+Connection to srvgrumm02 closed.
+18h41< tfactl (ssh) running time : 1mn41s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+18h41> ssh -t root@srvgrumm01 . /root/.bash_profile \; srvctl stop cvu
+Connection to srvgrumm01 closed.
+18h41> ssh -t root@srvgrumm01 . /root/.bash_profile \; srvctl disable cvu
+Connection to srvgrumm01 closed.
+18h41> ssh -t root@srvgrumm01 . /root/.bash_profile \; srvctl stop oc4j
+Connection to srvgrumm01 closed.
+18h41> ssh -t root@srvgrumm01 . /root/.bash_profile \; srvctl disable oc4j
+Connection to srvgrumm01 closed.
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+18h41> ssh grid@srvgrumm01 ". .profile; ~/plescripts/database_servers/set_ASM_memory_target_low.sh"
+18h41> sqlplus -s sys/Oracle12 as sysasm
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+
+
+18h41> ssh -t root@srvgrumm01 ". .bash_profile; crsctl stop cluster -all"
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvgrumm01'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN3.lsnr' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN2.lsnr' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.asm' on 'srvgrumm01' succeeded
+CRS-2677: Stop of 'ora.LISTENER_SCAN3.lsnr' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.scan3.vip' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.srvgrumm01.vip' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN2.lsnr' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.scan2.vip' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.scan3.vip' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvgrumm02'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN1.lsnr' on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.asm' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.srvgrumm02.vip' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.LISTENER_SCAN1.lsnr' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.scan1.vip' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.srvgrumm01.vip' on 'srvgrumm01' succeeded
+CRS-2677: Stop of 'ora.scan2.vip' on 'srvgrumm01' succeeded
+CRS-2677: Stop of 'ora.srvgrumm02.vip' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.scan1.vip' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.ons' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.ons' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.net1.network' on 'srvgrumm02' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvgrumm02' has completed
+CRS-2677: Stop of 'ora.ons' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.net1.network' on 'srvgrumm01' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvgrumm01' has completed
+CRS-2677: Stop of 'ora.crsd' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvgrumm02'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.storage' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.crsd' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.storage' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.evmd' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvgrumm01' succeeded
+CRS-2677: Stop of 'ora.evmd' on 'srvgrumm01' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvgrumm02' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvgrumm01'
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvgrumm02'
+CRS-2677: Stop of 'ora.cssd' on 'srvgrumm02' succeeded
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvgrumm01' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvgrumm01'
+CRS-2677: Stop of 'ora.cssd' on 'srvgrumm01' succeeded
+Connection to srvgrumm01 closed.
+# Be patient... : 5/5s
+
+18h41> ssh -t root@srvgrumm01 ". .bash_profile; crsctl start cluster -all"
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvgrumm01'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvgrumm01'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvgrumm02'
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvgrumm02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvgrumm02' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvgrumm02'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvgrumm02'
+CRS-2676: Start of 'ora.diskmon' on 'srvgrumm02' succeeded
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvgrumm01' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvgrumm01'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvgrumm01'
+CRS-2676: Start of 'ora.diskmon' on 'srvgrumm01' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvgrumm01' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvgrumm02' succeeded
+CRS-2676: Start of 'ora.cssd' on 'srvgrumm01' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvgrumm01'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvgrumm01'
+CRS-2676: Start of 'ora.cssd' on 'srvgrumm02' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvgrumm02'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvgrumm02'
+CRS-2676: Start of 'ora.ctssd' on 'srvgrumm01' succeeded
+CRS-2676: Start of 'ora.ctssd' on 'srvgrumm02' succeeded
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvgrumm01' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvgrumm01'
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvgrumm02' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvgrumm02'
+CRS-2676: Start of 'ora.asm' on 'srvgrumm02' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvgrumm02'
+CRS-2676: Start of 'ora.storage' on 'srvgrumm02' succeeded
+CRS-2676: Start of 'ora.asm' on 'srvgrumm01' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvgrumm01'
+CRS-2676: Start of 'ora.storage' on 'srvgrumm01' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvgrumm01'
+CRS-2672: Attempting to start 'ora.crsd' on 'srvgrumm02'
+CRS-2676: Start of 'ora.crsd' on 'srvgrumm02' succeeded
+CRS-2676: Start of 'ora.crsd' on 'srvgrumm01' succeeded
+Connection to srvgrumm01 closed.
+18h42< crsctl (ssh) running time : 1mn01s
+
+
+# La base -MGMTDB n'est pas créée.
+# ============================================================================================
+# Create DG : DATA
+18h42> ssh -t grid@srvgrumm01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=DATA -disks=8 -nomount"
+18h42> sqlplus -s / as sysasm
+create diskgroup DATA external redundancy
+disk
+    'ORCL:S1DISKGRUMM04'
+,   'ORCL:S1DISKGRUMM05'
+,   'ORCL:S1DISKGRUMM06'
+,   'ORCL:S1DISKGRUMM07'
+,   'ORCL:S1DISKGRUMM08'
+,   'ORCL:S1DISKGRUMM09'
+,   'ORCL:S1DISKGRUMM10'
+,   'ORCL:S1DISKGRUMM11'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:13.02
+
+Connection to srvgrumm01 closed.
+# Create DG : FRA
+18h42> ssh -t grid@srvgrumm01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=FRA -disks=8 -nomount"
+18h42> sqlplus -s / as sysasm
+create diskgroup FRA external redundancy
+disk
+    'ORCL:S1DISKGRUMM12'
+,   'ORCL:S1DISKGRUMM13'
+,   'ORCL:S1DISKGRUMM14'
+,   'ORCL:S1DISKGRUMM15'
+,   'ORCL:S1DISKGRUMM16'
+,   'ORCL:S1DISKGRUMM17'
+,   'ORCL:S1DISKGRUMM18'
+,   'ORCL:S1DISKGRUMM19'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.48
+
+Connection to srvgrumm01 closed.
+# mount DG DATA on srvgrumm02
+18h43> ssh -t grid@srvgrumm02 ". .profile; asmcmd mount DATA"
+Connection to srvgrumm02 closed.
+
+# mount DG FRA on srvgrumm02
+18h43> ssh -t grid@srvgrumm02 ". .profile; asmcmd mount FRA"
+Connection to srvgrumm02 closed.
+
+# Installation status :
+18h43> ssh grid@srvgrumm01 ". .profile; crsctl stat res -t"
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Local Resources
+--------------------------------------------------------------------------------
+ora.CRS.dg
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+ora.DATA.dg
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+ora.FRA.dg
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+ora.LISTENER.lsnr
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+ora.asm
+               ONLINE  ONLINE       srvgrumm01               Started,STABLE
+               ONLINE  ONLINE       srvgrumm02               Started,STABLE
+ora.net1.network
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+ora.ons
+               ONLINE  ONLINE       srvgrumm01               STABLE
+               ONLINE  ONLINE       srvgrumm02               STABLE
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.LISTENER_SCAN1.lsnr
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.LISTENER_SCAN2.lsnr
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.LISTENER_SCAN3.lsnr
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.MGMTLSNR
+      1        OFFLINE OFFLINE                               STABLE
+ora.cvu
+      1        OFFLINE OFFLINE                               STABLE
+ora.oc4j
+      1        OFFLINE OFFLINE                               STABLE
+ora.scan1.vip
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.scan2.vip
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.scan3.vip
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.srvgrumm01.vip
+      1        ONLINE  ONLINE       srvgrumm01               STABLE
+ora.srvgrumm02.vip
+      1        ONLINE  ONLINE       srvgrumm02               STABLE
+--------------------------------------------------------------------------------
+
+# script install_grid.sh running time : 30mn25s
+
+# Oracle software can be installed.
+# ./install_oracle.sh -db=grumm
+

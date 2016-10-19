@@ -1,0 +1,156 @@
+# Running : ./clean_up_infra.sh -db=iscsi
+
+# ============================================================================================
+17h55> ~/plescripts/shell/delete_vm -db=iscsi -y
+# Running : /home/kangs/plescripts/shell/delete_vm -db=iscsi -y
+
+# =============================================================================
+# 2 server(s) found for pattern srviscsi : srviscsi01 srviscsi02
+# Stop all VMs...
+17h55> VBoxManage controlvm srviscsi01 poweroff
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+17h55> VBoxManage controlvm srviscsi02 poweroff
+VBoxManage: error: Machine 'srviscsi02' is not currently running
+< VBoxManage return 1
+
+# Delete all VMs..
+17h55> VBoxManage unregistervm srviscsi01 --delete
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+17h55> VBoxManage unregistervm srviscsi02 --delete
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+
+
+# ============================================================================================
+# Supprime srviscsi01 du fichier .ssh/known_hosts
+# Remove srviscsi01 from ~/.ssh/known_hosts
+17h55> sed -i /^srviscsi01/d /home/kangs/.ssh/known_hosts
+
+# Remove 192.170.100.33 from ~/.ssh/known_hosts
+17h55> sed -i /^192.170.100.33/d /home/kangs/.ssh/known_hosts
+
+
+# Supprime srviscsi02 du fichier .ssh/known_hosts
+# Remove srviscsi02 from ~/.ssh/known_hosts
+17h55> sed -i /^srviscsi02/d /home/kangs/.ssh/known_hosts
+
+
+# ============================================================================================
+# Mise à jour du dns :
+17h55> ssh -t root@K2 plescripts/dns/remove_db_from_dns.sh -db=iscsi
+17h55> /root/plescripts/dns/remove_server.sh -name=srviscsi01 -no_restart
+
+17h55> sed -i '/srviscsi01 /d' /var/named/named.orcl
+
+17h55> sed -i '/srviscsi01.orcl/d' /var/named/reverse.orcl
+
+17h55> /root/plescripts/dns/remove_server.sh -name=srviscsi01-vip -no_restart
+
+17h55> sed -i '/srviscsi01-vip /d' /var/named/named.orcl
+
+17h55> sed -i '/srviscsi01-vip.orcl/d' /var/named/reverse.orcl
+
+
+17h55> /root/plescripts/dns/remove_server.sh -name=srviscsi02 -no_restart
+
+17h55> sed -i '/srviscsi02 /d' /var/named/named.orcl
+
+17h55> sed -i '/srviscsi02.orcl/d' /var/named/reverse.orcl
+
+17h55> /root/plescripts/dns/remove_server.sh -name=srviscsi02-vip -no_restart
+
+17h55> sed -i '/srviscsi02-vip /d' /var/named/named.orcl
+
+17h55> sed -i '/srviscsi02-vip.orcl/d' /var/named/reverse.orcl
+
+
+17h55> /root/plescripts/dns/remove_server.sh -name=iscsi-scan -no_restart
+
+17h55> sed -i '/iscsi-scan /d' /var/named/named.orcl
+
+17h55> sed -i '/iscsi-scan.orcl/d' /var/named/reverse.orcl
+
+
+17h55> systemctl restart named.service
+
+Connection to k2 closed.
+
+# ============================================================================================
+# Mise à jour des clefs
+17h55> ssh -t root@K2 plescripts/dns/clean_up_ssh_authorized_keys.sh
+# Running : plescripts/dns/clean_up_ssh_authorized_keys.sh
+
+# kangs              [ok]
+
+# srvdonald01.orcl   [ok]
+
+# srvdaisy01.orcl    [ok]
+
+# srvmercure01.orcl  [ok]
+
+# srvmercure02.orcl  [ok]
+
+# srvjupiter01.orcl  [ok]
+
+# srvjupiter02.orcl  [ok]
+
+# srvshared01.orcl   [ok]
+
+# srvshared02.orcl   [ok]
+
+# srviscsi01.orcl   [removed]
+17h55> sed -i /srviscsi01.orcl/d /root/.ssh/authorized_keys
+
+# 1 hosts removed.
+Connection to k2 closed.
+
+# ============================================================================================
+# Mise à jour du san :
+17h55> ssh -t root@K2 plescripts/san/reset_all_for_db.sh -db=iscsi
+# Delete iscsi initiator :
+17h55> targetcli /iscsi/ delete iqn.1970-05.com.srviscsi:01
+No such Target in configfs: /sys/kernel/config/target/iscsi/iqn.1970-05.com.srviscsi:01
+[?1034h* targetcli return 1
+17h55> targetcli bookmarks del srviscsi01
+No such bookmark srviscsi01.
+[?1034h< targetcli return 1
+# Delete iscsi initiator :
+17h55> targetcli /iscsi/ delete iqn.1970-05.com.srviscsi:02
+No such Target in configfs: /sys/kernel/config/target/iscsi/iqn.1970-05.com.srviscsi:02
+[?1034h* targetcli return 1
+17h55> targetcli bookmarks del srviscsi02
+No such bookmark srviscsi02.
+[?1034h< targetcli return 1
+
+17h55> /root/plescripts/san/delete_backstore.sh -vg_name=asm01 -prefix=iscsi -all
+# /backstores/block/ delete asm01_lviscsi00
+17h55> targetcli /backstores/block/ delete asm01_lviscsi00
+No storage object named asm01_lviscsi00.
+[?1034h* targetcli return 1
+< /root/plescripts/san/delete_backstore.sh return 1
+
+17h55> /root/plescripts/san/remove_lv.sh -vg_name=asm01 -prefix=iscsi -all
+* clear_device : /dev/asm01/lviscsi00 not a block device
+
+# remove : lviscsi00
+17h55> lvremove -y asm01/lviscsi00
+  Failed to find logical volume "asm01/lviscsi00"
+* lvremove return 5
+< /root/plescripts/san/remove_lv.sh return 1
+
+17h55> ~/plescripts/san/save_targetcli_config.sh -name="reset_all_iscsi"
+# Backup file : /root/plescripts/san/targetcli_backup/20161017_17h55mn42_reset_all_iscsi.json
+17h55> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161017_17h55mn42_reset_all_iscsi.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161017_17h55mn42_reset_all_iscsi.json
+17h55> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+17h55> chown kangs:users /root/plescripts/san/targetcli_backup/20161017_17h55mn42_reset_all_iscsi.json
+Connection to k2 closed.
+
+# ============================================================================================
+17h55> sudo systemctl restart nscd.service
+
+# ============================================================================================
+# Remove /home/kangs/plescripts/database_servers/iscsi
+17h55> rm -rf /home/kangs/plescripts/database_servers/iscsi
+

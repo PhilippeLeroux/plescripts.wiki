@@ -1,0 +1,1926 @@
+# Running : ./clone_master.sh -db=onsan -node=1 -vmGroup=
+
+20h36> /home/kangs/plescripts/virtualbox/clone_vm.sh -db=onsan -vm_memory_mb=2354 -vmGroup=""
+# Running : /home/kangs/plescripts/virtualbox/clone_vm.sh -db=onsan -vm_memory_mb=2354 -vmGroup=
+
+# Clone srvonsan01 from nfsorclmaster
+20h36> VBoxManage clonevm nfsorclmaster --name srvonsan01 --basefolder "/home/kangs/VirtualBox VMs" --register
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "srvonsan01"
+
+20h37> VBoxManage modifyvm srvonsan01 --memory 2354
+20h37> VBoxManage modifyvm srvonsan01 --cpus 2
+20h37> VBoxManage modifyvm srvonsan01 --description "# Node #1 RAC : 
+# Server name srvonsan01 : 192.170.100.12
+# VIP srvonsan01-vip : 192.170.100.13
+# Interco RAC srvonsan01-rac : 66.60.20.12
+# Interco iSCSI srvonsan01-iscsi : 66.60.60.12
+# Node #2 RAC : 
+# Server name srvonsan02 : 192.170.100.14
+# VIP srvonsan02-vip : 192.170.100.15
+# Interco RAC srvonsan02-rac : 66.60.20.14
+# Interco iSCSI srvonsan02-iscsi : 66.60.60.14
+# scan : onsan-scan
+# 192.170.100.16
+# 192.170.100.17
+# 192.170.100.18
+# DG CRS :
+# S1DISKONSAN01 6Gb
+# S1DISKONSAN02 6Gb
+# S1DISKONSAN03 6Gb
+# 3 disks 18Gb
+# DG DATA :
+# S1DISKONSAN04 4Gb
+# S1DISKONSAN05 4Gb
+# S1DISKONSAN06 4Gb
+# S1DISKONSAN07 4Gb
+# S1DISKONSAN08 4Gb
+# S1DISKONSAN09 4Gb
+# S1DISKONSAN10 4Gb
+# S1DISKONSAN11 4Gb
+# 8 disks 32Gb
+# DG FRA :
+# S1DISKONSAN12 4Gb
+# S1DISKONSAN13 4Gb
+# S1DISKONSAN14 4Gb
+# S1DISKONSAN15 4Gb
+# S1DISKONSAN16 4Gb
+# S1DISKONSAN17 4Gb
+# S1DISKONSAN18 4Gb
+# S1DISKONSAN19 4Gb
+# 8 disks 32Gb"
+
+# Test pour voir si perf réseau meilleurs :
+20h37> VBoxManage modifyvm srvonsan01 --hpet on
+
+# Move srvonsan01 to group /RAC Onsan
+20h37> VBoxManage modifyvm srvonsan01 --groups "/RAC Onsan"
+
+# Create disk srvonsan01_u01 for mount point /u01
+20h37> /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srvonsan01 -disk_name=srvonsan01_u01 -disk_mb=20480 -fixed_size
+# Running : /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srvonsan01 -disk_name=srvonsan01_u01 -disk_mb=20480 -fixed_size
+
+# =============================================================================
+# Create disk : '/home/kangs/VirtualBox VMs/srvonsan01/srvonsan01_u01.vdi'
+20h37> VBoxManage createhd --filename "/home/kangs/VirtualBox VMs/srvonsan01/srvonsan01_u01.vdi" --size 20480 --variant=Fixed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Medium created. UUID: 165ab1a5-9f82-4912-acc3-80594b33e4f4
+
+# Attach disk to srvonsan01 on port '1'
+20h37> VBoxManage storageattach srvonsan01 --storagectl SATA --port 1 --device 0 --type hdd --mtype normal --medium "/home/kangs/VirtualBox VMs/srvonsan01/srvonsan01_u01.vdi"
+
+
+20h37> VBoxManage setextradata srvonsan01 GUI/GuruMeditationHandler PowerOff
+
+# Clone srvonsan02 from nfsorclmaster
+20h37> VBoxManage clonevm nfsorclmaster --name srvonsan02 --basefolder "/home/kangs/VirtualBox VMs" --register
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Machine has been successfully cloned as "srvonsan02"
+
+20h37> VBoxManage modifyvm srvonsan02 --memory 2354
+20h37> VBoxManage modifyvm srvonsan02 --cpus 2
+20h37> VBoxManage modifyvm srvonsan02 --description "# Node #1 RAC : 
+# Server name srvonsan01 : 192.170.100.12
+# VIP srvonsan01-vip : 192.170.100.13
+# Interco RAC srvonsan01-rac : 66.60.20.12
+# Interco iSCSI srvonsan01-iscsi : 66.60.60.12
+# Node #2 RAC : 
+# Server name srvonsan02 : 192.170.100.14
+# VIP srvonsan02-vip : 192.170.100.15
+# Interco RAC srvonsan02-rac : 66.60.20.14
+# Interco iSCSI srvonsan02-iscsi : 66.60.60.14
+# scan : onsan-scan
+# 192.170.100.16
+# 192.170.100.17
+# 192.170.100.18
+# DG CRS :
+# S1DISKONSAN01 6Gb
+# S1DISKONSAN02 6Gb
+# S1DISKONSAN03 6Gb
+# 3 disks 18Gb
+# DG DATA :
+# S1DISKONSAN04 4Gb
+# S1DISKONSAN05 4Gb
+# S1DISKONSAN06 4Gb
+# S1DISKONSAN07 4Gb
+# S1DISKONSAN08 4Gb
+# S1DISKONSAN09 4Gb
+# S1DISKONSAN10 4Gb
+# S1DISKONSAN11 4Gb
+# 8 disks 32Gb
+# DG FRA :
+# S1DISKONSAN12 4Gb
+# S1DISKONSAN13 4Gb
+# S1DISKONSAN14 4Gb
+# S1DISKONSAN15 4Gb
+# S1DISKONSAN16 4Gb
+# S1DISKONSAN17 4Gb
+# S1DISKONSAN18 4Gb
+# S1DISKONSAN19 4Gb
+# 8 disks 32Gb"
+
+# Test pour voir si perf réseau meilleurs :
+20h37> VBoxManage modifyvm srvonsan02 --hpet on
+
+# Move srvonsan02 to group /RAC Onsan
+20h37> VBoxManage modifyvm srvonsan02 --groups "/RAC Onsan"
+
+# Create disk srvonsan02_u01 for mount point /u01
+20h37> /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srvonsan02 -disk_name=srvonsan02_u01 -disk_mb=20480 -fixed_size
+# Running : /home/kangs/plescripts/virtualbox/add_disk.sh -vm_name=srvonsan02 -disk_name=srvonsan02_u01 -disk_mb=20480 -fixed_size
+
+# =============================================================================
+# Create disk : '/home/kangs/VirtualBox VMs/srvonsan02/srvonsan02_u01.vdi'
+20h37> VBoxManage createhd --filename "/home/kangs/VirtualBox VMs/srvonsan02/srvonsan02_u01.vdi" --size 20480 --variant=Fixed
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Medium created. UUID: 870cd637-8fc3-4343-a1e2-dbeb88e351a1
+
+# Attach disk to srvonsan02 on port '1'
+20h37> VBoxManage storageattach srvonsan02 --storagectl SATA --port 1 --device 0 --type hdd --mtype normal --medium "/home/kangs/VirtualBox VMs/srvonsan02/srvonsan02_u01.vdi"
+
+
+20h37> VBoxManage setextradata srvonsan02 GUI/GuruMeditationHandler PowerOff
+
+20h37> /home/kangs/plescripts/virtualbox/start_vm srvonsan01
+# Running : /home/kangs/plescripts/virtualbox/start_vm srvonsan01
+
+# 1 server(s) found for pattern srvonsan01 : srvonsan01
+20h37> VBoxManage startvm srvonsan01 --type headless
+Waiting for VM "srvonsan01" to power on...
+VM "srvonsan01" has been successfully started.
+
+
+# ==========================================================================================
+# Add to /home/kangs/.ssh/know_hosts server : nfsorclmaster
+
+20h38> sed -i '/^nfsorclmaster.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+20h38> echo "nfsorclmaster,192.170.100.4 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+# ==========================================================================================
+20h38> ssh -t root@nfsorclmaster 'yum check-update >/dev/null 2>&1'
+Connection to nfsorclmaster closed.
+< ssh return 100
+20h38> ssh -t root@nfsorclmaster "yum -y update"
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-libs-lite.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-license.noarch 32:9.9.4-29.el7_2.4 will be an update
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.3 will be updated
+---> Package bind-utils.x86_64 32:9.9.4-29.el7_2.4 will be an update
+---> Package kernel.x86_64 0:3.10.0-327.36.2.el7 will be installed
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package kernel-tools-libs.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.5 will be updated
+---> Package openssl-libs.x86_64 1:1.0.1e-51.el7_2.7 will be an update
+---> Package python-perf.x86_64 0:3.10.0-327.36.1.el7 will be updated
+---> Package python-perf.x86_64 0:3.10.0-327.36.2.el7 will be an update
+---> Package tzdata.noarch 0:2016f-1.el7 will be updated
+---> Package tzdata.noarch 0:2016g-2.el7 will be an update
+--> Finished Dependency Resolution
+--> Running transaction check
+---> Package kernel.x86_64 0:3.10.0-327.el7 will be erased
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+=============================================================================================
+ Package                 Arch         Version                      Repository           Size
+=============================================================================================
+Installing:
+ kernel                  x86_64       3.10.0-327.36.2.el7          ol7_latest           33 M
+Updating:
+ bind-libs               x86_64       32:9.9.4-29.el7_2.4          ol7_latest          1.0 M
+ bind-libs-lite          x86_64       32:9.9.4-29.el7_2.4          ol7_latest          723 k
+ bind-license            noarch       32:9.9.4-29.el7_2.4          ol7_latest           81 k
+ bind-utils              x86_64       32:9.9.4-29.el7_2.4          ol7_latest          200 k
+ kernel-tools            x86_64       3.10.0-327.36.2.el7          ol7_latest          2.4 M
+ kernel-tools-libs       x86_64       3.10.0-327.36.2.el7          ol7_latest          2.3 M
+ openssl                 x86_64       1:1.0.1e-51.el7_2.7          ol7_latest          712 k
+ openssl-libs            x86_64       1:1.0.1e-51.el7_2.7          ol7_latest          953 k
+ python-perf             x86_64       3.10.0-327.36.2.el7          ol7_latest          2.4 M
+ tzdata                  noarch       2016g-2.el7                  ol7_latest          440 k
+Removing:
+ kernel                  x86_64       3.10.0-327.el7               @anaconda/7.2       136 M
+
+Transaction Summary
+=============================================================================================
+Install   1 Package
+Upgrade  10 Packages
+Remove    1 Package
+
+Total download size: 44 M
+Downloading packages:
+---------------------------------------------------------------------------------------------
+Total                                                         53 MB/s |  44 MB  00:00:00     
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [                                  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#                                 ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##                                ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###                               ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [####                              ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#####                             ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [######                            ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#######                           ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [########                          ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#########                         ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##########                        ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###########                       ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [############                      ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#############                     ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##############                    ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###############                   ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [################                  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#################                 ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##################                ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###################               ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [####################              ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#####################             ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [######################            ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#######################           ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [########################          ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#########################         ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##########################        ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###########################       ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [############################      ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [#############################     ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [##############################    ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [###############################   ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [################################  ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x [################################# ]  1/22  Updating   : 1:openssl-libs-1.0.1e-51.el7_2.7.x86_64                                  1/22 
+  Updating   : 32:bind-license-9.9.4-29.el7_2.4.n [                                  ]  2/22  Updating   : 32:bind-license-9.9.4-29.el7_2.4.n [################################# ]  2/22  Updating   : 32:bind-license-9.9.4-29.el7_2.4.noarch                                  2/22 
+  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [                                  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#                                 ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##                                ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###                               ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [####                              ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#####                             ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [######                            ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#######                           ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [########                          ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#########                         ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##########                        ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###########                       ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [############                      ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#############                     ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##############                    ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###############                   ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [################                  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#################                 ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##################                ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###################               ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [####################              ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#####################             ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [######################            ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#######################           ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [########################          ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#########################         ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##########################        ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###########################       ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [############################      ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [#############################     ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [##############################    ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [###############################   ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [################################  ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_ [################################# ]  3/22  Updating   : 32:bind-libs-9.9.4-29.el7_2.4.x86_64                                     3/22 
+  Updating   : kernel-tools-libs-3.10.0-327.36.2. [                                  ]  4/22  Updating   : kernel-tools-libs-3.10.0-327.36.2. [################################# ]  4/22  Updating   : kernel-tools-libs-3.10.0-327.36.2.el7.x86_64                             4/22 
+  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [                                  ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [#########                         ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [##########                        ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [###########                       ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [###############                   ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [########################          ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [#########################         ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [##########################        ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [###########################       ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [############################      ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [#############################     ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [###############################   ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [################################  ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x [################################# ]  5/22  Updating   : kernel-tools-3.10.0-327.36.2.el7.x86_64                                  5/22 
+  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [                                  ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [####                              ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [#########                         ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [##############                    ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [##################                ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [#######################           ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [###########################       ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [################################  ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86 [################################# ]  6/22  Updating   : 32:bind-utils-9.9.4-29.el7_2.4.x86_64                                    6/22 
+  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [                                  ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#                                 ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [##                                ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [###                               ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [####                              ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [######                            ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#######                           ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [########                          ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#########                         ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [##########                        ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [############                      ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#############                     ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [##############                    ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [###############                   ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#################                 ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [##################                ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [###################               ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [####################              ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [######################            ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#######################           ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [########################          ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#########################         ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [###########################       ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [############################      ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [#############################     ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [##############################    ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [###############################   ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [################################  ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4 [################################# ]  7/22  Updating   : 32:bind-libs-lite-9.9.4-29.el7_2.4.x86_64                                7/22 
+  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [                                  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#                                 ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##                                ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [####                              ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#####                             ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [######                            ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [########                          ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#########                         ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##########                        ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [############                      ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#############                     ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##############                    ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [################                  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#################                 ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###################               ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [####################              ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#####################             ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [######################            ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#######################           ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [########################          ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#########################         ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###########################       ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [############################      ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [#############################     ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [##############################    ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [###############################   ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [################################  ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64 [################################# ]  8/22  Updating   : 1:openssl-1.0.1e-51.el7_2.7.x86_64                                       8/22 
+  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [                                   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#                                  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##                                 ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###                                ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [####                               ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#####                              ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [######                             ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#######                            ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [########                           ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#########                          ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##########                         ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###########                        ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [############                       ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#############                      ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##############                     ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###############                    ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [################                   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#################                  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##################                 ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###################                ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [####################               ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#####################              ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [######################             ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#######################            ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [########################           ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#########################          ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##########################         ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###########################        ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [############################       ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#############################      ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [##############################     ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [###############################    ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [################################   ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [#################################  ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64 [################################## ]  9/22  Installing : kernel-3.10.0-327.36.2.el7.x86_64                                        9/22 
+  Updating   : tzdata-2016g-2.el7.noarch [                                           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#                                          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##                                         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###                                        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####                                       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####                                      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######                                     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######                                    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########                                   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########                                  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##########                                 ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###########                                ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [############                               ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#############                              ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##############                             ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###############                            ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [################                           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#################                          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##################                         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###################                        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####################                       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####################                      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######################                     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######################                    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########################                   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########################                  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##########################                 ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###########################                ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [############################               ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#############################              ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##############################             ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###############################            ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [################################           ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#################################          ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [##################################         ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [###################################        ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [####################################       ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#####################################      ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [######################################     ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#######################################    ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########################################   ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [#########################################  ] 10/22  Updating   : tzdata-2016g-2.el7.noarch [########################################## ] 10/22  Updating   : tzdata-2016g-2.el7.noarch                                               10/22 
+  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [                                  ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [#######                           ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [###############                   ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [#######################           ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [###############################   ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x8 [################################# ] 11/22  Updating   : python-perf-3.10.0-327.36.2.el7.x86_64                                  11/22 
+  Cleanup    : tzdata-2016f-1.el7.noarch                                               12/22 
+  Cleanup    : kernel-3.10.0-327.el7.x86_64                                            13/22 
+  Cleanup    : 32:bind-utils-9.9.4-29.el7_2.3.x86_64                                   14/22 
+  Cleanup    : 32:bind-libs-9.9.4-29.el7_2.3.x86_64                                    15/22 
+  Cleanup    : 32:bind-libs-lite-9.9.4-29.el7_2.3.x86_64                               16/22 
+  Cleanup    : kernel-tools-3.10.0-327.36.1.el7.x86_64                                 17/22 
+  Cleanup    : 1:openssl-1.0.1e-51.el7_2.5.x86_64                                      18/22 
+  Cleanup    : 32:bind-license-9.9.4-29.el7_2.3.noarch                                 19/22 
+  Cleanup    : 1:openssl-libs-1.0.1e-51.el7_2.5.x86_64                                 20/22 
+  Cleanup    : kernel-tools-libs-3.10.0-327.36.1.el7.x86_64                            21/22 
+  Cleanup    : python-perf-3.10.0-327.36.1.el7.x86_64                                  22/22 
+  Verifying  : 32:bind-license-9.9.4-29.el7_2.4.noarch                                  1/22 
+  Verifying  : kernel-tools-libs-3.10.0-327.36.2.el7.x86_64                             2/22 
+  Verifying  : 1:openssl-libs-1.0.1e-51.el7_2.7.x86_64                                  3/22 
+  Verifying  : python-perf-3.10.0-327.36.2.el7.x86_64                                   4/22 
+  Verifying  : 1:openssl-1.0.1e-51.el7_2.7.x86_64                                       5/22 
+  Verifying  : 32:bind-libs-9.9.4-29.el7_2.4.x86_64                                     6/22 
+  Verifying  : tzdata-2016g-2.el7.noarch                                                7/22 
+  Verifying  : 32:bind-libs-lite-9.9.4-29.el7_2.4.x86_64                                8/22 
+  Verifying  : 32:bind-utils-9.9.4-29.el7_2.4.x86_64                                    9/22 
+  Verifying  : kernel-3.10.0-327.36.2.el7.x86_64                                       10/22 
+  Verifying  : kernel-tools-3.10.0-327.36.2.el7.x86_64                                 11/22 
+  Verifying  : kernel-tools-3.10.0-327.36.1.el7.x86_64                                 12/22 
+  Verifying  : tzdata-2016f-1.el7.noarch                                               13/22 
+  Verifying  : 1:openssl-libs-1.0.1e-51.el7_2.5.x86_64                                 14/22 
+  Verifying  : 32:bind-license-9.9.4-29.el7_2.3.noarch                                 15/22 
+  Verifying  : 32:bind-utils-9.9.4-29.el7_2.3.x86_64                                   16/22 
+  Verifying  : kernel-3.10.0-327.el7.x86_64                                            17/22 
+  Verifying  : 32:bind-libs-9.9.4-29.el7_2.3.x86_64                                    18/22 
+  Verifying  : python-perf-3.10.0-327.36.1.el7.x86_64                                  19/22 
+  Verifying  : 1:openssl-1.0.1e-51.el7_2.5.x86_64                                      20/22 
+  Verifying  : 32:bind-libs-lite-9.9.4-29.el7_2.3.x86_64                               21/22 
+  Verifying  : kernel-tools-libs-3.10.0-327.36.1.el7.x86_64                            22/22 
+
+Removed:
+  kernel.x86_64 0:3.10.0-327.el7                                                             
+
+Installed:
+  kernel.x86_64 0:3.10.0-327.36.2.el7                                                        
+
+Updated:
+  bind-libs.x86_64 32:9.9.4-29.el7_2.4       bind-libs-lite.x86_64 32:9.9.4-29.el7_2.4      
+  bind-license.noarch 32:9.9.4-29.el7_2.4    bind-utils.x86_64 32:9.9.4-29.el7_2.4          
+  kernel-tools.x86_64 0:3.10.0-327.36.2.el7  kernel-tools-libs.x86_64 0:3.10.0-327.36.2.el7 
+  openssl.x86_64 1:1.0.1e-51.el7_2.7         openssl-libs.x86_64 1:1.0.1e-51.el7_2.7        
+  python-perf.x86_64 0:3.10.0-327.36.2.el7   tzdata.noarch 0:2016g-2.el7                    
+
+Complete!
+Connection to nfsorclmaster closed.
+
+# ==========================================================================================
+# Register server to DNS
+20h39> ~/plescripts/configure_network/setup_dns.sh -db=onsan -node=1
+# =============================================================================
+# DNS : ajout du serveur et de sa vip
+20h39> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=srvonsan01 -ip=192.170.100.12"
+
+# Update /var/named/named.orcl
+20h39> printf "%-19s IN A %s
+" srvonsan01 192.170.100.12 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+20h39> printf "%-3s IN PTR %s.%s.
+" 12 srvonsan01 orcl >> /var/named/reverse.orcl
+
+# Restart named
+20h39> systemctl restart named.service
+Connection to k2 closed.
+20h39> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=srvonsan01-vip -ip=192.170.100.13"
+
+# Update /var/named/named.orcl
+20h39> printf "%-19s IN A %s
+" srvonsan01-vip 192.170.100.13 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+20h39> printf "%-3s IN PTR %s.%s.
+" 13 srvonsan01-vip orcl >> /var/named/reverse.orcl
+
+# Restart named
+20h39> systemctl restart named.service
+Connection to k2 closed.
+
+# =============================================================================
+# DNS : ajout des scan vips.
+20h39> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=onsan-scan -ip=192.170.100.16"
+
+# Update /var/named/named.orcl
+20h39> printf "%-19s IN A %s
+" onsan-scan 192.170.100.16 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+20h39> printf "%-3s IN PTR %s.%s.
+" 16 onsan-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+20h39> systemctl restart named.service
+Connection to k2 closed.
+20h39> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=onsan-scan -ip=192.170.100.17"
+
+# Update /var/named/named.orcl
+20h39> printf "%-19s IN A %s
+" onsan-scan 192.170.100.17 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+20h39> printf "%-3s IN PTR %s.%s.
+" 17 onsan-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+20h39> systemctl restart named.service
+Connection to k2 closed.
+20h39> ssh -t root@K2 "cd plescripts/dns && ./add_server_2_dns.sh -name=onsan-scan -ip=192.170.100.18"
+
+# Update /var/named/named.orcl
+20h39> printf "%-19s IN A %s
+" onsan-scan 192.170.100.18 >> /var/named/named.orcl
+
+# Update /var/named/reverse.orcl
+20h39> printf "%-3s IN PTR %s.%s.
+" 18 onsan-scan orcl >> /var/named/reverse.orcl
+
+# Restart named
+20h39> systemctl restart named.service
+Connection to k2 closed.
+
+
+# ==========================================================================================
+# Setup initiator name :
+20h39> ssh -t root@nfsorclmaster "echo InitiatorName=iqn.1970-05.com.srvonsan:01 > /etc/iscsi/initiatorname.iscsi"
+Connection to nfsorclmaster closed.
+
+# ==========================================================================================
+# Configure network...
+20h39> ssh -t root@nfsorclmaster plescripts/configure_network/setup_iface_and_hostename.sh -db=onsan -node=1; exit
+# ==========================================================================================
+# Configure node 
+# 	server     : srvonsan01 / 192.170.100.12
+# 	vip        : srvonsan01-vip / 192.170.100.13
+# 	ip rac     : srvonsan01-rac / 66.60.20.12
+# 	ip iscsi   : srvonsan01-iscsi / 66.60.60.12
+
+# ==========================================================================================
+# Update /etc/hostname
+20h39> echo "srvonsan01.orcl" > /etc/hostname
+
+# ==========================================================================================
+# Configure interface eth0 :
+20h39> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(IPADDR\s*=\s*\).*/\1192.170.100.12/' /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(DNS1\s*=\s*\).*/\1192.170.100.5/' /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(USERCTL\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(PREFIX\s*=\s*\).*/\124/' /etc/sysconfig/network-scripts/ifcfg-eth0
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> echo "HWADDR=08:00:27:32:85:65" >> /etc/sysconfig/network-scripts/ifcfg-eth0
+20h39> sed -i 's/^\(ZONE\s*=\s*\).*/\1trusted/' /etc/sysconfig/network-scripts/ifcfg-eth0
+
+# ==========================================================================================
+# Configure interface eth1 :
+20h39> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "IPADDR=66.60.60.12" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "USERCTL=yes" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "PREFIX=24" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "MTU=9000" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "HWADDR=08:00:27:41:79:71" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "ZONE=trusted" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> echo "ETHTOOL_OPTS="speed 1000 duplex full autoneg off"" >> /etc/sysconfig/network-scripts/ifcfg-eth1
+20h39> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth1
+
+# ==========================================================================================
+# Configure interface eth2 :
+20h39> cp /etc/sysconfig/network-scripts/ifcfg-eth1 /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(NAME\s*=\s*\).*/\1eth2/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(DEVICE\s*=\s*\).*/\1eth2/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(BOOTPROTO\s*=\s*\).*/\1static/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(IPADDR\s*=\s*\).*/\166.60.20.12/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(USERCTL\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(ONBOOT\s*=\s*\).*/\1yes/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(PREFIX\s*=\s*\).*/\124/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(MTU\s*=\s*\).*/\19000/' /etc/sysconfig/network-scripts/ifcfg-eth2
+# remove_value : variable 'NETMASK' not exists in /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(HWADDR\s*=\s*\).*/\108:00:27:a9:fb:e1/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(ZONE\s*=\s*\).*/\1trusted/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth2
+20h39> sed -i 's/^\(ETHTOOL_OPTS\s*=\s*\).*/\1"speed 1000 duplex full autoneg off"/' /etc/sysconfig/network-scripts/ifcfg-eth2
+
+# ==========================================================================================
+# Update /etc/hosts
+20h39> echo "" >> /etc/hosts
+20h39> echo "#This node." >> /etc/hosts
+20h39> echo "192.170.100.12 srvonsan01" >> /etc/hosts
+20h39> echo "192.170.100.13 srvonsan01-vip" >> /etc/hosts
+20h39> echo "#66.60.20.12 srvonsan01-rac" >> /etc/hosts
+20h39> echo "#66.60.60.12 srvonsan01-iscsi" >> /etc/hosts
+20h39> echo "" >> /etc/hosts
+20h39> echo "#Other nodes :" >> /etc/hosts
+20h39> echo "192.170.100.14 srvonsan02" >> /etc/hosts
+20h39> echo "192.170.100.15 srvonsan02-vip" >> /etc/hosts
+20h39> echo "#66.60.20.14 srvonsan02-rac" >> /etc/hosts
+20h39> echo "#66.60.60.14 srvonsan02-iscsi" >> /etc/hosts
+
+# ==========================================================================================
+# Update scan /etc/hosts
+20h39> echo "" >> /etc/hosts
+20h39> echo "#Scan Adress" >> /etc/hosts
+20h39> echo "#onsan-scan 192.170.100.16" >> /etc/hosts
+20h39> echo "#onsan-scan 192.170.100.17" >> /etc/hosts
+20h39> echo "#onsan-scan 192.170.100.18" >> /etc/hosts
+Connection to nfsorclmaster closed.
+
+# Reboot server srvonsan01...
+20h39> /home/kangs/plescripts/virtualbox/reboot_vm srvonsan01
+# Running : /home/kangs/plescripts/virtualbox/reboot_vm srvonsan01
+
+20h39> stop_vm -server=srvonsan01 -wait_os
+# Running : /home/kangs/plescripts/shell/stop_vm -server=srvonsan01 -wait_os
+
+# 1 server(s) found for pattern srvonsan01 : srvonsan01
+# =============================================================================
+20h39> VBoxManage controlvm srvonsan01 acpipowerbutton
+
+# =============================================================================
+# Server srvonsan01 stopping....
+# Total wait : 3s.
+# Be patient... : [?25l1/2s2/2s[?12l[?25h
+
+
+20h39> start_vm srvonsan01 -wait_os=no
+# Running : /home/kangs/plescripts/shell/start_vm srvonsan01 -wait_os=no
+
+# 1 server(s) found for pattern srvonsan01 : srvonsan01
+20h39> VBoxManage startvm srvonsan01 --type headless
+Waiting for VM "srvonsan01" to power on...
+VM "srvonsan01" has been successfully started.
+
+
+
+# ==========================================================================================
+# Add to /home/kangs/.ssh/know_hosts server : srvonsan01
+
+20h39> sed -i '/^srvonsan01.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+20h39> echo "srvonsan01,192.170.100.12 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+
+# ==========================================================================================
+20h39> ssh -t root@srvonsan01 "sed -i '/K2,192.170.100.5 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz\/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=/d' ~/.ssh/known_hosts 1>/dev/null"
+sed: can't read /root/.ssh/known_hosts: No such file or directory
+Connection to srvonsan01 closed.
+< ssh return 2
+20h39> ssh -t root@srvonsan01 "echo "K2,192.170.100.5 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts"
+Connection to srvonsan01 closed.
+
+20h39> ssh -t root@srvonsan01 "[ ! -f ~/.ssh/id_rsa ] && ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa" || true
+Generating public/private rsa key pair.
+Your identification has been saved in /root/.ssh/id_rsa.
+Your public key has been saved in /root/.ssh/id_rsa.pub.
+The key fingerprint is:
+4c:bf:89:fd:0a:58:38:39:33:84:f4:8c:cb:06:c2:96 root@srvonsan01.orcl
+The key's randomart image is:
++--[ RSA 2048]----+
+|    .            |
+|. .. =           |
+|.E. o + .        |
+|.. o o = .       |
+|    + B S .      |
+|   .   B o o     |
+|      . o +      |
+|         . .     |
+|          ...    |
++-----------------+
+Connection to srvonsan01 closed.
+
+20h39> scp root@srvonsan01:/root/.ssh/id_rsa.pub /tmp/id_rsa_srvonsan01.pub
+20h39> scp /tmp/id_rsa_srvonsan01.pub root@K2:/root/.ssh/id_rsa_srvonsan01.pub
+20h39> rm /tmp/id_rsa_srvonsan01.pub
+
+20h39> ssh root@K2 sed -i '/srvonsan01/d' /root/.ssh/authorized_keys
+
+20h39> ssh root@K2 "cat /root/.ssh/id_rsa_srvonsan01.pub >> /root/.ssh/authorized_keys"
+
+20h39> ssh root@K2 rm /root/.ssh/id_rsa_srvonsan01.pub
+
+
+# ==========================================================================================
+# Create mount point /u01 for Oracle & Grid
+20h39> ssh -t root@srvonsan01 plescripts/disk/create_fs.sh -mount_point=/u01 -suffix_vglv=orcl -type_fs=xfs
+# Running : plescripts/disk/create_fs.sh -mount_point=/u01 -suffix_vglv=orcl -type_fs=xfs
+
+# Search unused disk :
+# Create fs xfs on device /dev/sdb : mount point /u01
+
+# add partition to /dev/sdb
+20h39> fdisk /dev/sdb n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xcb539fd2.
+20h39> pvcreate /dev/sdb1
+  Physical volume "/dev/sdb1" successfully created
+20h39> vgcreate vgorcl /dev/sdb1
+  Volume group "vgorcl" successfully created
+20h39> lvcreate -y -l 100%FREE -n lvorcl vgorcl
+  Logical volume "lvorcl" created.
+20h39> mkfs -t xfs /dev/vgorcl/lvorcl
+meta-data=/dev/vgorcl/lvorcl     isize=256    agcount=4, agsize=1310464 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=0        finobt=0
+data     =                       bsize=4096   blocks=5241856, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0 ftype=0
+log      =internal log           bsize=4096   blocks=2560, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+20h39> mkdir -p /u01
+20h39> echo "/dev/mapper/vgorcl-lvorcl /u01 xfs defaults 0 0" >> /etc/fstab
+20h39> mount /u01
+Connection to srvonsan01 closed.
+
+# ==========================================================================================
+# Run oracle preinstall...
+20h39> ssh -t root@srvonsan01 plescripts/oracle_preinstall/run_all.sh rac
+20h39> ./01_create_oracle_users.sh -release=12.1.0.2 -db_type=rac
+# Create grid profile.
+20h39> cp ~/plescripts/oracle_preinstall/grid_env.template ~/plescripts/oracle_preinstall/grid_env
+
+20h39> sed -i "s!GRID_ROOT=.*!GRID_ROOT=/u01!" ~/plescripts/oracle_preinstall/grid_env
+20h39> sed -i "s!ORCL_ROOT=.*!ORCL_ROOT=/u01!" ~/plescripts/oracle_preinstall/grid_env
+
+20h39> sed -i "s!GRID_HOME=!GRID_HOME=$\GRID_ROOT/app/12.1.0.2/grid!" ~/plescripts/oracle_preinstall/grid_env
+
+# Create oracle profile.
+20h39> sed "s/RELEASE_ORACLE/12.1.0.2/g" ~/plescripts/oracle_preinstall/template_profile.oracle | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /tmp/profile_oracle
+
+20h39> ~/plescripts/oracle_preinstall/remove_oracle_users_and_groups.sh
+# Running : /root/plescripts/oracle_preinstall/remove_oracle_users_and_groups.sh
+
+# ==========================================================================================
+# delete users oracle & grid
+20h39> userdel -r oracle
+userdel: user 'oracle' does not exist
+< userdel return 6
+20h39> userdel -r grid
+userdel: user 'grid' does not exist
+< userdel return 6
+
+# ==========================================================================================
+# delete all groups
+20h39> groupdel oinstall
+groupdel: group 'oinstall' does not exist
+< groupdel return 6
+20h39> groupdel dba
+groupdel: group 'dba' does not exist
+< groupdel return 6
+20h39> groupdel oper
+groupdel: group 'oper' does not exist
+< groupdel return 6
+20h39> groupdel asmadmin
+groupdel: group 'asmadmin' does not exist
+< groupdel return 6
+20h39> groupdel asmdba
+groupdel: group 'asmdba' does not exist
+< groupdel return 6
+20h39> groupdel asmoper
+groupdel: group 'asmoper' does not exist
+< groupdel return 6
+
+# ==========================================================================================
+# create all groups
+20h39> groupadd -g 1000 oinstall
+20h39> groupadd -g 1200 asmadmin
+20h39> groupadd -g 1201 asmdba
+20h39> groupadd -g 1202 asmoper
+20h39> groupadd -g 1203 oper
+20h39> groupadd -g 1250 dba
+
+# ==========================================================================================
+# remove /u01/
+20h39> rm -rf /u01/*
+# remove /u01/
+20h39> rm -rf /u01/*
+
+# Copy vim config
+20h39> cp ~/plescripts/myconfig/vimrc /root/.vimrc
+20h39> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /root
+# ==========================================================================================
+# create users grid
+20h39> useradd -u 1100 -g oinstall -G dba,asmadmin,asmdba,asmoper -s /bin/bash -c "Grid Infrastructure Owner" grid
+20h39> cp /root/plescripts/oracle_preinstall/grid_env /home/grid/grid_env
+20h39> cp /root/plescripts/oracle_preinstall/rlwrap.alias /home/grid/rlwrap.alias
+20h39> sed "s/RELEASE_ORACLE/12.1.0.2/g" ./template_profile.grid | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /home/grid/profile.grid
+20h39> echo " " >> /home/grid/.bash_profile
+20h39> echo ". /home/grid/profile.grid" >> /home/grid/.bash_profile
+20h39> ln -s /home/grid/.bash_profile /home/grid/.profile
+# Copy vim config
+20h39> cp ~/plescripts/myconfig/vimrc /home/grid/.vimrc
+20h39> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /home/grid
+20h39> find /home/grid | xargs chown grid:oinstall
+
+# ==========================================================================================
+# create user oracle
+20h39> useradd -u 1050 -g oinstall -G dba,asmdba,oper -s /bin/bash -c "Oracle Software Owner" oracle
+20h39> cp /root/plescripts/oracle_preinstall/grid_env /home/oracle/grid_env
+20h39> cp /root/plescripts/oracle_preinstall/rlwrap.alias /home/oracle/rlwrap.alias
+20h39> sed "s/RELEASE_ORACLE/12.1.0.2/g" ./template_profile.oracle | sed "s/ORA_NLSZZ/ORA_NLS12/g" > /home/oracle/profile.oracle
+20h39> echo " " >> /home/oracle/.bash_profile
+20h39> echo ". /home/oracle/profile.oracle" >> /home/oracle/.bash_profile
+20h39> ln -s /home/oracle/.bash_profile /home/oracle/.profile
+# Copy vim config
+20h39> cp ~/plescripts/myconfig/vimrc /home/oracle/.vimrc
+20h39> gzip -dc ~/plescripts/myconfig/vimfunc.tar.gz | tar xf - -C /home/oracle
+20h39> find /home/oracle | xargs chown oracle:oinstall
+
+# ==========================================================================================
+# grid directories
+20h39> mkdir -p /u01/app/grid
+20h39> mkdir -p /u01/app/12.1.0.2/grid
+20h39> chown -R grid:oinstall /u01
+
+# ==========================================================================================
+# oracle directories
+20h39> mkdir -p /u01/app/oracle
+20h39> mkdir -p /u01/app/oracle/12.1.0.2/dbhome_1
+20h39> chown -R oracle:oinstall /u01
+
+# ==========================================================================================
+# set full permission for owner & group on /u01
+20h39> chmod -R 775 /u01
+20h39> chmod -R 775 /u01
+
+# ==========================================================================================
+# Update .bash_profile for root
+
+20h39> cp /root/plescripts/oracle_preinstall/rlwrap.alias /root/rlwrap.alias
+# ==========================================================================================
+# set password for users oracle & grid
+20h39> printf "oracle
+oracle
+" | passwd oracle >/dev/null 2>&1
+20h39> printf "grid
+grid
+" | passwd grid >/dev/null 2>&1
+
+# ==========================================================================================
+20h39> rm ~/plescripts/oracle_preinstall/grid_env
+
+# ==========================================================================================
+# Config sudo for user oracle
+20h39> cp /etc/sudoers /tmp/suoracle
+20h39> echo "oracle ALL=(grid) NOPASSWD:ALL" >> /tmp/suoracle
+20h39> echo "grid ALL=(oracle) NOPASSWD:ALL" >> /tmp/suoracle
+20h39> visudo -c -f /tmp/suoracle
+/tmp/suoracle: parsed OK
+20h39> mv /tmp/suoracle /etc/sudoers
+
+
+20h39> ./02_install_some_rpms.sh
+# ==========================================================================================
+# NFS problem workaround
+20h39> umount /mnt/repo/ol7/os/x86_64
+# Be patient... : [?25l1/1s[?12l[?25h
+
+20h39> mount /mnt/repo/ol7/os/x86_64
+# Be patient... : [?25l1/1s[?12l[?25h
+
+# ==========================================================================================
+# Install Oracle rdbms rpm
+20h39> yum -y install oracle-rdbms-server-12cR1-preinstall
+Loaded plugins: langpacks, ulninfo
+Resolving Dependencies
+--> Running transaction check
+---> Package oracle-rdbms-server-12cR1-preinstall.x86_64 0:1.0-5.el7 will be installed
+--> Processing Dependency: xorg-x11-xauth for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: xorg-x11-utils for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: psmisc for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: libstdc++-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: libaio-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: ksh for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: glibc-devel for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: gcc-c++ for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: gcc for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: compat-libstdc++-33 for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Processing Dependency: compat-libcap1 for package: oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64
+--> Running transaction check
+---> Package compat-libcap1.x86_64 0:1.10-7.el7 will be installed
+---> Package compat-libstdc++-33.x86_64 0:3.2.3-72.el7 will be installed
+---> Package gcc.x86_64 0:4.8.5-4.el7 will be installed
+--> Processing Dependency: cpp = 4.8.5-4.el7 for package: gcc-4.8.5-4.el7.x86_64
+--> Processing Dependency: libmpfr.so.4()(64bit) for package: gcc-4.8.5-4.el7.x86_64
+--> Processing Dependency: libmpc.so.3()(64bit) for package: gcc-4.8.5-4.el7.x86_64
+---> Package gcc-c++.x86_64 0:4.8.5-4.el7 will be installed
+---> Package glibc-devel.x86_64 0:2.17-106.0.1.el7_2.8 will be installed
+--> Processing Dependency: glibc-headers = 2.17-106.0.1.el7_2.8 for package: glibc-devel-2.17-106.0.1.el7_2.8.x86_64
+--> Processing Dependency: glibc-headers for package: glibc-devel-2.17-106.0.1.el7_2.8.x86_64
+---> Package ksh.x86_64 0:20120801-22.el7_1.3 will be installed
+---> Package libaio-devel.x86_64 0:0.3.109-13.el7 will be installed
+---> Package libstdc++-devel.x86_64 0:4.8.5-4.el7 will be installed
+---> Package psmisc.x86_64 0:22.20-9.el7 will be installed
+---> Package xorg-x11-utils.x86_64 0:7.5-13.1.el7 will be installed
+--> Processing Dependency: libdmx.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86vm.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86misc.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXxf86dga.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXv.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXtst.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXrender.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXrandr.so.2()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXinerama.so.1()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXi.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+--> Processing Dependency: libXext.so.6()(64bit) for package: xorg-x11-utils-7.5-13.1.el7.x86_64
+---> Package xorg-x11-xauth.x86_64 1:1.0.9-1.el7 will be installed
+--> Processing Dependency: libXmuu.so.1()(64bit) for package: 1:xorg-x11-xauth-1.0.9-1.el7.x86_64
+--> Running transaction check
+---> Package cpp.x86_64 0:4.8.5-4.el7 will be installed
+---> Package glibc-headers.x86_64 0:2.17-106.0.1.el7_2.8 will be installed
+--> Processing Dependency: kernel-headers >= 2.2.1 for package: glibc-headers-2.17-106.0.1.el7_2.8.x86_64
+--> Processing Dependency: kernel-headers for package: glibc-headers-2.17-106.0.1.el7_2.8.x86_64
+---> Package libXext.x86_64 0:1.3.3-3.el7 will be installed
+---> Package libXi.x86_64 0:1.7.4-2.el7 will be installed
+---> Package libXinerama.x86_64 0:1.1.3-2.1.el7 will be installed
+---> Package libXmu.x86_64 0:1.1.2-2.el7 will be installed
+--> Processing Dependency: libXt.so.6()(64bit) for package: libXmu-1.1.2-2.el7.x86_64
+---> Package libXrandr.x86_64 0:1.4.2-2.el7 will be installed
+---> Package libXrender.x86_64 0:0.9.8-2.1.el7 will be installed
+---> Package libXtst.x86_64 0:1.2.2-2.1.el7 will be installed
+---> Package libXv.x86_64 0:1.0.10-2.el7 will be installed
+---> Package libXxf86dga.x86_64 0:1.1.4-2.1.el7 will be installed
+---> Package libXxf86misc.x86_64 0:1.0.3-7.1.el7 will be installed
+---> Package libXxf86vm.x86_64 0:1.1.3-2.1.el7 will be installed
+---> Package libdmx.x86_64 0:1.1.3-3.el7 will be installed
+---> Package libmpc.x86_64 0:1.0.1-3.el7 will be installed
+---> Package mpfr.x86_64 0:3.1.1-4.el7 will be installed
+--> Running transaction check
+---> Package kernel-headers.x86_64 0:3.10.0-327.36.2.el7 will be installed
+---> Package libXt.x86_64 0:1.1.4-6.1.el7 will be installed
+--> Processing Dependency: libSM.so.6()(64bit) for package: libXt-1.1.4-6.1.el7.x86_64
+--> Processing Dependency: libICE.so.6()(64bit) for package: libXt-1.1.4-6.1.el7.x86_64
+--> Running transaction check
+---> Package libICE.x86_64 0:1.0.9-2.el7 will be installed
+---> Package libSM.x86_64 0:1.2.2-2.el7 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+=============================================================================================
+ Package                                Arch     Version                  Repository    Size
+=============================================================================================
+Installing:
+ oracle-rdbms-server-12cR1-preinstall   x86_64   1.0-5.el7                ol7_latest    18 k
+Installing for dependencies:
+ compat-libcap1                         x86_64   1.10-7.el7               ol7_latest    17 k
+ compat-libstdc++-33                    x86_64   3.2.3-72.el7             ol7_latest   190 k
+ cpp                                    x86_64   4.8.5-4.el7              ol7_latest   5.9 M
+ gcc                                    x86_64   4.8.5-4.el7              ol7_latest    16 M
+ gcc-c++                                x86_64   4.8.5-4.el7              ol7_latest   7.2 M
+ glibc-devel                            x86_64   2.17-106.0.1.el7_2.8     ol7_latest   1.0 M
+ glibc-headers                          x86_64   2.17-106.0.1.el7_2.8     ol7_latest   662 k
+ kernel-headers                         x86_64   3.10.0-327.36.2.el7      ol7_latest   3.2 M
+ ksh                                    x86_64   20120801-22.el7_1.3      ol7_latest   880 k
+ libICE                                 x86_64   1.0.9-2.el7              ol7_latest    64 k
+ libSM                                  x86_64   1.2.2-2.el7              ol7_latest    39 k
+ libXext                                x86_64   1.3.3-3.el7              ol7_latest    38 k
+ libXi                                  x86_64   1.7.4-2.el7              ol7_latest    39 k
+ libXinerama                            x86_64   1.1.3-2.1.el7            ol7_latest    13 k
+ libXmu                                 x86_64   1.1.2-2.el7              ol7_latest    70 k
+ libXrandr                              x86_64   1.4.2-2.el7              ol7_latest    25 k
+ libXrender                             x86_64   0.9.8-2.1.el7            ol7_latest    24 k
+ libXt                                  x86_64   1.1.4-6.1.el7            ol7_latest   167 k
+ libXtst                                x86_64   1.2.2-2.1.el7            ol7_latest    19 k
+ libXv                                  x86_64   1.0.10-2.el7             ol7_latest    17 k
+ libXxf86dga                            x86_64   1.1.4-2.1.el7            ol7_latest    18 k
+ libXxf86misc                           x86_64   1.0.3-7.1.el7            ol7_latest    19 k
+ libXxf86vm                             x86_64   1.1.3-2.1.el7            ol7_latest    17 k
+ libaio-devel                           x86_64   0.3.109-13.el7           ol7_latest    12 k
+ libdmx                                 x86_64   1.1.3-3.el7              ol7_latest    15 k
+ libmpc                                 x86_64   1.0.1-3.el7              ol7_latest    49 k
+ libstdc++-devel                        x86_64   4.8.5-4.el7              ol7_latest   1.5 M
+ mpfr                                   x86_64   3.1.1-4.el7              ol7_latest   198 k
+ psmisc                                 x86_64   22.20-9.el7              ol7_latest   140 k
+ xorg-x11-utils                         x86_64   7.5-13.1.el7             ol7_latest   110 k
+ xorg-x11-xauth                         x86_64   1:1.0.9-1.el7            ol7_latest    29 k
+
+Transaction Summary
+=============================================================================================
+Install  1 Package (+31 Dependent packages)
+
+Total download size: 38 M
+Installed size: 90 M
+Downloading packages:
+---------------------------------------------------------------------------------------------
+Total                                                         39 MB/s |  38 MB  00:00:00     
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : libXext-1.3.3-3.el7.x86_64 [                                          ]  1/32  Installing : libXext-1.3.3-3.el7.x86_64 [###############################           ]  1/32  Installing : libXext-1.3.3-3.el7.x86_64 [####################################      ]  1/32  Installing : libXext-1.3.3-3.el7.x86_64 [######################################### ]  1/32  Installing : libXext-1.3.3-3.el7.x86_64                                               1/32 
+  Installing : mpfr-3.1.1-4.el7.x86_64 [                                             ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [####                                         ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [##########                                   ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [###############                              ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [#####################                        ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [##########################                   ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [##############################               ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [################################             ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [#################################            ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [###################################          ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [######################################       ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [#######################################      ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [########################################     ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [#########################################    ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [###########################################  ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64 [############################################ ]  2/32  Installing : mpfr-3.1.1-4.el7.x86_64                                                  2/32 
+  Installing : libmpc-1.0.1-3.el7.x86_64 [                                           ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64 [########################                   ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64 [####################################       ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64 [#####################################      ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64 [#######################################    ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64 [########################################## ]  3/32  Installing : libmpc-1.0.1-3.el7.x86_64                                                3/32 
+  Installing : libXi-1.7.4-2.el7.x86_64 [                                            ]  4/32  Installing : libXi-1.7.4-2.el7.x86_64 [########################################    ]  4/32  Installing : libXi-1.7.4-2.el7.x86_64 [########################################### ]  4/32  Installing : libXi-1.7.4-2.el7.x86_64                                                 4/32 
+  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [                                  ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#                                 ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##                                ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###                               ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [####                              ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#####                             ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [######                            ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#######                           ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [########                          ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#########                         ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##########                        ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###########                       ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [############                      ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#############                     ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##############                    ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###############                   ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [################                  ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#################                 ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##################                ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###################               ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [####################              ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#####################             ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [######################            ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#######################           ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [########################          ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#########################         ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##########################        ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###########################       ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [############################      ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [#############################     ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [##############################    ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [###############################   ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [################################  ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64 [################################# ]  5/32  Installing : libstdc++-devel-4.8.5-4.el7.x86_64                                       5/32 
+  Installing : libICE-1.0.9-2.el7.x86_64 [                                           ]  6/32  Installing : libICE-1.0.9-2.el7.x86_64 [##################                         ]  6/32  Installing : libICE-1.0.9-2.el7.x86_64 [###########################                ]  6/32  Installing : libICE-1.0.9-2.el7.x86_64 [############################               ]  6/32  Installing : libICE-1.0.9-2.el7.x86_64 [########################################## ]  6/32  Installing : libICE-1.0.9-2.el7.x86_64                                                6/32 
+  Installing : libXrender-0.9.8-2.1.el7.x86_64 [                                     ]  7/32  Installing : libXrender-0.9.8-2.1.el7.x86_64 [##################################   ]  7/32  Installing : libXrender-0.9.8-2.1.el7.x86_64 [#################################### ]  7/32  Installing : libXrender-0.9.8-2.1.el7.x86_64                                          7/32 
+  Installing : libXrandr-1.4.2-2.el7.x86_64 [                                        ]  8/32  Installing : libXrandr-1.4.2-2.el7.x86_64 [####################################    ]  8/32  Installing : libXrandr-1.4.2-2.el7.x86_64 [####################################### ]  8/32  Installing : libXrandr-1.4.2-2.el7.x86_64                                             8/32 
+  Installing : libSM-1.2.2-2.el7.x86_64 [                                            ]  9/32  Installing : libSM-1.2.2-2.el7.x86_64 [#################                           ]  9/32  Installing : libSM-1.2.2-2.el7.x86_64 [##################                          ]  9/32  Installing : libSM-1.2.2-2.el7.x86_64 [########################################### ]  9/32  Installing : libSM-1.2.2-2.el7.x86_64                                                 9/32 
+  Installing : libXt-1.1.4-6.1.el7.x86_64 [                                          ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [######                                    ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [############                              ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [###################                       ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [#########################                 ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [################################          ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [######################################    ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64 [######################################### ] 10/32  Installing : libXt-1.1.4-6.1.el7.x86_64                                              10/32 
+  Installing : libXmu-1.1.2-2.el7.x86_64 [                                           ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64 [###############                            ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64 [###########################                ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64 [###############################            ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64 [#################################          ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64 [########################################## ] 11/32  Installing : libXmu-1.1.2-2.el7.x86_64                                               11/32 
+  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_6 [                                  ] 12/32  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_6 [############################      ] 12/32  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_6 [#############################     ] 12/32  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_6 [##############################    ] 12/32  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_6 [################################# ] 12/32  Installing : 1:xorg-x11-xauth-1.0.9-1.el7.x86_64                                     12/32 
+  Installing : libXtst-1.2.2-2.1.el7.x86_64 [                                        ] 13/32  Installing : libXtst-1.2.2-2.1.el7.x86_64 [###############################         ] 13/32  Installing : libXtst-1.2.2-2.1.el7.x86_64 [####################################### ] 13/32  Installing : libXtst-1.2.2-2.1.el7.x86_64                                            13/32 
+  Installing : cpp-4.8.5-4.el7.x86_64 [                                              ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#                                             ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##                                            ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###                                           ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [####                                          ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#####                                         ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [######                                        ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#######                                       ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [########                                      ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#########                                     ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##########                                    ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###########                                   ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [############                                  ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#############                                 ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##############                                ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###############                               ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [################                              ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#################                             ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##################                            ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###################                           ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [####################                          ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#####################                         ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [######################                        ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#######################                       ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [########################                      ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#########################                     ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##########################                    ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###########################                   ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [############################                  ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#############################                 ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##############################                ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###############################               ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [################################              ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#################################             ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##################################            ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###################################           ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [####################################          ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#####################################         ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [######################################        ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#######################################       ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [########################################      ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [#########################################     ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [##########################################    ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [###########################################   ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [############################################  ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64 [############################################# ] 14/32  Installing : cpp-4.8.5-4.el7.x86_64                                                  14/32 
+  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64 [                                   ] 15/32  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64 [#################                  ] 15/32  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64 [###################                ] 15/32  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64 [#################################  ] 15/32  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64 [################################## ] 15/32  Installing : libXxf86misc-1.0.3-7.1.el7.x86_64                                       15/32 
+  Installing : libdmx-1.1.3-3.el7.x86_64 [                                           ] 16/32  Installing : libdmx-1.1.3-3.el7.x86_64 [#######################################    ] 16/32  Installing : libdmx-1.1.3-3.el7.x86_64 [########################################## ] 16/32  Installing : libdmx-1.1.3-3.el7.x86_64                                               16/32 
+  Installing : libXinerama-1.1.3-2.1.el7.x86_64 [                                    ] 17/32  Installing : libXinerama-1.1.3-2.1.el7.x86_64 [##########################          ] 17/32  Installing : libXinerama-1.1.3-2.1.el7.x86_64 [###########################         ] 17/32  Installing : libXinerama-1.1.3-2.1.el7.x86_64 [################################### ] 17/32  Installing : libXinerama-1.1.3-2.1.el7.x86_64                                        17/32 
+  Installing : libXv-1.0.10-2.el7.x86_64 [                                           ] 18/32  Installing : libXv-1.0.10-2.el7.x86_64 [#####################################      ] 18/32  Installing : libXv-1.0.10-2.el7.x86_64 [######################################     ] 18/32  Installing : libXv-1.0.10-2.el7.x86_64 [########################################## ] 18/32  Installing : libXv-1.0.10-2.el7.x86_64                                               18/32 
+  Installing : libXxf86vm-1.1.3-2.1.el7.x86_64 [                                     ] 19/32  Installing : libXxf86vm-1.1.3-2.1.el7.x86_64 [#################################    ] 19/32  Installing : libXxf86vm-1.1.3-2.1.el7.x86_64 [###################################  ] 19/32  Installing : libXxf86vm-1.1.3-2.1.el7.x86_64 [#################################### ] 19/32  Installing : libXxf86vm-1.1.3-2.1.el7.x86_64                                         19/32 
+  Installing : libXxf86dga-1.1.4-2.1.el7.x86_64 [                                    ] 20/32  Installing : libXxf86dga-1.1.4-2.1.el7.x86_64 [################################    ] 20/32  Installing : libXxf86dga-1.1.4-2.1.el7.x86_64 [##################################  ] 20/32  Installing : libXxf86dga-1.1.4-2.1.el7.x86_64 [################################### ] 20/32  Installing : libXxf86dga-1.1.4-2.1.el7.x86_64                                        20/32 
+  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [                                  ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [####                              ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [#########                         ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [#############                     ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [##############                    ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [################                  ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [###################               ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [########################          ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [##########################        ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [###############################   ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [################################  ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64 [################################# ] 21/32  Installing : xorg-x11-utils-7.5-13.1.el7.x86_64                                      21/32 
+  Installing : psmisc-22.20-9.el7.x86_64 [                                           ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#                                          ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [###                                        ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [####                                       ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [######                                     ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#########                                  ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [###########                                ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#############                              ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [##############                             ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [################                           ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#################                          ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [##################                         ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [###################                        ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [####################                       ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#####################                      ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#######################                    ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [########################                   ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [##########################                 ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [###########################                ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [############################               ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#############################              ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [##############################             ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [################################           ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#################################          ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [###################################        ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [####################################       ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#####################################      ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#######################################    ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [########################################   ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [#########################################  ] 22/32  Installing : psmisc-22.20-9.el7.x86_64 [########################################## ] 22/32  Installing : psmisc-22.20-9.el7.x86_64                                               22/32 
+  Installing : compat-libstdc++-33-3.2.3-72.el7.x [                                  ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [##                                ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#####                             ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#######                           ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [##########                        ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#############                     ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [###############                   ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [##################                ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#####################             ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#######################           ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [##########################        ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [#############################     ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [###############################   ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x [################################# ] 23/32  Installing : compat-libstdc++-33-3.2.3-72.el7.x86_64                                 23/32 
+  Installing : libaio-devel-0.3.109-13.el7.x86_64 [                                  ] 24/32  Installing : libaio-devel-0.3.109-13.el7.x86_64 [################################  ] 24/32  Installing : libaio-devel-0.3.109-13.el7.x86_64 [################################# ] 24/32  Installing : libaio-devel-0.3.109-13.el7.x86_64                                      24/32 
+  Installing : compat-libcap1-1.10-7.el7.x86_64 [                                    ] 25/32  Installing : compat-libcap1-1.10-7.el7.x86_64 [##################                  ] 25/32  Installing : compat-libcap1-1.10-7.el7.x86_64 [#####################               ] 25/32  Installing : compat-libcap1-1.10-7.el7.x86_64 [################################### ] 25/32  Installing : compat-libcap1-1.10-7.el7.x86_64                                        25/32 
+  Installing : ksh-20120801-22.el7_1.3.x86_64 [                                      ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#                                     ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##                                    ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###                                   ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [####                                  ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#####                                 ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [######                                ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#######                               ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [########                              ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#########                             ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##########                            ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###########                           ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [############                          ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#############                         ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##############                        ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###############                       ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [################                      ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#################                     ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##################                    ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###################                   ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [####################                  ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#####################                 ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [######################                ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#######################               ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [########################              ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#########################             ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##########################            ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###########################           ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [############################          ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#############################         ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##############################        ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###############################       ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [################################      ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [#################################     ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##################################    ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [###################################   ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [####################################  ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64 [##################################### ] 26/32  Installing : ksh-20120801-22.el7_1.3.x86_64                                          26/32 
+  Installing : kernel-headers-3.10.0-327.36.2.el7 [                                  ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#                                 ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##                                ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###                               ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [####                              ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#####                             ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [######                            ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#######                           ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [########                          ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#########                         ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##########                        ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###########                       ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [############                      ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#############                     ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##############                    ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###############                   ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [################                  ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#################                 ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##################                ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###################               ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [####################              ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#####################             ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [######################            ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#######################           ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [########################          ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#########################         ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##########################        ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###########################       ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [############################      ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [#############################     ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [##############################    ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [###############################   ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [################################  ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7 [################################# ] 27/32  Installing : kernel-headers-3.10.0-327.36.2.el7.x86_64                               27/32 
+  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [                                  ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#                                 ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##                                ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###                               ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [####                              ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#####                             ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [######                            ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#######                           ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [########                          ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#########                         ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##########                        ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###########                       ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [############                      ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#############                     ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##############                    ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###############                   ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [################                  ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#################                 ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##################                ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###################               ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [####################              ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#####################             ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [######################            ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#######################           ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [########################          ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#########################         ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##########################        ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###########################       ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [############################      ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [#############################     ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [##############################    ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [###############################   ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [################################  ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8 [################################# ] 28/32  Installing : glibc-headers-2.17-106.0.1.el7_2.8.x86_64                               28/32 
+  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [                                  ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [#                                 ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [###                               ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [#####                             ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [#######                           ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [########                          ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [##########                        ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [###########                       ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [############                      ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [##############                    ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [#################                 ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [###################               ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [######################            ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [########################          ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [##########################        ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [############################      ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [##############################    ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [################################  ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x [################################# ] 29/32  Installing : glibc-devel-2.17-106.0.1.el7_2.8.x86_64                                 29/32 
+  Installing : gcc-4.8.5-4.el7.x86_64 [                                              ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#                                             ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##                                            ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###                                           ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [####                                          ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#####                                         ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [######                                        ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#######                                       ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [########                                      ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#########                                     ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##########                                    ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###########                                   ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [############                                  ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#############                                 ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##############                                ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###############                               ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [################                              ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#################                             ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##################                            ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###################                           ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [####################                          ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#####################                         ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [######################                        ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#######################                       ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [########################                      ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#########################                     ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##########################                    ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###########################                   ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [############################                  ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#############################                 ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##############################                ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###############################               ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [################################              ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#################################             ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##################################            ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###################################           ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [####################################          ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#####################################         ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [######################################        ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#######################################       ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [########################################      ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [#########################################     ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [##########################################    ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [###########################################   ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [############################################  ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64 [############################################# ] 30/32  Installing : gcc-4.8.5-4.el7.x86_64                                                  30/32 
+  Installing : gcc-c++-4.8.5-4.el7.x86_64 [                                          ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#                                         ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##                                        ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###                                       ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [####                                      ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#####                                     ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [######                                    ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#######                                   ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [########                                  ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#########                                 ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##########                                ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###########                               ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [############                              ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#############                             ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##############                            ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###############                           ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [################                          ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#################                         ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##################                        ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###################                       ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [####################                      ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#####################                     ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [######################                    ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#######################                   ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [########################                  ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#########################                 ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##########################                ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###########################               ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [############################              ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#############################             ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##############################            ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###############################           ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [################################          ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#################################         ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [##################################        ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [###################################       ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [####################################      ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#####################################     ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [######################################    ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [#######################################   ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [########################################  ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64 [######################################### ] 31/32  Installing : gcc-c++-4.8.5-4.el7.x86_64                                              31/32 
+  Installing : oracle-rdbms-server-12cR1-preinsta [                                  ] 32/32  Installing : oracle-rdbms-server-12cR1-preinsta [#                                 ] 32/32  Installing : oracle-rdbms-server-12cR1-preinsta [##############################    ] 32/32  Installing : oracle-rdbms-server-12cR1-preinsta [################################# ] 32/32  Installing : oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64                   32/32 
+  Verifying  : libXext-1.3.3-3.el7.x86_64                                               1/32 
+  Verifying  : libXxf86misc-1.0.3-7.1.el7.x86_64                                        2/32 
+  Verifying  : libdmx-1.1.3-3.el7.x86_64                                                3/32 
+  Verifying  : gcc-4.8.5-4.el7.x86_64                                                   4/32 
+  Verifying  : libXinerama-1.1.3-2.1.el7.x86_64                                         5/32 
+  Verifying  : libXtst-1.2.2-2.1.el7.x86_64                                             6/32 
+  Verifying  : glibc-headers-2.17-106.0.1.el7_2.8.x86_64                                7/32 
+  Verifying  : kernel-headers-3.10.0-327.36.2.el7.x86_64                                8/32 
+  Verifying  : gcc-c++-4.8.5-4.el7.x86_64                                               9/32 
+  Verifying  : libXv-1.0.10-2.el7.x86_64                                               10/32 
+  Verifying  : libXxf86vm-1.1.3-2.1.el7.x86_64                                         11/32 
+  Verifying  : xorg-x11-utils-7.5-13.1.el7.x86_64                                      12/32 
+  Verifying  : libXrandr-1.4.2-2.el7.x86_64                                            13/32 
+  Verifying  : ksh-20120801-22.el7_1.3.x86_64                                          14/32 
+  Verifying  : libXrender-0.9.8-2.1.el7.x86_64                                         15/32 
+  Verifying  : glibc-devel-2.17-106.0.1.el7_2.8.x86_64                                 16/32 
+  Verifying  : compat-libcap1-1.10-7.el7.x86_64                                        17/32 
+  Verifying  : libICE-1.0.9-2.el7.x86_64                                               18/32 
+  Verifying  : libaio-devel-0.3.109-13.el7.x86_64                                      19/32 
+  Verifying  : libmpc-1.0.1-3.el7.x86_64                                               20/32 
+  Verifying  : 1:xorg-x11-xauth-1.0.9-1.el7.x86_64                                     21/32 
+  Verifying  : libXt-1.1.4-6.1.el7.x86_64                                              22/32 
+  Verifying  : libstdc++-devel-4.8.5-4.el7.x86_64                                      23/32 
+  Verifying  : libXi-1.7.4-2.el7.x86_64                                                24/32 
+  Verifying  : cpp-4.8.5-4.el7.x86_64                                                  25/32 
+  Verifying  : libSM-1.2.2-2.el7.x86_64                                                26/32 
+  Verifying  : libXxf86dga-1.1.4-2.1.el7.x86_64                                        27/32 
+  Verifying  : mpfr-3.1.1-4.el7.x86_64                                                 28/32 
+  Verifying  : compat-libstdc++-33-3.2.3-72.el7.x86_64                                 29/32 
+  Verifying  : psmisc-22.20-9.el7.x86_64                                               30/32 
+  Verifying  : libXmu-1.1.2-2.el7.x86_64                                               31/32 
+  Verifying  : oracle-rdbms-server-12cR1-preinstall-1.0-5.el7.x86_64                   32/32 
+
+Installed:
+  oracle-rdbms-server-12cR1-preinstall.x86_64 0:1.0-5.el7                                    
+
+Dependency Installed:
+  compat-libcap1.x86_64 0:1.10-7.el7            compat-libstdc++-33.x86_64 0:3.2.3-72.el7    
+  cpp.x86_64 0:4.8.5-4.el7                      gcc.x86_64 0:4.8.5-4.el7                     
+  gcc-c++.x86_64 0:4.8.5-4.el7                  glibc-devel.x86_64 0:2.17-106.0.1.el7_2.8    
+  glibc-headers.x86_64 0:2.17-106.0.1.el7_2.8   kernel-headers.x86_64 0:3.10.0-327.36.2.el7  
+  ksh.x86_64 0:20120801-22.el7_1.3              libICE.x86_64 0:1.0.9-2.el7                  
+  libSM.x86_64 0:1.2.2-2.el7                    libXext.x86_64 0:1.3.3-3.el7                 
+  libXi.x86_64 0:1.7.4-2.el7                    libXinerama.x86_64 0:1.1.3-2.1.el7           
+  libXmu.x86_64 0:1.1.2-2.el7                   libXrandr.x86_64 0:1.4.2-2.el7               
+  libXrender.x86_64 0:0.9.8-2.1.el7             libXt.x86_64 0:1.1.4-6.1.el7                 
+  libXtst.x86_64 0:1.2.2-2.1.el7                libXv.x86_64 0:1.0.10-2.el7                  
+  libXxf86dga.x86_64 0:1.1.4-2.1.el7            libXxf86misc.x86_64 0:1.0.3-7.1.el7          
+  libXxf86vm.x86_64 0:1.1.3-2.1.el7             libaio-devel.x86_64 0:0.3.109-13.el7         
+  libdmx.x86_64 0:1.1.3-3.el7                   libmpc.x86_64 0:1.0.1-3.el7                  
+  libstdc++-devel.x86_64 0:4.8.5-4.el7          mpfr.x86_64 0:3.1.1-4.el7                    
+  psmisc.x86_64 0:22.20-9.el7                   xorg-x11-utils.x86_64 0:7.5-13.1.el7         
+  xorg-x11-xauth.x86_64 1:1.0.9-1.el7          
+
+Complete!
+
+# ==========================================================================================
+# Install iscsi packages
+20h40> yum -y install iscsi-initiator-utils
+Loaded plugins: langpacks, ulninfo
+Package iscsi-initiator-utils-6.2.0.873-33.0.1.el7_2.2.x86_64 already installed and latest version
+Nothing to do
+
+# ==========================================================================================
+# Install git
+20h40> yum -y install git
+Loaded plugins: langpacks, ulninfo
+Package git-1.8.3.1-6.el7_2.1.x86_64 already installed and latest version
+Nothing to do
+
+# ==========================================================================================
+# Install rlwrap
+20h40> yum -y install /root/plescripts/rpm/rlwrap-0.42-1.el7.x86_64.rpm
+Loaded plugins: langpacks, ulninfo
+Examining /root/plescripts/rpm/rlwrap-0.42-1.el7.x86_64.rpm: rlwrap-0.42-1.el7.x86_64
+Marking /root/plescripts/rpm/rlwrap-0.42-1.el7.x86_64.rpm to be installed
+Resolving Dependencies
+--> Running transaction check
+---> Package rlwrap.x86_64 0:0.42-1.el7 will be installed
+--> Processing Dependency: perl(Data::Dumper) for package: rlwrap-0.42-1.el7.x86_64
+--> Running transaction check
+---> Package perl-Data-Dumper.x86_64 0:2.145-3.el7 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+=============================================================================================
+ Package                Arch         Version           Repository                       Size
+=============================================================================================
+Installing:
+ rlwrap(B                 x86_64       0.42-1.el7        /rlwrap-0.42-1.el7.x86_64       209 k
+Installing for dependencies:
+ perl-Data-Dumper       x86_64       2.145-3.el7       ol7_latest                       47 k
+
+Transaction Summary
+=============================================================================================
+Install  1 Package (+1 Dependent package)
+
+Total size: 256 k
+Total download size: 47 k
+Installed size: 306 k
+Downloading packages:
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : perl-Data-Dumper-2.145-3.el7.x86_64 [                                   ] 1/2  Installing : perl-Data-Dumper-2.145-3.el7.x86_64 [###############                    ] 1/2  Installing : perl-Data-Dumper-2.145-3.el7.x86_64 [############################       ] 1/2  Installing : perl-Data-Dumper-2.145-3.el7.x86_64 [###############################    ] 1/2  Installing : perl-Data-Dumper-2.145-3.el7.x86_64 [################################## ] 1/2  Installing : perl-Data-Dumper-2.145-3.el7.x86_64                                       1/2 
+  Installing : rlwrap-0.42-1.el7.x86_64 [                                              ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [#############                                 ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [################                              ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [####################                          ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [########################                      ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [##########################                    ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [############################                  ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [##################################            ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [########################################      ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [#########################################     ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [##########################################    ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [###########################################   ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [############################################  ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64 [############################################# ] 2/2  Installing : rlwrap-0.42-1.el7.x86_64                                                  2/2 
+  Verifying  : perl-Data-Dumper-2.145-3.el7.x86_64                                       1/2 
+  Verifying  : rlwrap-0.42-1.el7.x86_64                                                  2/2 
+
+Installed:
+  rlwrap.x86_64 0:0.42-1.el7                                                                 
+
+Dependency Installed:
+  perl-Data-Dumper.x86_64 0:2.145-3.el7                                                      
+
+Complete!
+
+
+20h40> ./03_install_oracleasm.sh
+# ==========================================================================================
+# Install oracleasm packages :
+20h40> yum -y install cvuqdisk-1.0.9-1.rpm kmod-oracleasm.x86_64 oracleasm-support.x86_64 oracleasmlib-2.0.12-1.el7.x86_64.rpm
+Loaded plugins: langpacks, ulninfo
+Examining cvuqdisk-1.0.9-1.rpm: cvuqdisk-1.0.9-1.x86_64
+Marking cvuqdisk-1.0.9-1.rpm to be installed
+Examining oracleasmlib-2.0.12-1.el7.x86_64.rpm: oracleasmlib-2.0.12-1.el7.x86_64
+Marking oracleasmlib-2.0.12-1.el7.x86_64.rpm to be installed
+Resolving Dependencies
+--> Running transaction check
+---> Package cvuqdisk.x86_64 0:1.0.9-1 will be installed
+---> Package kmod-oracleasm.x86_64 0:2.0.8-15.0.1.el7 will be installed
+---> Package oracleasm-support.x86_64 0:2.1.8-3.el7 will be installed
+---> Package oracleasmlib.x86_64 0:2.0.12-1.el7 will be installed
+--> Finished Dependency Resolution
+
+Dependencies Resolved
+
+=============================================================================================
+ Package             Arch     Version              Repository                           Size
+=============================================================================================
+Installing:
+ cvuqdisk(B            x86_64   1.0.9-1              /cvuqdisk-1.0.9-1                    11 k
+ kmod-oracleasm      x86_64   2.0.8-15.0.1.el7     ol7_latest                           34 k
+ oracleasm-support   x86_64   2.1.8-3.el7          ol7_latest                           79 k
+ oracleasmlib(B        x86_64   2.0.12-1.el7         /oracleasmlib-2.0.12-1.el7.x86_64    39 k
+
+Transaction Summary
+=============================================================================================
+Install  4 Packages
+
+Total size: 163 k
+Total download size: 113 k
+Installed size: 415 k
+Downloading packages:
+---------------------------------------------------------------------------------------------
+Total                                                        2.5 MB/s | 113 kB  00:00:00     
+Running transaction check
+Running transaction test
+Transaction test succeeded
+Running transaction
+  Installing : kmod-oracleasm-2.0.8-15.0.1.el7.x86 [                                   ] 1/4  Installing : kmod-oracleasm-2.0.8-15.0.1.el7.x86 [##################                 ] 1/4  Installing : kmod-oracleasm-2.0.8-15.0.1.el7.x86 [################################## ] 1/4  Installing : kmod-oracleasm-2.0.8-15.0.1.el7.x86_64                                    1/4 
+  Installing : oracleasmlib-2.0.12-1.el7.x86_64 [                                      ] 2/4  Installing : oracleasmlib-2.0.12-1.el7.x86_64 [##########################            ] 2/4  Installing : oracleasmlib-2.0.12-1.el7.x86_64 [##################################### ] 2/4  Installing : oracleasmlib-2.0.12-1.el7.x86_64                                          2/4 
+  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [                                   ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#                                  ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [###                                ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [####                               ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#####                              ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [######                             ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#######                            ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [########                           ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [##########                         ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [############                       ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [##############                     ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [###############                    ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [################                   ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#################                  ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [##################                 ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [###################                ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#####################              ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [######################             ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [########################           ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [############################       ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [##############################     ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [###############################    ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [################################   ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [#################################  ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_6 [################################## ] 3/4  Installing : oracleasm-support-2.1.8-3.el7.x86_64                                      3/4 
+Note: Forwarding request to 'systemctl enable oracleasm.service'.
+Created symlink from /etc/systemd/system/multi-user.target.wants/oracleasm.service to /usr/lib/systemd/system/oracleasm.service.
+Using default group oinstall to install package
+  Installing : cvuqdisk-1.0.9-1.x86_64 [                                               ] 4/4  Installing : cvuqdisk-1.0.9-1.x86_64 [############################################## ] 4/4  Installing : cvuqdisk-1.0.9-1.x86_64                                                   4/4 
+  Verifying  : oracleasmlib-2.0.12-1.el7.x86_64                                          1/4 
+  Verifying  : cvuqdisk-1.0.9-1.x86_64                                                   2/4 
+  Verifying  : kmod-oracleasm-2.0.8-15.0.1.el7.x86_64                                    3/4 
+  Verifying  : oracleasm-support-2.1.8-3.el7.x86_64                                      4/4 
+
+Installed:
+  cvuqdisk.x86_64 0:1.0.9-1                    kmod-oracleasm.x86_64 0:2.0.8-15.0.1.el7      
+  oracleasm-support.x86_64 0:2.1.8-3.el7       oracleasmlib.x86_64 0:2.0.12-1.el7            
+
+Complete!
+20h41< yum running time : 1mn27s
+
+# ==========================================================================================
+# Configure oracleasm
+20h41> /etc/init.d/oracleasm configure grid asmadmin y y
+Configuring the Oracle ASM library driver.
+
+This will configure the on-boot properties of the Oracle ASM library
+driver.  The following questions will determine whether the driver is
+loaded on boot and what permissions it will have.  The current values
+will be shown in brackets ('[]').  Hitting <ENTER> without typing an
+answer will keep that current value.  Ctrl-C will abort.
+
+Default user to own the driver interface []: Default group to own the driver interface []: Scan for Oracle ASM disks on boot (y/n) [y]: Writing Oracle ASM library driver configuration: done
+Initializing the Oracle ASMLib driver: [  OK  ]
+Scanning the system for Oracle ASMLib disks: [  OK  ]
+20h41> oracleasm configure
+ORACLEASM_UID=grid
+ORACLEASM_GID=asmadmin
+ORACLEASM_SCANBOOT=true
+ORACLEASM_SCANORDER=""
+ORACLEASM_SCANEXCLUDE=""
+ORACLEASM_USE_LOGICAL_BLOCK_SIZE="false"
+20h41> oracleasm init
+20h41> oracleasm-discover
+Using ASMLib from /opt/oracle/extapi/64/asm/orcl/1/libasm.so
+[ASM Library - Generic Linux, version 2.0.12 (KABI_V2)]
+20h41> systemctl enable oracleasm.service
+
+# ==========================================================================================
+# Backup /usr/lib/systemd/system/oracleasm.service
+20h41> mv /usr/lib/systemd/system/oracleasm.service /usr/lib/systemd/system/oracleasm.service.orignal
+
+# Update file /usr/lib/systemd/system/oracleasm.service
+# must be started after iscsi service
+
+20h41< ./03_install_oracleasm.sh running time : 1mn28s
+
+20h41> ./04_apply_os_prerequis.sh -db_type=rac
+# ==========================================================================================
+# RAM                             : 2,302Mb
+# locked address space for oracle : 1,611Mb (70% of 2,302Mb)
+# locked address space for grid   : 1,611Mb (70% of 2,302Mb)
+
+# Met à jour les limites mémoire.
+
+20h41> sed -i "/^oracle\s\{1,\}soft\s\{1,\}memlock\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" oracle soft memlock 1650294 >> /etc/security/limits.conf
+
+20h41> sed -i "/^oracle\s\{1,\}hard\s\{1,\}memlock\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" oracle hard memlock 1650294 >> /etc/security/limits.conf
+
+20h41> sed -i "/^grid\s\{1,\}soft\s\{1,\}memlock\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" grid soft memlock 1650294 >> /etc/security/limits.conf
+
+20h41> sed -i "/^grid\s\{1,\}hard\s\{1,\}memlock\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" grid hard memlock 1650294 >> /etc/security/limits.conf
+
+# Divers :
+
+20h41> sed -i "/^grid\s\{1,\}hard\s\{1,\}nproc\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" grid hard nproc 16384 >> /etc/security/limits.conf
+
+20h41> sed -i "/^grid\s\{1,\}hard\s\{1,\}nofile\s.*$/d" /etc/security/limits.conf
+20h41> printf "%-8s %-6s %-8s %10s
+" grid hard nofile 65536 >> /etc/security/limits.conf
+
+
+# ==========================================================================================
+20h41> ~/plescripts/oracle_preinstall/create_tuned_profiles.sh
+# Running : /root/plescripts/oracle_preinstall/create_tuned_profiles.sh
+
+20h41> mkdir /usr/lib/tuned/ple-oracle
+
+# Create tuned profile : ple-oracle
+20h41> cat /usr/lib/tuned/ple-oracle/tuned.conf
+#
+# tuned configuration
+#
+
+[main]
+include=virtual-guest
+
+[sysctl]
+#	Redhat advises
+#swappiness=0 fait souvent planter l'instance du master.
+vm.swappiness = 1
+vm.dirty_background_ratio = 3
+vm.dirty_ratio = 80
+vm.dirty_expire_centisecs = 500
+vm.dirty_writeback_centisecs = 100
+
+20h41> mkdir /usr/lib/tuned/ple-hporacle
+
+# Create tuned profile : ple-hporacle
+20h41> cat /usr/lib/tuned/ple-hporacle/tuned.conf
+#
+# tuned configuration
+#
+
+[main]
+include=ple-oracle
+
+[sysctl]
+vm.hugetlb_shm_group=1250 # group dba
+vm.nr_hugepages=576 # asm + databases
+
+# ==========================================================================================
+# Active le profile ple-oracle
+20h41> tuned-adm profile ple-oracle
+
+
+# ==========================================================================================
+# mount /dev/shm on startup
+20h41> sed -i "/^.*\/dev\/shm.*/d" /etc/fstab
+20h41> echo "tmpfs /dev/shm tmpfs defaults 0 0" >> /etc/fstab
+
+
+
+Connection to srvonsan01 closed.
+20h41< plescripts/oracle_preinstall/run_all.sh (ssh) running time : 1mn54s
+
+# ==========================================================================================
+# Create link for root user.
+20h41> ssh -t root@srvonsan01 'ln -s plescripts/disk ~/disk'
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 'ln -s plescripts/yum ~/yum'
+Connection to srvonsan01 closed.
+
+# Create link for grid user.
+20h41> ssh -t root@srvonsan01 ln -s /mnt/plescripts /home/grid/plescripts
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 ln -s /home/grid/plescripts/dg /home/grid/dg
+Connection to srvonsan01 closed.
+
+# Create link for Oracle user.
+20h41> ssh -t root@srvonsan01 ln -s /mnt/plescripts /home/oracle/plescripts
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 ln -s /home/oracle/plescripts/db /home/oracle/db
+Connection to srvonsan01 closed.
+
+# Add grid & oracle accounts to group users (to read NFS mount points).
+20h41> ssh -t root@srvonsan01 plescripts/database_servers/add_oracle_grid_into_group_users.sh
+20h41> usermod -a -G users grid
+20h41> usermod -a -G users oracle
+
+Connection to srvonsan01 closed.
+
+20h41> ~/plescripts/ssh/make_ssh_equi_with_all_users_of.sh -remote_server=srvonsan01
+# remote_server='srvonsan01'
+# =============================================================================
+# Add to /home/kangs/.ssh/know_hosts server : srvonsan01
+
+20h41> sed -i '/^srvonsan01.*/d' ~/.ssh/known_hosts 1>/dev/null
+
+# srvonsan01:22 SSH-2.0-OpenSSH_6.6.1
+20h41> echo "srvonsan01,192.170.100.12 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIN6MA7lTVBq6C66s6rHUAWsB4Bq8TyQCnzPz/P4BAaFIof8AKTjid5v8VaxZHtAg8TMulJQcVE1IMLDMlXuAZ8=" >> ~/.ssh/known_hosts
+
+
+# Copie la clef public de root:kangs sur root@srvonsan01
+20h41> ssh-copy-id -i ~/.ssh/id_rsa.pub root@srvonsan01
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/kangs/.ssh/id_rsa.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+
+/usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.
+		(if you think this is a mistake, you may want to use -f option)
+
+
+20h41> scp ~/.ssh/id_rsa.pub root@srvonsan01:~/.ssh/client_rsa.pub
+
+# Ajoute la clef pour oracle
+20h41> ssh root@srvonsan01 mkdir /home/oracle/.ssh
+20h41> ssh root@srvonsan01 "cat ~/.ssh/client_rsa.pub >> /home/oracle/.ssh/authorized_keys"
+20h41> ssh root@srvonsan01 chown -R oracle:oinstall /home/oracle/.ssh
+
+# Ajoute la clef pour grid
+20h41> ssh root@srvonsan01 mkdir /home/grid/.ssh
+20h41> ssh root@srvonsan01 "cat ~/.ssh/client_rsa.pub >> /home/grid/.ssh/authorized_keys"
+20h41> ssh root@srvonsan01 chown -R grid:oinstall /home/grid/.ssh
+
+
+20h41> ssh -t root@srvonsan01 plescripts/gadgets/install.sh
+# ==========================================================================================
+20h41> yum -y install nmap-ncat git /root/plescripts/rpm/figlet-2.2.5-9.el6.x86_64.rpm
+Loaded plugins: langpacks, ulninfo
+Package 2:nmap-ncat-6.40-7.el7.x86_64 already installed and latest version
+Package git-1.8.3.1-6.el7_2.1.x86_64 already installed and latest version
+Examining /root/plescripts/rpm/figlet-2.2.5-9.el6.x86_64.rpm: figlet-2.2.5-9.el6.x86_64
+/root/plescripts/rpm/figlet-2.2.5-9.el6.x86_64.rpm: does not update installed package.
+Nothing to do
+
+20h41> ~/plescripts/gadgets/customize_logon.sh
+# Running : /root/plescripts/gadgets/customize_logon.sh
+
+# ==========================================================================================
+20h41> figlet -c "Onsan 01" > /tmp/ascii
+
+# ==========================================================================================
+20h41> cat /tmp/ascii ~/plescripts/gadgets/login.ascii > /etc/motd
+20h41> echo "\S" > /etc/issue
+20h41> echo "Kernel  on an \m" >> /etc/issue
+20h41> cat /tmp/ascii ~/plescripts/gadgets/login.ascii >> /etc/issue
+20h41> echo "\S" > /etc/issue.net
+20h41> echo "Kernel  on an \m" >> /etc/issue.net
+20h41> cat /tmp/ascii ~/plescripts/gadgets/login.ascii >> /etc/issue.net
+
+20h41> rm /tmp/ascii
+
+20h41> gzip -dc /root/plescripts/gadgets/vim.tar.gz | tar xf - -C /home/oracle
+20h41> chown -R oracle:oinstall /home/oracle/.vim
+20h41> gzip -dc /root/plescripts/gadgets/vim.tar.gz | tar xf - -C /home/grid
+20h41> chown -R grid:oinstall /home/grid/.vim
+
+
+Connection to srvonsan01 closed.
+
+# ==========================================================================================
+# Colors for light screen
+20h41> scp /home/kangs/plescripts/myconfig/suse_dir_colors root@srvonsan01:.dir_colors
+20h41> scp /home/kangs/plescripts/myconfig/suse_dir_colors grid@srvonsan01:.dir_colors
+20h41> scp /home/kangs/plescripts/myconfig/suse_dir_colors oracle@srvonsan01:.dir_colors
+
+# ==========================================================================================
+# Mount point for Oracle installation
+20h41> ssh -t root@srvonsan01 sed -i '/oracle_install/d' /etc/fstab
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 "[ ! -d /mnt/oracle_install ] && mkdir /mnt/oracle_install || true"
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 "echo kangs:/home/kangs/oracle_install/12.1 /mnt/oracle_install nfs ro,noatime,nodiratime,async,noauto >> /etc/fstab"
+Connection to srvonsan01 closed.
+20h41> ssh -t root@srvonsan01 mount /mnt/oracle_install
+Connection to srvonsan01 closed.
+
+# ==========================================================================================
+# Setup SAN
+20h41> ssh -t root@K2 plescripts/san/create_lun_for_db.sh -create_lv -vg_name=asm01 -db=onsan -node=1
+20h41> ./create_initiator.sh -name=iqn.1970-05.com.srvonsan:01 -user=onsan -password=Oracle12
+# Create iscsi initiator :
+20h41> targetcli /iscsi/ create iqn.1970-05.com.srvonsan:01
+[?1034hCreated target iqn.1970-05.com.srvonsan:01.
+Created TPG 1.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1 set attribute cache_dynamic_acls=0
+[?1034hParameter cache_dynamic_acls is now '0'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1 set attribute demo_mode_write_protect=0
+[?1034hParameter demo_mode_write_protect is now '0'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1 set attribute generate_node_acls=0
+[?1034hParameter generate_node_acls is now '0'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1 set attribute default_cmdsn_depth=128
+[?1034hParameter default_cmdsn_depth is now '128'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/portals/ create 66.60.60.5
+[?1034hUsing default IP port 3260
+Created network portal 66.60.60.5:3260.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls create iqn.1970-05.com.srvonsan:01
+[?1034hCreated Node ACL for iqn.1970-05.com.srvonsan:01
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 set auth mutual_userid=onsan
+[?1034hParameter mutual_userid is now 'onsan'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 set auth mutual_password=Oracle12
+[?1034hParameter mutual_password is now 'Oracle12'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 set auth userid=onsan
+[?1034hParameter userid is now 'onsan'.
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 set auth password=Oracle12
+[?1034hParameter password is now 'Oracle12'.
+# Create 3 LVs for DG CRS and export LUNs.
+20h41> ./add_and_export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -size_gb=6 -count=3 -no_backup
+# Exists 3 disks from 01 to 03
+# Add 3 disks, start at 01
+# Disk size 6Gb
+# Need 18Gb, available 169Gb
+
+20h41> /root/plescripts/san/create_lv.sh -vg_name=asm01 -prefix=onsan -size_gb=6 -first_no=01 -count=3
+# create : lvonsan01
+20h41> lvcreate -y -L 6G -n lvonsan01 asm01
+  Logical volume "lvonsan01" created.
+
+# create : lvonsan02
+20h41> lvcreate -y -L 6G -n lvonsan02 asm01
+  Logical volume "lvonsan02" created.
+
+# create : lvonsan03
+20h41> lvcreate -y -L 6G -n lvonsan03 asm01
+  Logical volume "lvonsan03" created.
+
+20h41> /root/plescripts/san/catch_vg_links.sh -vg_name=asm01
+20h41> ls -rtl /dev/asm01 > ~/plescripts/san/asm01.link
+20h41> chown kangs:users ~/plescripts/san/asm01.link
+
+# Pour exporter le lv :
+# ./export_lv.sh -vg_name=asm01 -prefix=onsan -first_no=1 -count=3 -initiator_name=<nom ici>
+
+
+20h41> /root/plescripts/san/export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -first_no=01 -count=3 -no_backup
+# Create backstore
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan01 dev=/dev/asm01/lvonsan01
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan02 dev=/dev/asm01/lvonsan02
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan03 dev=/dev/asm01/lvonsan03
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+
+# Create luns
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan01 1 true
+[?1034hCreated LUN 1.
+Created LUN 1->1 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan02 2 true
+[?1034hCreated LUN 2.
+Created LUN 2->2 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan03 3 true
+[?1034hCreated LUN 3.
+Created LUN 3->3 mapping in node ACL iqn.1970-05.com.srvonsan:01
+
+20h41> /root/plescripts/san/save_targetcli_config.sh -name=after_export_lv
+# Backup file : /root/plescripts/san/targetcli_backup/20161018_20h41mn55_after_export_lv.json
+20h41> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161018_20h41mn55_after_export_lv.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161018_20h41mn55_after_export_lv.json
+20h41> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+20h41> chown kangs:users /root/plescripts/san/targetcli_backup/20161018_20h41mn55_after_export_lv.json
+
+
+# Create 8 LVs for DG DATA and export LUNs.
+20h41> ./add_and_export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -size_gb=4 -count=8 -no_backup
+# Exists 3 disks from 01 to 03
+# Add 8 disks, start at 4
+# Disk size 4Gb
+# Need 32Gb, available 151Gb
+
+20h41> /root/plescripts/san/create_lv.sh -vg_name=asm01 -prefix=onsan -size_gb=4 -first_no=4 -count=8
+# create : lvonsan04
+20h41> lvcreate -y -L 4G -n lvonsan04 asm01
+  Logical volume "lvonsan04" created.
+
+# create : lvonsan05
+20h41> lvcreate -y -L 4G -n lvonsan05 asm01
+  Logical volume "lvonsan05" created.
+
+# create : lvonsan06
+20h41> lvcreate -y -L 4G -n lvonsan06 asm01
+  Logical volume "lvonsan06" created.
+
+# create : lvonsan07
+20h41> lvcreate -y -L 4G -n lvonsan07 asm01
+  Logical volume "lvonsan07" created.
+
+# create : lvonsan08
+20h41> lvcreate -y -L 4G -n lvonsan08 asm01
+  Logical volume "lvonsan08" created.
+
+# create : lvonsan09
+20h41> lvcreate -y -L 4G -n lvonsan09 asm01
+  Logical volume "lvonsan09" created.
+
+# create : lvonsan10
+20h41> lvcreate -y -L 4G -n lvonsan10 asm01
+  Logical volume "lvonsan10" created.
+
+# create : lvonsan11
+20h41> lvcreate -y -L 4G -n lvonsan11 asm01
+  Logical volume "lvonsan11" created.
+
+20h41> /root/plescripts/san/catch_vg_links.sh -vg_name=asm01
+20h41> ls -rtl /dev/asm01 > ~/plescripts/san/asm01.link
+20h41> chown kangs:users ~/plescripts/san/asm01.link
+
+# Pour exporter le lv :
+# ./export_lv.sh -vg_name=asm01 -prefix=onsan -first_no=4 -count=8 -initiator_name=<nom ici>
+
+
+20h41> /root/plescripts/san/export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -first_no=4 -count=8 -no_backup
+# Create backstore
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan04 dev=/dev/asm01/lvonsan04
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan05 dev=/dev/asm01/lvonsan05
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan06 dev=/dev/asm01/lvonsan06
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan07 dev=/dev/asm01/lvonsan07
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan08 dev=/dev/asm01/lvonsan08
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan09 dev=/dev/asm01/lvonsan09
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan10 dev=/dev/asm01/lvonsan10
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h41> targetcli /backstores/block/ create name=asm01_lvonsan11 dev=/dev/asm01/lvonsan11
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+
+# Create luns
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan04 4 true
+[?1034hCreated LUN 4.
+Created LUN 4->4 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan05 5 true
+[?1034hCreated LUN 5.
+Created LUN 5->5 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h41> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan06 6 true
+[?1034hCreated LUN 6.
+Created LUN 6->6 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan07 7 true
+[?1034hCreated LUN 7.
+Created LUN 7->7 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan08 8 true
+[?1034hCreated LUN 8.
+Created LUN 8->8 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan09 9 true
+[?1034hCreated LUN 9.
+Created LUN 9->9 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan10 10 true
+[?1034hCreated LUN 10.
+Created LUN 10->10 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan11 11 true
+[?1034hCreated LUN 11.
+Created LUN 11->11 mapping in node ACL iqn.1970-05.com.srvonsan:01
+
+20h42> /root/plescripts/san/save_targetcli_config.sh -name=after_export_lv
+# Backup file : /root/plescripts/san/targetcli_backup/20161018_20h42mn00_after_export_lv.json
+20h42> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161018_20h42mn00_after_export_lv.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161018_20h42mn00_after_export_lv.json
+20h42> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+20h42> chown kangs:users /root/plescripts/san/targetcli_backup/20161018_20h42mn00_after_export_lv.json
+
+
+# Create 8 LVs for DG FRA and export LUNs.
+20h42> ./add_and_export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -size_gb=4 -count=8 -no_backup
+# Exists 11 disks from 01 to 11
+# Add 8 disks, start at 12
+# Disk size 4Gb
+# Need 32Gb, available 119Gb
+
+20h42> /root/plescripts/san/create_lv.sh -vg_name=asm01 -prefix=onsan -size_gb=4 -first_no=12 -count=8
+# create : lvonsan12
+20h42> lvcreate -y -L 4G -n lvonsan12 asm01
+  Logical volume "lvonsan12" created.
+
+# create : lvonsan13
+20h42> lvcreate -y -L 4G -n lvonsan13 asm01
+  Logical volume "lvonsan13" created.
+
+# create : lvonsan14
+20h42> lvcreate -y -L 4G -n lvonsan14 asm01
+  Logical volume "lvonsan14" created.
+
+# create : lvonsan15
+20h42> lvcreate -y -L 4G -n lvonsan15 asm01
+  Logical volume "lvonsan15" created.
+
+# create : lvonsan16
+20h42> lvcreate -y -L 4G -n lvonsan16 asm01
+  Logical volume "lvonsan16" created.
+
+# create : lvonsan17
+20h42> lvcreate -y -L 4G -n lvonsan17 asm01
+  Logical volume "lvonsan17" created.
+
+# create : lvonsan18
+20h42> lvcreate -y -L 4G -n lvonsan18 asm01
+  Logical volume "lvonsan18" created.
+
+# create : lvonsan19
+20h42> lvcreate -y -L 4G -n lvonsan19 asm01
+  Logical volume "lvonsan19" created.
+
+20h42> /root/plescripts/san/catch_vg_links.sh -vg_name=asm01
+20h42> ls -rtl /dev/asm01 > ~/plescripts/san/asm01.link
+20h42> chown kangs:users ~/plescripts/san/asm01.link
+
+# Pour exporter le lv :
+# ./export_lv.sh -vg_name=asm01 -prefix=onsan -first_no=12 -count=8 -initiator_name=<nom ici>
+
+
+20h42> /root/plescripts/san/export_lv.sh -initiator_name=iqn.1970-05.com.srvonsan:01 -vg_name=asm01 -prefix=onsan -first_no=12 -count=8 -no_backup
+# Create backstore
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan12 dev=/dev/asm01/lvonsan12
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan13 dev=/dev/asm01/lvonsan13
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan14 dev=/dev/asm01/lvonsan14
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan15 dev=/dev/asm01/lvonsan15
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan16 dev=/dev/asm01/lvonsan16
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan17 dev=/dev/asm01/lvonsan17
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan18 dev=/dev/asm01/lvonsan18
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+20h42> targetcli /backstores/block/ create name=asm01_lvonsan19 dev=/dev/asm01/lvonsan19
+'export_backstore_name_as_model' is set but emulate_model_alias
+  not supported by kernel.
+[?1034h< targetcli return 1
+
+# Create luns
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan12 12 true
+[?1034hCreated LUN 12.
+Created LUN 12->12 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan13 13 true
+[?1034hCreated LUN 13.
+Created LUN 13->13 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan14 14 true
+[?1034hCreated LUN 14.
+Created LUN 14->14 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan15 15 true
+[?1034hCreated LUN 15.
+Created LUN 15->15 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan16 16 true
+[?1034hCreated LUN 16.
+Created LUN 16->16 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan17 17 true
+[?1034hCreated LUN 17.
+Created LUN 17->17 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan18 18 true
+[?1034hCreated LUN 18.
+Created LUN 18->18 mapping in node ACL iqn.1970-05.com.srvonsan:01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/luns/ create /backstores/block/asm01_lvonsan19 19 true
+[?1034hCreated LUN 19.
+Created LUN 19->19 mapping in node ACL iqn.1970-05.com.srvonsan:01
+
+20h42> /root/plescripts/san/save_targetcli_config.sh -name=after_export_lv
+# Backup file : /root/plescripts/san/targetcli_backup/20161018_20h42mn06_after_export_lv.json
+20h42> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161018_20h42mn06_after_export_lv.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161018_20h42mn06_after_export_lv.json
+20h42> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+20h42> chown kangs:users /root/plescripts/san/targetcli_backup/20161018_20h42mn06_after_export_lv.json
+
+
+# Create bookmark srvonsan01
+20h42> targetcli /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 bookmarks add srvonsan01
+[?1034hBookmarked /iscsi/iqn.1970-05.com.srvonsan:01/tpg1/acls/iqn.1970-05.com.srvonsan:01 as srvonsan01.
+
+20h42> ./save_targetcli_config.sh -name=after_create_luns_for_onsan
+# Backup file : /root/plescripts/san/targetcli_backup/20161018_20h42mn07_after_create_luns_for_onsan.json
+20h42> targetcli / saveconfig /root/plescripts/san/targetcli_backup/20161018_20h42mn07_after_create_luns_for_onsan.json
+[?1034hConfiguration saved to /root/plescripts/san/targetcli_backup/20161018_20h42mn07_after_create_luns_for_onsan.json
+20h42> targetcli / saveconfig
+[?1034hLast 10 configs saved in /etc/target/backup.
+Configuration saved to /etc/target/saveconfig.json
+20h42> chown kangs:users /root/plescripts/san/targetcli_backup/20161018_20h42mn07_after_create_luns_for_onsan.json
+
+Connection to k2 closed.
+
+20h42> ssh -t root@srvonsan01 plescripts/disk/discovery_target.sh
+# ==========================================================================================
+# Discovery portal 66.60.60.5
+20h42> iscsiadm --mode discovery --type sendtargets --portal 66.60.60.5
+66.60.60.5:3260,1 iqn.1970-05.com.srvgrumm:02
+66.60.60.5:3260,1 iqn.1970-05.com.srvgrumm:01
+66.60.60.5:3260,1 iqn.1970-05.com.srvonsan:01
+
+20h42> iscsiadm -m node -P 0 | grep -v iqn.1970-05.com.srvonsan:01
+20h42> iscsiadm -m node --op delete --targetname iqn.1970-05.com.srvgrumm:02
+20h42> iscsiadm -m node --op delete --targetname iqn.1970-05.com.srvgrumm:01
+
+# Connect to iqn.1970-05.com.srvonsan:01
+20h42> iscsiadm -m node -T iqn.1970-05.com.srvonsan:01 --portal 66.60.60.5 -l
+Logging in to [iface: default, target: iqn.1970-05.com.srvonsan:01, portal: 66.60.60.5,3260] (multiple)
+Login to [iface: default, target: iqn.1970-05.com.srvonsan:01, portal: 66.60.60.5,3260] successful.
+
+# New disks : ls /dev/disk/by-path/ip-66.60.60.5:3260-iscsi-iqn.1970-05.com.srvonsan:01-lun-*
+
+Connection to srvonsan01 closed.
+20h42> ssh -t root@srvonsan01 plescripts/disk/create_oracleasm_disks_on_new_disks.sh -db=onsan
+# Running : plescripts/disk/create_oracleasm_disks_on_new_disks.sh -db=onsan
+
+# add partition to /dev/sdc
+20h42> fdisk /dev/sdc n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xaf44bd2f.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan01 /dev/sdc1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdd
+20h42> fdisk /dev/sdd n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xa37d9f09.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan02 /dev/sdd1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sde
+20h42> fdisk /dev/sde n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x4c7b7f6f.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan03 /dev/sde1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdf
+20h42> fdisk /dev/sdf n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x4f76b055.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan04 /dev/sdf1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdg
+20h42> fdisk /dev/sdg n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x6071c201.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan05 /dev/sdg1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdh
+20h42> fdisk /dev/sdh n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x1645b545.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan06 /dev/sdh1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdi
+20h42> fdisk /dev/sdi n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x780171ec.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan07 /dev/sdi1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdj
+20h42> fdisk /dev/sdj n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x97065c4b.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan08 /dev/sdj1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdk
+20h42> fdisk /dev/sdk n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x9cf01a0b.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan09 /dev/sdk1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdl
+20h42> fdisk /dev/sdl n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xad01056d.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan10 /dev/sdl1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdm
+20h42> fdisk /dev/sdm n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xfc6a8214.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan11 /dev/sdm1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdn
+20h42> fdisk /dev/sdn n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xab82ccae.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan12 /dev/sdn1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdo
+20h42> fdisk /dev/sdo n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x002c4337.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan13 /dev/sdo1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdp
+20h42> fdisk /dev/sdp n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x5db1d302.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan14 /dev/sdp1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdq
+20h42> fdisk /dev/sdq n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x3949fc74.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan15 /dev/sdq1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdr
+20h42> fdisk /dev/sdr n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x44d62104.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan16 /dev/sdr1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sds
+20h42> fdisk /dev/sds n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xe7d26e76.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan17 /dev/sds1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdt
+20h42> fdisk /dev/sdt n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0xc3342959.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan18 /dev/sdt1
+Writing disk header: done
+Instantiating disk: done
+
+# add partition to /dev/sdu
+20h42> fdisk /dev/sdu n p 1
+Device does not contain a recognized partition table
+Building a new DOS disklabel with disk identifier 0x81c15cbf.
+# Wait partition. : [?25l1/1s[?12l[?25h
+
+20h42> oracleasm createdisk s1diskonsan19 /dev/sdu1
+Writing disk header: done
+Instantiating disk: done
+
+# Oracle disks :
+S1DISKONSAN01
+S1DISKONSAN02
+S1DISKONSAN03
+S1DISKONSAN04
+S1DISKONSAN05
+S1DISKONSAN06
+S1DISKONSAN07
+S1DISKONSAN08
+S1DISKONSAN09
+S1DISKONSAN10
+S1DISKONSAN11
+S1DISKONSAN12
+S1DISKONSAN13
+S1DISKONSAN14
+S1DISKONSAN15
+S1DISKONSAN16
+S1DISKONSAN17
+S1DISKONSAN18
+S1DISKONSAN19
+
+Connection to srvonsan01 closed.
+# Plymouth theme.
+20h42> ssh -t root@srvonsan01 plescripts/shell/set_plymouth_them
+20h42> plymouth-set-default-theme details
+20h42> dracut -f
+Connection to srvonsan01 closed.
+
+# Enable stats.
+20h42> ssh -t root@srvonsan01 plescripts/stats/create_systemd_service_stats.sh
+# Create systemd service plestatistics
+# /usr/lib/systemd/system/plestatistics.service created.
+20h42> cat /usr/lib/systemd/system/plestatistics.service
+[Unit]
+Description=PLE Statistics Service
+Wants=nfs.target
+After=nfs.target
+
+[Service]
+Type=simple
+ExecStart=/root/plescripts/stats/memstats.sh -title=global
+ExecStop=/root/plescripts/stats/memstats.sh -stop -title=global
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+# Enable service
+20h42> systemctl enable plestatistics
+Created symlink from /etc/systemd/system/multi-user.target.wants/plestatistics.service to /usr/lib/systemd/system/plestatistics.service.
+
+Connection to srvonsan01 closed.
+
+# Reboot server srvonsan01...
+20h42> /home/kangs/plescripts/virtualbox/reboot_vm srvonsan01
+# Running : /home/kangs/plescripts/virtualbox/reboot_vm srvonsan01
+
+20h42> stop_vm -server=srvonsan01 -wait_os
+# Running : /home/kangs/plescripts/shell/stop_vm -server=srvonsan01 -wait_os
+
+# 1 server(s) found for pattern srvonsan01 : srvonsan01
+# =============================================================================
+20h42> VBoxManage controlvm srvonsan01 acpipowerbutton
+
+# =============================================================================
+# Server srvonsan01 stopping....
+# Total wait : 3s.
+# Be patient... : [?25l1/2s2/2s[?12l[?25h
+
+
+20h43> start_vm srvonsan01 -wait_os=no
+# Running : /home/kangs/plescripts/shell/start_vm srvonsan01 -wait_os=no
+
+# 1 server(s) found for pattern srvonsan01 : srvonsan01
+20h43> VBoxManage startvm srvonsan01 --type headless
+Waiting for VM "srvonsan01" to power on...
+VM "srvonsan01" has been successfully started.
+
+
+
+
+# script clone_master.sh running time : 6mn35s
+# Run script :
+# ./clone_master.sh -db=onsan -node=2
+

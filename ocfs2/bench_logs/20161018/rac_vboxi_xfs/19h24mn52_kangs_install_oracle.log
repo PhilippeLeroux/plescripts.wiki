@@ -1,0 +1,152 @@
+# Running : ./install_oracle.sh -db=surbvox
+
+# ============================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/surbvox/node1
+# Server name is srvsurbvox01
+
+# Load node 2 from /home/kangs/plescripts/database_servers/surbvox/node2
+# Server name is srvsurbvox02
+
+# Total nodes #2
+# ==> clusterNodes  = srvsurbvox01:srvsurbvox01-vip,srvsurbvox02:srvsurbvox02-vip
+
+# ============================================================================================
+# Create response file for the Oracle software.
+19h24> cp -f template_oracle.rsp /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+
+19h24> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1INSTALL_DB_SWONLY/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvsurbvox01/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(UNIX_GROUP_NAME\s*=\s*\).*/\1oinstall/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u01\/app\/oraInventory/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u01\/app\/oracle\/12.1.0.2\/dbhome_1/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u01\/app\/oracle/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.CLUSTER_NODES\s*=\s*\).*/\1/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.InstallEdition\s*=\s*\).*/\1EE/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.DBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.OPER_GROUP\s*=\s*\).*/\1oper/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.BACKUPDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.DGDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.KMDBA_GROUP\s*=\s*\).*/\1dba/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+19h24> sed -i 's/^\(oracle.install.db.CLUSTER_NODES\s*=\s*\).*/\1srvsurbvox01,srvsurbvox02/' /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp
+
+# ============================================================================================
+# Copy response file to srvsurbvox01:/home/oracle/
+19h24> scp /home/kangs/plescripts/database_servers/surbvox/oracle_surbvox.rsp oracle@srvsurbvox01:/home/oracle/
+
+# ============================================================================================
+# Mount install directory :
+19h24> ssh root@srvsurbvox01 mount /mnt/oracle_install
+mount.nfs: /mnt/oracle_install is busy or already mounted
+< ssh return 32
+
+# ============================================================================================
+# Start Oracle installation (~30mn)
+# Log here : /u01/app/oraInventory/logs
+19h24> ssh oracle@srvsurbvox01 "LANG=C /mnt/oracle_install/database/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/oracle/oracle_surbvox.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 500 MB.   Actual 26933 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3244 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-18_07-24-53PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /u01/app/oraInventory/logs/installActions2016-10-18_07-24-53PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /u01/app/oraInventory/logs/installActions2016-10-18_07-24-53PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u01/app/oraInventory/logs/installActions2016-10-18_07-24-53PM.log
+
+Prepare in progress.
+..................................................   8% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   13% Done.
+..................................................   18% Done.
+..................................................   23% Done.
+..................................................   28% Done.
+..................................................   33% Done.
+..................................................   38% Done.
+..................................................   43% Done.
+..........
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+..................................................   53% Done.
+
+Setup files in progress.
+
+Setup files successful.
+..................................................   59% Done.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+..................................................   65% Done.
+
+Finish Setup successful.
+
+Perform remote operations in progress.
+
+Perform remote operations successful.
+..................................................   72% Done.
+
+Saving Cluster Inventory in progress.
+..........
+Saving Cluster Inventory successful.
+The installation of Oracle Database 12c was successful.
+Please check '/u01/app/oraInventory/logs/silentInstall2016-10-18_07-24-53PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   86% Done.
+
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u01/app/oracle/12.1.0.2/dbhome_1/root.sh
+
+Execute /u01/app/oracle/12.1.0.2/dbhome_1/root.sh on the following nodes: 
+[srvsurbvox01, srvsurbvox02]
+
+
+..................................................   100% Done.
+Successfully Setup Software.
+19h41< /mnt/oracle_install/database/runInstaller (ssh) running time : 16mn10s
+< ssh return 6
+
+# ============================================================================================
+19h41> ssh -t -t root@srvsurbvox01 "LANG=C /u01/app/oracle/12.1.0.2/dbhome_1/root.sh" </dev/null
+Check /u01/app/oracle/12.1.0.2/dbhome_1/install/root_srvsurbvox01.orcl_2016-10-18_19-41-03.log for the output of root script
+Connection to srvsurbvox01 closed.
+
+# Backup the root.sh script to /home/oracle/root.sh.backup_install
+
+
+# ============================================================================================
+19h41> ssh -t -t root@srvsurbvox02 "LANG=C /u01/app/oracle/12.1.0.2/dbhome_1/root.sh" </dev/null
+Check /u01/app/oracle/12.1.0.2/dbhome_1/install/root_srvsurbvox02.orcl_2016-10-18_19-41-04.log for the output of root script
+Connection to srvsurbvox02 closed.
+
+# Backup the root.sh script to /home/oracle/root.sh.backup_install
+
+
+# script install_oracle.sh running time : 16mn13s
+
+# ============================================================================================
+# Database can be created :
+
+# $ ssh oracle@srvsurbvox01
+
+  oracle@srvsurbvox01:NOSID:oracle> cd db
+
+  oracle@srvsurbvox01:NOSID:db> ./create_db.sh -db=surbvox
+  or
+  oracle@srvsurbvox01:NOSID:db> ./create_db.sh -db=surbvox -policyManaged
+  or
+  oracle@srvsurbvox01:NOSID:db> ./create_db.sh -db=surbvox -db_type=RACONENODE
+

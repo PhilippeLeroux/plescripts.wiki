@@ -1,0 +1,505 @@
+# Running : ./install_grid.sh -db=shared
+
+# ============================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/shared/node1
+# Server name is srvshared01
+# Load node 2 from /home/kangs/plescripts/database_servers/shared/node2
+# Server name is srvshared02
+# Total nodes #2
+# ==> scan name     = shared-scan
+# ==> clusterNodes  = srvshared01:srvshared01-vip,srvshared02:srvshared02-vip
+
+# ORACLE_HOME = '/u02/app/12.1.0.2/grid'
+# ORACLE_BASE = '/u02/app/grid'
+# ============================================================================================
+# Create /home/kangs/plescripts/database_servers/shared/grid_shared.rsp for grid installation.
+15h23> cp -f template_grid.rsp /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+
+15h23> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvshared01/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u02\/app\/grid/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u02\/app\/12.1.0.2\/grid/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u02\/app\/oraInventory/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.asm.SYSASMPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.asm.monitorPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1CRS_CONFIG/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.asm.diskGroup.name\s*=\s*\).*/\1CRS/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.gpnp.scanName\s*=\s*\).*/\1shared-scan/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.gpnp.scanPort\s*=\s*\).*/\11521/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.clusterName\s*=\s*\).*/\1shared-scan/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.clusterNodes\s*=\s*\).*/\1srvshared01:srvshared01-vip,srvshared02:srvshared02-vip/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.networkInterfaceList\s*=\s*\).*/\1eth0:192.170.100.0:1,eth2:66.60.20.0:2/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.crs.config.storageOption\s*=\s*\).*/\1LOCAL_ASM_STORAGE/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+15h23> sed -i 's/^\(oracle.install.asm.diskGroup.disks\s*=\s*\).*/\1ORCL:S1DISKSHARED01,ORCL:S1DISKSHARED02,ORCL:S1DISKSHARED03/' /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+
+
+# Create property file ConfigTool : /home/kangs/plescripts/database_servers/shared/grid_shared.properties
+
+# ============================================================================================
+# Response file   : /home/kangs/plescripts/database_servers/shared/grid_shared.rsp
+# Properties file : /home/kangs/plescripts/database_servers/shared/grid_shared.properties
+# Copy files to srvshared01:/home/grid/
+15h23> scp /home/kangs/plescripts/database_servers/shared/grid_shared.rsp /home/kangs/plescripts/database_servers/shared/grid_shared.properties grid@srvshared01:/home/grid/
+
+# ============================================================================================
+# Mount install directory :
+15h23> ssh root@srvshared01 mount /mnt/oracle_install
+
+# ============================================================================================
+# Start grid installation (~17mn).
+15h23> ssh -t grid@srvshared01 "LANG=C /mnt/oracle_install/grid/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/grid/grid_shared.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 415 MB.   Actual 26955 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3275 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-17_03-23-47PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /tmp/OraInstall2016-10-17_03-23-47PM/installActions2016-10-17_03-23-47PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /tmp/OraInstall2016-10-17_03-23-47PM/installActions2016-10-17_03-23-47PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u02/app/oraInventory/logs/installActions2016-10-17_03-23-47PM.log
+
+Prepare in progress.
+..................................................   7% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   14% Done.
+..................................................   19% Done.
+..................................................   25% Done.
+..................................................   30% Done.
+..................................................   35% Done.
+..................................................   40% Done.
+....................
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+..................................................   51% Done.
+
+Setup files in progress.
+
+Setup files successful.
+..................................................   56% Done.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+..................................................   62% Done.
+
+Finish Setup successful.
+
+Perform remote operations in progress.
+
+Perform remote operations successful.
+..................................................   68% Done.
+
+Saving Cluster Inventory in progress.
+..................................................   73% Done.
+
+Saving Cluster Inventory successful.
+The installation of Oracle Grid Infrastructure 12c was successful.
+Please check '/u02/app/oraInventory/logs/silentInstall2016-10-17_03-23-47PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   82% Done.
+
+Prepare for configuration steps in progress.
+
+Prepare for configuration steps successful.
+..........
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u02/app/oraInventory/orainstRoot.sh
+	2. /u02/app/12.1.0.2/grid/root.sh
+
+Execute /u02/app/oraInventory/orainstRoot.sh on the following nodes: 
+[srvshared01, srvshared02]
+Execute /u02/app/12.1.0.2/grid/root.sh on the following nodes: 
+[srvshared01, srvshared02]
+
+Run the script on the local node first. After successful completion, you can start the script in parallel on all other nodes.
+
+..................................................   100% Done.
+Successfully Setup Software.
+As install user, execute the following script to complete the configuration.
+	1. /u02/app/12.1.0.2/grid/cfgtoollogs/configToolAllCommands RESPONSE_FILE=<response_file>
+
+ 	Note:
+	1. This script must be run on the same host from where installer was run. 
+	2. This script needs a small password properties file for configuration assistants that require passwords (refer to install guide documentation).
+
+
+Connection to srvshared01 closed.
+15h35< /mnt/oracle_install/grid/runInstaller (ssh) running time : 11mn34s
+< ssh return 6
+
+
+# ============================================================================================
+# Run post install scripts on node srvshared01 (~10mn)
+15h35> ssh -t root@srvshared01 "/u02/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u02/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u02/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvshared01 closed.
+
+15h35> ssh -t -t root@srvshared01 "/u02/app/12.1.0.2/grid/root.sh"
+Check /u02/app/12.1.0.2/grid/install/root_srvshared01.orcl_2016-10-17_15-35-22.log for the output of root script
+Connection to srvshared01 closed.
+15h43< /u02/app/12.1.0.2/grid/root.sh (ssh) running time : 7mn46s
+
+# Be patient... : 30/30s
+
+# ============================================================================================
+# Run post install scripts on node srvshared02 (~10mn)
+15h43> ssh -t root@srvshared02 "/u02/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u02/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u02/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvshared02 closed.
+
+15h43> ssh -t -t root@srvshared02 "/u02/app/12.1.0.2/grid/root.sh"
+Check /u02/app/12.1.0.2/grid/install/root_srvshared02.orcl_2016-10-17_15-43-38.log for the output of root script
+Connection to srvshared02 closed.
+15h49< /u02/app/12.1.0.2/grid/root.sh (ssh) running time : 5mn57s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+15h49> ssh -t root@srvshared01 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvshared01: 
+
+Removing TFA from srvshared01 only
+Please remove TFA locally on any other configured nodes
+
+Notifying Other Nodes about TFA Uninstall...
+Sleeping for 10 seconds...
+Stopping TFA in srvshared01...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvshared01:
+Removing /u02/app/grid/tfa/srvshared01/database...
+Removing /u02/app/grid/tfa/srvshared01/log...
+Removing /u02/app/grid/tfa/srvshared01/output...
+Removing /u02/app/grid/tfa/srvshared01...
+Removing /u02/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u02/app/12.1.0.2/grid/bin/tfactl...
+Removing /u02/app/12.1.0.2/grid/tfa/bin...
+Removing /u02/app/12.1.0.2/grid/tfa/srvshared01...
+
+Connection to srvshared01 closed.
+15h51< tfactl (ssh) running time : 1mn53s
+15h51> ssh -t root@srvshared02 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvshared02: 
+
+Removing TFA from srvshared02...
+
+Stopping TFA in srvshared02...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvshared02:
+Removing /u02/app/grid/tfa/srvshared02/database...
+Removing /u02/app/grid/tfa/srvshared02/log...
+Removing /u02/app/grid/tfa/srvshared02/output...
+Removing /u02/app/grid/tfa/srvshared02...
+Removing /u02/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u02/app/12.1.0.2/grid/bin/tfactl...
+Removing /u02/app/12.1.0.2/grid/tfa/bin...
+Removing /u02/app/12.1.0.2/grid/tfa/srvshared02...
+
+Connection to srvshared02 closed.
+15h53< tfactl (ssh) running time : 1mn41s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+15h53> ssh -t root@srvshared01 . /root/.bash_profile \; srvctl stop cvu
+Connection to srvshared01 closed.
+15h53> ssh -t root@srvshared01 . /root/.bash_profile \; srvctl disable cvu
+Connection to srvshared01 closed.
+15h53> ssh -t root@srvshared01 . /root/.bash_profile \; srvctl stop oc4j
+Connection to srvshared01 closed.
+15h53> ssh -t root@srvshared01 . /root/.bash_profile \; srvctl disable oc4j
+Connection to srvshared01 closed.
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+15h53> ssh grid@srvshared01 ". .profile; ~/plescripts/database_servers/set_ASM_memory_target_low.sh"
+15h53> sqlplus -s sys/Oracle12 as sysasm
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+
+
+15h53> ssh -t root@srvshared01 ". .bash_profile; crsctl stop cluster -all"
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvshared01'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN2.lsnr' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN3.lsnr' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvshared01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN2.lsnr' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.scan2.vip' on 'srvshared01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN3.lsnr' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.scan3.vip' on 'srvshared01'
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.srvshared01.vip' on 'srvshared01'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvshared01'
+CRS-2677: Stop of 'ora.asm' on 'srvshared01' succeeded
+CRS-2677: Stop of 'ora.scan2.vip' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvshared02'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvshared02'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvshared02'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvshared02'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN1.lsnr' on 'srvshared02'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvshared02'
+CRS-2677: Stop of 'ora.asm' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.srvshared02.vip' on 'srvshared02'
+CRS-2677: Stop of 'ora.LISTENER_SCAN1.lsnr' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.scan1.vip' on 'srvshared02'
+CRS-2677: Stop of 'ora.scan3.vip' on 'srvshared01' succeeded
+CRS-2677: Stop of 'ora.srvshared01.vip' on 'srvshared01' succeeded
+CRS-2677: Stop of 'ora.scan1.vip' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.srvshared02.vip' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvshared02'
+CRS-2677: Stop of 'ora.ons' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvshared02'
+CRS-2677: Stop of 'ora.net1.network' on 'srvshared02' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvshared02' has completed
+CRS-2677: Stop of 'ora.ons' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvshared01'
+CRS-2677: Stop of 'ora.net1.network' on 'srvshared01' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvshared01' has completed
+CRS-2677: Stop of 'ora.crsd' on 'srvshared02' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvshared02'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvshared02'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvshared02'
+CRS-2677: Stop of 'ora.storage' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.crsd' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvshared01'
+CRS-2677: Stop of 'ora.storage' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.asm' on 'srvshared02'
+CRS-2677: Stop of 'ora.evmd' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvshared01' succeeded
+CRS-2677: Stop of 'ora.evmd' on 'srvshared01' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvshared01'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvshared01'
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvshared02'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvshared02' succeeded
+CRS-2677: Stop of 'ora.cssd' on 'srvshared01' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvshared02'
+CRS-2677: Stop of 'ora.cssd' on 'srvshared02' succeeded
+Connection to srvshared01 closed.
+# Be patient... : 5/5s
+
+15h53> ssh -t root@srvshared01 ". .bash_profile; crsctl start cluster -all"
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvshared01'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvshared01'
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvshared02'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvshared02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvshared02' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvshared02'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvshared02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvshared01'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvshared01'
+CRS-2676: Start of 'ora.diskmon' on 'srvshared01' succeeded
+CRS-2676: Start of 'ora.diskmon' on 'srvshared02' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvshared01' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvshared02' succeeded
+CRS-2676: Start of 'ora.cssd' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvshared01'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvshared01'
+CRS-2676: Start of 'ora.cssd' on 'srvshared02' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvshared02'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvshared02'
+CRS-2676: Start of 'ora.ctssd' on 'srvshared01' succeeded
+CRS-2676: Start of 'ora.ctssd' on 'srvshared02' succeeded
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvshared01'
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvshared02' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvshared02'
+CRS-2676: Start of 'ora.asm' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvshared01'
+CRS-2676: Start of 'ora.storage' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvshared01'
+CRS-2676: Start of 'ora.asm' on 'srvshared02' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvshared02'
+CRS-2676: Start of 'ora.storage' on 'srvshared02' succeeded
+CRS-2676: Start of 'ora.crsd' on 'srvshared01' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvshared02'
+CRS-2676: Start of 'ora.crsd' on 'srvshared02' succeeded
+Connection to srvshared01 closed.
+15h54< crsctl (ssh) running time : 1mn02s
+
+
+# La base -MGMTDB n'est pas créée.
+# ============================================================================================
+# Create DG : DATA
+15h54> ssh -t grid@srvshared01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=DATA -disks=8 -nomount"
+15h54> sqlplus -s / as sysasm
+create diskgroup DATA external redundancy
+disk
+    'ORCL:S1DISKSHARED04'
+,   'ORCL:S1DISKSHARED05'
+,   'ORCL:S1DISKSHARED06'
+,   'ORCL:S1DISKSHARED07'
+,   'ORCL:S1DISKSHARED08'
+,   'ORCL:S1DISKSHARED09'
+,   'ORCL:S1DISKSHARED10'
+,   'ORCL:S1DISKSHARED11'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.69
+
+Connection to srvshared01 closed.
+# Create DG : FRA
+15h54> ssh -t grid@srvshared01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=FRA -disks=8 -nomount"
+15h54> sqlplus -s / as sysasm
+create diskgroup FRA external redundancy
+disk
+    'ORCL:S1DISKSHARED12'
+,   'ORCL:S1DISKSHARED13'
+,   'ORCL:S1DISKSHARED14'
+,   'ORCL:S1DISKSHARED15'
+,   'ORCL:S1DISKSHARED16'
+,   'ORCL:S1DISKSHARED17'
+,   'ORCL:S1DISKSHARED18'
+,   'ORCL:S1DISKSHARED19'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.83
+
+Connection to srvshared01 closed.
+# mount DG DATA on srvshared02
+15h55> ssh -t grid@srvshared02 ". .profile; asmcmd mount DATA"
+Connection to srvshared02 closed.
+
+# mount DG FRA on srvshared02
+15h55> ssh -t grid@srvshared02 ". .profile; asmcmd mount FRA"
+Connection to srvshared02 closed.
+
+# Installation status :
+15h55> ssh grid@srvshared01 ". .profile; crsctl stat res -t"
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Local Resources
+--------------------------------------------------------------------------------
+ora.CRS.dg
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+ora.DATA.dg
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+ora.FRA.dg
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+ora.LISTENER.lsnr
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+ora.asm
+               ONLINE  ONLINE       srvshared01              Started,STABLE
+               ONLINE  ONLINE       srvshared02              Started,STABLE
+ora.net1.network
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+ora.ons
+               ONLINE  ONLINE       srvshared01              STABLE
+               ONLINE  ONLINE       srvshared02              STABLE
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.LISTENER_SCAN1.lsnr
+      1        ONLINE  ONLINE       srvshared02              STABLE
+ora.LISTENER_SCAN2.lsnr
+      1        ONLINE  ONLINE       srvshared01              STABLE
+ora.LISTENER_SCAN3.lsnr
+      1        ONLINE  ONLINE       srvshared01              STABLE
+ora.MGMTLSNR
+      1        OFFLINE OFFLINE                               STABLE
+ora.cvu
+      1        OFFLINE OFFLINE                               STABLE
+ora.oc4j
+      1        OFFLINE OFFLINE                               STABLE
+ora.scan1.vip
+      1        ONLINE  ONLINE       srvshared02              STABLE
+ora.scan2.vip
+      1        ONLINE  ONLINE       srvshared01              STABLE
+ora.scan3.vip
+      1        ONLINE  ONLINE       srvshared01              STABLE
+ora.srvshared01.vip
+      1        ONLINE  ONLINE       srvshared01              STABLE
+ora.srvshared02.vip
+      1        ONLINE  ONLINE       srvshared02              STABLE
+--------------------------------------------------------------------------------
+
+# script install_grid.sh running time : 31mn32s
+
+# Oracle software can be installed.
+# ./install_oracle.sh -db=shared
+

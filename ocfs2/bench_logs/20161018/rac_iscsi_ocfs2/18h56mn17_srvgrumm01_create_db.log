@@ -1,0 +1,273 @@
+# Running : db/create_db.sh -y -db=grumm
+
+# ============================================================================================
+# Remove glogin.sql
+18h56> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
+18h56> ssh -t -t srvgrumm02 "rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql"</dev/null
+Connection to srvgrumm02 closed.
+
+# ============================================================================================
+# Remove all files on srvgrumm01
+18h56> rm -rf /u01/app/oracle/cfgtoollogs/dbca/GRUMM*
+18h56> rm -rf /u01/app/oracle/diag/rdbms/grumm
+18h56> rm -rf /u01/app/oracle/admin/GRUMM
+
+18h56> dbca                                   \
+           -createDatabase -silent            \
+           -databaseConfType RAC              \
+           -nodelist srvgrumm01,srvgrumm02    \
+           -gdbName GRUMM                     \
+           -characterSet AL32UTF8             \
+           -storageType ASM                   \
+               -diskGroupName     DATA        \
+               -recoveryGroupName FRA         \
+           -templateName General_Purpose.dbc  \
+           -createAsContainerDatabase true    \
+               -numberOfPDBs     1            \
+               -pdbName          grumm01      \
+               -pdbAdminPassword Oracle12     \
+           -sysPassword    Oracle12           \
+           -systemPassword Oracle12           \
+           -redoLogFileSize 128               \
+           -totalMemory 640                   \
+           -initParams threaded_execution=true,pga_aggregate_limit=1256M,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=256M
+Copying database files
+1% complete
+2% complete
+23% complete
+Creating and starting Oracle instance
+24% complete
+27% complete
+28% complete
+29% complete
+32% complete
+35% complete
+36% complete
+38% complete
+Creating cluster database views
+40% complete
+54% complete
+Completing Database Creation
+56% complete
+58% complete
+65% complete
+72% complete
+77% complete
+Creating Pluggable Databases
+81% complete
+100% complete
+Look at the log file "/u01/app/oracle/cfgtoollogs/dbca/GRUMM/GRUMM.log" for further details.
+19h29< dbca running time : 32mn54s
+# dbca [ok]
+
+# ============================================================================================
+19h29> ssh -t oracle@srvgrumm01 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=GRUMM"
+# Update /etc/oratab on srvgrumm01
+# Add all instances, useful for Policy Managed and RAC One Node
+19h29> echo "GRUMM1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+19h29> echo "GRUMM2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvgrumm01 closed.
+
+# ============================================================================================
+19h29> ssh -t oracle@srvgrumm02 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=GRUMM"
+# Update /etc/oratab on srvgrumm02
+# Add all instances, useful for Policy Managed and RAC One Node
+19h29> echo "GRUMM1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+19h29> echo "GRUMM2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvgrumm02 closed.
+
+# ============================================================================================
+# Create service for pdb grumm01
+19h29> ~/plescripts/db/create_srv_for_rac_db.sh -db=GRUMM -pdbName=grumm01 -prefixService=pdbgrumm01
+# Running : /home/oracle/plescripts/db/create_srv_for_rac_db.sh -db=GRUMM -pdbName=grumm01 -prefixService=pdbgrumm01
+
+# =============================================================================
+< Les services sont créées à partir de notes rapides.
+< J'ai hacké pour que les services soient créées.
+< Le but principal étant de poser un mémo
+< Donc ils sont foireux et à adapter....
+
+# =============================================================================
+# Create service Administrator Managed pdbgrumm01_oci
+
+19h29> srvctl                                    \
+           add service -service pdbgrumm01_oci   \
+               -pdb grumm01 -db GRUMM            \
+               -preferred      GRUMM1,GRUMM2     \
+               -policy         automatic         \
+               -failovertype   session           \
+               -failovermethod basic             \
+               -clbgoal        long              \
+               -rlbgoal        throughput        
+
+19h29> srvctl start service -service pdbgrumm01_oci -db GRUMM
+
+19h29> ~/plescripts/db/add_tns_alias.sh -service_name=pdbgrumm01_oci -host_name=grumm-scan -copy_server_list=""
+# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbgrumm01_oci -host_name=grumm-scan -copy_server_list=
+
+19h29> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBGRUMM01_OCI
+# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBGRUMM01_OCI
+
+# Alias PDBGRUMM01_OCI not found.
+
+# Append new alias : PDBGRUMM01_OCI
+
+# $TNS_ADMIN/tnsnames.ora updated.
+
+# =============================================================================
+# Create service Administrator Managed pdbgrumm01_java
+
+19h29> srvctl                                     \
+           add service -service pdbgrumm01_java   \
+               -pdb grumm01 -db GRUMM             \
+               -preferred      GRUMM1,GRUMM2      \
+               -policy         automatic          \
+               -failovertype   transaction        \
+               -failovermethod basic              \
+               -clbgoal        long               \
+               -rlbgoal        throughput         \
+               -commit_outcome true               
+
+19h29> srvctl start service -service pdbgrumm01_java -db GRUMM
+
+# =============================================================================
+19h29> srvctl status service -db GRUMM
+Service pdbgrumm01_java is running on instance(s) GRUMM1,GRUMM2
+Service pdbgrumm01_oci is running on instance(s) GRUMM1,GRUMM2
+
+
+# ============================================================================================
+19h29> ORACLE_SID=$(ps -ef |  grep [p]mon | grep -vE "MGMTDB|ASM" | cut -d_ -f3-4)
+# Load env for GRUMM1
+
+# ============================================================================================
+# Enable archivelog :
+# Instance : GRUMM1
+19h29> ~/plescripts/db/enable_archive_log.sh
+# Stop database :
+19h29> srvctl stop database -db GRUMM
+19h31< srvctl running time : 1mn20s
+
+# Enable archivelog :
+19h31> sqlplus -s sys/Oracle12 as sysdba
+
+SQL> startup mount
+ORACLE instance started.
+
+Total System Global Area  503316480 bytes
+Fixed Size		    2926080 bytes
+Variable Size		  398461440 bytes
+Database Buffers	   96468992 bytes
+Redo Buffers		    5459968 bytes
+Database mounted.
+
+SQL> alter database archivelog;
+
+Database altered.
+
+Elapsed: 00:00:00.13
+
+SQL> alter database open;
+
+Database altered.
+
+Elapsed: 00:00:25.80
+
+SQL> archive log list;
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     5
+Next log sequence to archive   6
+Current log sequence	       6
+
+SQL> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+
+# Start database :
+19h32> srvctl start database -db GRUMM
+19h34< srvctl running time : 1mn17s
+
+19h34< ~/plescripts/db/enable_archive_log.sh running time : 4mn18s
+
+# ============================================================================================
+# Database config :
+19h34> srvctl config database -db grumm
+Database unique name: GRUMM
+Database name: GRUMM
+Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/GRUMM/PARAMETERFILE/spfile.271.925500067
+Password file: +DATA/GRUMM/PASSWORD/pwdgrumm.256.925498661
+Domain: 
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Server pools: 
+Disk Groups: FRA,DATA
+Mount point paths: 
+Services: pdbgrumm01_java,pdbgrumm01_oci
+Type: RAC
+Start concurrency: 
+Stop concurrency: 
+OSDBA group: dba
+OSOPER group: oper
+Database instances: GRUMM1,GRUMM2
+Configured nodes: srvgrumm01,srvgrumm02
+Database is administrator managed
+
+# ============================================================================================
+19h34> crsctl stat res ora.grumm.db -t
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.grumm.db
+      1        ONLINE  ONLINE       srvgrumm01               Open,STABLE
+      2        ONLINE  ONLINE       srvgrumm02               Open,STABLE
+--------------------------------------------------------------------------------
+
+# ============================================================================================
+# Copy glogin.sql
+19h34> scp srvgrumm02:~/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+19h34> cp /home/oracle/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+19h34> ~/plescripts/memory/show_pages.sh
+/home/oracle/plescripts/memory/show_pages.sh: line 117: sysctl: command not found
+# =============================================================================
+# Read from /u01/app/oracle/diag/rdbms/grumm/GRUMM1/trace/alert_GRUMM1.log
+# HugePage size          : 2Mb
+# Available pages        : 0 = 0b
+# Expected pages         : 241 = 482Mb
+# Allocated pages        : 0 = 0b
+
+< ----------------------------------------------------
+< Not enougth large pages !
+< ----------------------------------------------------
+
+# Pas d'instance -MGMTDB sur ce nœud.
+
+# =============================================================================
+# Hpage size             : 2Mb
+# Hpage total            : 0 = 0Mb
+# Hpage free             : 0 = 0Mb
+# Hpage used             : 0 = 0Mb
+
+# =============================================================================
+# /dev/shm :
+# Shm max size           : 1,152Mb
+# Shm used               : 155Mb
+
+# =============================================================================
+# Max memory             : 2,302Mb
+# Memory used by all SGA : 155Mb (/dev/shm)
+# Free memory            : 106Mb
+
+
+# script create_db.sh running time : 38mn03s
+

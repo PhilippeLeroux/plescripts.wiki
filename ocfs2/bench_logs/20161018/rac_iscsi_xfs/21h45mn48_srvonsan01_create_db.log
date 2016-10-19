@@ -1,0 +1,273 @@
+# Running : db/create_db.sh -y -db=onsan
+
+# ==========================================================================================
+# Remove glogin.sql
+21h45> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
+21h45> ssh -t -t srvonsan02 "rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql"</dev/null
+Connection to srvonsan02 closed.
+
+# ==========================================================================================
+# Remove all files on srvonsan01
+21h45> rm -rf /u01/app/oracle/cfgtoollogs/dbca/ONSAN*
+21h45> rm -rf /u01/app/oracle/diag/rdbms/onsan
+21h45> rm -rf /u01/app/oracle/admin/ONSAN
+
+21h45> dbca                                   \
+           -createDatabase -silent            \
+           -databaseConfType RAC              \
+           -nodelist srvonsan01,srvonsan02    \
+           -gdbName ONSAN                     \
+           -characterSet AL32UTF8             \
+           -storageType ASM                   \
+               -diskGroupName     DATA        \
+               -recoveryGroupName FRA         \
+           -templateName General_Purpose.dbc  \
+           -createAsContainerDatabase true    \
+               -numberOfPDBs     1            \
+               -pdbName          onsan01      \
+               -pdbAdminPassword Oracle12     \
+           -sysPassword    Oracle12           \
+           -systemPassword Oracle12           \
+           -redoLogFileSize 128               \
+           -totalMemory 640                   \
+           -initParams threaded_execution=true,pga_aggregate_limit=1256M,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=256M
+Copying database files
+1% complete
+2% complete
+23% complete
+Creating and starting Oracle instance
+24% complete
+27% complete
+28% complete
+29% complete
+32% complete
+35% complete
+36% complete
+38% complete
+Creating cluster database views
+40% complete
+54% complete
+Completing Database Creation
+56% complete
+58% complete
+65% complete
+72% complete
+77% complete
+Creating Pluggable Databases
+81% complete
+100% complete
+Look at the log file "/u01/app/oracle/cfgtoollogs/dbca/ONSAN/ONSAN.log" for further details.
+22h15< dbca running time : 29mn31s
+# dbca [ok]
+
+# ==========================================================================================
+22h15> ssh -t oracle@srvonsan01 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=ONSAN"
+# Update /etc/oratab on srvonsan01
+# Add all instances, useful for Policy Managed and RAC One Node
+22h15> echo "ONSAN1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+22h15> echo "ONSAN2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvonsan01 closed.
+
+# ==========================================================================================
+22h15> ssh -t oracle@srvonsan02 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=ONSAN"
+# Update /etc/oratab on srvonsan02
+# Add all instances, useful for Policy Managed and RAC One Node
+22h15> echo "ONSAN1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+22h15> echo "ONSAN2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvonsan02 closed.
+
+# ==========================================================================================
+# Create service for pdb onsan01
+22h15> ~/plescripts/db/create_srv_for_rac_db.sh -db=ONSAN -pdbName=onsan01 -prefixService=pdbonsan01
+# Running : /home/oracle/plescripts/db/create_srv_for_rac_db.sh -db=ONSAN -pdbName=onsan01 -prefixService=pdbonsan01
+
+# =============================================================================
+< Les services sont créées à partir de notes rapides.
+< J'ai hacké pour que les services soient créées.
+< Le but principal étant de poser un mémo
+< Donc ils sont foireux et à adapter....
+
+# =============================================================================
+# Create service Administrator Managed pdbonsan01_oci
+
+22h15> srvctl                                    \
+           add service -service pdbonsan01_oci   \
+               -pdb onsan01 -db ONSAN            \
+               -preferred      ONSAN1,ONSAN2     \
+               -policy         automatic         \
+               -failovertype   session           \
+               -failovermethod basic             \
+               -clbgoal        long              \
+               -rlbgoal        throughput        
+
+22h15> srvctl start service -service pdbonsan01_oci -db ONSAN
+
+22h15> ~/plescripts/db/add_tns_alias.sh -service_name=pdbonsan01_oci -host_name=onsan-scan -copy_server_list=""
+# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbonsan01_oci -host_name=onsan-scan -copy_server_list=
+
+22h15> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBONSAN01_OCI
+# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBONSAN01_OCI
+
+# Alias PDBONSAN01_OCI not found.
+
+# Append new alias : PDBONSAN01_OCI
+
+# $TNS_ADMIN/tnsnames.ora updated.
+
+# =============================================================================
+# Create service Administrator Managed pdbonsan01_java
+
+22h15> srvctl                                     \
+           add service -service pdbonsan01_java   \
+               -pdb onsan01 -db ONSAN             \
+               -preferred      ONSAN1,ONSAN2      \
+               -policy         automatic          \
+               -failovertype   transaction        \
+               -failovermethod basic              \
+               -clbgoal        long               \
+               -rlbgoal        throughput         \
+               -commit_outcome true               
+
+22h15> srvctl start service -service pdbonsan01_java -db ONSAN
+
+# =============================================================================
+22h15> srvctl status service -db ONSAN
+Service pdbonsan01_java is running on instance(s) ONSAN1,ONSAN2
+Service pdbonsan01_oci is running on instance(s) ONSAN1,ONSAN2
+
+
+# ==========================================================================================
+22h15> ORACLE_SID=$(ps -ef |  grep [p]mon | grep -vE "MGMTDB|ASM" | cut -d_ -f3-4)
+# Load env for ONSAN1
+
+# ==========================================================================================
+# Enable archivelog :
+# Instance : ONSAN1
+22h15> ~/plescripts/db/enable_archive_log.sh
+# Stop database :
+22h15> srvctl stop database -db ONSAN
+22h17< srvctl running time : 1mn19s
+
+# Enable archivelog :
+22h17> sqlplus -s sys/Oracle12 as sysdba
+
+SQL> startup mount
+ORACLE instance started.
+
+Total System Global Area  503316480 bytes
+Fixed Size		    2926080 bytes
+Variable Size		  398461440 bytes
+Database Buffers	   96468992 bytes
+Redo Buffers		    5459968 bytes
+Database mounted.
+
+SQL> alter database archivelog;
+
+Database altered.
+
+Elapsed: 00:00:00.18
+
+SQL> alter database open;
+
+Database altered.
+
+Elapsed: 00:00:34.53
+
+SQL> archive log list;
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     5
+Next log sequence to archive   6
+Current log sequence	       6
+
+SQL> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+
+# Start database :
+22h19> srvctl start database -db ONSAN
+22h21< srvctl running time : 1mn55s
+
+22h21< ~/plescripts/db/enable_archive_log.sh running time : 5mn07s
+
+# ==========================================================================================
+# Database config :
+22h21> srvctl config database -db onsan
+Database unique name: ONSAN
+Database name: ONSAN
+Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/ONSAN/PARAMETERFILE/spfile.271.925596399
+Password file: +DATA/ONSAN/PASSWORD/pwdonsan.256.925595227
+Domain: 
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Server pools: 
+Disk Groups: FRA,DATA
+Mount point paths: 
+Services: pdbonsan01_java,pdbonsan01_oci
+Type: RAC
+Start concurrency: 
+Stop concurrency: 
+OSDBA group: dba
+OSOPER group: oper
+Database instances: ONSAN1,ONSAN2
+Configured nodes: srvonsan01,srvonsan02
+Database is administrator managed
+
+# ==========================================================================================
+22h21> crsctl stat res ora.onsan.db -t
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.onsan.db
+      1        ONLINE  ONLINE       srvonsan01               Open,STABLE
+      2        ONLINE  ONLINE       srvonsan02               Open,STABLE
+--------------------------------------------------------------------------------
+
+# ==========================================================================================
+# Copy glogin.sql
+22h21> scp srvonsan02:~/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+22h21> cp /home/oracle/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+22h21> ~/plescripts/memory/show_pages.sh
+/home/oracle/plescripts/memory/show_pages.sh: line 117: sysctl: command not found
+# =============================================================================
+# Read from /u01/app/oracle/diag/rdbms/onsan/ONSAN1/trace/alert_ONSAN1.log
+# HugePage size          : 2Mb
+# Available pages        : 0 = 0b
+# Expected pages         : 241 = 482Mb
+# Allocated pages        : 0 = 0b
+
+< ----------------------------------------------------
+< Not enougth large pages !
+< ----------------------------------------------------
+
+# Pas d'instance -MGMTDB sur ce nœud.
+
+# =============================================================================
+# Hpage size             : 2Mb
+# Hpage total            : 0 = 0Mb
+# Hpage free             : 0 = 0Mb
+# Hpage used             : 0 = 0Mb
+
+# =============================================================================
+# /dev/shm :
+# Shm max size           : 1,152Mb
+# Shm used               : 157Mb
+
+# =============================================================================
+# Max memory             : 2,302Mb
+# Memory used by all SGA : 157Mb (/dev/shm)
+# Free memory            : 98Mb
+
+
+# script create_db.sh running time : 35mn20s
+

@@ -1,0 +1,272 @@
+# Running : db/create_db.sh -y -db=shared
+
+# ============================================================================================
+# Remove glogin.sql
+16h10> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
+16h10> ssh -t -t srvshared02 "rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql"</dev/null
+Connection to srvshared02 closed.
+
+# ============================================================================================
+# Remove all files on srvshared01
+16h10> rm -rf /u01/app/oracle/cfgtoollogs/dbca/SHARED*
+16h10> rm -rf /u01/app/oracle/diag/rdbms/shared
+16h10> rm -rf /u01/app/oracle/admin/SHARED
+
+16h10> dbca                                   \
+           -createDatabase -silent            \
+           -databaseConfType RAC              \
+           -nodelist srvshared01,srvshared02  \
+           -gdbName SHARED                    \
+           -characterSet AL32UTF8             \
+           -storageType ASM                   \
+               -diskGroupName     DATA        \
+               -recoveryGroupName FRA         \
+           -templateName General_Purpose.dbc  \
+           -createAsContainerDatabase true    \
+               -numberOfPDBs     1            \
+               -pdbName          shared01     \
+               -pdbAdminPassword Oracle12     \
+           -sysPassword    Oracle12           \
+           -systemPassword Oracle12           \
+           -redoLogFileSize 128               \
+           -totalMemory 640                   \
+           -initParams threaded_execution=true,pga_aggregate_limit=1256M,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=256M
+Copying database files
+1% complete
+2% complete
+23% complete
+Creating and starting Oracle instance
+24% complete
+27% complete
+28% complete
+29% complete
+32% complete
+35% complete
+36% complete
+38% complete
+Creating cluster database views
+40% complete
+54% complete
+Completing Database Creation
+56% complete
+58% complete
+65% complete
+72% complete
+77% complete
+Creating Pluggable Databases
+81% complete
+100% complete
+Look at the log file "/u01/app/oracle/cfgtoollogs/dbca/SHARED/SHARED.log" for further details.
+16h39< dbca running time : 29mn05s
+# dbca [ok]
+
+# ============================================================================================
+16h39> ssh -t oracle@srvshared01 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=SHARED"
+# Update /etc/oratab on srvshared01
+# Add all instances, useful for Policy Managed and RAC One Node
+16h39> echo "SHARED1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+16h39> echo "SHARED2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvshared01 closed.
+
+# ============================================================================================
+16h39> ssh -t oracle@srvshared02 ". .profile; ~/plescripts/db/update_rac_oratab.sh -prefixInstance=SHARED"
+# Update /etc/oratab on srvshared02
+# Add all instances, useful for Policy Managed and RAC One Node
+16h39> echo "SHARED1:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+16h39> echo "SHARED2:/u01/app/oracle/12.1.0.2/dbhome_1:N #added by bibi" >> /etc/oratab
+Connection to srvshared02 closed.
+
+# ============================================================================================
+# Create service for pdb shared01
+16h39> ~/plescripts/db/create_srv_for_rac_db.sh -db=SHARED -pdbName=shared01 -prefixService=pdbshared01
+# Running : /home/oracle/plescripts/db/create_srv_for_rac_db.sh -db=SHARED -pdbName=shared01 -prefixService=pdbshared01
+
+# =============================================================================
+< Les services sont créées à partir de notes rapides.
+< J'ai hacké pour que les services soient créées.
+< Le but principal étant de poser un mémo
+< Donc ils sont foireux et à adapter....
+
+# =============================================================================
+# Create service Administrator Managed pdbshared01_oci
+
+16h39> srvctl                                     \
+           add service -service pdbshared01_oci   \
+               -pdb shared01 -db SHARED           \
+               -preferred      SHARED1,SHARED2    \
+               -policy         automatic          \
+               -failovertype   session            \
+               -failovermethod basic              \
+               -clbgoal        long               \
+               -rlbgoal        throughput         
+
+16h39> srvctl start service -service pdbshared01_oci -db SHARED
+
+16h39> ~/plescripts/db/add_tns_alias.sh -service_name=pdbshared01_oci -host_name=shared-scan -copy_server_list=""
+# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbshared01_oci -host_name=shared-scan -copy_server_list=
+
+16h39> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBSHARED01_OCI
+# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBSHARED01_OCI
+
+# Alias PDBSHARED01_OCI not found.
+
+# Append new alias : PDBSHARED01_OCI
+
+# $TNS_ADMIN/tnsnames.ora updated.
+
+# =============================================================================
+# Create service Administrator Managed pdbshared01_java
+
+16h39> srvctl                                      \
+           add service -service pdbshared01_java   \
+               -pdb shared01 -db SHARED            \
+               -preferred      SHARED1,SHARED2     \
+               -policy         automatic           \
+               -failovertype   transaction         \
+               -failovermethod basic               \
+               -clbgoal        long                \
+               -rlbgoal        throughput          \
+               -commit_outcome true                
+
+16h39> srvctl start service -service pdbshared01_java -db SHARED
+
+# =============================================================================
+16h40> srvctl status service -db SHARED
+Service pdbshared01_java is running on instance(s) SHARED1,SHARED2
+Service pdbshared01_oci is running on instance(s) SHARED1,SHARED2
+
+
+# ============================================================================================
+16h40> ORACLE_SID=$(ps -ef |  grep [p]mon | grep -vE "MGMTDB|ASM" | cut -d_ -f3-4)
+# Load env for SHARED1
+
+# ============================================================================================
+# Enable archivelog :
+# Instance : SHARED1
+16h40> ~/plescripts/db/enable_archive_log.sh
+# Stop database :
+16h40> srvctl stop database -db SHARED
+
+# Enable archivelog :
+16h41> sqlplus -s sys/Oracle12 as sysdba
+
+SQL> startup mount
+ORACLE instance started.
+
+Total System Global Area  503316480 bytes
+Fixed Size		    2926080 bytes
+Variable Size		  398461440 bytes
+Database Buffers	   96468992 bytes
+Redo Buffers		    5459968 bytes
+Database mounted.
+
+SQL> alter database archivelog;
+
+Database altered.
+
+Elapsed: 00:00:00.09
+
+SQL> alter database open;
+
+Database altered.
+
+Elapsed: 00:00:29.60
+
+SQL> archive log list;
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       USE_DB_RECOVERY_FILE_DEST
+Oldest online log sequence     5
+Next log sequence to archive   6
+Current log sequence	       6
+
+SQL> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+
+# Start database :
+16h42> srvctl start database -db SHARED
+16h44< srvctl running time : 1mn24s
+
+16h44< ~/plescripts/db/enable_archive_log.sh running time : 4mn02s
+
+# ============================================================================================
+# Database config :
+16h44> srvctl config database -db shared
+Database unique name: SHARED
+Database name: SHARED
+Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
+Oracle user: oracle
+Spfile: +DATA/SHARED/PARAMETERFILE/spfile.271.925489855
+Password file: +DATA/SHARED/PASSWORD/pwdshared.256.925488697
+Domain: 
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Server pools: 
+Disk Groups: FRA,DATA
+Mount point paths: 
+Services: pdbshared01_java,pdbshared01_oci
+Type: RAC
+Start concurrency: 
+Stop concurrency: 
+OSDBA group: dba
+OSOPER group: oper
+Database instances: SHARED1,SHARED2
+Configured nodes: srvshared01,srvshared02
+Database is administrator managed
+
+# ============================================================================================
+16h44> crsctl stat res ora.shared.db -t
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.shared.db
+      1        ONLINE  ONLINE       srvshared01              Open,STABLE
+      2        ONLINE  ONLINE       srvshared02              Open,STABLE
+--------------------------------------------------------------------------------
+
+# ============================================================================================
+# Copy glogin.sql
+16h44> scp srvshared02:~/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+16h44> cp /home/oracle/plescripts/oracle_preinstall/glogin.sql /u01/app/oracle/12.1.0.2/dbhome_1/sqlplus/admin/glogin.sql
+
+16h44> ~/plescripts/memory/show_pages.sh
+/home/oracle/plescripts/memory/show_pages.sh: line 117: sysctl: command not found
+# =============================================================================
+# Read from /u01/app/oracle/diag/rdbms/shared/SHARED1/trace/alert_SHARED1.log
+# HugePage size          : 2Mb
+# Available pages        : 0 = 0b
+# Expected pages         : 241 = 482Mb
+# Allocated pages        : 0 = 0b
+
+< ----------------------------------------------------
+< Not enougth large pages !
+< ----------------------------------------------------
+
+# Pas d'instance -MGMTDB sur ce nœud.
+
+# =============================================================================
+# Hpage size             : 2Mb
+# Hpage total            : 0 = 0Mb
+# Hpage free             : 0 = 0Mb
+# Hpage used             : 0 = 0Mb
+
+# =============================================================================
+# /dev/shm :
+# Shm max size           : 1,152Mb
+# Shm used               : 158Mb
+
+# =============================================================================
+# Max memory             : 2,302Mb
+# Memory used by all SGA : 158Mb (/dev/shm)
+# Free memory            : 42Mb
+
+
+# script create_db.sh running time : 34mn14s
+

@@ -1,0 +1,504 @@
+# Running : ./install_grid.sh -db=surbvox
+
+# ============================================================================================
+# Load node 1 from /home/kangs/plescripts/database_servers/surbvox/node1
+# Server name is srvsurbvox01
+# Load node 2 from /home/kangs/plescripts/database_servers/surbvox/node2
+# Server name is srvsurbvox02
+# Total nodes #2
+# ==> scan name     = surbvox-scan
+# ==> clusterNodes  = srvsurbvox01:srvsurbvox01-vip,srvsurbvox02:srvsurbvox02-vip
+
+# ORACLE_HOME = '/u01/app/12.1.0.2/grid'
+# ORACLE_BASE = '/u01/app/grid'
+# ============================================================================================
+# Create /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp for grid installation.
+18h54> cp -f template_grid.rsp /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+
+18h54> sed -i 's/^\(ORACLE_HOSTNAME\s*=\s*\).*/\1srvsurbvox01/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(ORACLE_BASE\s*=\s*\).*/\1\/u01\/app\/grid/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(ORACLE_HOME\s*=\s*\).*/\1\/u01\/app\/12.1.0.2\/grid/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(INVENTORY_LOCATION\s*=\s*\).*/\1\/u01\/app\/oraInventory/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.asm.SYSASMPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.asm.monitorPassword\s*=\s*\).*/\1Oracle12/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.option\s*=\s*\).*/\1CRS_CONFIG/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.asm.diskGroup.name\s*=\s*\).*/\1CRS/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.gpnp.scanName\s*=\s*\).*/\1surbvox-scan/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.gpnp.scanPort\s*=\s*\).*/\11521/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.clusterName\s*=\s*\).*/\1surbvox-scan/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.clusterNodes\s*=\s*\).*/\1srvsurbvox01:srvsurbvox01-vip,srvsurbvox02:srvsurbvox02-vip/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.networkInterfaceList\s*=\s*\).*/\1eth0:192.170.100.0:1,eth2:66.60.20.0:2/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.crs.config.storageOption\s*=\s*\).*/\1LOCAL_ASM_STORAGE/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+18h54> sed -i 's/^\(oracle.install.asm.diskGroup.disks\s*=\s*\).*/\1ORCL:S1DISKSURBVOX01,ORCL:S1DISKSURBVOX02,ORCL:S1DISKSURBVOX03/' /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+
+
+# Create property file ConfigTool : /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.properties
+
+# ============================================================================================
+# Response file   : /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp
+# Properties file : /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.properties
+# Copy files to srvsurbvox01:/home/grid/
+18h54> scp /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.rsp /home/kangs/plescripts/database_servers/surbvox/grid_surbvox.properties grid@srvsurbvox01:/home/grid/
+
+# ============================================================================================
+# Mount install directory :
+18h54> ssh root@srvsurbvox01 mount /mnt/oracle_install
+
+# ============================================================================================
+# Start grid installation (~17mn).
+18h54> ssh -t grid@srvsurbvox01 "LANG=C /mnt/oracle_install/grid/runInstaller -silent -showProgress -waitforcompletion -responseFile /home/grid/grid_surbvox.rsp"
+Starting Oracle Universal Installer...
+
+Checking Temp space: must be greater than 415 MB.   Actual 26957 MB    Passed
+Checking swap space: must be greater than 150 MB.   Actual 3275 MB    Passed
+Preparing to launch Oracle Universal Installer from /tmp/OraInstall2016-10-18_06-54-27PM. Please wait ...[WARNING] [INS-13014] Target environment does not meet some optional requirements.
+   CAUSE: Some of the optional prerequisites are not met. See logs for details. /tmp/OraInstall2016-10-18_06-54-27PM/installActions2016-10-18_06-54-27PM.log
+   ACTION: Identify the list of failed prerequisite checks from the log: /tmp/OraInstall2016-10-18_06-54-27PM/installActions2016-10-18_06-54-27PM.log. Then either from the log file or from installation manual find the appropriate configuration to meet the prerequisites and fix it manually.
+You can find the log of this install session at:
+ /u01/app/oraInventory/logs/installActions2016-10-18_06-54-27PM.log
+
+Prepare in progress.
+..................................................   7% Done.
+
+Prepare successful.
+
+Copy files in progress.
+..................................................   14% Done.
+..................................................   19% Done.
+..................................................   25% Done.
+..................................................   30% Done.
+..................................................   35% Done.
+..................................................   40% Done.
+....................
+Copy files successful.
+
+Link binaries in progress.
+..........
+Link binaries successful.
+..................................................   51% Done.
+
+Setup files in progress.
+
+Setup files successful.
+..................................................   56% Done.
+
+Setup Inventory in progress.
+
+Setup Inventory successful.
+..................................................   62% Done.
+
+Finish Setup successful.
+
+Perform remote operations in progress.
+
+Perform remote operations successful.
+..................................................   68% Done.
+
+Saving Cluster Inventory in progress.
+..................................................   73% Done.
+
+Saving Cluster Inventory successful.
+The installation of Oracle Grid Infrastructure 12c was successful.
+Please check '/u01/app/oraInventory/logs/silentInstall2016-10-18_06-54-27PM.log' for more details.
+
+Setup Oracle Base in progress.
+
+Setup Oracle Base successful.
+..................................................   82% Done.
+
+Prepare for configuration steps in progress.
+
+Prepare for configuration steps successful.
+..........
+Update Inventory in progress.
+
+Update Inventory successful.
+..................................................   95% Done.
+
+As a root user, execute the following script(s):
+	1. /u01/app/oraInventory/orainstRoot.sh
+	2. /u01/app/12.1.0.2/grid/root.sh
+
+Execute /u01/app/oraInventory/orainstRoot.sh on the following nodes: 
+[srvsurbvox01, srvsurbvox02]
+Execute /u01/app/12.1.0.2/grid/root.sh on the following nodes: 
+[srvsurbvox01, srvsurbvox02]
+
+Run the script on the local node first. After successful completion, you can start the script in parallel on all other nodes.
+
+..................................................   100% Done.
+Successfully Setup Software.
+As install user, execute the following script to complete the configuration.
+	1. /u01/app/12.1.0.2/grid/cfgtoollogs/configToolAllCommands RESPONSE_FILE=<response_file>
+
+ 	Note:
+	1. This script must be run on the same host from where installer was run. 
+	2. This script needs a small password properties file for configuration assistants that require passwords (refer to install guide documentation).
+
+
+Connection to srvsurbvox01 closed.
+19h04< /mnt/oracle_install/grid/runInstaller (ssh) running time : 10mn27s
+< ssh return 6
+
+
+# ============================================================================================
+# Run post install scripts on node srvsurbvox01 (~10mn)
+19h04> ssh -t root@srvsurbvox01 "/u01/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u01/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u01/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvsurbvox01 closed.
+
+19h04> ssh -t -t root@srvsurbvox01 "/u01/app/12.1.0.2/grid/root.sh"
+Check /u01/app/12.1.0.2/grid/install/root_srvsurbvox01.orcl_2016-10-18_19-04-56.log for the output of root script
+Connection to srvsurbvox01 closed.
+19h12< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 7mn43s
+
+# Be patient... : 30/30s
+
+# ============================================================================================
+# Run post install scripts on node srvsurbvox02 (~10mn)
+19h13> ssh -t root@srvsurbvox02 "/u01/app/oraInventory/orainstRoot.sh"
+Changing permissions of /u01/app/oraInventory.
+Adding read,write permissions for group.
+Removing read,write,execute permissions for world.
+
+Changing groupname of /u01/app/oraInventory to oinstall.
+The execution of the script is complete.
+Connection to srvsurbvox02 closed.
+
+19h13> ssh -t -t root@srvsurbvox02 "/u01/app/12.1.0.2/grid/root.sh"
+Check /u01/app/12.1.0.2/grid/install/root_srvsurbvox02.orcl_2016-10-18_19-13-10.log for the output of root script
+Connection to srvsurbvox02 closed.
+19h19< /u01/app/12.1.0.2/grid/root.sh (ssh) running time : 6mn01s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+19h19> ssh -t root@srvsurbvox01 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvsurbvox01: 
+
+Removing TFA from srvsurbvox01 only
+Please remove TFA locally on any other configured nodes
+
+Notifying Other Nodes about TFA Uninstall...
+Sleeping for 10 seconds...
+Stopping TFA in srvsurbvox01...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvsurbvox01:
+Removing /u01/app/grid/tfa/srvsurbvox01/database...
+Removing /u01/app/grid/tfa/srvsurbvox01/log...
+Removing /u01/app/grid/tfa/srvsurbvox01/output...
+Removing /u01/app/grid/tfa/srvsurbvox01...
+Removing /u01/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u01/app/12.1.0.2/grid/bin/tfactl...
+Removing /u01/app/12.1.0.2/grid/tfa/bin...
+Removing /u01/app/12.1.0.2/grid/tfa/srvsurbvox01...
+
+Connection to srvsurbvox01 closed.
+19h21< tfactl (ssh) running time : 1mn54s
+19h21> ssh -t root@srvsurbvox02 . /root/.bash_profile \; tfactl uninstall
+
+TFA will be Uninstalled on Node srvsurbvox02: 
+
+Removing TFA from srvsurbvox02...
+
+Stopping TFA in srvsurbvox02...
+Shutting down TFA
+Removed symlink /etc/systemd/system/multi-user.target.wants/oracle-tfa.service.
+Removed symlink /etc/systemd/system/graphical.target.wants/oracle-tfa.service.
+. . . . . 
+. . . 
+Successfully shutdown TFA..
+
+Deleting TFA support files on srvsurbvox02:
+Removing /u01/app/grid/tfa/srvsurbvox02/database...
+Removing /u01/app/grid/tfa/srvsurbvox02/log...
+Removing /u01/app/grid/tfa/srvsurbvox02/output...
+Removing /u01/app/grid/tfa/srvsurbvox02...
+Removing /u01/app/grid/tfa...
+Removing /etc/init.d/init.tfa...
+Removing /u01/app/12.1.0.2/grid/bin/tfactl...
+Removing /u01/app/12.1.0.2/grid/tfa/bin...
+Removing /u01/app/12.1.0.2/grid/tfa/srvsurbvox02...
+
+Connection to srvsurbvox02 closed.
+19h22< tfactl (ssh) running time : 1mn42s
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+19h22> ssh -t root@srvsurbvox01 . /root/.bash_profile \; srvctl stop cvu
+Connection to srvsurbvox01 closed.
+19h22> ssh -t root@srvsurbvox01 . /root/.bash_profile \; srvctl disable cvu
+Connection to srvsurbvox01 closed.
+19h22> ssh -t root@srvsurbvox01 . /root/.bash_profile \; srvctl stop oc4j
+Connection to srvsurbvox01 closed.
+19h22> ssh -t root@srvsurbvox01 . /root/.bash_profile \; srvctl disable oc4j
+Connection to srvsurbvox01 closed.
+
+# ============================================================================================
+# ****************************************************
+# * Not supported by Oracle Corporation              *
+# * For personal use only, on a desktop environment. *
+# ****************************************************
+19h22> ssh grid@srvsurbvox01 ". .profile; ~/plescripts/database_servers/set_ASM_memory_target_low.sh"
+19h22> sqlplus -s sys/Oracle12 as sysasm
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0306: Invalid option.
+Usage: CONN[ECT] [{logon|/|proxy} [AS {SYSDBA|SYSOPER|SYSASM|SYSBACKUP|SYSDG|SYSKM}] [edition=value]]
+where <logon> ::= <username>[/<password>][@<connect_identifier>]
+      <proxy> ::= <proxyuser>[<username>][/<password>][@<connect_identifier>]
+SP2-0157: unable to CONNECT to ORACLE after 3 attempts, exiting SQL*Plus
+
+
+19h22> ssh -t root@srvsurbvox01 ". .bash_profile; crsctl stop cluster -all"
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvsurbvox01'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN3.lsnr' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN2.lsnr' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.asm' on 'srvsurbvox01' succeeded
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.srvsurbvox01.vip' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN2.lsnr' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.scan2.vip' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.LISTENER_SCAN3.lsnr' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.scan3.vip' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.crsd' on 'srvsurbvox02'
+CRS-2790: Starting shutdown of Cluster Ready Services-managed resources on 'srvsurbvox02'
+CRS-2673: Attempting to stop 'ora.LISTENER_SCAN1.lsnr' on 'srvsurbvox02'
+CRS-2673: Attempting to stop 'ora.CRS.dg' on 'srvsurbvox02'
+CRS-2673: Attempting to stop 'ora.LISTENER.lsnr' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.CRS.dg' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.asm' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.LISTENER_SCAN1.lsnr' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.scan1.vip' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.LISTENER.lsnr' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.srvsurbvox02.vip' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.srvsurbvox01.vip' on 'srvsurbvox01' succeeded
+CRS-2677: Stop of 'ora.scan1.vip' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.scan2.vip' on 'srvsurbvox01' succeeded
+CRS-2677: Stop of 'ora.srvsurbvox02.vip' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.scan3.vip' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.ons' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.ons' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.net1.network' on 'srvsurbvox02' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvsurbvox02' has completed
+CRS-2677: Stop of 'ora.ons' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.net1.network' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.net1.network' on 'srvsurbvox01' succeeded
+CRS-2792: Shutdown of Cluster Ready Services-managed resources on 'srvsurbvox01' has completed
+CRS-2677: Stop of 'ora.crsd' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvsurbvox02'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.crsd' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.ctssd' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.evmd' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.storage' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvsurbvox01'
+CRS-2673: Attempting to stop 'ora.storage' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.storage' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.evmd' on 'srvsurbvox01' succeeded
+CRS-2677: Stop of 'ora.ctssd' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.asm' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.ctssd' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.evmd' on 'srvsurbvox02' succeeded
+CRS-2677: Stop of 'ora.asm' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.asm' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.cluster_interconnect.haip' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvsurbvox01' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvsurbvox01'
+CRS-2677: Stop of 'ora.cluster_interconnect.haip' on 'srvsurbvox02' succeeded
+CRS-2673: Attempting to stop 'ora.cssd' on 'srvsurbvox02'
+CRS-2677: Stop of 'ora.cssd' on 'srvsurbvox01' succeeded
+CRS-2677: Stop of 'ora.cssd' on 'srvsurbvox02' succeeded
+Connection to srvsurbvox01 closed.
+# Be patient... : 5/5s
+
+19h23> ssh -t root@srvsurbvox01 ". .bash_profile; crsctl start cluster -all"
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvsurbvox01'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvsurbvox02'
+CRS-2672: Attempting to start 'ora.evmd' on 'srvsurbvox01'
+CRS-2672: Attempting to start 'ora.cssdmonitor' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvsurbvox01' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvsurbvox01'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvsurbvox01'
+CRS-2676: Start of 'ora.diskmon' on 'srvsurbvox01' succeeded
+CRS-2676: Start of 'ora.cssdmonitor' on 'srvsurbvox02' succeeded
+CRS-2672: Attempting to start 'ora.cssd' on 'srvsurbvox02'
+CRS-2672: Attempting to start 'ora.diskmon' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.evmd' on 'srvsurbvox01' succeeded
+CRS-2676: Start of 'ora.diskmon' on 'srvsurbvox02' succeeded
+CRS-2676: Start of 'ora.evmd' on 'srvsurbvox02' succeeded
+CRS-2676: Start of 'ora.cssd' on 'srvsurbvox01' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvsurbvox01'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvsurbvox01'
+CRS-2676: Start of 'ora.cssd' on 'srvsurbvox02' succeeded
+CRS-2672: Attempting to start 'ora.ctssd' on 'srvsurbvox02'
+CRS-2672: Attempting to start 'ora.cluster_interconnect.haip' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.ctssd' on 'srvsurbvox01' succeeded
+CRS-2676: Start of 'ora.ctssd' on 'srvsurbvox02' succeeded
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvsurbvox01' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvsurbvox01'
+CRS-2676: Start of 'ora.cluster_interconnect.haip' on 'srvsurbvox02' succeeded
+CRS-2672: Attempting to start 'ora.asm' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.asm' on 'srvsurbvox02' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.storage' on 'srvsurbvox02' succeeded
+CRS-2676: Start of 'ora.asm' on 'srvsurbvox01' succeeded
+CRS-2672: Attempting to start 'ora.storage' on 'srvsurbvox01'
+CRS-2676: Start of 'ora.storage' on 'srvsurbvox01' succeeded
+CRS-2672: Attempting to start 'ora.crsd' on 'srvsurbvox01'
+CRS-2672: Attempting to start 'ora.crsd' on 'srvsurbvox02'
+CRS-2676: Start of 'ora.crsd' on 'srvsurbvox02' succeeded
+CRS-2676: Start of 'ora.crsd' on 'srvsurbvox01' succeeded
+Connection to srvsurbvox01 closed.
+
+
+# La base -MGMTDB n'est pas créée.
+# ============================================================================================
+# Create DG : DATA
+19h24> ssh -t grid@srvsurbvox01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=DATA -disks=8 -nomount"
+19h24> sqlplus -s / as sysasm
+create diskgroup DATA external redundancy
+disk
+    'ORCL:S1DISKSURBVOX04'
+,   'ORCL:S1DISKSURBVOX05'
+,   'ORCL:S1DISKSURBVOX06'
+,   'ORCL:S1DISKSURBVOX07'
+,   'ORCL:S1DISKSURBVOX08'
+,   'ORCL:S1DISKSURBVOX09'
+,   'ORCL:S1DISKSURBVOX10'
+,   'ORCL:S1DISKSURBVOX11'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.63
+
+Connection to srvsurbvox01 closed.
+# Create DG : FRA
+19h24> ssh -t grid@srvsurbvox01 ". .profile; ~/plescripts/dg/create_new_dg.sh -name=FRA -disks=8 -nomount"
+19h24> sqlplus -s / as sysasm
+create diskgroup FRA external redundancy
+disk
+    'ORCL:S1DISKSURBVOX12'
+,   'ORCL:S1DISKSURBVOX13'
+,   'ORCL:S1DISKSURBVOX14'
+,   'ORCL:S1DISKSURBVOX15'
+,   'ORCL:S1DISKSURBVOX16'
+,   'ORCL:S1DISKSURBVOX17'
+,   'ORCL:S1DISKSURBVOX18'
+,   'ORCL:S1DISKSURBVOX19'
+attribute
+    'compatible.asm' = '12.1.0.2.0'
+,   'compatible.rdbms' = '12.1.0.2.0'
+;
+
+Diskgroup created.
+
+Elapsed: 00:00:11.51
+
+Connection to srvsurbvox01 closed.
+# mount DG DATA on srvsurbvox02
+19h24> ssh -t grid@srvsurbvox02 ". .profile; asmcmd mount DATA"
+Connection to srvsurbvox02 closed.
+
+# mount DG FRA on srvsurbvox02
+19h24> ssh -t grid@srvsurbvox02 ". .profile; asmcmd mount FRA"
+Connection to srvsurbvox02 closed.
+
+# Installation status :
+19h24> ssh grid@srvsurbvox01 ". .profile; crsctl stat res -t"
+--------------------------------------------------------------------------------
+Name           Target  State        Server                   State details       
+--------------------------------------------------------------------------------
+Local Resources
+--------------------------------------------------------------------------------
+ora.CRS.dg
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+ora.DATA.dg
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+ora.FRA.dg
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+ora.LISTENER.lsnr
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+ora.asm
+               ONLINE  ONLINE       srvsurbvox01             Started,STABLE
+               ONLINE  ONLINE       srvsurbvox02             Started,STABLE
+ora.net1.network
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+ora.ons
+               ONLINE  ONLINE       srvsurbvox01             STABLE
+               ONLINE  ONLINE       srvsurbvox02             STABLE
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.LISTENER_SCAN1.lsnr
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.LISTENER_SCAN2.lsnr
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.LISTENER_SCAN3.lsnr
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.MGMTLSNR
+      1        OFFLINE OFFLINE                               STABLE
+ora.cvu
+      1        OFFLINE OFFLINE                               STABLE
+ora.oc4j
+      1        OFFLINE OFFLINE                               STABLE
+ora.scan1.vip
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.scan2.vip
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.scan3.vip
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.srvsurbvox01.vip
+      1        ONLINE  ONLINE       srvsurbvox01             STABLE
+ora.srvsurbvox02.vip
+      1        ONLINE  ONLINE       srvsurbvox02             STABLE
+--------------------------------------------------------------------------------
+
+# script install_grid.sh running time : 30mn23s
+
+# Oracle software can be installed.
+# ./install_oracle.sh -db=surbvox
+
