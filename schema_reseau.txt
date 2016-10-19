@@ -18,14 +18,15 @@ H est dynamique (normalement), cette IP n'a aucune importance pour les VMs.
 enp3s0 est le nom de ma carte en wired sur tumbleweed mais il peut changer et n'a aucune importance pour les VMs.
 
 Pré requis :
-    Le poste client doit avoir la possibilité de faire des exports NFS.
-    Doivent être exportés via NFS les répertoires :
+   Le poste client doit avoir la possibilité de faire des exports NFS.
+   Doivent être exportés via NFS les répertoires :
         - $HOME/plescripts
         - $HOME/oracle_install/12.1
+		- $HOME/ISO/oracle_linux_7
 
    Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
-   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts et qui se connecte à qui.
+   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts et les connexions actives.
 
 Cette partie n'est pas scriptée car elle dépend trop de l'OS, mais le répertoire myconfig
 permet d'activer certains composants comme le serveur NFS et des screenshots existes permettant
@@ -55,6 +56,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                         |                                                     |
                         | eth1 66.60.60.Y/24 Internal Network                 |
                         |      est le réseau privé iSCSI des VMs.             |
+                        |      et/ou le hearbeat OCFS2.                       |
                         |                                                     |
                         | eth2 192.168.1.Z/24   Bride Adaptater               |
                         |      réseau box internet privé.                     |
@@ -75,8 +77,8 @@ Certains softs reconfigurent vboxnet0 à leur façon sans se préocupper de l'ex
 
 Les noms des serveurs, les réseaux et les n° des nœuds (X et Y) sont configurables dans global.cfg.
 
-Donc l'adressage dans RAC 2 nœuds donnera :
-===========================================
+L'adressage dans RAC 2 nœuds donne :
+====================================
 
  -----------------------------------------------------     -----------------------------------------------------
 | RAC nœud 1                                          |   | RAC nœud 2                                          |
@@ -88,6 +90,8 @@ Donc l'adressage dans RAC 2 nœuds donnera :
 | eth2 66.60.20.U/24    Interconnect RAC              |   | eth2 66.60.20.V/24    Interconnect RAC              |
 |                                                     |   |                                                     |
  -----------------------------------------------------     -----------------------------------------------------
+
+Si OCFS2 est utilisé son heartbeat utilise eth1.
 
   IP  du serveur U                                           IP  du serveur V   (U+2)
   VIP du serveur U+1                                         VIP du serveur V+1 (U+3)
