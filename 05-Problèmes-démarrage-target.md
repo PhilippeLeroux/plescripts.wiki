@@ -1,7 +1,7 @@
 ### Rétablir les disques d'un serveur.
 
-Parfois target.service ne démarre pas correctement, si un serveur de BDD est 
-lancé il ne voit pas les disques et rien ne peut démarrer.
+Parfois, sur le serveur K2, target.service ne démarre pas correctement, si un
+serveur de BDD est lancé il ne voit pas les disques et rien ne peut démarrer.
 
 Exemple sur un serveur standalone :
 ```
@@ -108,7 +108,7 @@ Simplement relancer le service target permet de résoudre le problème (jusque p
 à toujours fonctionné).
 
 Revenir sur le serveur de BDD
-* Solution n° 1 : rebooter le serveur ce qui est le plus simple, le plus rapide et le plus efficace.
+* Solution n° 1 : rebooter le serveur.
 
 * Solution n° 2 :
 ```
@@ -137,7 +137,11 @@ Logging in to [iface: default, target: iqn.1970-05.com.srvsaturn:01, portal: 10.
 Login to [iface: default, target: iqn.1970-05.com.srvsaturn:01, portal: 10.0.0.5,3260] successful.
 
 # Pour visualiser les nouveaux disques : ls /dev/disk/by-path/ip-10.0.0.5:3260-iscsi-iqn.1970-05.com.srvsaturn:01-lun-*
+```
 
+Puis scanner les disques avec `oracleasm scandisks`
+
+```
 [root@srvsaturn01 disk]# oracleasm scandisks
 Reloading disk partitions: done
 Cleaning any stale ASM disks...
