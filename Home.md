@@ -7,6 +7,10 @@
 
 --------------------------------------------------------------------------------
 
+[Ajout d'une pluggable database](https://github.com/PhilippeLeroux/plescripts/wiki/pluggable_db)
+
+--------------------------------------------------------------------------------
+
 [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
 
 --------------------------------------------------------------------------------
