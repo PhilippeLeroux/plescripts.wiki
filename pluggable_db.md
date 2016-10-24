@@ -1,226 +1,273 @@
 Table of Contents
 =================
 
-   * [Création d'un PDB : foo](#création-dun-pdb--foo)
-   * [Création des services](#création-des-services)
+ * [Création d'une PDB nommée foo.](#création-dune-pdb-nommée-foo)
+ * [Création des services](#création-des-services)
 
 --------------------------------------------------------------------------------
 
-### Création d'un PDB : foo
+### Création d'une PDB nommée foo.
 ```
 sys@cdb$root> create pluggable database foo ADMIN USER ple identified by ple;
 
 Pluggable database created.
 ```
 
+Dans le cas d'un serveur en dataguard il est nécessaire de créer le
+'temporary file' pour la PDB foo sur la base standby, voir l'alertlog de la standby :
+```
+ALTER PLUGGABLE DATABASE FOO OPEN  /* svc agent *//* {0:0:928} */
+Mon Oct 24 12:46:12 2016
+Database Characterset for FOO is AL32UTF8
+*********************************************************************
+WARNING: The following temporary tablespaces in container(FOO)
+         contain no files.
+         This condition can occur when a backup controlfile has
+         been restored.  It may be necessary to add files to these
+         tablespaces.  That can be done using the SQL statement:
+
+         ALTER TABLESPACE <tablespace_name> ADD TEMPFILE
+
+         Alternatively, if these temporary tablespaces are no longer
+         needed, then they can be dropped.
+           Empty temporary tablespace: TEMP
+*********************************************************************
+```
+
+Depuis le serveur 'standby' se connecter sur la PDB foo :
+```
+oracle@srvright01:RIGHT:~> sqlplus sys/Oracle12@pdbfoo_stby_oci as sysdba
+
+SQL*Plus: Release 12.1.0.2.0 Production on Mon Oct 24 12:57:08 2016
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+and Real Application Testing options
+
+SQL> ALTER TABLESPACE TEMP ADD TEMPFILE;
+
+Tablespace altered.
+
+SQL>
+```
+
 ### Création des services
-
-* Le script `add_srv_for_dataguard.sh` permet de créer les services sur la base
-'primary' et sur la base 'standby'
-
-   Ce script doit être exécuté sur le serveur 'primary'
 
 * Le script `drop_all_services_for_pdb.sh` permet de supprimer tous les services
 associés à un pdb.
 
    Ce script doit être exécuté sur tous les serveurs du cluster dataguard.
 
-```
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=mercure -pdbName=FOO -role=primary -start=yes
+* Le script `add_srv_for_dataguard.sh` permet de créer les services sur la base
+'primary' et sur la base 'standby'
 
-# ==========================================================================================
-# create service pdbFOO_oci on pluggable FOO (db = mercure).
+   Ce script doit être exécuté sur le serveur ayant le rôle 'primary'
 
-12h21> srvctl                               \
-           add service -service pdbFOO_oci  \
-               -pdb FOO -db mercure         \
-               -role           primary      \
-               -policy         automatic    \
-               -failovertype   select       \
-               -failovermethod basic        \
-               -failoverretry  20           \
-               -failoverdelay  3            \
-               -clbgoal        long         \
-               -rlbgoal        throughput
+	```
+	oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
+	> -standby=right -standby_host=srvright01
+	# Running : ./add_srv_for_dataguard.sh -db=left -pdbName=foo -standby=right -standby_host=srvright01
 
-12h21> srvctl start service -service pdbFOO_oci -db mercure
+	12h45> /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=primary -start=yes
+	# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=primary -start=yes
 
-12h21> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvmercure01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvmercure01
+	# ==============================================================================================
+	# create service pdbFOO_oci on pluggable FOO (db = left).
 
-12h21> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+	12h45> srvctl                               \
+			   add service -service pdbFOO_oci  \
+				   -pdb FOO -db left            \
+				   -role           primary      \
+				   -policy         automatic    \
+				   -failovertype   select       \
+				   -failovermethod basic        \
+				   -failoverretry  20           \
+				   -failoverdelay  3            \
+				   -clbgoal        long         \
+				   -rlbgoal        throughput
 
-# Alias PDBFOO_OCI not found.
+	12h45> srvctl start service -service pdbFOO_oci -db left
 
-# Append new alias : PDBFOO_OCI
+	12h45> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvleft01
+	# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvleft01
 
-# $TNS_ADMIN/tnsnames.ora updated.
+	12h45> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+	# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
 
-# ==========================================================================================
-# create service pdbFOO_java on pluggable FOO (db = mercure)
+	# Alias PDBFOO_OCI not found.
 
-12h21> srvctl                                \
-           add service -service pdbFOO_java  \
-               -pdb FOO -db mercure          \
-               -role             primary     \
-               -policy           automatic   \
-               -failovertype     SELECT      \
-               -failovermethod   basic       \
-               -failoverretry    30          \
-               -failoverdelay    1
+	# Append new alias : PDBFOO_OCI
 
-12h21> srvctl start service -service pdbFOO_java -db mercure
+	# $TNS_ADMIN/tnsnames.ora updated.
 
+	# ==============================================================================================
+	# create service pdbFOO_java on pluggable FOO (db = left)
 
-12h21> /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=mercure -pdbName=FOO -role=physical_standby -start=yes
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=mercure -pdbName=FOO -role=physical_standby -start=yes
+	12h45> srvctl                                \
+			   add service -service pdbFOO_java  \
+				   -pdb FOO -db left             \
+				   -role             primary     \
+				   -policy           automatic   \
+				   -failovertype     SELECT      \
+				   -failovermethod   basic       \
+				   -failoverretry    30          \
+				   -failoverdelay    1
 
-# ==========================================================================================
-# create service pdbFOO_stby_oci on pluggable FOO (db = mercure).
-
-12h21> srvctl                                    \
-           add service -service pdbFOO_stby_oci  \
-               -pdb FOO -db mercure              \
-               -role           physical_standby  \
-               -policy         automatic         \
-               -failovertype   select            \
-               -failovermethod basic             \
-               -failoverretry  20                \
-               -failoverdelay  3                 \
-               -clbgoal        long              \
-               -rlbgoal        throughput
-
-12h21> srvctl start service -service pdbFOO_stby_oci -db mercure
-
-12h21> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvmercure01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvmercure01
-
-12h21> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
-
-# Alias PDBFOO_STBY_OCI not found.
-
-# Append new alias : PDBFOO_STBY_OCI
-
-# $TNS_ADMIN/tnsnames.ora updated.
-
-# ==========================================================================================
-# create service pdbFOO_stby_java on pluggable FOO (db = mercure)
-
-12h21> srvctl                                      \
-           add service -service pdbFOO_stby_java   \
-               -pdb FOO -db mercure                \
-               -role             physical_standby  \
-               -policy           automatic         \
-               -failovertype     SELECT            \
-               -failovermethod   basic             \
-               -failoverretry    30                \
-               -failoverdelay    1
-
-12h21> srvctl start service -service pdbFOO_stby_java -db mercure
+	12h45> srvctl start service -service pdbFOO_java -db left
 
 
-# Arrêt des services stby (oui ils doivent être démarrés)
-12h21> srvctl stop service -db mercure -service pdbFOO_stby_oci
+	12h45> /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=physical_standby -start=yes
+	# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=physical_standby -start=yes
 
-12h21> srvctl stop service -db mercure -service pdbFOO_stby_java
+	# ==============================================================================================
+	# create service pdbFOO_stby_oci on pluggable FOO (db = left).
 
-12h21> ssh -t srvjupiter01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=jupiter -pdbName=FOO -role=primary -start=no"
-The Oracle base remains unchanged with value /u01/app/oracle
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=jupiter -pdbName=FOO -role=primary -start=no
+	12h45> srvctl                                    \
+			   add service -service pdbFOO_stby_oci  \
+				   -pdb FOO -db left                 \
+				   -role           physical_standby  \
+				   -policy         automatic         \
+				   -failovertype   select            \
+				   -failovermethod basic             \
+				   -failoverretry  20                \
+				   -failoverdelay  3                 \
+				   -clbgoal        long              \
+				   -rlbgoal        throughput
 
-# ==========================================================================================
-# create service pdbFOO_oci on pluggable FOO (db = jupiter).
+	12h45> srvctl start service -service pdbFOO_stby_oci -db left
 
-12h21> srvctl                               \
-           add service -service pdbFOO_oci  \
-               -pdb FOO -db jupiter         \
-               -role           primary      \
-               -policy         automatic    \
-               -failovertype   select       \
-               -failovermethod basic        \
-               -failoverretry  20           \
-               -failoverdelay  3            \
-               -clbgoal        long         \
-               -rlbgoal        throughput
+	12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvleft01
+	# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvleft01
 
-12h21> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvjupiter01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvjupiter01
+	12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+	# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
 
-12h21> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+	# Alias PDBFOO_STBY_OCI not found.
 
-# Alias PDBFOO_OCI not found.
+	# Append new alias : PDBFOO_STBY_OCI
 
-# Append new alias : PDBFOO_OCI
+	# $TNS_ADMIN/tnsnames.ora updated.
 
-# $TNS_ADMIN/tnsnames.ora updated.
+	# ==============================================================================================
+	# create service pdbFOO_stby_java on pluggable FOO (db = left)
 
-# ==========================================================================================
-# create service pdbFOO_java on pluggable FOO (db = jupiter)
+	12h46> srvctl                                      \
+			   add service -service pdbFOO_stby_java   \
+				   -pdb FOO -db left                   \
+				   -role             physical_standby  \
+				   -policy           automatic         \
+				   -failovertype     SELECT            \
+				   -failovermethod   basic             \
+				   -failoverretry    30                \
+				   -failoverdelay    1
 
-12h21> srvctl                                \
-           add service -service pdbFOO_java  \
-               -pdb FOO -db jupiter          \
-               -role             primary     \
-               -policy           automatic   \
-               -failovertype     SELECT      \
-               -failovermethod   basic       \
-               -failoverretry    30          \
-               -failoverdelay    1
+	12h46> srvctl start service -service pdbFOO_stby_java -db left
 
-Connection to srvjupiter01 closed.
 
-12h21> ssh -t srvjupiter01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=jupiter -pdbName=FOO -role=physical_standby -start=yes"
-The Oracle base remains unchanged with value /u01/app/oracle
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=jupiter -pdbName=FOO -role=physical_standby -start=yes
+	# Arrêt des services stby (oui ils doivent être démarrés)
+	12h46> srvctl stop service -db left -service pdbFOO_stby_oci
 
-# ==========================================================================================
-# create service pdbFOO_stby_oci on pluggable FOO (db = jupiter).
+	12h46> srvctl stop service -db left -service pdbFOO_stby_java
 
-12h21> srvctl                                    \
-           add service -service pdbFOO_stby_oci  \
-               -pdb FOO -db jupiter              \
-               -role           physical_standby  \
-               -policy         automatic         \
-               -failovertype   select            \
-               -failovermethod basic             \
-               -failoverretry  20                \
-               -failoverdelay  3                 \
-               -clbgoal        long              \
-               -rlbgoal        throughput
+	12h46> ssh -t srvright01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=primary -start=no"
+	The Oracle base remains unchanged with value /u01/app/oracle
+	# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=primary -start=no
 
-12h21> srvctl start service -service pdbFOO_stby_oci -db jupiter
+	# ==============================================================================================
+	# create service pdbFOO_oci on pluggable FOO (db = right).
 
-12h21> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvjupiter01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvjupiter01
+	12h46> srvctl                               \
+			   add service -service pdbFOO_oci  \
+				   -pdb FOO -db right           \
+				   -role           primary      \
+				   -policy         automatic    \
+				   -failovertype   select       \
+				   -failovermethod basic        \
+				   -failoverretry  20           \
+				   -failoverdelay  3            \
+				   -clbgoal        long         \
+				   -rlbgoal        throughput
 
-12h21> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+	12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
+	# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
 
-# Alias PDBFOO_STBY_OCI not found.
+	12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+	# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
 
-# Append new alias : PDBFOO_STBY_OCI
+	# Alias PDBFOO_OCI not found.
 
-# $TNS_ADMIN/tnsnames.ora updated.
+	# Append new alias : PDBFOO_OCI
 
-# ==========================================================================================
-# create service pdbFOO_stby_java on pluggable FOO (db = jupiter)
+	# $TNS_ADMIN/tnsnames.ora updated.
 
-12h21> srvctl                                      \
-           add service -service pdbFOO_stby_java   \
-               -pdb FOO -db jupiter                \
-               -role             physical_standby  \
-               -policy           automatic         \
-               -failovertype     SELECT            \
-               -failovermethod   basic             \
-               -failoverretry    30                \
-               -failoverdelay    1
+	# ==============================================================================================
+	# create service pdbFOO_java on pluggable FOO (db = right)
 
-12h21> srvctl start service -service pdbFOO_stby_java -db jupiter
+	12h46> srvctl                                \
+			   add service -service pdbFOO_java  \
+				   -pdb FOO -db right            \
+				   -role             primary     \
+				   -policy           automatic   \
+				   -failovertype     SELECT      \
+				   -failovermethod   basic       \
+				   -failoverretry    30          \
+				   -failoverdelay    1
 
-Connection to srvjupiter01 closed.
+	Connection to srvright01 closed.
 
-oracle@srvmercure01:MERCURE:db>
-```
+	12h46> ssh -t srvright01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=physical_standby -start=yes"
+	The Oracle base remains unchanged with value /u01/app/oracle
+	# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=physical_standby -start=yes
+
+	# ==============================================================================================
+	# create service pdbFOO_stby_oci on pluggable FOO (db = right).
+
+	12h46> srvctl                                    \
+			   add service -service pdbFOO_stby_oci  \
+				   -pdb FOO -db right                \
+				   -role           physical_standby  \
+				   -policy         automatic         \
+				   -failovertype   select            \
+				   -failovermethod basic             \
+				   -failoverretry  20                \
+				   -failoverdelay  3                 \
+				   -clbgoal        long              \
+				   -rlbgoal        throughput
+
+	12h46> srvctl start service -service pdbFOO_stby_oci -db right
+
+	12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvright01
+	# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvright01
+
+	12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+	# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+
+	# Alias PDBFOO_STBY_OCI not found.
+
+	# Append new alias : PDBFOO_STBY_OCI
+
+	# $TNS_ADMIN/tnsnames.ora updated.
+
+	# ==============================================================================================
+	# create service pdbFOO_stby_java on pluggable FOO (db = right)
+
+	12h46> srvctl                                      \
+			   add service -service pdbFOO_stby_java   \
+				   -pdb FOO -db right                  \
+				   -role             physical_standby  \
+				   -policy           automatic         \
+				   -failovertype     SELECT            \
+				   -failovermethod   basic             \
+				   -failoverretry    30                \
+				   -failoverdelay    1
+
+	12h46> srvctl start service -service pdbFOO_stby_java -db right
+
+	Connection to srvright01 closed.
+
+	oracle@srvleft01:LEFT:db>
+	```
