@@ -1,6 +1,6 @@
 ###	Pré requis.
 
-La ou les VMs doivent avoir été créées, instructions [ici](https://github.com/PhilippeLeroux/plescripts/tree/master/database_servers/CREATE_SERVERS.md)
+La ou les VMs doivent avoir été créées, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
 
 **Note** : Tous les scripts sont exécutés depuis le poste client/serveur host.
 

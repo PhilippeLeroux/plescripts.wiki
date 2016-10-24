@@ -197,4 +197,4 @@ Se postionner dans le répertoire `cd ~/plescripts/database_servers`
 
 		C'est `oracleasm` qui gère le 'mapping' des disques sur les serveurs de base de données.
 
-5.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/tree/master/database_servers/INSTALL_GRID_ORCL.md)
+5.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/INSTALL_GRID_ORCL)
