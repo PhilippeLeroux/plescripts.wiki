@@ -48,9 +48,9 @@ git push --force --set-upstream origin master
 
 	Commande : `git push`
 
-##	Corriger le message d'un commit.
+##	Corriger le message d'un commit (revient à annuler le commit).
  * Premier cas : les commit n'ont pas été poussé sur GitHub.
-   * Annuler le dernier commit : `git reset --soft HEAD^`
+   * Annuler le dernier commit : `git reset --soft HEAD~1`
    * Annuler les N derniers commit, ex N=3 : `git reset --soft HEAD~3`
 
    Les modifications effectuées sont conservées, il suffit de commiter de nouveau
