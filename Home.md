@@ -32,7 +32,7 @@
 --------------------------------------------------------------------------------
 
 
-[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/bench_xfs_vs_ocfs2)
+[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/Tests OCFS2 pour les binaires Oracle (RAC))
 
 --------------------------------------------------------------------------------
 
