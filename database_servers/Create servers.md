@@ -2,13 +2,16 @@
 
 **Note** : Tous les scripts sont exécutés depuis le poste client/serveur host.
 
-Se postionner dans le répertoire `cd ~/plescripts/database_servers`
+Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 1.	Définir le serveur :
 
+	La première étape consiste à créer un identifiant, par la suite
+	cette identifiant sera utilisé par tous les autres scripts.
+
 	* Création d'un serveur standalone : `./define_new_server.sh -db=daisy`
-		
-	  `daisy` est un identifiant qui devra être fournit à tous les autres scripts.
+
+	  `daisy` est un identifiant qui devra être fourni à tous les autres scripts.
 
 	   Le script affiche la configuration du réseau et des disques :
 
@@ -44,7 +47,7 @@ Se postionner dans le répertoire `cd ~/plescripts/database_servers`
 
 	* Création d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
 
-	  `daisy` est un identifiant qui devra être fournit à tous les autres scripts.
+	  `daisy` est un identifiant qui devra être fourni à tous les autres scripts.
 
 	  Le script affiche la configuration du réseau et des disques :
 
@@ -106,7 +109,7 @@ Se postionner dans le répertoire `cd ~/plescripts/database_servers`
 	 * `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN ou VBox : `-luns_hosted_by=san|vbox`
 
 	   Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier est mort,
-	   l'image disque du SAN est donc un disque vdi.
+	   le disque du SAN est donc un fichier vdi.
 
 	 * `-size_dg_gb` permet de choisir la taille des DGs
 
@@ -115,86 +118,127 @@ Se postionner dans le répertoire `cd ~/plescripts/database_servers`
 	_Remarque :_  Le script `~/plescripts/yum/update_master.sh` met à jour les
 	RPMs du master ce qui fait gagner du temps en particulier pour les RACs.
 
-	* Cloner un serveur standalone : `./clone_master.sh -db=daisy`
+	* Actions effectuées par le script :
 
-	* Cloner le nœud d'un RAC      : `./clone_master.sh -db=daisy -node=1`
+		* Clone la VM master.
+		* Renomme le serveur.
+		* Configuration du réseau.
+		* Création des disques.
+		* Création des comptes oracle & grid.
+		* Application des près requis Oracle.
+		* Établie les connections ssh sans mot de passe entre le poste client et
+		le serveur avec les comptes root, grid et oracle.
 
-	Pour un RAC exécuter clone_master.sh autant de fois qu'il y a de noeuds en
-	changeant le n° du nœud à chaque fois.
+	* Création des serveurs :
 
-	Actions effectuées par le script :
+		* Cloner un serveur standalone : `./clone_master.sh -db=daisy`
 
-	* Clone la VM master.
-	* Renomme le serveur.
-	* Configuration du réseau.
-	* Création des disques.
-	* Création des comptes oracle & grid.
-	* Application des pré requis Oracle.
-	* Établie les connections ssh sans mot de passe entre le poste client et
-	le serveur avec les comptes root, grid et oracle.
+		* Cloner le nœud d'un RAC      : `./clone_master.sh -db=daisy -node=1`
 
-	Le compte oracle est configuré pour se connecter grid sans mot de passe via
-	l'alias sugrid.
+		Exécuter les autant de fois qu'il y a de nœuds en changeant le n° du nœud à chaque fois.
 
-	* Visualiser la configuration du DNS :
+	* Visualisation de la configuration :
+		* DNS
+			```c
+			ssh root@K2 plescripts/dns/show_dns.sh
+			# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+			# Server             | ip
+			# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+			# kangs              | 192.170.100.1
+			# orclmaster         | 192.170.100.2
+			# K2                 | 192.170.100.5
+			# srvdaisy01         | 192.170.100.11
+			# srvdaisy01-vip     | 192.170.100.12
+			# srvdaisy02         | 192.170.100.13
+			# srvdaisy02-vip     | 192.170.100.14
+			# daisy-scan         | 192.170.100.15
+			# daisy-scan         | 192.170.100.16
+			# daisy-scan         | 192.170.100.17
+			# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+			```
 
-		```c
-		ssh root@K2 plescripts/dns/show_dns.sh
-		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-		# Server             | ip
-		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-		# kangs              | 192.170.100.1
-		# orclmaster         | 192.170.100.2
-		# K2                 | 192.170.100.5
-		# srvdaisy01         | 192.170.100.11
-		# srvdaisy01-vip     | 192.170.100.12
-		# srvdaisy02         | 192.170.100.13
-		# srvdaisy02-vip     | 192.170.100.14
-		# daisy-scan         | 192.170.100.15
-		# daisy-scan         | 192.170.100.16
-		# daisy-scan         | 192.170.100.17
-		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-		```
+		* SAN (Non valable si les LUNs sont sur VBox) :
 
-	* Visualiser la configuration du SAN (Non valable si les LUNs sont sur VBox) :
+			```c
+			ssh -t root@K2 plescripts/san/show_db_info.sh -db=daisy
+			# RAC cluster 2 nodes.
+			# LUNs for daisy :
+			12h29> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:01/tpg1/acls/iqn.1970-05.com.srvdaisy:01
+			o- iqn.1970-05.com.srvdaisy:01 ................................................ [Mapped LUNs: 11]
+			  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
+			  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
+			  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
+			  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
+			  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
+			  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
+			  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
+			  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
+			  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
+			  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
+			  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
 
-		```c
-		ssh -t root@K2 plescripts/san/show_db_info.sh -db=daisy
-		# RAC cluster 2 nodes.
-		# LUNs for daisy :
-		12h29> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:01/tpg1/acls/iqn.1970-05.com.srvdaisy:01
-		o- iqn.1970-05.com.srvdaisy:01 ................................................ [Mapped LUNs: 11]
-		  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
-		  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
-		  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
-		  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
-		  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
-		  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
-		  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
-		  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
-		  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
-		  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
-		  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
+			12h29> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:02/tpg1/acls/iqn.1970-05.com.srvdaisy:02
+			o- iqn.1970-05.com.srvdaisy:02 ................................................ [Mapped LUNs: 11]
+			  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
+			  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
+			  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
+			  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
+			  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
+			  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
+			  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
+			  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
+			  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
+			  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
+			  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
 
-		12h29> targetcli ls /iscsi/iqn.1970-05.com.srvdaisy:02/tpg1/acls/iqn.1970-05.com.srvdaisy:02
-		o- iqn.1970-05.com.srvdaisy:02 ................................................ [Mapped LUNs: 11]
-		  o- mapped_lun1 .............................................. [lun1 block/asm01_lvdaisy01 (rw)]
-		  o- mapped_lun2 .............................................. [lun2 block/asm01_lvdaisy02 (rw)]
-		  o- mapped_lun3 .............................................. [lun3 block/asm01_lvdaisy03 (rw)]
-		  o- mapped_lun4 .............................................. [lun4 block/asm01_lvdaisy04 (rw)]
-		  o- mapped_lun5 .............................................. [lun5 block/asm01_lvdaisy05 (rw)]
-		  o- mapped_lun6 .............................................. [lun6 block/asm01_lvdaisy06 (rw)]
-		  o- mapped_lun7 .............................................. [lun7 block/asm01_lvdaisy07 (rw)]
-		  o- mapped_lun8 .............................................. [lun8 block/asm01_lvdaisy08 (rw)]
-		  o- mapped_lun9 .............................................. [lun9 block/asm01_lvdaisy09 (rw)]
-		  o- mapped_lun10 ............................................ [lun10 block/asm01_lvdaisy10 (rw)]
-		  o- mapped_lun11 ............................................ [lun11 block/asm01_lvdaisy11 (rw)]
+			alias: srvdaisy01.orcl  sid: 1 type: Normal session-state: LOGGED_IN
+			alias: srvdaisy02.orcl  sid: 1 type: Normal session-state: LOGGED_IN
+			# Connected !
+			```
 
-		alias: srvdaisy01.orcl  sid: 1 type: Normal session-state: LOGGED_IN
-		alias: srvdaisy02.orcl  sid: 1 type: Normal session-state: LOGGED_IN
-		# Connected !
-		```
+		* Le mapping des disques est fait avec oracleasm.
+			```
+			[root@srvdaisy01 ~]# oracleasm listdisks
+			S1DISKDAISY01
+			S1DISKDAISY02
+			S1DISKDAISY03
+			S1DISKDAISY04
+			S1DISKDAISY05
+			S1DISKDAISY06
+			S1DISKDAISY07
+			S1DISKDAISY08
+			```
 
-		C'est `oracleasm` qui gère le 'mapping' des disques sur les serveurs de base de données.
+3.	Description des comptes utilisateurs.
 
-5.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/INSTALL_GRID_ORCL)
+	En plus de root 2 comptes sont créés oracle et grid. Les 3 comptes doivent
+	pouvoir utiliser les commandes permettant d'agir sur le CRS (crsctl) ou lire
+	des informations sur la base et ces composants (srvctl)
+
+	* Fichier `/home/grid/grid_env`
+
+		Ce fichier est sourcé par les 3 environnements, les 2 variables importantes sont :
+		* GRID_BASE
+		* GRID_HOME
+
+		Le fichier .bash_profile ajoute dans path le chemin du CRS
+
+		`export PATH=$PATH:$GRID_HOME/bin`
+
+		Ces variables sont utiles uniquement pour l'installation :
+		* GRID_ROOT	: point de montage pour le Grid Infra
+		* ORCL_ROOT : point de montage pour le logiciel Oracle
+
+	* Fichier `rlwrap.alias`
+
+		Ce fichier est copié dans le $HOME des 3 comptes.
+
+		Il permet de bénéficier du mode 'vi' avec les outils Oracle.
+
+	* Passer du compte oracle au compte grid et vice versa
+
+		sudo est configuré pour les utilisateurs grid & oracle puissent passer de
+		l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
+		sont crées pour ça.
+
+4.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/INSTALL_GRID_ORCL)
