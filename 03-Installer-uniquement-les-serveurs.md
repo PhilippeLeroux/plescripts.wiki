@@ -22,6 +22,7 @@
 	  - Le nom de l'adresse de scan et les VIPs correspondantes.
 	  - Le nom des disques pour charque DGs et leurs tailles.
 
+	Exemple :
 	```c
 	# Node #1 RAC :
 	#       Server name     srvtoutseul01       : 192.170.100.33
