@@ -15,8 +15,12 @@ Table of Contents
 
   * Base DONALD stokage iSCSI
 
-  * Base DAISY stokage VBOX
+  * Base DAISY stokage VBox
 
+Actuellement le disque du SAN est 'hosté' par VBox, c'est donc un fichier vdi
+hébergé par le poste client/serveur host. Initialement ça devait être un disque
+dédié mais ce dernier est mort prématurément.
+  
 ### Temps de création de la base
 
   * DONALD dbca running time : 43mn35s
@@ -60,7 +64,7 @@ Table of Contents
 
   * Base MERCURE stokage iSCSI
 
-  * Base JUPITER stokage VBOX
+  * Base JUPITER stokage VBox
 
 ### Temps de création de la base
 
@@ -92,6 +96,6 @@ Table of Contents
 
  Comment déterminer la latence des disques est problèmatique, test avec ioping non concluant.
 
- Pour des bases en SINGLE utiliser Vbox pour les disques est mieux.
+ Pour des bases en SINGLE utiliser VBox pour les disques est mieux.
 
  Pour des bases en RAC pas de meilleurs solutions, les 2 se vallents presques.
