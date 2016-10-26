@@ -241,4 +241,4 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
 		sont crées pour ça.
 
-4.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/INSTALL_GRID_ORCL)
+4.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
