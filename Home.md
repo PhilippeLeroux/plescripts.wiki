@@ -7,7 +7,7 @@
 
 --------------------------------------------------------------------------------
 
-[Ajout d'une pluggable database](https://github.com/PhilippeLeroux/plescripts/wiki/pluggable_db)
+[Ajout d'une pluggable database](https://github.com/PhilippeLeroux/plescripts/wiki/Création-d'un-PDB)
 
 --------------------------------------------------------------------------------
 
