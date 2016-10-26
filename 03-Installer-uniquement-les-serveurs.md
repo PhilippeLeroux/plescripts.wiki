@@ -1,4 +1,4 @@
-### Faire soit même l'installation du grid et d'Oracle
+### Ne créer que les serveurs
 
 1. Première solution :
 
@@ -13,7 +13,7 @@
 
 	A ce stade les 2 serveurs sont enregistrés dans le DNS et les disques sont présents.
 
-	Pour visualiser la configuration des serveurs exécuter le script ```show_infra -db=toutseul```
+	Pour visualiser la configuration des serveurs exécuter le script ```show_info_server -db=toutseul```
 
 	Sont affichés :
 	  - Les IPs des serveurs.
@@ -21,38 +21,46 @@
 	  - Les IPs privées des serveurs.
 	  - Le nom de l'adresse de scan et les VIPs correspondantes.
 	  - Le nom des disques pour charque DGs et leurs tailles.
-	```
-	# Node 1 RAC :
-	#       Server name    : srvtoutseul01     : 192.170.100.33
-	#       vip            : srvtoutseul01-vip : 192.170.100.34
-	#       private ip     : 10.10.10.33    (san & rac interco)
 
-	# Node 2 RAC :
-	#       Server name    : srvtoutseul02     : 192.170.100.35
-	#       vip            : srvtoutseul02-vip : 192.170.100.36
-	#       private ip     : 10.10.10.35    (san & rac interco)
+	```c
+	# Node #1 RAC :
+	#       Server name     srvtoutseul01       : 192.170.100.33
+	#       VIP             srvtoutseul01-vip   : 192.170.100.34
+	#       Interco RAC     srvtoutseul01-rac   : 66.60.20.33
+	#       Interco iSCSI   srvtoutseul01-iscsi : 66.60.60.33
+
+	# Node #2 RAC :
+	#       Server name     srvtoutseul02       : 192.170.100.35
+	#       VIP             srvtoutseul02-vip   : 192.170.100.36
+	#       Interco RAC     srvtoutseul02-rac   : 66.60.20.35
+	#       Interco iSCSI   srvtoutseul02-iscsi : 66.60.60.35
 
 	# scan : toutseul-scan
-	#           192.170.100.37
-	#           192.170.100.38
-	#           192.170.100.39
+	#        192.170.100.37
+	#        192.170.100.38
+	#        192.170.100.39
 
 	# DG CRS :
-	#       S1DISKTOUTSEUL01 6Gb
-	#       S1DISKTOUTSEUL02 6Gb
-	#       S1DISKTOUTSEUL03 6Gb
+	#       S1DISKTOUTSEUL01  6Gb
+	#       S1DISKTOUTSEUL02  6Gb
+	#       S1DISKTOUTSEUL03  6Gb
+	#                3 disks 18Gb
 
 	# DG DATA :
-	#       S1DISKTOUTSEUL04 8Gb
-	#       S1DISKTOUTSEUL05 8Gb
-	#       S1DISKTOUTSEUL06 8Gb
-	#       S1DISKTOUTSEUL07 8Gb
+	#       S1DISKTOUTSEUL04  4Gb
+	#       S1DISKTOUTSEUL05  4Gb
+	#       S1DISKTOUTSEUL06  4Gb
+	#       S1DISKTOUTSEUL07  4Gb
+	#                4 disks 16Gb
 
 	# DG FRA :
-	#       S1DISKTOUTSEUL08 8Gb
-	#       S1DISKTOUTSEUL09 8Gb
-	#       S1DISKTOUTSEUL10 8Gb
-	#       S1DISKTOUTSEUL11 8Gb
+	#       S1DISKTOUTSEUL08  4Gb
+	#       S1DISKTOUTSEUL09  4Gb
+	#       S1DISKTOUTSEUL10  4Gb
+	#       S1DISKTOUTSEUL11  4Gb
+	#                4 disks 16Gb
+
+	# Run : ./clone_master.sh -db=toutseul -node=1
 	```
 
 	Lors de la connection sur les serveurs ne pas oublier le paramètre -Y sinon
