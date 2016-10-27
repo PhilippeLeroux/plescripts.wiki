@@ -122,8 +122,8 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 2.	Clonage des VMs
 
-	_Remarque :_  Le script `~/plescripts/yum/update_master.sh` met à jour les
-	RPMs du master à partir du dépôt sur K2.
+	_Pense bête :_  Le script `~/plescripts/yum/update_master.sh` met à jour les
+	RPMs du master à partir du dépôt sur K2, plus d'informations [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-à-Jour-de-lOS)
 
 	* Actions effectuées par le script :
 
