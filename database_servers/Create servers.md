@@ -257,7 +257,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 	2 possibilités :
 
 	* Suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
-	qui automatises l'ensemble des tâches de manière transparente.
+	qui automatisent l'ensemble des tâches de manière transparente.
 
 	* Vous le faite vous-mêmes. Les informations de configuration peuvent être trouvée
 	de plusieurs manières, en exécutant le script `show_info_server -db=daisy` ou en
