@@ -7,6 +7,7 @@ Table of Contents
 --------------------------------------------------------------------------------
 
 ### Création d'une PDB nommée foo.
+
 ```
 sys@cdb$root> create pluggable database foo ADMIN USER ple identified by ple;
 
