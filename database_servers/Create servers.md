@@ -142,7 +142,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 		* Cloner le nœud d'un RAC      : `./clone_master.sh -db=daisy -node=1`
 
-		  Exécuter les autant de fois qu'il y a de nœuds en changeant le n° du nœud à chaque fois.
+		  Exécuter le autant de fois qu'il y a de nœuds en changeant le n° du nœud à chaque fois.
 
 	* Visualisation de la configuration DNS :
 
