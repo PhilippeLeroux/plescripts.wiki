@@ -15,7 +15,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 	Les adresses IPs sont obtenues en interrogeant le serveur DNS, ce qui évite tout
 	conflit avec les serveurs existants.
 
-	* Création d'un serveur standalone : `./define_new_server.sh -db=daisy`
+	* Définition d'un serveur standalone : `./define_new_server.sh -db=daisy`
 
 	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
@@ -54,7 +54,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
-	* Création d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
+	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
 
 	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
@@ -247,6 +247,18 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 		sudo est configuré pour les utilisateurs grid & oracle puissent passer de
 		l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
-		sont crées pour ça.
+		sont créés pour ça.
 
-4.	[Installation des logiciels Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
+4.	Installation des logiciels Oracle.
+
+	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
+	du logiciel Oracle sont mis en œuvres.
+
+	2 possibilités :
+
+	* Suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
+	qui automatises l'ensemble des tâches de manière transparente.
+
+	* Vous le faite vous-mêmes. Les informations de configuration peuvent être trouvée
+	de plusieurs manières, en exécutant le script `show_info_server -db=daisy` ou en
+	lisant les fichiers /etc/hostnames et en utilisant la commande ifconfig.
