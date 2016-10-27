@@ -261,4 +261,4 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 	* Vous le faite vous-mêmes. Les informations de configuration peuvent être trouvées
 	de plusieurs manières, en exécutant le script `show_info_server -db=daisy` ou en
-	lisant les fichiers /etc/hostnames et en utilisant la commande ifconfig.
+	lisant les fichiers /etc/hosts et en utilisant la commande ifconfig.
