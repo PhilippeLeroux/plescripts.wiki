@@ -4,14 +4,20 @@
 
 Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
-1.	Définir le serveur :
+1.	Définir le serveur : `define_new_server.sh`
 
 	La première étape consiste à créer un identifiant, par la suite
 	cette identifiant sera utilisé par tous les autres scripts.
 
+	À partir de l'identifiant le script construit les noms des serveurs, les noms
+	des disques et éventuellement le nom du cluster.
+
+	Les adresses IPs sont obtenues en interrogeant le serveur DNS, ce qui évite tout
+	conflit avec les serveurs existants.
+
 	* Création d'un serveur standalone : `./define_new_server.sh -db=daisy`
 
-	  `daisy` est un identifiant qui devra être fourni à tous les autres scripts.
+	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
 	   Le script affiche la configuration du réseau et des disques :
 
@@ -45,9 +51,12 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		# Run : ./clone_master.sh -db=daisy
 		```
 
+		La dernière ligne indique le prochaine script à lancé avec les arguments
+		qui conviennent, tous les scripts donnent cette indication.
+
 	* Création d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
 
-	  `daisy` est un identifiant qui devra être fourni à tous les autres scripts.
+	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
 	  Le script affiche la configuration du réseau et des disques :
 
@@ -100,18 +109,16 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		# Run : ./clone_master.sh -db=daisy -node=1
 		```
 
-	Ces informations sont enregistrées dans le champ description des VMs.
+		La dernière ligne indique le prochaine script à lancé avec les arguments
+		qui conviennent, tous les scripts donnent cette indication.
 
-	Un nouveau répertoire nommé `daisy` est créée contenant les fichiers décrivant
-	le paramétrage du ou des serveurs.
+	* Paramètres utiles :
+		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN ou VBox : `-luns_hosted_by=san|vbox`
 
-	Paramètres utiles :
-	 * `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN ou VBox : `-luns_hosted_by=san|vbox`
+			Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier est mort,
+		   le disque du SAN est donc un fichier vdi.
 
-	   Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier est mort,
-	   le disque du SAN est donc un fichier vdi.
-
-	 * `-size_dg_gb` permet de choisir la taille des DGs
+		* `-size_dg_gb` permet de choisir la taille des DGs
 
 2.	Clonage des VMs
 
@@ -221,7 +228,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		* GRID_BASE
 		* GRID_HOME
 
-		Le fichier .bash_profile ajoute dans path le chemin du CRS
+		Le fichier .bash_profile ajoute dans path le chemin des binaires du CRS :
 
 		`export PATH=$PATH:$GRID_HOME/bin`
 
