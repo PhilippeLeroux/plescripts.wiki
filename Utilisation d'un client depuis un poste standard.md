@@ -3,16 +3,16 @@
 #### Problème du cache DNS.
 
 Sur le poste client les adresses de scan ne fonctionnent pas correctement, le
-script ~plescripts/test_scan.sh permet de tester l'adresse de scan.
+script ~plescripts/test_scan.sh permet de le vérifier.
 
-Depuis un poste client l'adresse de scan ne retourne qu'une seule adresse (la première lue)
-car le DNS n'est intérogé qu'une seule fois et l'adresse obtenue est mise en cache.
+L'adresse de scan ne retourne qu'une seule adresse (la première lue) car le DNS
+n'est intérogé qu'une seule fois et l'IP obtenue est mise en cache.
 Sous Linux c'est le service nscd qui s'occupe de ce cache.
 
-Avant de lancer une client, pour ce connecter sur un RAC, il peut être souhaitable
+Avant de lancer un client, pour ce connecter sur un RAC, il peut être souhaitable
 de désactiver ce cache si l'on désire faire des tests de bascules.
 
-Par exemple pour sqldeveloper j'ai modifié le script sqldeveloper.sh pour activer/désactiver le cache :
+Pour sqldeveloper j'ai modifié le script sqldeveloper.sh pour activer/désactiver le cache :
 
 ```
 [kangs<<plouf>>sqldeveloper]$ cat sqldeveloper.sh
@@ -59,3 +59,5 @@ PDBDAISY01_JAVA =
 
 Le script affiche l'alias sur la sortie standard, il suffit donc de la rediriger
 dans le fichier tnsnames.ora
+
+La configuration pour un dataguard est faite si -server_list contient plus de 1 serveur.

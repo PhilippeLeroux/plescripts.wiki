@@ -12,6 +12,7 @@
 --------------------------------------------------------------------------------
 
 [Configuration d'un client depuis un poste standard](https://github.com/PhilippeLeroux/plescripts/wiki/Utilisation-d'un-client-depuis-un-poste-standard)
+(Problème du cache DNS)
 
 --------------------------------------------------------------------------------
 
