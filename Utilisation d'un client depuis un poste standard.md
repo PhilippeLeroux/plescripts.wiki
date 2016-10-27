@@ -36,7 +36,7 @@ sqldeveloper se termine.
 #### Fichier tnsnames.ora
 
 Pour avoir un fichier tnsnames.ora accessible il suffit de déclarer la variable
-TNS_ADMIN, le script le ci dessus définie cette variable avant de lancer sqldeveloper.
+TNS_ADMIN, le script ci dessus définie cette variable avant de lancer sqldeveloper.
 
 `~/plescripts/shell/gen_tns_alias.sh` permet de générer un alias TNS, exemple :
 ```
