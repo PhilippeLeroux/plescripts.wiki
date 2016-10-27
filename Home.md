@@ -11,6 +11,10 @@
 
 --------------------------------------------------------------------------------
 
+[Configuration d'un client depuis un poste standard](https://github.com/PhilippeLeroux/plescripts/wiki/Utilisation-d'un-client-depuis-un-poste-standard)
+
+--------------------------------------------------------------------------------
+
 [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
 
 --------------------------------------------------------------------------------
@@ -32,7 +36,7 @@
 --------------------------------------------------------------------------------
 
 
-[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/Tests OCFS2 pour les binaires Oracle (RAC))
+[Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/Tests-OCFS2-pour-les-binaires-Oracle-(RAC))
 
 --------------------------------------------------------------------------------
 
