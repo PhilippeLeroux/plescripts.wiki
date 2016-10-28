@@ -88,7 +88,9 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	```
 
 * Valider la configuration du poste client exécuter : `./validate_config.sh`
-Exemple de sortie :
+
+	Exemple de sortie :
+
 	```
 	[kangs<<philae>>plescripts]$ ./validate_config.sh
 	# Running : ./validate_config.sh
@@ -217,7 +219,7 @@ Cliquer sur "Poursuivre".
 
 		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_13.png|alt=screen13]]
 
-	 - Cliquer sur "Enregistrer" et le réseau est actif :
+	- Cliquer sur "Enregistrer" et le réseau est actif :
 
 		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_14.png|alt=screen14]]
 
