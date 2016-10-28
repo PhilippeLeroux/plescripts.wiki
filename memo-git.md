@@ -56,15 +56,15 @@ git push --force --set-upstream origin master
    * Annuler les N derniers commit, ex N=3 : `git reset --soft HEAD~3`
 
    Les modifications effectuées sont conservées, il suffit de commiter de nouveau
-   pour changer le message de commit.
+   pour changer le message du commit.
 
  * Second cas : les commit sont sur le dépôt central et il n'y a pas de modifications locales.
 	
 	Annulation :
 
-	`git rebase -i HEAD^	ou git rebase -i HEAD~N ou N est le nombre de commit à modifier.`
+	`git rebase -i HEAD^` ou `git rebase -i HEAD~N` ou N est le nombre de commit à modifier.
 	
-	Suive les indications, pour plus de détails [voir ici](http://stackoverflow.com/questions/179123/edit-an-incorrect-commit-message-in-git)
+	Suivre les indications, pour plus de détails [voir ici](http://stackoverflow.com/questions/179123/edit-an-incorrect-commit-message-in-git)
 
 	Ensuite :
 
