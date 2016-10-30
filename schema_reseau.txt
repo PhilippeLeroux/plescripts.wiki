@@ -22,7 +22,7 @@ Pré requis :
    Doivent être exportés via NFS les répertoires :
         - $HOME/plescripts
         - $HOME/oracle_install/12.1
-		- $HOME/ISO/oracle_linux_7
+        - $HOME/ISO/oracle_linux_7
 
    Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
