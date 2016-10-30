@@ -31,22 +31,14 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		#       S1DISKDAISY02  4Gb
 		#       S1DISKDAISY03  4Gb
 		#       S1DISKDAISY04  4Gb
+		#             4 disks 16Gb
+
+		# DG FRA :
 		#       S1DISKDAISY05  4Gb
 		#       S1DISKDAISY06  4Gb
 		#       S1DISKDAISY07  4Gb
 		#       S1DISKDAISY08  4Gb
-		#             8 disks 32Gb
-
-		# DG FRA :
-		#       S1DISKDAISY09  4Gb
-		#       S1DISKDAISY10  4Gb
-		#       S1DISKDAISY11  4Gb
-		#       S1DISKDAISY12  4Gb
-		#       S1DISKDAISY13  4Gb
-		#       S1DISKDAISY14  4Gb
-		#       S1DISKDAISY15  4Gb
-		#       S1DISKDAISY16  4Gb
-		#             8 disks 32Gb
+		#             4 disks 16Gb
 
 		# Run : ./clone_master.sh -db=daisy
 		```
@@ -89,22 +81,14 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		#       S1DISKDAISY05  4Gb
 		#       S1DISKDAISY06  4Gb
 		#       S1DISKDAISY07  4Gb
+		#             4 disks 16Gb
+
+		# DG FRA :
 		#       S1DISKDAISY08  4Gb
 		#       S1DISKDAISY09  4Gb
 		#       S1DISKDAISY10  4Gb
 		#       S1DISKDAISY11  4Gb
-		#             8 disks 32Gb
-
-		# DG FRA :
-		#       S1DISKDAISY12  4Gb
-		#       S1DISKDAISY13  4Gb
-		#       S1DISKDAISY14  4Gb
-		#       S1DISKDAISY15  4Gb
-		#       S1DISKDAISY16  4Gb
-		#       S1DISKDAISY17  4Gb
-		#       S1DISKDAISY18  4Gb
-		#       S1DISKDAISY19  4Gb
-		#             8 disks 32Gb
+		#             4 disks 16Gb
 
 		# Run : ./clone_master.sh -db=daisy -node=1
 		```

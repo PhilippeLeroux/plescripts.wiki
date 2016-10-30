@@ -271,7 +271,7 @@ Cliquer sur "Poursuivre".
 
 	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-11. Clonage du dépôt OL7 (Facultatif)
+11. Clonage du dépôt OL7
 
 	Le clonage du dépôt permet de mettre à jour l'ensemble des serveurs : [instrutions](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-à-Jour-de-lOS)
 
