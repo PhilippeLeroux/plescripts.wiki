@@ -14,6 +14,8 @@
 [Configuration d'un client depuis un poste standard](https://github.com/PhilippeLeroux/plescripts/wiki/Utilisation-d'un-client-depuis-un-poste-standard)
 (Problème du cache DNS)
 
+[Ajustement configuration du poste client](https://github.com/PhilippeLeroux/plescripts/wiki/config_host)
+
 --------------------------------------------------------------------------------
 
 [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
@@ -35,7 +37,6 @@
 [Benchs Vbox VS iSCSI](https://github.com/PhilippeLeroux/plescripts/wiki/bench_vbox_iscsi)
 
 --------------------------------------------------------------------------------
-
 
 [Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/Tests-OCFS2-pour-les-binaires-Oracle-(RAC))
 
