@@ -27,6 +27,17 @@ sont fait, -no_hacks permet de ne pas les mettre en œuvres.
 Oracle est installé en standalone ou cluster. Les scripts root sont exécutés
 sur l'ensemble des nœuds.
 
+### Vérifications des recommandations et "best practices"
+
+Exécuter, avec le compte grid, la commande : `cluvfy comp healthcheck > /tmp/healthcheck.log`
+
+On obtient ainsi la liste des améliorations restant à faire...
+
+Il reste quelque petit points à améliorer comme passer de chrony au ntp "classique"
+et le hardwareclock à configurer.
+
+Le script `database_servers/cluster_verify.sh` lance tous les checks.
+
 ###	Création d'une base
 
 Instructions [ici](https://github.com/PhilippeLeroux/plescripts/tree/master/db/README.md)

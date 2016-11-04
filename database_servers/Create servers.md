@@ -201,6 +201,14 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		S1DISKDAISY08
 		```
 
+	* Conformité RAC
+
+		Exécuter les commandes :
+		```
+		cd /mnt/....
+		./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
+		```
+
 3.	Description des comptes utilisateurs.
 
 	En plus de root 2 comptes sont créés oracle et grid. Les 3 comptes doivent
