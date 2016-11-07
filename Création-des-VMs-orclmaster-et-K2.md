@@ -31,7 +31,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 * Réseaux :
 	* Ajouter un serveur DNS :
 		* Domain orcl
-		* Adresse 192.240.230.3
+		* Adresse 192.250.240.3
 
 	* Démarrer/configurer un serveur DNS, lire pour exemple le script `~/plescripts/enable_nfs_server.sh`
 
@@ -40,17 +40,17 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 		* ~/oracle_install/12.1
 		* ~/ISO/oracle_linux_7			(Le nom de ce répertoire peut facilement être changé, cf plus bas)
 
+		Activer le serveur DNS, lire le script `~/plescripts/enable_nfs_server.sh` pour information.
+
 		Exemple de configuration :
 		```
 		[kangs<<philae>>~]$ cat /etc/exports
-		/home/kangs/plescripts  192.170.100.0/24(rw,async,no_root_squash,no_subtree_check)
-		/home/kangs/oracle_install/12.1 192.170.100.0/24(ro,async,no_root_squash,no_subtree_check)
-		/home/kangs/ISO/oracle_linux_7 192.170.100.0/24(ro,async,no_root_squash,no_subtree_check)
+		/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
+		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
+		/home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
 		Pour rendre l'export effectif : `exportfs -a`
 
-		Lire le script `~/plescripts/enable_nfs_server.sh` pour information.
-		
 * Exécuter le script `configure_global.cfg.sh`
 
 	Met à jour certaines variables du fichier global.cfg
@@ -198,6 +198,8 @@ Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivan
 
 	Attendre le reboot de la VM, qui indique la fin de l'installation, avant d'exécuter
 	le script suivant.
+
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png|alt=last_screen_olinux_install]]
 
 Le script s'exécute en ~10mn.
 
