@@ -29,12 +29,9 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	* Un répertoire doit contenir l'iso V100082-01.iso, par défaut ~/ISO/oracle_linux_7
 
 * Réseaux :
-	* Ajouter un serveur DNS (serveur de nom) :
-		* Adresse 192.170.100.5
+	* Ajouter un serveur DNS :
 		* Domain orcl
-
-		Sur la majorité des distributions Linux que je connais ce n'est pas une bonne
-		idée de modifier à la main /etc/resolv.conf
+		* Adresse 192.240.230.3
 
 	* Démarrer/configurer un serveur DNS, lire pour exemple le script `~/plescripts/enable_nfs_server.sh`
 
@@ -52,23 +49,16 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 		```
 		Pour rendre l'export effectif : `exportfs -a`
 
-		Lire le scripts `~/plescripts/enable_nfs_server.sh` pour information.
+		Lire le script `~/plescripts/enable_nfs_server.sh` pour information.
 		
-* Exécuter le script `configure_global.cfg.sh` :
+* Exécuter le script `configure_global.cfg.sh`
 
-	Le script posera des questions (3 pour le moment) et mettra à jour certaines
-	variables du fichier global.cfg
+	Met à jour certaines variables du fichier global.cfg
 
 	```
+	[kangs<<philae>>~]$ cd $HOME/plescripts
 	[kangs<<philae>>plescripts]$ ./configure_global.cfg.sh
-	# Select hypervisor :
-	#       1 : vbox for linux
-	#       2 : vbox for windows
-	#       x : other
-
-	# ==> VirtualBox for Linux
-
-	# Localisation des VMs :
+	# VMs folder :
 	# Press <enter> to select : /home/kangs/VirtualBox VMs
 
 	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
@@ -92,189 +82,155 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	Exemple de sortie :
 
 	```
-	[kangs<<philae>>plescripts]$ ./validate_config.sh
+	[kangs<<mercure>>plescripts]$ ./validate_config.sh
 	# Running : ./validate_config.sh
-	# ===========================================================================================
-	# Test l'existence de '/home/kangs/plescripts' [ok]
-	# Test l'existence de '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
-	# Test l'existence de '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
 
-	# kangs doit exporter via NFS les répertoires :
+	# =============================================================================================
+	# Directory exist '/home/kangs/plescripts' [ok]
+
+	# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+	# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
+
+	# Validate NFS exports from kangs :
 	#       - /home/kangs/plescripts [ok]
 	#       - /home/kangs/oracle_install/12.1 [ok]
+	#       - /home/kangs/ISO/oracle_linux_7 [ok]
 
-	# ===========================================================================================
-	# Test l'existence de /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+	# =============================================================================================
+	# ISO Oracle Linux 7 exist /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
-	# ===========================================================================================
-	# Validation de resolv.conf [ok]
+	# =============================================================================================
+	# Validate resolv.conf
+	#  - Test : search orcl [ok]
+	#  - Test : nameserver 192.240.230.3 [ok]
 
-	# ===========================================================================================
-	# ~/plescripts/shell dans le path [ok]
+	# =============================================================================================
+	# ~/plescripts/shell in path [ok]
 
-	# ===========================================================================================
 	# VBoxManage [ok]
 	# nc         [ok]
 	# ssh        [ok]
 	# git        [ok]
 	# tmux       [ok]
 
-	# ===========================================================================================
+	# =============================================================================================
+	08h37> ~/plescripts/shell/set_plescripts_acl.sh
+	# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
+
 	# Positionne les acls sur ~/plescripts
-	15h49> setfacl -Rm d:g:users:rwx /home/kangs/plescripts
+	08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
 
-	# ===========================================================================================
-	# Script configure_global.cfg.sh exécuté [ok]
+	# =============================================================================================
+	# ~/plescripts/configure_global.cfg.sh executed [ok]
 
-	# ===========================================================================================
-	# Configuration conforme.
+	# =============================================================================================
+	# Configuration [ok]
 	```
 
-	Ne pas continuer s'il y a des sections en erreur.
+	**Ne pas continuer s'il y a des sections en erreur.**
 
 --------------------------------------------------------------------------------
 
-1. Création de la VM orclmaster.
-	- Aller dans le répertoire ~/plescripts/setup_first_vms/vbox_scripts
+### Création de la VM orclmaster.
 
-		`cd ~/plescripts/setup_first_vms/vbox_scripts`
+Aller dans le répertoire `~/plescripts/setup_first_vms/vbox_scripts`
 
-	- Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivantes :
+Le script `00_create_install_iso.sh` va créer un ISO bootable configurer par kickstart.
+La commande sudo est utilisé par le script, le mot de passe root du poste client/serveur host peut être demandé.
 
-		- Création de la VM.
-		- L'installation d'Oracle Linux 7 commence une fois la VM crée.
+Il est possible de modifier certains paramètres :
+```
+[kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh -h
+# Usage :
+		[-keymap=fr]             Keyboard mapping.
+		[-locale=fr_FR.UTF-8]    Locale.
+		[-timezone=Europe/Paris] Timezone.
+```
 
-2. Sélection du langage :
+Le script demande le mot de passe root qui sera utilisé par toutes les VMs, par
+défaut le mot de passe est : `R00T_P@SSW0RD`
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_02.png|alt=screen02]]
-Cliquer sur "Poursuivre".
+Exécution :
+```
+[kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh
+07h07> cp /home/kangs/plescripts/setup_first_vms/vbox_scripts/master-ks.cfg /home/kangs/ISO/oracle_linux_7/ks.cfg
+# Root password : R00T_P@SSW0RD
 
-3. Sélection des logiciels
+# Update ks file.
+#  * update keymap to fr
+#  * update lang to fr_FR.UTF-8
+#  * update root password
+#  * update timezone to Europe/Paris
 
-	3.1 Cliquer sur "SÉLECTION DE LOGICIELS"
+# Update network
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_03.png|alt=screen03]]
+# =============================================================================================
+07h09> cd /home/kangs/ISO/oracle_linux_7
 
-	3.2 Sélection
+# Remove all files from /home/kangs/ISO/oracle_linux_7/KS_ISO
+07h09> sudo rm -rf /home/kangs/ISO/oracle_linux_7/KS_ISO/*
 
-	- Cocher "Serveur d'infrastructure" dans la fenêtre de gauche
-	- Cocher "Client NFS" dans la fenêtre de droite.
-	- Puis cliquer sur "Terminé"
+# =============================================================================================
+07h09> cd /home/kangs/ISO/oracle_linux_7/KS_ISO
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_04.png|alt=screen04]]
+# =============================================================================================
+# Mount V100082-01.iso on /tmp/mnt
+07h09> mkdir /tmp/mnt
+07h09> sudo mount -o loop -t iso9660 /home/kangs/ISO/oracle_linux_7/V100082-01.iso /tmp/mnt
+mount: /dev/loop0 is write-protected, mounting read-only
 
-4. Choisir le disque ou sera installé l'OS
+# =============================================================================================
+# Copy V100082-01.iso to directory ./COPY_OF_V100082-01.iso/
+07h09> mkdir ./COPY_OF_V100082-01.iso
+07h09> cp -pRf /tmp/mnt/EFI /tmp/mnt/EULA /tmp/mnt/GPL /tmp/mnt/LiveOS /tmp/mnt/Packages /tmp/mnt/RELEASE-NOTES-U2-en /tmp/mnt/RELEASE-NOTES-U2-en.html /tmp/mnt/RPM-GPG-KEY /tmp/mnt/RPM-GPG-KEY-oracle /tmp/mnt/TRANS.TBL /tmp/mnt/addons /tmp/mnt/images /tmp/mnt/isolinux /tmp/mnt/repodata ./COPY_OF_V100082-01.iso/
+[skipped]
+```
 
-	4.1 Cliquer sur "DESTINATION DE L'INSTALLATION"
+Le script s'exécute en ~10mn.
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_05.png|alt=screen05]]
+Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivantes :
 
-	4.2 Cliquer sur "Terminé", ça valide la sélection du disque.
+- Création de la VM.
+- L'installation d'Oracle Linux 7 commence une fois la VM crée.
+- Séléctionner "Install Oracle Linux 7.2"
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_06.png|alt=screen06]]
+	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/first_screen_olinux_install.png|alt=first_screen_olinux_install]]
 
-5. Désactiver KDUMP
+	Attendre le reboot de la VM (indique la fin de l'installation) avant d'exécuter
+	le script suivant.
 
-	C'est juste pour gagner un peur de mémoire (et n'est pas franchement util pour une démo).
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_05.01.png|alt=screen05.01]]
-
-	Puis :
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_05.01.png|alt=screen05.02]]
-
-6. Configuration du réseau
-
-	6.1 Cliquer sur "NOM D’HÔTE ET RÉSEAU"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_07.png|alt=screen07]]
-
-	6.2 Saisir le nom d'hôte : orclmaster.orcl
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_09.png|alt=screen09]]
-
-	Cliquer sur "Configurer..."
-
-	6.3 Configuration de la carte réseau eth0, cliquer sur l'onglet "Général"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_10.png|alt=screen10]]
-
-	6.4 Cocher : "Se connecter automatiquement à ce réseau si disponible"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_11.png|alt=screen11]]
-
-	Puis cliquer sur l'onglet "Paramètres IPv4"
-
-	6.5 Configuration d'une adresse IP statique.
-
-	- Choisir méthode "Manuel"
-
-		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_12.png|alt=screen12]]
-
-	- Cliquer sur "Ajouter"
-
-	- Saisir l'adresse IP 192.170.100.4 (Le 2 sur le screen date d'un ancien screen)
-
-	- Saisir le mask 24
-
-		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_13.png|alt=screen13]]
-
-	- Cliquer sur "Enregistrer" et le réseau est actif :
-
-		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_14.png|alt=screen14]]
-
-	- Cliquer sur "Terminé"
-
-7. Cliquer sur "Démarrer l'installation"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_15.png|alt=screen15]]
-
-	7.1 Cliquer sur "MOT DE PASSE ADMINISTRATEUR"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_16.png|alt=screen16]]
-
-	7.2 Saisir le mot de passe root.
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_17.png|alt=screen17]]
-
-	7.3 Attendre  la fin de l'installation, ne pas créer d'utilisateur.
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_18.png|alt=screen18]]
-
-	7.4 Cliquer sur "Redémarrer"
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/installation_19.png|alt=screen19]]
-
-	La configuration de la VM master est la suivante :
-
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/install_olinux/master_configuration.png|alt=master_configuration]]
+Le script s'exécute en ~10mn.
 
 --------------------------------------------------------------------------------
 
-8. Création de la VM d'infrastructure.
+### Création de la VM d'infrastructure.
 
-	La VM master n'est pas encore terminée car elle ne peut accéder à internet, on va donc créer la VM K2 qui lui peut se connecter à internet et servira ensuite de passerelle aux autres VMs.
+Exécuter : `./02_create_infra_vm.sh`
 
-	Exécuter : `./02_create_infra_vm.sh`
+Le mot de passe root de la VM sera demandé juste après le clonage.
 
-	Le mot de passe root sera demandé juste après le clonage.
+Lorque le script se termine la VM est prête.
 
-	Lorque le script se termine la VM est prête.
+Temps estimé : **1h30**.
 
-9. Finalisation de la configuration du master.
+--------------------------------------------------------------------------------
 
-	Exécuter : `./03_create_master_vm.sh`
+### Finalisation de la configuration du master.
 
-10. La mise en place de l'infrastructure est achevée.
+Exécuter : `./03_create_master_vm.sh`
 
-	Visualisation des VMs avec VirtualBox Manager :
+Le mot de passe root de la VM sera demandé.
 
-	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
+--------------------------------------------------------------------------------
 
-11. Clonage du dépôt OL7
+###	La mise en place de l'infrastructure est achevée.
 
-	Le clonage du dépôt permet de mettre à jour l'ensemble des serveurs : [instrutions](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-à-Jour-de-lOS)
+Visualisation des VMs avec VirtualBox Manager :
 
-12. Création du ou dès serveurs Oracle
+[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
 
-	[Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
+--------------------------------------------------------------------------------
+
+### Création du ou dès serveurs Oracle
+
+[Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
