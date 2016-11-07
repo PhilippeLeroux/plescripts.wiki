@@ -196,7 +196,7 @@ Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivan
 
 	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/first_screen_olinux_install.png|alt=first_screen_olinux_install]]
 
-	Attendre le reboot de la VM (indique la fin de l'installation) avant d'exécuter
+	Attendre le reboot de la VM, qui indique la fin de l'installation, avant d'exécuter
 	le script suivant.
 
 Le script s'exécute en ~10mn.
@@ -211,7 +211,7 @@ Le mot de passe root de la VM sera demandé juste après le clonage.
 
 Lorque le script se termine la VM est prête.
 
-Temps estimé : **1h30**.
+Temps estimé : **1h30** (Le clonage du dépôt OL7 est long)
 
 --------------------------------------------------------------------------------
 
@@ -220,6 +220,8 @@ Temps estimé : **1h30**.
 Exécuter : `./03_create_master_vm.sh`
 
 Le mot de passe root de la VM sera demandé.
+
+Le script s'exécute en ~10mn.
 
 --------------------------------------------------------------------------------
 
