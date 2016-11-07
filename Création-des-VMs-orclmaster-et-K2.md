@@ -196,11 +196,11 @@ Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivan
 
 	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/first_screen_olinux_install.png|alt=first_screen_olinux_install]]
 
-	Il n'y a rien à saisir, une fois l'installation terminé la VM reboot :
+	Il n'y a rien à saisir, une fois l'installation terminée la VM reboot :
 
 	[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png|alt=last_screen_olinux_install]]
 
-Le script s'exécute en ~10mn.
+Le script s'exécute en ~10mn, attendre le reboot avant de continuer.
 
 --------------------------------------------------------------------------------
 
