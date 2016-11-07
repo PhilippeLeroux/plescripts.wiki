@@ -208,7 +208,8 @@ Le script s'exécute en ~10mn, attendre le reboot avant de continuer.
 
 Exécuter : `./02_create_infra_vm.sh`
 
-Le mot de passe root de la VM sera demandé juste après le clonage.
+Le mot de passe root de la VM sera demandé juste après le clonage, puis une
+demande de confirmation de connexion ssh : répondre yes
 
 Lorque le script se termine la VM est prête.
 
