@@ -36,9 +36,9 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	* Démarrer/configurer un serveur DNS, lire pour exemple le script `~/plescripts/enable_nfs_server.sh`
 
 	* Exporter, via NFS, les répertoires :
-		* ~/plescripts
-		* ~/oracle_install/12.1
-		* ~/ISO/oracle_linux_7			(Le nom de ce répertoire peut facilement être changé, cf plus bas)
+		* ~/plescripts					RW
+		* ~/oracle_install/12.1			RO
+		* ~/ISO/oracle_linux_7			RO (Le nom de ce répertoire peut facilement être changé, cf plus bas)
 
 		Activer le serveur DNS, lire le script `~/plescripts/enable_nfs_server.sh` pour information.
 
