@@ -9,7 +9,7 @@ vbox abréviation de VirtualBox
                         | enp3s0   192.168.1.H/24 carte réelle                |
                         |      est le réseau privé de la box internet         |
                         |                                                     |
-                        | vboxnet1 192.170.100.1/24 carte virtuelle vbox      |
+                        | vboxnet1 192.250.240.1/24 carte virtuelle vbox      |
                         |      est le réseau public des VMs.                  |
                         |                                                     |
                          -----------------------------------------------------
@@ -37,9 +37,9 @@ Le poste client héberge donc les VMs :
 ======================================
 
                          -----------------------------------------------------
-                        |    nfsorclmaster : cloné pour nouveau serveur       |
+                        |    orclmaster : cloné pour nouveau serveur          |
                         |                                                     |
-                        | eth0 192.170.100.X/24 Host-only Adaptater (vboxnet1)|
+                        | eth0 192.250.240.X/24 Host-only Adaptater (vboxnet1)|
                         |                                                     |
                         | eth1                  Internal Network              |
                         |                                                     |
@@ -51,7 +51,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                          -----------------------------------------------------
                         |      K2                                             |
                         |                                                     |
-                        | eth0 192.170.100.Y/24 Host-only Adaptater (vboxnet1)|
+                        | eth0 192.250.240.Y/24 Host-only Adaptater (vboxnet1)|
                         |      est le réseau public des VMs.                  |
                         |                                                     |
                         | eth1 66.60.60.Y/24 Internal Network                 |
@@ -64,7 +64,7 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                          -----------------------------------------------------
 
 Adressage statique pour
-  eth0 correspond au réseau 192.170.100
+  eth0 correspond au réseau 192.250.240
   eth1 correspond au réseau 66.60.60
 
 Adressage dynamique pour
@@ -83,7 +83,7 @@ L'adressage dans RAC 2 nœuds donne :
  -----------------------------------------------------     -----------------------------------------------------
 | RAC nœud 1                                          |   | RAC nœud 2                                          |
 |                                                     |   |                                                     |
-| eth0 192.170.100.U/24 Host-only Adaptater (vboxnet1)|   | eth0 192.170.100.V/24 Host-only Adaptater (vboxnet1)|
+| eth0 192.250.240.U/24 Host-only Adaptater (vboxnet1)|   | eth0 192.250.240.V/24 Host-only Adaptater (vboxnet1)|
 |                                                     |   |                                                     |
 | eth1 66.60.60.U/24    Interconnect iSCSI            |   | eth1 66.60.60.V/24    Interconnect iSCSI            |
 |                                                     |   |                                                     |
