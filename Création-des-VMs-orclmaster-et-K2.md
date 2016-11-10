@@ -237,4 +237,4 @@ Visualisation des VMs avec VirtualBox Manager :
 
 ### Création du ou dès serveurs Oracle
 
-[Instructions](https://github.com/PhilippeLeroux/plescripts/blob/master/database_servers/README.md)
+[Instruction](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers)
