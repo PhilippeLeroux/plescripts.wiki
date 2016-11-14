@@ -333,7 +333,7 @@
 	Error: ORA-16548: database not enabled
 	```
 
-	Le reinstate ne fonctionnera pas, le flashback n'est pas activé.
+	Le reinstate ne fonctionnera pas si le flashback n'est pas activé.
 
 	Prochaines étapes détruire la base venus et la recréer.
 

@@ -1,19 +1,62 @@
-Table of Contents
-=================
+Dataguard
+=========
 
-   * [Création d'une PDB nommée foo, sur une base en dataguard.](#création-dune-pdb-nommée-foo-sur-une-base-en-dataguard)
-   * [Création des services](#création-des-services)
-   * [Bug dataguard PDB ?](#bug-dataguard-pdb-)
-   * [Suppression des services](#suppression-des-services)
+ * [Création d'une PDB](#création-dune-pdb)
+ * [Création des services](#création-des-services)
+ * [Suppression des services](#suppression-des-services)
 
 --------------------------------------------------------------------------------
 
-### Création d'une PDB nommée foo, sur une base en dataguard.
+### Création d'une PDB
 
 ```
 sys@cdb$root> create pluggable database foo ADMIN USER ple identified by ple;
 
 Pluggable database created.
+```
+
+Il est nécessaire de créer le 'temporary file' pour la PDB foo sur la base standby,
+voir l'alertlog de la standby :
+
+```
+ALTER PLUGGABLE DATABASE FOO OPEN  /* svc agent *//* {0:0:928} */
+Mon Oct 24 12:46:12 2016
+Database Characterset for FOO is AL32UTF8
+*********************************************************************
+WARNING: The following temporary tablespaces in container(FOO)
+         contain no files.
+         This condition can occur when a backup controlfile has
+         been restored.  It may be necessary to add files to these
+         tablespaces.  That can be done using the SQL statement:
+
+         ALTER TABLESPACE <tablespace_name> ADD TEMPFILE
+
+         Alternatively, if these temporary tablespaces are no longer
+         needed, then they can be dropped.
+           Empty temporary tablespace: TEMP
+*********************************************************************
+```
+
+Depuis le serveur 'standby' se connecter sur la PDB foo :
+
+```
+oracle@srvright01:RIGHT:~> sqlplus sys/Oracle12@pdbfoo_stby_oci as sysdba
+
+SQL*Plus: Release 12.1.0.2.0 Production on Mon Oct 24 12:57:08 2016
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+and Real Application Testing options
+
+SQL> ALTER TABLESPACE TEMP ADD TEMPFILE;
+
+Tablespace altered.
+
+SQL>
 ```
 
 ### Création des services
@@ -226,50 +269,6 @@ The Oracle base remains unchanged with value /u01/app/oracle
 Connection to srvright01 closed.
 
 oracle@srvleft01:LEFT:db>
-```
-
-###	Bug dataguard PDB ?
-
-Dans le cas d'un serveur en dataguard il est nécessaire de créer le
-'temporary file' pour la PDB foo sur la base standby, voir l'alertlog de la standby :
-```
-ALTER PLUGGABLE DATABASE FOO OPEN  /* svc agent *//* {0:0:928} */
-Mon Oct 24 12:46:12 2016
-Database Characterset for FOO is AL32UTF8
-*********************************************************************
-WARNING: The following temporary tablespaces in container(FOO)
-         contain no files.
-         This condition can occur when a backup controlfile has
-         been restored.  It may be necessary to add files to these
-         tablespaces.  That can be done using the SQL statement:
-
-         ALTER TABLESPACE <tablespace_name> ADD TEMPFILE
-
-         Alternatively, if these temporary tablespaces are no longer
-         needed, then they can be dropped.
-           Empty temporary tablespace: TEMP
-*********************************************************************
-```
-
-Depuis le serveur 'standby' se connecter sur la PDB foo :
-```
-oracle@srvright01:RIGHT:~> sqlplus sys/Oracle12@pdbfoo_stby_oci as sysdba
-
-SQL*Plus: Release 12.1.0.2.0 Production on Mon Oct 24 12:57:08 2016
-
-Copyright (c) 1982, 2014, Oracle.  All rights reserved.
-
-
-Connected to:
-Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
-With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
-and Real Application Testing options
-
-SQL> ALTER TABLESPACE TEMP ADD TEMPFILE;
-
-Tablespace altered.
-
-SQL>
 ```
 
 ### Suppression des services

@@ -2,7 +2,7 @@
 
 Aucun serveur Oracle ne doit être actif.
 
-*	Ajouter un disque sur la VM K2 :
+*	Ajouter un disque de 64Gb sur la VM K2 :
 	* Stopper la VM K2 : `stop_vm K2`
 	* Ajouter une disque :
 		```

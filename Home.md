@@ -11,14 +11,8 @@
 
 --------------------------------------------------------------------------------
 
-#### Ajouter/supprimer des disques
+#### Gestion des disques
 
-La taille initiale du VG asm01 permet de créer :
-* Un RAC
-* 2 standalones en dataguard
-
-Pour créer d'autre serveurs ou ajouter des LUNs :
- 
 * [Augmenter la taille disque du SAN](https://github.com/PhilippeLeroux/plescripts/wiki/san_extend_vg)
 
 * [Ajouter des disques à un DG](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
