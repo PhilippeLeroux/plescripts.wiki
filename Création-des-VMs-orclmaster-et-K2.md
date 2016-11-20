@@ -15,9 +15,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	* nc est utilisé pour tester si on OS est démarré.
 	* VBoxManage est la commande permettant de manipuler ls VMs VBox.
 
-* Modifier PATH :
-
-	Ajouter le répertoire `~/plescripts/shell` dans le PATH :
+* Ajouter le répertoire `~/plescripts/shell` dans le PATH :
 
 	`export PATH=$PATH:~/plescripts/shell` à ajouter dans le `.bash_profile` de votre compte.
 
@@ -63,12 +61,20 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 		nameserver 192.168.1.1
 		```
 
-	* Démarrer/configurer un serveur NFS, lire pour exemple le script `~/plescripts/enable_nfs_server.sh`
+	* Démarrer/configurer un serveur NFS
 
+		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
+		sous tumbleweed. Éviter de l'exécuter ailleurs que sur mon PC.
+
+		Les actions, sous tumbleweed (opensuze) sont :
+		* rpcbind : enable & start (avec systemd)
+		* nfs-server : enable & start (avec systemd)
+		* Ouvrir le port NFS (je ne suis plus certain de ça).
+		
 	* Exporter, via NFS, les répertoires :
-		* ~/plescripts					RW
-		* ~/oracle_install/12.1			RO
-		* ~/ISO/oracle_linux_7			RO (Le nom de ce répertoire peut facilement être changé, cf plus bas)
+		* ~/plescripts					
+		* ~/oracle_install/12.1			
+		* ~/ISO/oracle_linux_7 (Le nom de ce répertoire peut facilement être changé, cf plus bas)
 
 		Exemple de configuration :
 		```
