@@ -1,8 +1,14 @@
+### Préambule :
+
+* Toutes les actions sont effectuées depuis le host.
+* host == machine exécutant VirtualBox ou kvm
+* Ma machine host est mon desktop sous tumbleweed
+
+--------------------------------------------------------------------------------
+
 ### Création de nouveaux serveurs :
 
-**Note** : Tous les scripts sont exécutés depuis le poste client/serveur host.
-
-Se positionner dans le répertoire `cd ~/plescripts/database_servers`
+1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
 1.	Définir le serveur : `define_new_server.sh`
 
@@ -23,7 +29,7 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 		```c
 		# Node #1 standalone :
-		#       Server name     srvdaisy01       : 192.170.100.18
+		#       Server name     srvdaisy01       : 192.250.240.18
 		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.18
 
 		# DG DATA :
@@ -54,21 +60,21 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 
 		```c
 		# Node #1 RAC :
-		#       Server name     srvdaisy01       : 192.170.100.12
-		#       VIP             srvdaisy01-vip   : 192.170.100.13
+		#       Server name     srvdaisy01       : 192.250.240.12
+		#       VIP             srvdaisy01-vip   : 192.250.240.13
 		#       Interco RAC     srvdaisy01-rac   : 66.60.20.12
 		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.12
 
 		# Node #2 RAC :
-		#       Server name     srvdaisy02       : 192.170.100.14
-		#       VIP             srvdaisy02-vip   : 192.170.100.15
+		#       Server name     srvdaisy02       : 192.250.240.14
+		#       VIP             srvdaisy02-vip   : 192.250.240.15
 		#       Interco RAC     srvdaisy02-rac   : 66.60.20.14
 		#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.14
 
 		# scan : daisy-scan
-		#        192.170.100.16
-		#        192.170.100.17
-		#        192.170.100.18
+		#        192.250.240.16
+		#        192.250.240.17
+		#        192.250.240.18
 
 		# DG CRS :
 		#       S1DISKDAISY01  6Gb
@@ -117,8 +123,8 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		* Création des disques.
 		* Création des comptes oracle & grid.
 		* Application des près requis Oracle.
-		* Établie les connections ssh sans mot de passe entre le poste client et
-		le serveur avec les comptes root, grid et oracle.
+		* Établie les connections ssh sans mot de passe entre le host et le
+		serveur avec les comptes root, grid et oracle.
 
 	* Création des serveurs :
 
@@ -135,16 +141,16 @@ Se positionner dans le répertoire `cd ~/plescripts/database_servers`
 		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 		# Server             | ip
 		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-		# kangs              | 192.170.100.1
-		# orclmaster         | 192.170.100.2
-		# K2                 | 192.170.100.5
-		# srvdaisy01         | 192.170.100.11
-		# srvdaisy01-vip     | 192.170.100.12
-		# srvdaisy02         | 192.170.100.13
-		# srvdaisy02-vip     | 192.170.100.14
-		# daisy-scan         | 192.170.100.15
-		# daisy-scan         | 192.170.100.16
-		# daisy-scan         | 192.170.100.17
+		# kangs              | 192.250.240.1
+		# orclmaster         | 192.250.240.2
+		# K2                 | 192.250.240.5
+		# srvdaisy01         | 192.250.240.11
+		# srvdaisy01-vip     | 192.250.240.12
+		# srvdaisy02         | 192.250.240.13
+		# srvdaisy02-vip     | 192.250.240.14
+		# daisy-scan         | 192.250.240.15
+		# daisy-scan         | 192.250.240.16
+		# daisy-scan         | 192.250.240.17
 		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 		```
 

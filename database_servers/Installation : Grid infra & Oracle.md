@@ -1,8 +1,16 @@
+### Préambule :
+
+* Toutes les actions sont effectuées depuis le host.
+* host == machine exécutant VirtualBox ou kvm
+* Ma machine host est mon desktop sous tumbleweed
+
+--------------------------------------------------------------------------------
+
 ###	Pré requis.
 
 La ou les VMs doivent avoir été créées, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
 
-**Note** : Tous les scripts sont exécutés depuis le poste client/serveur host.
+Tous les scripts sont exécutés depuis le host.
 
 ###	Installation du grid.
 
@@ -33,8 +41,18 @@ Exécuter, avec le compte grid, la commande : `cluvfy comp healthcheck > /tmp/he
 
 On obtient ainsi la liste des améliorations restant à faire...
 
-Il reste quelque petit points à améliorer comme passer de chrony au ntp "classique"
-et le hardwareclock à configurer.
+__Remarque :__
+Je n'utilise pas ntp mais chrony car avec ntp l'offset est toujours supérieur à
+1000ms, donc l'installation échoue. Je n'ai pas trouvé de solution pour faire
+descendre l'offset en dessous de 1000ms.
+Avec chrony tout est ok, mais Oracle ne supporte pas :
+```
+# chronyc sourcestats
+210 Number of sources = 1
+Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
+==============================================================================
+K2.orcl                     8   5   517     -0.004      2.123   -195ns   159us
+```
 
 Le script `database_servers/cluster_verify.sh` lance tous les checks.
 

@@ -1,9 +1,12 @@
-### Prés requis :
+### Préambule :
 
-* Préambule :
-	* Toutes les actions sont effectuées depuis le host.
-	* host == machine exécutant VirtualBox ou kvm
-	* Ma machine host est mon desktop sous tumbleweed
+* Toutes les actions sont effectuées depuis le host.
+* host == machine exécutant VirtualBox ou kvm
+* Ma machine host est mon desktop sous tumbleweed
+
+--------------------------------------------------------------------------------
+
+### Configuration du host.
 
 * Logiciels :
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
