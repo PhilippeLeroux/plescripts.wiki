@@ -19,6 +19,7 @@
 
 * [Supprimer des disques d'un DG.](https://github.com/PhilippeLeroux/plescripts/wiki/02-Suppression-de-disques-sur-des-DGs-Oracle)
 
+* [Migration de disques](https://github.com/PhilippeLeroux/plescripts/wiki/VG-:-migration-disques)
 
 --------------------------------------------------------------------------------
 
