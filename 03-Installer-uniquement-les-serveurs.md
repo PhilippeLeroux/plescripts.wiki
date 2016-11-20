@@ -25,21 +25,21 @@
 	Exemple :
 	```c
 	# Node #1 RAC :
-	#       Server name     srvtoutseul01       : 192.170.100.33
-	#       VIP             srvtoutseul01-vip   : 192.170.100.34
+	#       Server name     srvtoutseul01       : 192.250.240.33
+	#       VIP             srvtoutseul01-vip   : 192.250.240.34
 	#       Interco RAC     srvtoutseul01-rac   : 66.60.20.33
 	#       Interco iSCSI   srvtoutseul01-iscsi : 66.60.60.33
 
 	# Node #2 RAC :
-	#       Server name     srvtoutseul02       : 192.170.100.35
-	#       VIP             srvtoutseul02-vip   : 192.170.100.36
+	#       Server name     srvtoutseul02       : 192.250.240.35
+	#       VIP             srvtoutseul02-vip   : 192.250.240.36
 	#       Interco RAC     srvtoutseul02-rac   : 66.60.20.35
 	#       Interco iSCSI   srvtoutseul02-iscsi : 66.60.60.35
 
 	# scan : toutseul-scan
-	#        192.170.100.37
-	#        192.170.100.38
-	#        192.170.100.39
+	#        192.250.240.37
+	#        192.250.240.38
+	#        192.250.240.39
 
 	# DG CRS :
 	#       S1DISKTOUTSEUL01  6Gb
