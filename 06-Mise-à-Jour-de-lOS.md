@@ -4,7 +4,7 @@
 
 	```
 	cd ~/plescripts/yum
-	./clone_ol_repository_on_infra_server.sh
+	./setup_infra_repository.sh
 	```
 
 	Clone le dépôt OL7 sur K2 et met à jour le master pour se synchroniser sur K2.
