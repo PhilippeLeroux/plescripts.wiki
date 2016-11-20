@@ -1,6 +1,9 @@
 ### Prés requis :
 
-Note : Toutes les actions sont effectuées depuis le poste client.
+* Préambule :
+	* Toutes les actions sont effectuées depuis le host.
+	* host == machine exécutant VirtualBox ou kvm
+	* Ma machine host est mon desktop sous tumbleweed
 
 * Logiciels :
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
@@ -10,7 +13,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	* git (optionnel)
 	* tmux (optionnel)
 
-	Pour préparer les serveurs tous les scripts sont exécutés depuis le poste client.
+	Pour préparer les VMs tous les scripts sont exécutés depuis le host.
 	* ssh est utilisé pour se connecter sur les serveurs.
 	* nc est utilisé pour tester si on OS est démarré.
 	* VBoxManage est la commande permettant de manipuler ls VMs VBox.
@@ -65,9 +68,9 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 
 		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
 		sous tumbleweed. Il peut servir d'exemple, si vous l'exécuter vous prenez
-		une risque.
+		un risque.
 
-		Les actions, sous tumbleweed (opensuze) sont :
+		Les actions à faire sont, sous tumbleweed (opensuze) :
 		* rpcbind : enable & start (avec systemd)
 		* nfs-server : enable & start (avec systemd)
 		* Ouvrir, si besoins, le port NFS.
@@ -112,7 +115,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 	```
 
-* Valider la configuration du poste client exécuter : `./validate_config.sh`
+* Valider la configuration du host exécuter : `./validate_config.sh`
 
 	Exemple de sortie :
 
@@ -171,7 +174,7 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 Aller dans le répertoire `~/plescripts/setup_first_vms/vbox_scripts`
 
 Le script `00_create_install_iso.sh` va créer un ISO bootable configurer par kickstart.
-La commande sudo est utilisé par le script, le mot de passe root du poste client/serveur host peut être demandé.
+La commande sudo est utilisé par le script, le mot de passe root du host peut être demandé.
 
 Il est possible de modifier certains paramètres :
 ```
