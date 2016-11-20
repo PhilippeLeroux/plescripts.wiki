@@ -64,12 +64,13 @@ Note : Toutes les actions sont effectuées depuis le poste client.
 	* Démarrer/configurer un serveur NFS
 
 		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
-		sous tumbleweed. Éviter de l'exécuter ailleurs que sur mon PC.
+		sous tumbleweed. Il peut servir d'exemple, si vous l'exécuter vous prenez
+		une risque.
 
 		Les actions, sous tumbleweed (opensuze) sont :
 		* rpcbind : enable & start (avec systemd)
 		* nfs-server : enable & start (avec systemd)
-		* Ouvrir le port NFS (je ne suis plus certain de ça).
+		* Ouvrir, si besoins, le port NFS.
 		
 	* Exporter, via NFS, les répertoires :
 		* ~/plescripts					
