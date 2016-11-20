@@ -4,6 +4,8 @@
 * host == machine exécutant VirtualBox ou kvm
 * Ma machine host est mon desktop sous tumbleweed
 
+Configuration spécifique de mon host : [ici](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
+
 --------------------------------------------------------------------------------
 
 ###	Pré requis.
