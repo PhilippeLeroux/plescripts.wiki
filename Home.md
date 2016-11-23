@@ -21,6 +21,8 @@
 
 * [Migration de disques](https://github.com/PhilippeLeroux/plescripts/wiki/VG-:-migration-disques)
 
+* [Erreur target au démarrage de K2](https://github.com/PhilippeLeroux/plescripts/wiki/SAN-disks-errors)
+
 --------------------------------------------------------------------------------
 
 #### Installer et configurer des serveurs sans les logiciels Grid & Oracle.
