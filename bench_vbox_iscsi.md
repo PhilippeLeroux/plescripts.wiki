@@ -98,4 +98,4 @@ dédié mais ce dernier est mort prématurément.
 
  Pour des bases en SINGLE utiliser VBox pour les disques est mieux.
 
- Pour des bases en RAC pas de meilleurs solutions, les 2 se vallents presques.
+ Pour des bases en RAC pas de meilleurs solutions, les 2 se vallent presques.
