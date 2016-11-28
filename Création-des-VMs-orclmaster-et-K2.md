@@ -1,12 +1,12 @@
 ### Préambule :
 
-* Toutes les actions sont effectuées depuis le host.
-* host == machine exécutant VirtualBox ou kvm
-* Ma machine host est mon desktop sous tumbleweed
+* Toutes les actions sont effectuées depuis le virtual-host.
+* virtual-host == machine exécutant VirtualBox ou kvm
+* Mon virtual-host est mon desktop sous tumbleweed
 
 --------------------------------------------------------------------------------
 
-### Configuration du host.
+### Configuration du virtual-host.
 
 * Logiciels :
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
@@ -16,16 +16,14 @@
 	* git (optionnel)
 	* tmux (optionnel)
 
-	Pour préparer les VMs tous les scripts sont exécutés depuis le host.
+	Pour préparer les VMs tous les scripts sont exécutés depuis le virtual-host.
 	* ssh est utilisé pour se connecter sur les serveurs.
 	* nc est utilisé pour tester si on OS est démarré.
 	* VBoxManage est la commande permettant de manipuler ls VMs VBox.
 
-* Ajouter le répertoire `~/plescripts/shell` dans le PATH :
+* Ajouter le répertoire `~/plescripts/shell` dans le PATH.
 
 	`export PATH=$PATH:~/plescripts/shell` à ajouter dans le `.bash_profile` de votre compte.
-
-	Si ce n'est pas fait certains scripts échoueront.
 
 * Répertoires :
 	* L'ensemble des scripts doivent être présents dans le répertoire ~/plescripts
@@ -118,7 +116,7 @@
 	16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 	```
 
-* Valider la configuration du host exécuter : `./validate_config.sh`
+* Valider la configuration du virtual-host exécuter : `./validate_config.sh`
 
 	Exemple de sortie :
 
@@ -177,7 +175,7 @@
 Aller dans le répertoire `~/plescripts/setup_first_vms/vbox_scripts`
 
 Le script `00_create_install_iso.sh` va créer un ISO bootable configurer par kickstart.
-La commande sudo est utilisé par le script, le mot de passe root du host peut être demandé.
+La commande sudo est utilisé par le script, le mot de passe root du virtual-host peut être demandé.
 
 Il est possible de modifier certains paramètres :
 ```
@@ -229,7 +227,7 @@ mount: /dev/loop0 is write-protected, mounting read-only
 
 Le script s'exécute en ~10mn.
 
-Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivantes :
+Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actions suivantes :
 
 - Création de la VM.
 - L'installation d'Oracle Linux 7 commence une fois la VM crée.
@@ -246,20 +244,17 @@ Exécuter le script `./01_create_master_vm.sh` qui effectuera les actions suivan
 
 Exécuter : `./02_create_infra_vm.sh`
 
-Le mot de passe root de la VM sera demandé juste après le clonage, puis une
-demande de confirmation de connexion ssh : répondre yes
+Le mot de passe root de la VM sera demandé.
 
 Lorque le script se termine la VM est prête.
 
-Temps estimé : **1h30** (Le clonage du dépôt OL7 est long)
+Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
 --------------------------------------------------------------------------------
 
-### Finalisation de la configuration du master.
+### Configuration du master.
 
-Exécuter : `./03_create_master_vm.sh`
-
-Le mot de passe root de la VM sera demandé.
+Exécuter : `./03_install_vm_master.sh`
 
 Le script s'exécute en ~10mn.
 

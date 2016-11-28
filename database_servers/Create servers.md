@@ -1,8 +1,8 @@
 ### Préambule :
 
-* Toutes les actions sont effectuées depuis le host.
-* host == machine exécutant VirtualBox ou kvm
-* Ma machine host est mon desktop sous tumbleweed
+* Toutes les actions sont effectuées depuis le virtual-host.
+* virtual-host == machine exécutant VirtualBox ou kvm.
+* Mon virtual-host est mon desktop sous tumbleweed.
 
 --------------------------------------------------------------------------------
 
@@ -60,21 +60,21 @@
 
 		```c
 		# Node #1 RAC :
-		#       Server name     srvdaisy01       : 192.250.240.12
-		#       VIP             srvdaisy01-vip   : 192.250.240.13
-		#       Interco RAC     srvdaisy01-rac   : 66.60.20.12
-		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.12
+		#       Server name     srvdaisy01       : 192.250.240.100
+		#       VIP             srvdaisy01-vip   : 192.250.240.101
+		#       Interco RAC     srvdaisy01-rac   : 66.60.20.100
+		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.100
 
 		# Node #2 RAC :
-		#       Server name     srvdaisy02       : 192.250.240.14
-		#       VIP             srvdaisy02-vip   : 192.250.240.15
-		#       Interco RAC     srvdaisy02-rac   : 66.60.20.14
-		#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.14
+		#       Server name     srvdaisy02       : 192.250.240.102
+		#       VIP             srvdaisy02-vip   : 192.250.240.103
+		#       Interco RAC     srvdaisy02-rac   : 66.60.20.102
+		#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.102
 
 		# scan : daisy-scan
-		#        192.250.240.16
-		#        192.250.240.17
-		#        192.250.240.18
+		#        192.250.240.104
+		#        192.250.240.105
+		#        192.250.240.106
 
 		# DG CRS :
 		#       S1DISKDAISY01  6Gb
@@ -123,7 +123,7 @@
 		* Création des disques.
 		* Création des comptes oracle & grid.
 		* Application des près requis Oracle.
-		* Établie les connections ssh sans mot de passe entre le host et le
+		* Établie les connections ssh sans mot de passe entre le virtual-host et le
 		serveur avec les comptes root, grid et oracle.
 
 	* Création des serveurs :
@@ -143,14 +143,14 @@
 		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 		# kangs              | 192.250.240.1
 		# orclmaster         | 192.250.240.2
-		# K2                 | 192.250.240.5
-		# srvdaisy01         | 192.250.240.11
-		# srvdaisy01-vip     | 192.250.240.12
-		# srvdaisy02         | 192.250.240.13
-		# srvdaisy02-vip     | 192.250.240.14
-		# daisy-scan         | 192.250.240.15
-		# daisy-scan         | 192.250.240.16
-		# daisy-scan         | 192.250.240.17
+		# K2                 | 192.250.240.3
+		# srvdaisy01         | 192.250.240.100
+		# srvdaisy01-vip     | 192.250.240.101
+		# srvdaisy02         | 192.250.240.102
+		# srvdaisy02-vip     | 192.250.240.103
+		# daisy-scan         | 192.250.240.104
+		# daisy-scan         | 192.250.240.105
+		# daisy-scan         | 192.250.240.106
 		# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 		```
 
