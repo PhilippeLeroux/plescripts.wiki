@@ -1,8 +1,8 @@
 ### Préambule :
 
-* Toutes les actions sont effectuées depuis le host.
-* host == machine exécutant VirtualBox ou kvm
-* Ma machine host est mon desktop sous tumbleweed
+* Toutes les actions sont effectuées depuis le virtual-host.
+* virtual-host == machine exécutant VirtualBox ou kvm
+* Mon virtual-host est mon desktop sous tumbleweed
 
 Configuration spécifique de mon host : [ici](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 
@@ -10,7 +10,7 @@ Configuration spécifique de mon host : [ici](https://github.com/PhilippeLeroux/
 
 ###	Pré requis.
 
-La ou les VMs doivent avoir été créées, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
+Les VMs orclmaster & K2 doivent avoir été créées, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
 
 Tous les scripts sont exécutés depuis le host.
 
