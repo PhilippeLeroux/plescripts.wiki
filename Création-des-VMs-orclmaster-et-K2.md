@@ -16,9 +16,9 @@
 	* git (optionnel)
 	* tmux (optionnel)
 
-	Pour préparer les VMs tous les scripts sont exécutés depuis le virtual-host.
+	Pour préparer les VMs tous les scripts sont exécutés depuis le `virtual-host`.
 	* ssh est utilisé pour se connecter sur les serveurs.
-	* nc est utilisé pour tester si on OS est démarré.
+	* nc est utilisé pour tester si un OS est démarré.
 	* VBoxManage est la commande permettant de manipuler ls VMs VBox.
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
@@ -36,7 +36,7 @@
 		* Domain orcl
 		* Adresse 192.250.240.3
 
-		La facon de faire dépend des distributions, mais au final c'est le fichier
+		La facon de faire dépend des distributions, mais finalement c'est le fichier
 		`/etc/resolv.conf` qui est mis à jour, exemple sur opensuse :
 
 		```
@@ -75,10 +75,10 @@
 		* rpcbind : enable & start (avec systemd)
 		* nfs-server : enable & start (avec systemd)
 		* Ouvrir, si besoins, le port NFS.
-		
+
 	* Exporter, via NFS, les répertoires :
-		* ~/plescripts					
-		* ~/oracle_install/12.1			
+		* ~/plescripts
+		* ~/oracle_install/12.1
 		* ~/ISO/oracle_linux_7 (Le nom de ce répertoire peut facilement être changé, cf plus bas)
 
 		Exemple de configuration :
@@ -103,7 +103,7 @@
 	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 
-	# ===========================================================================================
+	# ===========================================================================
 	16h01> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
 	16h01> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
@@ -124,7 +124,7 @@
 	[kangs<<mercure>>plescripts]$ ./validate_config.sh
 	# Running : ./validate_config.sh
 
-	# =============================================================================================
+	# ===========================================================================
 	# Directory exist '/home/kangs/plescripts' [ok]
 
 	# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
@@ -135,15 +135,15 @@
 	#       - /home/kangs/oracle_install/12.1 [ok]
 	#       - /home/kangs/ISO/oracle_linux_7 [ok]
 
-	# =============================================================================================
+	# ===========================================================================
 	# ISO Oracle Linux 7 exist /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
-	# =============================================================================================
+	# ===========================================================================
 	# Validate resolv.conf
 	#  - Test : search orcl [ok]
 	#  - Test : nameserver 192.240.230.3 [ok]
 
-	# =============================================================================================
+	# ===========================================================================
 	# ~/plescripts/shell in path [ok]
 
 	# VBoxManage [ok]
@@ -152,17 +152,17 @@
 	# git        [ok]
 	# tmux       [ok]
 
-	# =============================================================================================
+	# ===========================================================================
 	08h37> ~/plescripts/shell/set_plescripts_acl.sh
 	# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
 
 	# Positionne les acls sur ~/plescripts
 	08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
 
-	# =============================================================================================
+	# ===========================================================================
 	# ~/plescripts/configure_global.cfg.sh executed [ok]
 
-	# =============================================================================================
+	# ===========================================================================
 	# Configuration [ok]
 	```
 
@@ -170,12 +170,20 @@
 
 --------------------------------------------------------------------------------
 
-### Création de la VM orclmaster.
+### Création de la VM de démarrage et installation d'Oracle Linux 7
+
+Sur mon `virtual-host`, mon compte est configuré pour lancer des commandes `root`
+via `sudo` sans qu'il soit nécessaire de saisir son mot passe.
+
+Pour commencer il faut créer une VM avec une configuration minimum et installer OL7.
+Cette VM sera utilisée pour créer les 2 VMs `orclmaster` et `K2`. L'installation d'OL7
+ne se fait qu'une seule fois.
 
 Aller dans le répertoire `~/plescripts/setup_first_vms/vbox_scripts`
 
-Le script `00_create_install_iso.sh` va créer un ISO bootable configurer par kickstart.
-La commande sudo est utilisé par le script, le mot de passe root du virtual-host peut être demandé.
+Le script `00_create_install_iso.sh` va créer une ISO bootable configurée par kickstart.
+La commande `sudo` est utilisée par le script, le mot de passe `root` du `virtual-host`
+peut être demandé.
 
 Il est possible de modifier certains paramètres :
 ```
@@ -203,22 +211,22 @@ Exécution :
 
 # Update network
 
-# =============================================================================================
+# ===============================================================================
 07h09> cd /home/kangs/ISO/oracle_linux_7
 
 # Remove all files from /home/kangs/ISO/oracle_linux_7/KS_ISO
 07h09> sudo rm -rf /home/kangs/ISO/oracle_linux_7/KS_ISO/*
 
-# =============================================================================================
+# ===============================================================================
 07h09> cd /home/kangs/ISO/oracle_linux_7/KS_ISO
 
-# =============================================================================================
+# ===============================================================================
 # Mount V100082-01.iso on /tmp/mnt
 07h09> mkdir /tmp/mnt
 07h09> sudo mount -o loop -t iso9660 /home/kangs/ISO/oracle_linux_7/V100082-01.iso /tmp/mnt
 mount: /dev/loop0 is write-protected, mounting read-only
 
-# =============================================================================================
+# ===============================================================================
 # Copy V100082-01.iso to directory ./COPY_OF_V100082-01.iso/
 07h09> mkdir ./COPY_OF_V100082-01.iso
 07h09> cp -pRf /tmp/mnt/EFI /tmp/mnt/EULA /tmp/mnt/GPL /tmp/mnt/LiveOS /tmp/mnt/Packages /tmp/mnt/RELEASE-NOTES-U2-en /tmp/mnt/RELEASE-NOTES-U2-en.html /tmp/mnt/RPM-GPG-KEY /tmp/mnt/RPM-GPG-KEY-oracle /tmp/mnt/TRANS.TBL /tmp/mnt/addons /tmp/mnt/images /tmp/mnt/isolinux /tmp/mnt/repodata ./COPY_OF_V100082-01.iso/
@@ -240,19 +248,28 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 --------------------------------------------------------------------------------
 
-### Création de la VM d'infrastructure.
+### Création de la VM d'infrastructure K2.
 
 Exécuter : `./02_create_infra_vm.sh`
 
-Le mot de passe root de la VM sera demandé.
+Le mot de passe `root` de la VM sera demandé.
 
 Lorque le script se termine la VM est prête.
 
 Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
+Démarrer automatiquement `K2` au démarrage du `virtual-host` :
+* Copier le fichier `setup_first_vms/K2.service` dans le répertoire `/usr/lib/systemd/system`
+* Activer le service : `systemctl enable K2`
+
+__Notes :__ Pour gagner du temps dans les testes de création des 2 VMs il est possible
+de faire une sauvegarde du dépôt de `K2` sur le `virtual-host`. Si le serveur K2
+est recréé le backup sera utilisé ce qui réduit considérablement la durée des tests.
+Exécuter, après la création de `K2`, le script `yum/backup_infra_repository.sh`.
+
 --------------------------------------------------------------------------------
 
-### Configuration du master.
+### Configuration du master orclmaster.
 
 Exécuter : `./03_install_vm_master.sh`
 

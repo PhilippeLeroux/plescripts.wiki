@@ -222,7 +222,7 @@
 		* Exécuter les commandes :
 			```
 			ssh grid@srvdaisy01
-			cd /mnt/oracle_install/12.1/grid
+			cd /mnt/oracle_install/grid
 			./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
 			```
 
