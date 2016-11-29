@@ -14,6 +14,9 @@
 
 ### Ne plus taper le mot de passe root avec sudo
 
+Comment autoriser l'utilisateur `kangs` à utiliser `sudo` sans saisir le mot de
+passe `root` :
+
 * Éditer le fichier de configuration : `sudo visudo`
 
 * Rechercher 'User privilege specification'
