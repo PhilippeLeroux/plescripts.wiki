@@ -104,10 +104,12 @@
 		qui conviennent, tous les scripts donnent cette indication.
 
 	* Paramètres utiles :
-		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN ou VBox : `-luns_hosted_by=san|vbox`
+		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN
+		ou VBox : `-luns_hosted_by=san|vbox`
 
-			Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier est mort,
-		   le disque du SAN est donc un fichier vdi.
+			Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier
+			est mort, le disque du SAN est donc un fichier vdi. Le choix par défaut
+			est définie par la variable `disks_hosted_by` du fichier global.cfg
 
 		* `-size_dg_gb` permet de choisir la taille des DGs
 
@@ -224,11 +226,13 @@
 
 3.	Description des comptes utilisateurs.
 
-	En plus de root 2 comptes sont créés oracle et grid. Les 3 comptes doivent
+	En plus de `root` 2 comptes sont créés `oracle` et `grid`. Les 3 comptes doivent
 	pouvoir utiliser les commandes permettant d'agir sur le CRS (crsctl) ou lire
 	des informations sur la base et ces composants (srvctl)
 
 	* Fichier `/home/grid/grid_env`
+
+		(Le compte `oracle` possède une copie de ce fichier)
 
 		Ce fichier est sourcé par les 3 environnements, les 2 variables importantes sont :
 		* GRID_BASE
@@ -246,12 +250,12 @@
 
 		Ce fichier est copié dans le $HOME des 3 comptes.
 
-		Il permet de bénéficier du mode 'vi' avec les outils Oracle.
+		Il permet de bénéficier du mode `vi` avec les outils Oracle.
 
-	* Passer du compte oracle au compte grid et vice versa
+	* Passer du compte `oracle` au compte `grid` et vice versa
 
-		sudo est configuré pour les utilisateurs grid & oracle puissent passer de
-		l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
+		`sudo` est configuré pour les utilisateurs `grid` & `oracle` puissent passer
+		de l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
 		sont créés pour ça.
 
 4.	Installation des logiciels Oracle.
@@ -261,9 +265,14 @@
 
 	2 possibilités :
 
-	* Suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
+	* [Suivre les instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
 	qui automatisent l'ensemble des tâches de manière transparente.
 
 	* DIY : les informations de configuration peuvent être trouvées de plusieurs
 	manières, en exécutant le script `show_info_server -db=daisy` ou en lisant les
 	fichiers /etc/hosts du ou dès serveurs.
+
+		Pour pouvoir exécuter les outils graphique d'Oracle utiliser le paramètre `-Y`
+		avec la commande `ssh`, ex :
+		* `ssh -Y grid@srvdaisy01`
+		* `ssh -Y oracle@srvdaisy01`
