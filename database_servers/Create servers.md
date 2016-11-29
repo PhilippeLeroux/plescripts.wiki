@@ -124,10 +124,10 @@
 		* Renomme le serveur.
 		* Configuration du réseau.
 		* Création des disques.
-		* Création des comptes oracle & grid.
+		* Création des comptes `oracle` & `grid`.
 		* Application des près requis Oracle.
 		* Établie les connections ssh sans mot de passe entre le virtual-host et le
-		serveur avec les comptes root, grid et oracle.
+		serveur avec les comptes `root`, `grid` et `oracle`.
 
 	* Création des serveurs :
 
@@ -135,7 +135,9 @@
 
 		* Cloner le nœud d'un RAC      : `./clone_master.sh -db=daisy -node=1`
 
-		  Exécuter le autant de fois qu'il y a de nœuds en changeant le n° du nœud à chaque fois.
+		  Exécuter le autant de fois qu'il y a de nœuds en changeant le n° du nœud
+		  à chaque fois. En fin d'exécution le prochain script à exécuter sera
+		  affiché.
 
 	* Visualisation de la configuration DNS :
 
@@ -196,7 +198,7 @@
 		# Connected !
 		```
 
-	* Le mapping des disques est fait avec oracleasm.
+	* Le mapping des disques est fait avec `oracleasm`.
 
 		```
 		[root@srvdaisy01 ~]# oracleasm listdisks
