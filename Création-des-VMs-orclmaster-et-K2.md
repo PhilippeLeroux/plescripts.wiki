@@ -174,6 +174,7 @@
 
 Sur mon `virtual-host`, mon compte est configuré pour lancer des commandes `root`
 via `sudo` sans qu'il soit nécessaire de saisir son mot passe.
+[Exemple de configuration sur opensuse](https://github.com/PhilippeLeroux/plescripts/wiki/666-trucs#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
 
 Pour commencer il faut créer une VM avec une configuration minimum et installer OL7.
 Cette VM sera utilisée pour créer les 2 VMs `orclmaster` et `K2`. L'installation d'OL7
