@@ -19,7 +19,8 @@
 	des disques et éventuellement le nom du cluster.
 
 	Les adresses IPs sont obtenues en interrogeant le serveur DNS, ce qui évite tout
-	conflit avec les serveurs existants.
+	conflit avec les serveurs existants. Pour les serveurs de base de données les
+	IP commencent à partir de 100.
 
 	* Définition d'un serveur standalone : `./define_new_server.sh -db=daisy`
 
@@ -29,8 +30,8 @@
 
 		```c
 		# Node #1 standalone :
-		#       Server name     srvdaisy01       : 192.250.240.18
-		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.18
+		#       Server name     srvdaisy01       : 192.250.240.100
+		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.100
 
 		# DG DATA :
 		#       S1DISKDAISY01  4Gb
@@ -209,11 +210,17 @@
 
 	* Conformité RAC
 
-		Exécuter les commandes :
-		```
-		cd /mnt/....
-		./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
-		```
+		* Monter le répertoire contenant les binaires d'installation :
+			```
+			ssh root@srvdaisy01 mount /mnt/oracle_install
+			```
+
+		* Exécuter les commandes :
+			```
+			ssh grid@srvdaisy01
+			cd /mnt/oracle_install/12.1/grid
+			./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
+			```
 
 3.	Description des comptes utilisateurs.
 
