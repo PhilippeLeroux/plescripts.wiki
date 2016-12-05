@@ -243,15 +243,17 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 	* Il n'y a rien à saisir, une fois l'installation terminée la VM reboot.
 
-	* Le script s'exécute en ~10mn, attendre le reboot avant de continuer :
+	* Le script s'exécute en ~10mn, attendre le reboot avant de continuer.
 
-		[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png|alt=last_screen_olinux_install]]
+		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
+
+		**Une fois que la fenêtre ci dessus apparaît vous pouvez continuer.**
 
 --------------------------------------------------------------------------------
 
 ### Création de la VM d'infrastructure K2.
 
-Exécuter : `./02_create_infra_vm.sh`
+Exécuter : `./02_install_vm_infra.sh`
 
 Le mot de passe `root` de la VM sera demandé.
 
@@ -282,7 +284,7 @@ Le script s'exécute en ~10mn.
 
 Visualisation des VMs avec VirtualBox Manager :
 
-[[https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png|alt=show_VMs_orclmaster_K2]]
+![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png)
 
 --------------------------------------------------------------------------------
 
