@@ -65,7 +65,10 @@
 		nameserver 192.168.1.1
 		```
 
-	* Démarrer/configurer un serveur NFS
+	* Installer/Démarrer/configurer un serveur NFS
+
+		Sous opensuse la commande `sudo zypper install yast2-nfs-server` permet
+		d'installer un serveur NFS.
 
 		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
 		sous tumbleweed. Il peut servir d'exemple, si vous l'exécuter vous prenez
@@ -88,7 +91,7 @@
 		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		/home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
-		Pour rendre l'export effectif : `exportfs -a`
+		Pour rendre l'export effectif : `exportfs -au; exportfs -a`
 
 * Exécuter le script `configure_global.cfg.sh`
 
