@@ -333,9 +333,10 @@
 	Error: ORA-16548: database not enabled
 	```
 
-	Le reinstate ne fonctionnera pas si le flashback n'est pas activé.
+	Si le flashback et activé faire un 'reinstate'.
 
-	Prochaines étapes détruire la base venus et la recréer.
+	Si le flashback n'est pas activé ou que le 'reinstate' échoue il faut
+	détruire la base puis la recréer.
 
 ## Destruction de la base venus
 * Démarrer le serveur srvvenus01 et se connecter root.
