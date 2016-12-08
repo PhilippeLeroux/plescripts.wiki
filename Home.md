@@ -33,12 +33,12 @@
 
 --------------------------------------------------------------------------------
 
-#### Configuration du host (sur un desktop pas un serveur)
+#### Configuration du virtual-host (sur un desktop pas un serveur)
 
 * [Configuration d'un client depuis un poste standard](https://github.com/PhilippeLeroux/plescripts/wiki/Utilisation-d'un-client-depuis-un-poste-standard)
 (Problème du cache DNS)
 
-* [Ajustement configuration du poste client](https://github.com/PhilippeLeroux/plescripts/wiki/config_host)
+* [Ajustement configuration du virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 
 --------------------------------------------------------------------------------
 
