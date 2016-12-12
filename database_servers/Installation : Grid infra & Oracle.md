@@ -51,20 +51,8 @@ Exécuter, avec le compte `grid`, la commande : `cluvfy comp healthcheck > /tmp/
 
 On obtient ainsi la liste des améliorations restant à faire...
 
-__Remarque :__
-Je n'utilise pas ntp mais chrony car avec ntp l'offset est toujours supérieur à
-1000ms, donc l'installation échoue. Je n'ai pas trouvé de solution pour faire
-descendre l'offset en dessous de 1000ms.
-Avec chrony tout est ok, mais Oracle ne supporte pas :
-```
-# chronyc sourcestats
-210 Number of sources = 1
-Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
-==============================================================================
-K2.orcl                     8   5   517     -0.004      2.123   -195ns   159us
-```
-
-Le script `database_servers/cluster_verify.sh` lance tous les checks.
+Une fois le grid installé, le script `database_servers/cluster_verify.sh` lance,
+par défaut, la vérification : "checks mandatory requirements and/or best practice recommendations"
 
 ###	Création d'une base
 
