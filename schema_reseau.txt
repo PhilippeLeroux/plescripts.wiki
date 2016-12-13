@@ -27,14 +27,15 @@ Pré requis :
 
    Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
-   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts et les connexions actives.
+   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts
+   et les connexions actives.
 
 Cette partie n'est pas scriptée car elle dépend trop de l'OS, mais le répertoire myconfig
-permet d'activer certains composants comme le serveur NFS et des screenshots existes permettant
-de se faire une idée de ce qu'il y a à faire.
+contient des scripts permettant d'activer certains composants comme le serveur NFS et des
+screenshots existes permettant de se faire une idée de ce qu'il y a à faire.
 Les scripts de ce répertoire sont fait pour tourner sur ma machine et pas ailleurs.
 
-Le poste client héberge donc les VMs :
+Le virtual-host héberge donc les VMs :
 ======================================
 
                          -----------------------------------------------------
