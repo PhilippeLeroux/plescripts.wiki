@@ -2,9 +2,10 @@ Configuration réseau :
 ======================
 
 vbox abréviation de VirtualBox
+virtual-host : poste exécutant VirtualBox
 
                          -----------------------------------------------------
-                        |      Poste client (le host)                         |
+                        |      virtual-host                                   |
                         |                                                     |
                         | enp3s0   192.168.1.H/24 carte réelle                |
                         |      est le réseau privé de la box internet         |
@@ -18,7 +19,7 @@ H est dynamique (normalement), cette IP n'a aucune importance pour les VMs.
 enp3s0 est le nom de ma carte en wired sur tumbleweed mais il peut changer et n'a aucune importance pour les VMs.
 
 Pré requis :
-   Le poste client doit avoir la possibilité de faire des exports NFS.
+   Le virtual-host doit avoir la possibilité de faire des exports NFS.
    Doivent être exportés via NFS les répertoires :
         - $HOME/plescripts
         - $HOME/oracle_install/12.1
@@ -72,7 +73,7 @@ Adressage dynamique pour
 
 Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 (qui est la GATEWAY) pour aller sur le net.
 
-Sur la machine host/cliente l'utilisation de l'iface vboxnet1 est forcée (rendre un jour configurable le n°).
+Sur le virtual-host l'utilisation de l'Iface vboxnet1 est forcée. (Configurable : variable hostifname de global.cfg)
 Certains softs reconfigurent vboxnet0 à leur façon sans se préocupper de l'existant.
 
 Les noms des serveurs, les réseaux et les n° des nœuds (X et Y) sont configurables dans global.cfg.
