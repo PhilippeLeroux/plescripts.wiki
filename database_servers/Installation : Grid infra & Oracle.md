@@ -30,6 +30,9 @@ Par défaut des hacks sont fait pour diminuer la consommation mémoire :
 * Suppression de tfa
 * La base MGMTDB n'est pas crées.
 
+La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
+si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.
+
 Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
 Le flag `-force_MGMTDB` force l'installation de la base `MGMTDB` en conservant
