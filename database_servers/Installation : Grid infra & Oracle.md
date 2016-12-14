@@ -12,8 +12,6 @@ Configuration spécifique de mon [virtual-host](https://github.com/PhilippeLerou
 
 Les VMs orclmaster & K2 doivent avoir été créées : [instructions](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
 
-Tous les scripts sont exécutés depuis le virtual-host.
-
 ###	Installation du grid
 
 * Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
@@ -21,6 +19,7 @@ Tous les scripts sont exécutés depuis le virtual-host.
 * Lancer l'installation du Grid Infra `./install_grid.sh -db=daisy`
 
 Le grid est installé en standalone ou cluster en fonction de la configuration.
+
 Les scripts root sont exécutés sur l'ensemble des nœuds.
 
 Les 2 DGs DATA et FRA sont créées, pour un cluster il y a en plus le DG CRS
@@ -42,8 +41,9 @@ les autres hacks.
 
 * Lancer l'installation d'oracle : `./install_oracle.sh -db=daisy`
 
-Oracle est installé en standalone ou cluster. Les scripts `root` sont exécutés
-sur l'ensemble des nœuds.
+Oracle est installé en standalone ou cluster.
+
+Les scripts `root` sont exécutés sur l'ensemble des nœuds.
 
 ### Vérifications des recommandations et "best practices"
 
@@ -51,8 +51,7 @@ Exécuter, avec le compte `grid`, la commande : `cluvfy comp healthcheck > /tmp/
 
 On obtient ainsi la liste des améliorations restant à faire...
 
-Une fois le grid installé, le script `database_servers/cluster_verify.sh` lance,
-par défaut, la vérification : "checks mandatory requirements and/or best practice recommendations"
+Le script `database_servers/cluster_verify.sh` lance, par défaut, la vérification : "checks mandatory requirements and/or best practice recommendations"
 
 ###	Création d'une base
 
