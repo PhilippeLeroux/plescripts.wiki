@@ -1,12 +1,12 @@
-### Préambule :
+### Préambule
 
 * Toutes les actions sont effectuées depuis le virtual-host.
-* virtual-host == machine exécutant VirtualBox ou kvm.
+* virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous tumbleweed.
 
 --------------------------------------------------------------------------------
 
-### Création de nouveaux serveurs :
+### Création de nouveaux serveurs
 
 1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
@@ -226,7 +226,7 @@
 			./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
 			```
 
-3.	Description des comptes utilisateurs.
+3.	Description des comptes utilisateurs
 
 	En plus de `root` 2 comptes sont créés `oracle` et `grid`. Les 3 comptes doivent
 	pouvoir utiliser les commandes permettant d'agir sur le CRS (crsctl) ou lire
@@ -260,7 +260,7 @@
 		de l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
 		sont créés pour ça.
 
-4.	Installation des logiciels Oracle.
+4.	Installation des logiciels Oracle
 
 	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
 	du logiciel Oracle sont mis en œuvres.

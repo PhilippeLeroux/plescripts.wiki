@@ -1,20 +1,20 @@
-### Préambule :
+### Préambule
 
 * Toutes les actions sont effectuées depuis le virtual-host.
-* virtual-host == machine exécutant VirtualBox ou kvm
+* virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous tumbleweed
 
 Configuration spécifique de mon [virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 
 --------------------------------------------------------------------------------
 
-###	Pré requis.
+###	Pré requis
 
 Les VMs orclmaster & K2 doivent avoir été créées : [instructions](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
 
 Tous les scripts sont exécutés depuis le virtual-host.
 
-###	Installation du grid.
+###	Installation du grid
 
 * Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 

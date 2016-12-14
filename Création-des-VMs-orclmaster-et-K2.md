@@ -1,12 +1,12 @@
-### Préambule :
+### Préambule
 
 * Toutes les actions sont effectuées depuis le virtual-host.
-* virtual-host == machine exécutant VirtualBox ou kvm
-* Mon virtual-host est mon desktop sous tumbleweed
+* virtual-host poste exécutant VirtualBox.
+* Mon virtual-host est mon desktop sous tumbleweed.
 
 --------------------------------------------------------------------------------
 
-### Configuration du virtual-host.
+### Configuration du virtual-host
 
 * Logiciels :
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
@@ -19,7 +19,7 @@
 	Pour préparer les VMs tous les scripts sont exécutés depuis le `virtual-host`.
 	* ssh est utilisé pour se connecter sur les serveurs.
 	* nc est utilisé pour tester si un OS est démarré.
-	* VBoxManage est la commande permettant de manipuler ls VMs VBox.
+	* VBoxManage est la commande permettant de manipuler lès VMs VBox.
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
 
@@ -254,7 +254,7 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 --------------------------------------------------------------------------------
 
-### Création de la VM d'infrastructure K2.
+### Création de la VM d'infrastructure K2
 
 Exécuter : `./02_install_vm_infra.sh`
 
@@ -275,7 +275,7 @@ Exécuter, après la création de `K2`, le script `yum/backup_infra_repository.s
 
 --------------------------------------------------------------------------------
 
-### Configuration du master orclmaster.
+### Configuration du master orclmaster
 
 Exécuter : `./03_install_vm_master.sh`
 
@@ -283,7 +283,7 @@ Le script s'exécute en ~10mn.
 
 --------------------------------------------------------------------------------
 
-###	La mise en place de l'infrastructure est achevée.
+###	La mise en place de l'infrastructure est achevée
 
 Visualisation des VMs avec VirtualBox Manager :
 

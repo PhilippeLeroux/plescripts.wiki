@@ -2,7 +2,7 @@ Configuration réseau :
 ======================
 
 vbox abréviation de VirtualBox
-virtual-host : poste exécutant VirtualBox
+virtual-host poste exécutant VirtualBox
 
                          -----------------------------------------------------
                         |      virtual-host                                   |
