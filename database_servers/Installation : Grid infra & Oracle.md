@@ -16,7 +16,7 @@ Les VMs orclmaster & K2 doivent avoir été créées : [instructions](https://gi
 
 * Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
-* Lancer l'installation du Grid Infra `./install_grid.sh -db=daisy`
+* Lancer l'installation du grid : `./install_grid.sh -db=daisy`
 
 Le grid est installé en standalone ou cluster en fonction de la configuration.
 
@@ -27,8 +27,8 @@ Les 2 DGs DATA et FRA sont créées, pour un cluster il y a en plus le DG CRS
 Par défaut des hacks sont fait pour diminuer la consommation mémoire :
 * Réduction de la mémoire ASM
 * Arrêt de certains services.
-* Suppression de tfa
-* La base MGMTDB n'est pas crées.
+* Suppression de `tfa`.
+* La base `MGMTDB` n'est pas crées.
 
 La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
 si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.

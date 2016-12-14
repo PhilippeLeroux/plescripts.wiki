@@ -8,6 +8,10 @@
 
 ### Création de nouveaux serveurs
 
+Si les serveurs `orclmaster` et `K2` viennent d'être créés il est préférable
+d'installer un serveur standalone pour valider rapidement la configuration
+du `virtual-host` et des VMs `orclmaster` et `K2`.
+
 1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
 1.	Définir le serveur : `define_new_server.sh`
