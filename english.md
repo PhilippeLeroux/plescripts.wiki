@@ -1,3 +1,5 @@
+I did my best, ask questions at plescript@gmail.com, if you have problems to understand.
+
 ### Goal
 Build infrastructure to quickly setup Oracle databases.
 
