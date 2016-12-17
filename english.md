@@ -118,7 +118,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 * Set identifiant : `./define_new_server.sh -db=daisy`
 
-* Clone and setup server : `./clone_master.sh -db=daisy`
+* Clone and set up server : `./clone_master.sh -db=daisy`
 
 * Install grid : `./install_grid.sh -db=daisy`
 
@@ -130,6 +130,26 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	cd ~/plescripts/db
 	./create_db.sh -db=daisy
 	```
+
+You can install Grid and Oracle binaries yourself, don't use scripts install_grid.sh
+and install_oracle.sh.
+
+Steps :
+
+With root : `ssh root@srvdaisy01 mount /mnt/oracle_install`
+
+To install grid :
+```
+ssh -Y grid@srvdaisy01
+cd /mnt/oracle_install/grid
+...
+```
+To install Oracle :
+```
+ssh -Y oracle@srvdaisy01
+cd /mnt/oracle_install/database
+...
+```
 
 #### Create RAC database servers
 * Go to directory : `cd ~/plescripts/database_servers`
