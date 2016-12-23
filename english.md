@@ -3,6 +3,9 @@ I did my best, ask questions at plescript@gmail.com, if you have problems to und
 ### Goal
 Build infrastructure to quickly setup Oracle databases.
 
+Don't work if the virtual-host is windows, you must use linux. Script are tested
+only on opensuse (tumbleweed).
+
 ###	Setup the virtual-host
 #### Directories :
 * Extract oracle binaries to ~/oracle_install/12.1/database
