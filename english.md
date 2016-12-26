@@ -14,7 +14,7 @@ only on opensuse (tumbleweed).
 
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html)
 
-* plescripts must be extrated in your $HOME.
+* `plescripts` must be extrated in your `$HOME`.
 	```
 	cd $HOME
 	git clone https://github.com/PhilippeLeroux/plescripts.git
@@ -25,9 +25,7 @@ only on opensuse (tumbleweed).
 * Extract oracle binaries to ~/oracle_install/12.1/database
 * Extract grid binaries to ~/oracle_install/12.1/grid
 * Download V100082-01.iso to ~/ISO/oracle_linux_7 (Oracle Linux 7)
-* Extract `plescripts` to ~/plescripts, from your home directory execute : `git clone https://github.com/PhilippeLeroux/plescripts.git`
-
-  Add ~/plescripts/shell to variable PATH
+* Add `~/plescripts/shell` to variable `PATH`
 
 #### Softwares
 * VirtualBox
@@ -132,7 +130,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	**Server orclmaster is ready.**
 
-#### Create standalone database server.
+#### Create standalone database server
 * Go to directory : `cd ~/plescripts/database_servers`
 
 * Define the identifier : `./define_new_server.sh -db=daisy`
@@ -170,6 +168,57 @@ ssh -Y oracle@srvdaisy01
 cd /mnt/oracle_install/database
 ...
 ```
+
+To obtain information on the configuration execute the script `show_info_server`
+from your virtual-host :
+```c
+show_info_server -db=daisy
+# Test if configuration file for daisy exist : [ok]
+
+# Node #1 RAC :
+#       Server name     srvdaisy01       : 192.250.240.116
+#       VIP             srvdaisy01-vip   : 192.250.240.117
+#       Interco RAC     srvdaisy01-rac   : 66.60.20.116
+#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.116
+
+# Node #2 RAC :
+#       Server name     srvdaisy02       : 192.250.240.118
+#       VIP             srvdaisy02-vip   : 192.250.240.119
+#       Interco RAC     srvdaisy02-rac   : 66.60.20.118
+#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.118
+
+# scan : daisy-scan
+#        192.250.240.120
+#        192.250.240.121
+#        192.250.240.122
+
+# DG CRS :
+#       S1DISKDAISY01  6Gb
+#       S1DISKDAISY02  6Gb
+#       S1DISKDAISY03  6Gb
+#             3 disks 18Gb
+
+# DG DATA :
+#       S1DISKDAISY04  4Gb
+#       S1DISKDAISY05  4Gb
+#       S1DISKDAISY06  4Gb
+#       S1DISKDAISY07  4Gb
+#             4 disks 16Gb
+
+# DG FRA :
+#       S1DISKDAISY08  4Gb
+#       S1DISKDAISY09  4Gb
+#       S1DISKDAISY10  4Gb
+#       S1DISKDAISY11  4Gb
+#             4 disks 16Gb
+```
+
+During the cloning (clone_master.sh) all IPs are registered into the DNS,
+disks are created on the SAN and LUNs are exported and registered on the servers.
+
+You can show information directly on the server :
+* To show all IPs : `cat /etc/hosts`
+* To show all disks : `oracleasm listdisks`
 
 #### Create RAC database servers
 * Go to directory : `cd ~/plescripts/database_servers`
