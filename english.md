@@ -99,14 +99,16 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 1. Execute script : `./00_create_install_iso.sh`
 
-	You can set parameters (default setting for french configuration) :
+	You can override parameters :
 	```
 	[kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh -h
 	# Usage :
-			[-keymap=fr]             Keyboard mapping.
-			[-locale=fr_FR.UTF-8]    Locale.
-			[-timezone=Europe/Paris] Timezone.
+			[-keymap=detect]   Keyboard mapping.
+			[-locale=detect]   Locale.
+			[-timezone=detect] Timezone.
 	```
+
+	Settings not defined are loaded from your OS, you must confirm them.
 
 	Ex : `./00_create_install_iso.sh -keymap=us -locale=us_US.UTF-8`
 
