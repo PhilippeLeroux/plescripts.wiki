@@ -11,7 +11,7 @@ only on opensuse (tumbleweed).
 * Extract oracle binaries to ~/oracle_install/12.1/database
 * Extract grid binaries to ~/oracle_install/12.1/grid
 * Download V100082-01.iso to ~/ISO/oracle_linux_7 (Oracle Linux 7)
-* Extract `plescripts` to ~/plescripts, from your home directorry execute : `git clone https://github.com/PhilippeLeroux/plescripts.git`
+* Extract `plescripts` to ~/plescripts, from your home directory execute : `git clone https://github.com/PhilippeLeroux/plescripts.git`
 
   Add ~/plescripts/shell to variable PATH
 
@@ -74,7 +74,7 @@ My /etc/exports :
 * cd ~/plescripts
 * Run the script : `./validate_config.sh`
 
-If there are errors, correct them.
+If there are errors, correct them, do not continue.
 
 #### Build servers orclmaster and K2
 * orclmaster used to build database servers.
@@ -100,21 +100,21 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	To known your timezone execute `timedatectl`
 
-	Script running ~10mn.
+	The scripts runs in ~10mn.
 
 2. Execute script : `./01_create_vm_and_install_ol7.sh`
 
-	Script running ~10mn, wait the reboot to continue.
+	The scripts runs in ~10mn, wait the reboot to continue.
 
 3. Execute script : `./02_install_vm_infra.sh`
 
-	Script running ~1h.
+	The scripts runs in ~1h.
 
 	**Server K2 is ready.**
 
 4. Execute script : `./03_install_vm_master.sh`
 
-	Script running ~10mn.
+	The scripts runs in ~10mn.
 
 	**Server orclmaster is ready.**
 
@@ -149,6 +149,7 @@ ssh -Y grid@srvdaisy01
 cd /mnt/oracle_install/grid
 ...
 ```
+
 To install Oracle :
 ```
 ssh -Y oracle@srvdaisy01
@@ -159,7 +160,7 @@ cd /mnt/oracle_install/database
 #### Create RAC database servers
 * Go to directory : `cd ~/plescripts/database_servers`
 
-* Set identifiant : `./define_new_server.sh -db=daisy -max_nodes=2`
+* Define the identifier. : `./define_new_server.sh -db=daisy -max_nodes=2`
 
 * Clone and setup first server : `./clone_master.sh -db=daisy -node=1`
 
