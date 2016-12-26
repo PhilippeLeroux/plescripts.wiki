@@ -100,7 +100,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	To known your timezone execute `timedatectl`
 
-	The scripts runs in ~10mn.
+	The scripts runs : ~10mn.
 
 2. Execute script : `./01_create_vm_and_install_ol7.sh`
 
@@ -108,26 +108,26 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 3. Execute script : `./02_install_vm_infra.sh`
 
-	The scripts runs in ~1h.
+	The scripts runs : ~1h.
 
 	**Server K2 is ready.**
 
 4. Execute script : `./03_install_vm_master.sh`
 
-	The scripts runs in ~10mn.
+	The scripts runs : ~10mn.
 
 	**Server orclmaster is ready.**
 
 #### Create standalone database server.
 * Go to directory : `cd ~/plescripts/database_servers`
 
-* Set identifiant : `./define_new_server.sh -db=daisy`
+* Define the identifier : `./define_new_server.sh -db=daisy`
 
-* Clone and set up server : `./clone_master.sh -db=daisy`
+* Clone and setup the server : `./clone_master.sh -db=daisy`
 
-* Install grid : `./install_grid.sh -db=daisy`
+* Install grid software : `./install_grid.sh -db=daisy`
 
-* Install Oracle : `./install_oracle.sh -db=daisy`
+* Install Oracle software : `./install_oracle.sh -db=daisy`
 
 * Create database :
 	```
@@ -139,18 +139,18 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 You can install Grid and Oracle binaries yourself, don't use scripts install_grid.sh
 and install_oracle.sh.
 
-Steps :
+Step by step :
 
 With root : `ssh root@srvdaisy01 mount /mnt/oracle_install`
 
-To install grid :
+To install grid software :
 ```
 ssh -Y grid@srvdaisy01
 cd /mnt/oracle_install/grid
 ...
 ```
 
-To install Oracle :
+To install Oracle software :
 ```
 ssh -Y oracle@srvdaisy01
 cd /mnt/oracle_install/database
@@ -160,15 +160,15 @@ cd /mnt/oracle_install/database
 #### Create RAC database servers
 * Go to directory : `cd ~/plescripts/database_servers`
 
-* Define the identifier. : `./define_new_server.sh -db=daisy -max_nodes=2`
+* Define the identifier : `./define_new_server.sh -db=daisy -max_nodes=2`
 
-* Clone and setup first server : `./clone_master.sh -db=daisy -node=1`
+* Clone and setup the first server : `./clone_master.sh -db=daisy -node=1`
 
-* Clone and setup second server : `./clone_master.sh -db=daisy -node=2`
+* Clone and setup the second server : `./clone_master.sh -db=daisy -node=2`
 
-* Install grid : `./install_grid.sh -db=daisy`
+* Install grid software : `./install_grid.sh -db=daisy`
 
-* Install Oracle : `./install_oracle.sh -db=daisy`
+* Install Oracle software : `./install_oracle.sh -db=daisy`
 
 * Create database :
 	```
