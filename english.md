@@ -6,6 +6,20 @@ Build infrastructure to quickly setup Oracle databases.
 Don't work if the virtual-host is windows, you must use linux. Script are tested
 only on opensuse (tumbleweed).
 
+### Download/Install softwares
+
+* VirtualBox : `zypper install [...]` or `yum install [...]` or `apt-get install [...]`
+
+* Oracle Linux 7 : only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+
+* [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html)
+
+* plescripts must be extrated in your $HOME.
+	```
+	cd $HOME
+	git clone https://github.com/PhilippeLeroux/plescripts.git
+	```
+
 ###	Setup the virtual-host
 #### Directories :
 * Extract oracle binaries to ~/oracle_install/12.1/database
