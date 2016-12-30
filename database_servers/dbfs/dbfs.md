@@ -230,3 +230,7 @@ montage/démontage du point de montage `/mnt/daisy01`
 
 	crsctl start resource pdb.daisy01.dbfs
 	```
+
+#### TODO
+* Il faudrait que le point de montage soit démonté si le service du PDB est stoppé.
+* Ne pas être obliger d'utiliser -f pour stopper la DB.
