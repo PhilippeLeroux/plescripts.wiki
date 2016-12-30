@@ -100,7 +100,7 @@ grid@srvdaisy01:+ASM:~> cd plescripts/db/dbfs/
 grid@srvdaisy01:+ASM:dbfs> ./create_crs_resource_for_dbfs.sh -pdb_name=daisy01
 [...]
 --------------------------------------------------------------------------------
-Name           Target  State        Server                   State details       
+Name           Target  State        Server                   State details
 --------------------------------------------------------------------------------
 Local Resources
 --------------------------------------------------------------------------------
@@ -146,7 +146,7 @@ total 20
 	sqlplus sys/Oracle12@pdbDAISY01_oci
 	create tablespace dbfsadm_tbs;
 
-	create user dbfsadm identified by dbfsadm
+	create user dbfsadm identified by dbfs
 	default tablespace dbfsadm_tbs
 	temporary tablespace temp
 	quota unlimited on dbfsadm_tbs;
@@ -220,12 +220,12 @@ montage/démontage du point de montage `/mnt/daisy01`
 
 * Création d'une ressource locale `pdb.daisy01.dbfs`
 	```
-	crsctl add resource pdb.daisy01.dbfs                                       \
-	   -type local_resource                                                    \
-	   -attr "ACTION_SCRIPT='/home/grid/mount-dbfs-daisy01'                    \
-			,CHECK_INTERVAL=3600,RESTART_ATTEMPTS=10                           \
-			,START_DEPENDENCIES='pullup:always(ora.daisy.pdbdaisy01_oci.svc)'  \
-			,STOP_DEPENDENCIES='hard(intermediate:ora.daisy.db)'               \
+	crsctl add resource pdb.daisy01.dbfs										\
+		-type local_resource													\
+		-attr "ACTION_SCRIPT='/home/grid/mount-dbfs-daisy01'					\
+			,CHECK_INTERVAL=3600,RESTART_ATTEMPTS=10							\
+			,START_DEPENDENCIES='pullup:always(ora.daisy.pdbdaisy01_oci.svc)'	\
+			,STOP_DEPENDENCIES='hard(intermediate:ora.daisy.db)'				\
 			,SCRIPT_TIMEOUT=300"
 
 	crsctl start resource pdb.daisy01.dbfs
