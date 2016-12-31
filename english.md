@@ -19,12 +19,18 @@ only on opensuse (tumbleweed).
 	cd $HOME
 	git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
+	Or download zip file [here](https://github.com/PhilippeLeroux/plescripts.git),
+	click on the green button.
 
 ###	Setup the virtual-host
 #### Directories :
-* Extract oracle binaries to ~/oracle_install/12.1/database
-* Extract grid binaries to ~/oracle_install/12.1/grid
-* Download V100082-01.iso to ~/ISO/oracle_linux_7 (Oracle Linux 7)
+* Extract to `~/oracle_install/12.1/database` zips :
+	* linuxamd64_12102_database_1of2.zip
+	* linuxamd64_12102_database_2of2.zip
+* Extract to `~/oracle_install/12.1/grid` zips :
+	* linuxamd64_12102_grid_1of2.zip
+	* linuxamd64_12102_grid_2of2.zip
+* Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
 * Add `~/plescripts/shell` to variable `PATH`
 
 #### Softwares

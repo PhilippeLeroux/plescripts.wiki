@@ -8,28 +8,31 @@
 
 ### Configuration du virtual-host
 
-* Logiciels :
+* Logiciels utilisés
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
-	* nc	(from the netcat-openbsd package)
+	* nc (from the netcat-openbsd package)
 	* ssh
 	* serveur dns.
 	* git (optionnel)
 	* tmux (optionnel)
 
-	Pour préparer les VMs tous les scripts sont exécutés depuis le `virtual-host`.
-	* ssh est utilisé pour se connecter sur les serveurs.
-	* nc est utilisé pour tester si un OS est démarré.
-	* VBoxManage est la commande permettant de manipuler lès VMs VBox.
+* Répertoires
+	* `~/plescripts/` doit contenir le dépôt
+		```
+		cd $HOME
+		git clone https://github.com/PhilippeLeroux/plescripts.git
+		```
+		Ou télécharger le zip [ici](https://github.com/PhilippeLeroux/plescripts.git),
+		cliquer sur le boutton vert.
+	* Extraire dans `~/oracle_install/12.1/database` les zips :
+		* linuxamd64_12102_database_1of2.zip
+		* linuxamd64_12102_database_2of2.zip
+	* Extraire dans `~/oracle_install/12.1/grid` les zips :
+		* linuxamd64_12102_grid_1of2.zip
+		* linuxamd64_12102_grid_2of2.zip
+	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` (Oracle Linux 7)
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
-
-	`export PATH=$PATH:~/plescripts/shell` à ajouter dans le `.bash_profile` de votre compte.
-
-* Répertoires :
-	* L'ensemble des scripts doivent être présents dans le répertoire ~/plescripts
-	* ~/oracle_install/12.1/database doit contenir les binaires d'installation Oracle dézippés.
-	* ~/oracle_install/12.1/grid doit contenir les binaires d'installation du Grid Infra dézippés.
-	* Un répertoire doit contenir l'iso V100082-01.iso, par défaut ~/ISO/oracle_linux_7
 
 * Réseaux :
 	* DNS ajouter un serveur de nom (nameserver) et son domaine :
