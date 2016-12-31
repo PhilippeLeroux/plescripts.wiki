@@ -18,6 +18,7 @@
 
 * Répertoires
 	* `~/plescripts/` doit contenir le dépôt
+
 		```
 		cd $HOME
 		git clone https://github.com/PhilippeLeroux/plescripts.git
