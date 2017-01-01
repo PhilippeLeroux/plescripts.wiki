@@ -17,14 +17,12 @@
 	* tmux (optionnel)
 
 * Répertoires
-	* `~/plescripts/` doit contenir le dépôt
+	* Cloner le dépôt dans le répertoire `~/plescripts`
 
 		```
 		cd $HOME
 		git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
-		Ou télécharger le zip [ici](https://github.com/PhilippeLeroux/plescripts.git),
-		cliquer sur le boutton vert.
 	* Extraire dans `~/oracle_install/12.1/database` les zips :
 		* linuxamd64_12102_database_1of2.zip
 		* linuxamd64_12102_database_2of2.zip
@@ -37,11 +35,22 @@
 
 * Réseaux :
 	* DNS ajouter un serveur de nom (nameserver) et son domaine :
-		* Domain orcl
-		* Adresse 192.250.240.3
+		* Domain `orcl`
+		* Adresse `192.250.240.3`
 
-		La facon de faire dépend des distributions, mais finalement c'est le fichier
-		`/etc/resolv.conf` qui est mis à jour, exemple sur opensuse :
+		Pour openSUSE (si NetworkManager n'est pas utilisé) éditer le fichier
+		`/etc/sysconfig/network/config` puis modifier :
+		* `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
+		* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.1.1"`
+		* et redémarrer le réseau : `sudo systemctl restart network`
+
+		Pour ubuntu éditer `/etc/network/interfaces` puis modifier :
+		* `dns-nameserver 192.250.240.3 192.168.1.1`
+		* `dns-search orcl`
+		* and execute `sudo resolvconf -u`
+
+		La facon de faire dépend des distributions, mais finalement c'est le
+		fichier `/etc/resolv.conf` qui est mis à jour, exemple sur opensuse
 
 		```
 		[kangs<<db11g>>database_servers]$ cat /etc/resolv.conf
@@ -151,8 +160,9 @@
 	#  - Test : nameserver 192.240.230.3 [ok]
 
 	# ===========================================================================
-	# ~/plescripts/shell in path [ok]
+	# $PATH contains ~/plescripts/shell [ok]
 
+	# Installed :
 	# VBoxManage [ok]
 	# nc         [ok]
 	# ssh        [ok]
@@ -163,11 +173,12 @@
 	08h37> ~/plescripts/shell/set_plescripts_acl.sh
 	# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
 
-	# Positionne les acls sur ~/plescripts
-	08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
-
 	# ===========================================================================
 	# ~/plescripts/configure_global.cfg.sh executed [ok]
+
+	# ===========================================================================
+	# Positionne les acls sur ~/plescripts
+	08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
 
 	# ===========================================================================
 	# Configuration [ok]
@@ -197,9 +208,10 @@ Il est possible de modifier certains paramètres :
 ```
 [kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh -h
 # Usage :
-		[-keymap=fr]             Keyboard mapping.
-		[-locale=fr_FR.UTF-8]    Locale.
-		[-timezone=Europe/Paris] Timezone.
+		[-keymap=detect]   Keyboard mapping.
+		[-locale=detect]   Locale.
+		[-timezone=detect] Timezone.
+
 ```
 
 Le script demande le mot de passe root qui sera utilisé par toutes les VMs, par
