@@ -206,6 +206,10 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	The scripts runs ~10mn, wait the reboot to continue.
 
+	![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
+
+	Wait this screen.
+
 3. Execute script : `./02_install_vm_infra.sh`
 
 	The scripts runs : ~1h.
