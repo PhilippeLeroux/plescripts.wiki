@@ -4,6 +4,10 @@ Build infrastructure to quickly setup Oracle databases.
 Don't work if the virtual-host is windows, you must use linux. Script are tested
 only on opensuse (tumbleweed).
 
+virtual-host : machine who run VirtualBox.
+
+virtual-guest : virtual machine.
+
 ### Download/Install softwares
 
 * VirtualBox : `zypper install [...]` or `yum install [...]` or `apt-get install [...]`
@@ -93,13 +97,80 @@ My /etc/exports :
 /home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 ```
 
-#### Script configuration
-* cd ~/plescripts
-* execute script : `./configure_global.cfg.sh`
+#### Update file global.cfg 
+Execute script `configure_global.cfg.sh`, output sample :
+```
+[kangs<<philae>>~]$ cd $HOME/plescripts
+[kangs<<philae>>plescripts]$ ./configure_global.cfg.sh
+# VMs folder :
+# Press <enter> to select : /home/kangs/VirtualBox VMs
+
+# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
+# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+
+# ===========================================================================
+16h01> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+
+16h01> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+
+16h01> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+
+16h01> sed -i 's~vm_path=.*$~vm_path="/home/kangs/VirtualBox VMs"~g' ~/plescripts/global.cfg
+
+16h01> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="/home/kangs/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+```
 
 #### Validate the configuration
-* cd ~/plescripts
-* execute script : `./validate_config.sh`
+Execute script `validate_config.sh`, output sample :
+```
+[kangs<<>>~]$ cd ~/plescripts
+[kangs<<>>plescripts]$ ./validate_config.sh
+# Running : ./validate_config.sh
+
+# ===========================================================================
+# Directory exist '/home/kangs/plescripts' [ok]
+
+# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
+
+# Validate NFS exports from kangs :
+#       - /home/kangs/plescripts [ok]
+#       - /home/kangs/oracle_install/12.1 [ok]
+#       - /home/kangs/ISO/oracle_linux_7 [ok]
+
+# ===========================================================================
+# ISO Oracle Linux 7 exist /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+
+# ===========================================================================
+# Validate resolv.conf
+#  - Test : search orcl [ok]
+#  - Test : nameserver 192.240.230.3 [ok]
+
+# ===========================================================================
+# $PATH contains ~/plescripts/shell [ok]
+
+# Installed :
+# VBoxManage [ok]
+# nc         [ok]
+# ssh        [ok]
+# git        [ok]
+# tmux       [ok]
+
+# ===========================================================================
+08h37> ~/plescripts/shell/set_plescripts_acl.sh
+# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
+
+# ===========================================================================
+# ~/plescripts/configure_global.cfg.sh executed [ok]
+
+# ===========================================================================
+# Positionne les acls sur ~/plescripts
+08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
+
+# ===========================================================================
+# Configuration [ok]
+```
 
 If there are errors, correct them, do not continue.
 
@@ -114,7 +185,11 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 1. Execute script : `./00_create_install_iso.sh`
 
-	You can override parameters :
+	`root` password for VM will be asked, default is `R00T_P@SSW0RD`
+
+	Settings are loaded from your OS, you must confirm them.
+	
+	If there are errors, you can override parameters :
 	```
 	[kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh -h
 	# Usage :
@@ -123,19 +198,13 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 			[-timezone=detect] Timezone.
 	```
 
-	`root` password for VM will be asked.
-
-	Settings not defined are loaded from your OS, you must confirm them.
-
 	Ex : `./00_create_install_iso.sh -keymap=us -locale=us_US.UTF-8`
-
-	To known your timezone execute `timedatectl`
 
 	The scripts runs : ~10mn.
 
 2. Execute script : `./01_create_vm_and_install_ol7.sh`
 
-	The scripts runs in ~10mn, wait the reboot to continue.
+	The scripts runs ~10mn, wait the reboot to continue.
 
 3. Execute script : `./02_install_vm_infra.sh`
 
@@ -166,27 +235,56 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	cd ~/plescripts/db
 	./create_db.sh -db=daisy
 	```
+	`create_db.sh -h` print all parameters.
 
-You can install Grid and Oracle binaries yourself, don't use scripts install_grid.sh
-and install_oracle.sh.
+#### Create RAC database servers
+* Go to directory : `cd ~/plescripts/database_servers`
+
+* Define the identifier : `./define_new_server.sh -db=daisy -max_nodes=2`
+
+* Clone and setup the first server : `./clone_master.sh -db=daisy -node=1`
+
+* Clone and setup the second server : `./clone_master.sh -db=daisy -node=2`
+
+* Install grid software : `./install_grid.sh -db=daisy`
+
+* Install Oracle software : `./install_oracle.sh -db=daisy`
+
+* Create database :
+	```
+	ssh -Y oracle@srvdaisy01
+	cd ~/plescripts/db
+	./create_db.sh -db=daisy
+	```
+	`create_db.sh -h` print all parameters.
+
+#### Script run_all.sh
+This script make all steps :
+* SINGLE database : `./run_all.sh -db=daisy`
+* RAC database : `/run_all.sh -db=daisy -max_nodes=2`
+* Dataguard : `./run_all.sh -db=saturne -standby=jupiter`
+
+--------------------------------------------------------------------------------
+
+#### Install Grid and Oracle yourself
 
 Step by step :
 
-With root : `ssh root@srvdaisy01 mount /mnt/oracle_install`
+* With root : `ssh root@srvdaisy01 mount /mnt/oracle_install`
 
-To install grid software :
-```
-ssh -Y grid@srvdaisy01
-cd /mnt/oracle_install/grid
-...
-```
+* To install grid software :
+	```
+	ssh -Y grid@srvdaisy01
+	cd /mnt/oracle_install/grid
+	...
+	```
 
-To install Oracle software :
-```
-ssh -Y oracle@srvdaisy01
-cd /mnt/oracle_install/database
-...
-```
+* To install Oracle software :
+	```
+	ssh -Y oracle@srvdaisy01
+	cd /mnt/oracle_install/database
+	...
+	```
 
 To obtain information on the configuration execute the script `show_info_server`
 from your virtual-host :
@@ -239,28 +337,17 @@ You can show information directly on the server :
 * To show all IPs : `cat /etc/hosts`
 * To show all disks : `oracleasm listdisks`
 
-#### Create RAC database servers
-* Go to directory : `cd ~/plescripts/database_servers`
+--------------------------------------------------------------------------------
 
-* Define the identifier : `./define_new_server.sh -db=daisy -max_nodes=2`
+### LICENCE
 
-* Clone and setup the first server : `./clone_master.sh -db=daisy -node=1`
+Copyright © 2016,2017 Philippe Leroux <philippe.lrx@gmail.com>
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-* Clone and setup the second server : `./clone_master.sh -db=daisy -node=2`
-
-* Install grid software : `./install_grid.sh -db=daisy`
-
-* Install Oracle software : `./install_oracle.sh -db=daisy`
-
-* Create database :
-	```
-	ssh -Y oracle@srvdaisy01
-	cd ~/plescripts/db
-	./create_db.sh -db=daisy
-	```
-
-#### Script run_all.sh
-This script make all steps :
-* SINGLE database : `./run_all.sh -db=daisy`
-* RAC database : `/run_all.sh -db=daisy -max_nodes=2`
-* Dataguard : `./run_all.sh -db=saturne -standby=jupiter`
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.

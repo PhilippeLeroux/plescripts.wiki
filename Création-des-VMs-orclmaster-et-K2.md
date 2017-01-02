@@ -204,7 +204,8 @@ Le script `00_create_install_iso.sh` va créer une ISO bootable configurée par 
 La commande `sudo` est utilisée par le script, le mot de passe `root` du `virtual-host`
 peut être demandé.
 
-Il est possible de modifier certains paramètres :
+Le script détecte certains paramètres, s'ils sont incorrectes ils peuvent être
+précisés :
 ```
 [kangs<<mercure>>vbox_scripts]$ ./00_create_install_iso.sh -h
 # Usage :
