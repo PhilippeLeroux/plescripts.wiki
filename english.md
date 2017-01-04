@@ -45,14 +45,16 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 How to do this depend of your distribution.
 
+192.168.X.X is your ISP.
+
 For openSUSE (without NetworkManager) edit `/etc/sysconfig/network/config` and modify :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
-* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.1.1"`
+* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
 * restart network : `sudo systemctl restart network`
 
 
 For ubuntu add to file `/etc/network/interfaces`
-* `dns-nameserver 192.250.240.3 192.168.1.1`
+* `dns-nameserver 192.250.240.3 192.168.X.X`
 * `dns-search orcl`
 * and execute `sudo resolvconf -u`
 

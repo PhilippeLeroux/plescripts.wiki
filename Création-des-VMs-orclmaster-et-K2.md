@@ -38,14 +38,16 @@
 		* Domain `orcl`
 		* Adresse `192.250.240.3`
 
+		192.168.X.X correspond à l'adresse de la box.
+
 		Pour openSUSE (si NetworkManager n'est pas utilisé) éditer le fichier
 		`/etc/sysconfig/network/config` puis modifier :
 		* `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
-		* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.1.1"`
+		* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
 		* et redémarrer le réseau : `sudo systemctl restart network`
 
 		Pour ubuntu éditer `/etc/network/interfaces` puis modifier :
-		* `dns-nameserver 192.250.240.3 192.168.1.1`
+		* `dns-nameserver 192.250.240.3 192.168.X.X`
 		* `dns-search orcl`
 		* and execute `sudo resolvconf -u`
 
