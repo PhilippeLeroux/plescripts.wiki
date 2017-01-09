@@ -1,16 +1,19 @@
 Table of Contents
 =================
 
-  * [Table of Contents](#table-of-contents)
-      * [Création d'un FS de type DBFS](#création-dun-fs-de-type-dbfs)
-        * [Création du FS staging_area dans la PDB](#création-du-fs-staging_area-dans-la-pdb)
-        * [Rendre visible le FS staging_area depuis l'OS](#rendre-visible-le-fs-staging_area-depuis-los)
-        * [Monter automatiquement le FS au démarrage de la base](#monter-automatiquement-le-fs-au-démarrage-de-la-base)
-        * [Visualisation du point de montage depuis le compte oracle](#visualisation-du-point-de-montage-depuis-le-compte-oracle)
-      * [Description des étapes.](#description-des-étapes)
-        * [Compte oracle](#compte-oracle)
-        * [Compte root](#compte-root)
-        * [Compte grid](#compte-grid)
+  * [Création d'un FS de type DBFS](#création-dun-fs-de-type-dbfs)
+	* [Création du FS staging_area dans la PDB](#création-du-fs-staging_area-dans-la-pdb)
+	* [Rendre visible le FS staging_area depuis l'OS](#rendre-visible-le-fs-staging_area-depuis-los)
+	* [Monter automatiquement le FS au démarrage de la base](#monter-automatiquement-le-fs-au-démarrage-de-la-base)
+	* [Visualisation du point de montage depuis le compte oracle](#visualisation-du-point-de-montage-depuis-le-compte-oracle)
+  * [DBFS sur Dataguard.](#dbfs-sur-dataguard)
+  * [Description des étapes.](#description-des-étapes)
+	* [Compte oracle](#compte-oracle)
+	* [Compte root](#compte-root)
+	* [Compte grid](#compte-grid)
+	* [TODO](#todo)
+
+--------------------------------------------------------------------------------
 
 ###	Création d'un FS de type DBFS
 
@@ -64,6 +67,9 @@ gérant le `DBFS` dans la base.
 Ce fichier est utilisé par les autres scripts pour éviter de ressaisir les mêmes
 informations.
 
+Sur un RAC le script doit être exécuté sur un seul nœud, le 'wallet store' sera
+dupliqué sur les autres nœuds s'il n'est pas stocké sur un CFS.
+
 #### Rendre visible le FS `staging_area` depuis l'OS
 
 Avec le compte `root` exécuter le script `configure_fuse_and_dbfs_mount_point.sh` :
@@ -87,6 +93,8 @@ et démonter le FS.
 * Démonter le FS : `fusermount -u /mnt/daisy01`
 
 Actuellement l'option `automount` n'est pas supportée par `fuse`.
+
+Sur un RAC le script s'exécute de lui même sur les autres nœuds.
 
 #### Monter automatiquement le FS au démarrage de la base
 
@@ -137,6 +145,15 @@ total 20
 -rwxrwxr-- 1 kangs users 3590 Dec 16 17:15 configure_fuse_and_dbfs_mount_point.sh
 -rw-rw-r-- 1 kangs users  841 Dec 16 17:15 todo.txt
 ```
+
+### DBFS sur Dataguard.
+
+Par défaut le script de création de base `create_db.sh` créé un PDB en
+concaténant le nom de la base et en ajoutant un suffix 01, 02, etc. En passant
+juste le nom de la PDB le script déduit donc le nom de la base.
+
+Sur les nœuds ayant été créés par duplication le nom de la base ne peut plus
+être déduit il faut donc utiliser, pour tous les scripts, le paramètre `-db_name`.
 
 ### Description des étapes.
 
@@ -231,6 +248,6 @@ montage/démontage du point de montage `/mnt/daisy01`
 	crsctl start resource pdb.daisy01.dbfs
 	```
 
-#### TODO
+### TODO
 * Il faudrait que le point de montage soit démonté si le service du PDB est stoppé.
 * Ne pas être obliger d'utiliser -f pour stopper la DB.
