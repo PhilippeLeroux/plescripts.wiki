@@ -174,7 +174,7 @@ Sur les nœuds ayant été créés par duplication le nom de la base ne peut plu
 * Création du dbfs `staging_area`
 	```
 	sqlplus dbfsadm/dbfs@pdbDAISY01_oci
-	@$ORACLE_HOME/rdbms/admin/dbfs_create_filesystem.sql dbfs_tbspc staging_area nocompress nodeduplicate noencrypt partition
+	@$ORACLE_HOME/rdbms/admin/dbfs_create_filesystem.sql dbfsadm_tbs staging_area nocompress nodeduplicate noencrypt partition
 	```
 
 * Création du wallet
