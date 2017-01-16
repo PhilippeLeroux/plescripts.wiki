@@ -4,14 +4,13 @@ Table of Contents
   * [Création d'un FS de type DBFS](#création-dun-fs-de-type-dbfs)
 	* [Création du FS staging_area dans la PDB](#création-du-fs-staging_area-dans-la-pdb)
 	* [Rendre visible le FS staging_area depuis l'OS](#rendre-visible-le-fs-staging_area-depuis-los)
-	* [Monter automatiquement le FS au démarrage de la base](#monter-automatiquement-le-fs-au-démarrage-de-la-base)
+	* [Monter le FS à l'ouverture du PDB](#monter-le-fs-à-louverture-du-pdb)
 	* [Visualisation du point de montage depuis le compte oracle](#visualisation-du-point-de-montage-depuis-le-compte-oracle)
-  * [DBFS sur Dataguard.](#dbfs-sur-dataguard)
   * [Description des étapes.](#description-des-étapes)
 	* [Compte oracle](#compte-oracle)
 	* [Compte root](#compte-root)
 	* [Compte grid](#compte-grid)
-	* [TODO](#todo)
+  * [TODO](#todo)
 
 --------------------------------------------------------------------------------
 
@@ -96,7 +95,7 @@ Actuellement l'option `automount` n'est pas supportée par `fuse`.
 
 Sur un RAC le script s'exécute de lui même sur les autres nœuds.
 
-#### Monter automatiquement le FS au démarrage de la base
+#### Monter le FS à l'ouverture du PDB
 
 Le point de montage `/mnt/daisy01` doit être démonté sur tous les nœuds sinon
 le script échouera.
@@ -145,15 +144,6 @@ total 20
 -rwxrwxr-- 1 kangs users 3590 Dec 16 17:15 configure_fuse_and_dbfs_mount_point.sh
 -rw-rw-r-- 1 kangs users  841 Dec 16 17:15 todo.txt
 ```
-
-### DBFS sur Dataguard.
-
-Par défaut le script de création de base `create_db.sh` créé un PDB en
-concaténant le nom de la base et en ajoutant un suffix 01, 02, etc. En passant
-juste le nom de la PDB le script déduit donc le nom de la base.
-
-Sur les nœuds ayant été créés par duplication le nom de la base ne peut plus
-être déduit il faut donc utiliser, pour tous les scripts, le paramètre `-db_name`.
 
 ### Description des étapes.
 
