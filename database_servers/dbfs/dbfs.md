@@ -38,7 +38,7 @@ Avec le compte `oracle` exécuter le script `create_dbfs.sh` :
 
 ```
 cd ~/plescripts/db/dbfs
-./create_dbfs.sh -pdb_name=daisy01
+./create_dbfs.sh -db=daisy -pdb=daisy01 -service=pdbDAISY01_oci
 ```
 
 Le FS créé se nomme `staging_area`, à ce stade son contenu n'est accessible qu'avec
@@ -76,7 +76,7 @@ Avec le compte `root` exécuter le script `configure_fuse_and_dbfs_mount_point.s
 
 ```
 [root@srvdaisy01 ~]# cd ~/plescripts/db/dbfs
-[root@srvdaisy01 dbfs]# ./configure_fuse_and_dbfs_mount_point.sh -service_name=pdbdaisy01_oci
+[root@srvdaisy01 dbfs]# ./configure_fuse_and_dbfs_mount_point.sh -db=daisy -pdb=daisy01 -service=pdbdaisy01_oci
 ```
 
 Le script créé le point de montage `/mnt/daisy01` qui contiendra le FS `staging_area`
@@ -105,7 +105,7 @@ Avec le compte `grid` exécuter le script `create_crs_resource_for_dbfs.sh`
 
 ```
 grid@srvdaisy01:+ASM:~> cd plescripts/db/dbfs/
-grid@srvdaisy01:+ASM:dbfs> ./create_crs_resource_for_dbfs.sh -pdb_name=daisy01
+grid@srvdaisy01:+ASM:dbfs> ./create_crs_resource_for_dbfs.sh -db=daisy -pdb=daisy01 -service=pdbdaisy01_oci
 [...]
 --------------------------------------------------------------------------------
 Name           Target  State        Server                   State details
