@@ -51,8 +51,8 @@
 		* `dns-search orcl`
 		* and execute `sudo resolvconf -u`
 
-		La facon de faire dépend des distributions, mais finalement c'est le
-		fichier `/etc/resolv.conf` qui est mis à jour, exemple sur opensuse
+		La façon de faire dépend des distributions, mais finalement c'est le
+		fichier `/etc/resolv.conf` qui est mis à jour, exemple sur openSUSE
 
 		```
 		[kangs<<db11g>>database_servers]$ cat /etc/resolv.conf
@@ -82,14 +82,14 @@
 
 	* Installer/Démarrer/configurer un serveur NFS
 
-		Sous opensuse la commande `sudo zypper install yast2-nfs-server` permet
+		Sous openSUSE la commande `sudo zypper install yast2-nfs-server` permet
 		d'installer un serveur NFS.
 
 		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
 		sous tumbleweed. Il peut servir d'exemple, si vous l'exécuter vous prenez
 		un risque.
 
-		Les actions à faire sont, sous tumbleweed (opensuze) :
+		Les actions à faire sont, sous tumbleweed (openSUSE) :
 		* rpcbind : enable & start (avec systemd)
 		* nfs-server : enable & start (avec systemd)
 		* Ouvrir, si besoins, le port NFS.
@@ -194,7 +194,7 @@
 
 Sur mon `virtual-host`, mon compte est configuré pour lancer des commandes `root`
 via `sudo` sans qu'il soit nécessaire de saisir son mot passe.
-[Exemple de configuration sur opensuse](https://github.com/PhilippeLeroux/plescripts/wiki/666-trucs#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+[Exemple de configuration sur openSUSE](https://github.com/PhilippeLeroux/plescripts/wiki/666-trucs#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
 
 Pour commencer il faut créer une VM avec une configuration minimum et installer OL7.
 Cette VM sera utilisée pour créer les 2 VMs `orclmaster` et `K2`. L'installation d'OL7
