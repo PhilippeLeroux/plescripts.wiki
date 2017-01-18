@@ -27,10 +27,13 @@ virtual-guest : virtual machine.
 * Extract to `~/oracle_install/12.1/database` zips :
 	* linuxamd64_12102_database_1of2.zip
 	* linuxamd64_12102_database_2of2.zip
+
 * Extract to `~/oracle_install/12.1/grid` zips :
 	* linuxamd64_12102_grid_1of2.zip
 	* linuxamd64_12102_grid_2of2.zip
+
 * Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
+
 * Add `~/plescripts/shell` to variable `PATH`
 
 #### Softwares must be installed
