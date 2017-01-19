@@ -193,7 +193,7 @@ total 20
 	ldconfig
 	```
 
-* Ajouter `oracle` au group `fuse` : `usermod -a -G fuse oracle`
+* Ajouter `oracle` au groupe `fuse` : `usermod -a -G fuse oracle`
 
 * Mettre à jour les droits sur `dfbfs_client`
 	```
