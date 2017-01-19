@@ -201,7 +201,7 @@ total 20
 	chmod u+rwxs,g+rx-w,o-rwx $ORACLE_HOME/bin/dbfs_client
 	```
 
-* Création du symlink `/sbin/mount.dbfs` pour `dbfs_client`
+* Création du symlink `/sbin/mount.dbfs` sur `dbfs_client`
 	```
 	ln -s $ORACLE_HOME/bin/dbfs_client /sbin/mount.dbfs
 	```
@@ -223,7 +223,9 @@ total 20
 * Création du script `/home/grid/mount-dbfs-daisy01` qui exécute les actions de
 montage/démontage du point de montage `/mnt/daisy01`
 
-	Le script est un copie du script `mount-dbfs`.
+	```
+	cp ~/plescripts/db/dbfs/mount-dbfs ~/mount-dbfs-daisy01
+	```
 
 * Création d'une ressource locale `pdb.daisy01.dbfs`
 	```
