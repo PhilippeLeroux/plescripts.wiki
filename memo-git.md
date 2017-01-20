@@ -1,17 +1,18 @@
 Table of Contents
 =================
 
- * [Création d'un dépôt](#création-dun-dépôt)
- * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
- * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
- * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
- * [Corriger le message d'un commit (revient à annuler le commit).](#corriger-le-message-dun-commit-revient-à-annuler-le-commit)
- * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
- * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
+  * [Création d'un dépôt](#création-dun-dépôt)
+  * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
+  * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
+  * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
+  * [Corriger le message du dernier commit pousser sur GitHub](#corriger-le-message-du-dernier-commit-pousser-sur-github)
+  * [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
+  * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
+  * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
 
 --------------------------------------------------------------------------------
 
-##	Création d'un dépôt
+###	Création d'un dépôt
 
 ```
 cd ~/plescripts
@@ -22,7 +23,7 @@ git config --global user.email philippe.lrx@gmail.com
 git commit -a -m "Création du dépôt"
 ```
 
-##	Ajouter le dépôt sur GitHub
+###	Ajouter le dépôt sur GitHub
 
 ```
 git remote add origin https://github.com/PhilippeLeroux/plescripts.git
@@ -32,7 +33,7 @@ git push -u origin master
 Pour Ignorer des fichiers [documentation GitHub](http://www.perhonen.fr/blog/2015/03/exclure-fichiers-depot-git-gitignore-1476)
 
 
-##	Réinitialiser un dépôt
+###	Réinitialiser un dépôt
 
 ```
 cd ~/plescripts
@@ -46,11 +47,17 @@ git remote add origin https://github.com/PhilippeLeroux/plescripts.git
 git push --force --set-upstream origin master
 ```
 
-##	Pousser les commit locaux sur GitHub
+###	Pousser les commit locaux sur GitHub
 
 	Commande : `git push`
 
-##	Corriger le message d'un commit (revient à annuler le commit).
+###	Corriger le message du dernier commit pousser sur GitHub
+```
+git commit --ammend
+git push -f
+```
+
+###	Corriger le message de plusieurs commit
  * Premier cas : les commit n'ont pas été poussé sur GitHub.
    * Annuler le dernier commit : `git reset --soft HEAD~1`
    * Annuler les N derniers commit, ex N=3 : `git reset --soft HEAD~3`
@@ -80,10 +87,10 @@ git push --force --set-upstream origin master
 
    Une fois terminé taper la commande `git stash pop`
 
-##	Annuler les modifications apportées au fichier
+###	Annuler les modifications apportées au fichier
 
 	Commande : `git checkout le_fichier_qui_va`
 
-##	Supprimer un fichier de l'index mais pas sur le disque
+###	Supprimer un fichier de l'index mais pas sur le disque
 
 	Commande : `git rm --cached`
