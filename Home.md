@@ -50,7 +50,7 @@
 
 #### Huge pages
 
-* [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/00-configuration_des_hpages)
+* [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/huge_pages_configuration)
 
 --------------------------------------------------------------------------------
 
