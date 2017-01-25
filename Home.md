@@ -3,7 +3,7 @@
 
 #### Dataguard
 
-* [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/blob/master/db/stby/README.md)
+* [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/wiki/Create-dataguard)
 
 * [Effectuer un faileover](https://github.com/PhilippeLeroux/plescripts/wiki/faileover)
 
