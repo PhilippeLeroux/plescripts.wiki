@@ -10,6 +10,7 @@ Table of Contents
 	* [Compte oracle](#compte-oracle)
 	* [Compte root](#compte-root)
 	* [Compte grid](#compte-grid)
+  * [Supprimer un DBFS](#supprimer-un-dbfs)
   * [TODO](#todo)
 
 --------------------------------------------------------------------------------
@@ -21,12 +22,12 @@ Table of Contents
 [Clusterware Administration](https://docs.oracle.com/database/121/CWADD/crschp.htm#CWADD91277)
 
 * Nom du CDC : `DAISY`
-* Nom de la PDB : `DAISY01`
-* Nom du service : `pdbDAISY01_oci`
-* Point de montage : `/mnt/daisy01`
+* Nom de la PDB : `pdb01`
+* Nom du service : `pdb01_oci`
+* Point de montage : `/mnt/pdb01`
 
 La PDB contiendra un FS nommé `staging_area` qui sera visible de l'OS depuis le
-point de montage `/mnt/daisy01`. Le point de montage sera monté automatiquement à
+point de montage `/mnt/pdb01`. Le point de montage sera monté automatiquement à
 l'ouverture de la PDB et démonté à la fermeture de la base.
 
 Pour ne pas avoir à saisir de mot de passe, 'Wallet Manager' est utilisé.
@@ -37,14 +38,14 @@ Avec le compte `oracle` exécuter le script `create_dbfs.sh` :
 
 ```
 cd ~/plescripts/db/dbfs
-./create_dbfs.sh -db=daisy -pdb=daisy01 -service=pdbDAISY01_oci
+./create_dbfs.sh -db=daisy -pdb=pdb01 -service=pdb01_oci
 ```
 
 Le FS créé se nomme `staging_area`, à ce stade son contenu n'est accessible qu'avec
 la commande oracle `dbfs_client`, exemple :
 
 ```
-oracle@srvdaisy01:DAISY:dbfs> dbfs_client /@pdbDAISY01_oci --command ls dbfs:/staging_area/
+oracle@srvdaisy01:DAISY:dbfs> dbfs_client /@pdb01_oci --command ls dbfs:/staging_area/
 dbfs:/staging_area/create_crs_resource_for_dbfs.sh
 dbfs:/staging_area/create_dbfs.sql
 dbfs:/staging_area/create_user_dbfs.sql
@@ -61,7 +62,7 @@ oracle@srvdaisy01:DAISY:dbfs>
 Ne pas ajouter `*` pour lister le répertoire, la syntaxe `dbfs:/staging_area/*`
 ne fonctionne pas.
 
-Le fichier `~/daisy01_dbfs.cfg` contient toutes les informations sur le compte
+Le fichier `~/pdb01_dbfs.cfg` contient toutes les informations sur le compte
 gérant le `DBFS` dans la base.
 Ce fichier est utilisé par les autres scripts pour éviter de ressaisir les mêmes
 informations.
@@ -69,27 +70,31 @@ informations.
 Sur un RAC le script doit être exécuté sur un seul nœud, le 'wallet store' sera
 dupliqué sur les autres nœuds s'il n'est pas stocké sur un CFS.
 
+**Note :** Maintenant le script appel le script `root` via `su` qui lui même appel le script `grid`.
+L'exécution du script `root` pouvant être annulée, l'utilisation de ces scripts et
+décrite ci dessous.
+
 #### Rendre visible le FS `staging_area` depuis l'OS
 
 Avec le compte `root` exécuter le script `configure_fuse_and_dbfs_mount_point.sh` :
 
 ```
 [root@srvdaisy01 ~]# cd ~/plescripts/db/dbfs
-[root@srvdaisy01 dbfs]# ./configure_fuse_and_dbfs_mount_point.sh -db=daisy -pdb=daisy01 -service=pdbdaisy01_oci
+[root@srvdaisy01 dbfs]# ./configure_fuse_and_dbfs_mount_point.sh -db=daisy -pdb=pdb01 -service=pdb01_oci
 ```
 
-Le script créé le point de montage `/mnt/daisy01` qui contiendra le FS `staging_area`
+Le script créé le point de montage `/mnt/pdb01` qui contiendra le FS `staging_area`
 créé avec le script `oracle`.
 
 **Notes :** Après l'exécution du script, il faut se déconnecter du compte `oracle` pour
-exécuter la commande `mount /mnt/daisy01` la configuration du compte étant
+exécuter la commande `mount /mnt/pdb01` la configuration du compte étant
 modifiée.
 
 Une entrée est ajoutée dans `/etc/fstab` qui permet au compte Oracle de monter
 et démonter le FS.
-* fstab : `/sbin/mount.dbfs#/@pdbdaisy01_oci /mnt/daisy01 fuse wallet,rw,user,allow_other,direct_io,noauto,default 0 0`
-* Monter le FS : `mount /mnt/daisy01`
-* Démonter le FS : `fusermount -u /mnt/daisy01`
+* fstab : `/sbin/mount.dbfs#/@pdb01_oci /mnt/pdb01 fuse wallet,rw,user,allow_other,direct_io,noauto,default 0 0`
+* Monter le FS : `mount /mnt/pdb01`
+* Démonter le FS : `fusermount -u /mnt/pdb01`
 
 Actuellement l'option `automount` n'est pas supportée par `fuse`.
 
@@ -97,31 +102,31 @@ Sur un RAC le script s'exécute de lui même sur les autres nœuds.
 
 #### Monter le FS à l'ouverture du PDB
 
-Le point de montage `/mnt/daisy01` doit être démonté sur tous les nœuds sinon
+Le point de montage `/mnt/pdb01` doit être démonté sur tous les nœuds sinon
 le script échouera.
 
 Avec le compte `grid` exécuter le script `create_crs_resource_for_dbfs.sh`
 
 ```
 grid@srvdaisy01:+ASM:~> cd plescripts/db/dbfs/
-grid@srvdaisy01:+ASM:dbfs> ./create_crs_resource_for_dbfs.sh -db=daisy -pdb=daisy01 -service=pdbdaisy01_oci
+grid@srvdaisy01:+ASM:dbfs> ./create_crs_resource_for_dbfs.sh -db=daisy -pdb=pdb01 -service=pdb01_oci
 [...]
 --------------------------------------------------------------------------------
 Name           Target  State        Server                   State details
 --------------------------------------------------------------------------------
 Local Resources
 --------------------------------------------------------------------------------
-pdb.daisy01.dbfs
+pdb.pdb01.dbfs
                ONLINE  ONLINE       srvdaisy01               STABLE
                ONLINE  ONLINE       srvdaisy02               STABLE
 --------------------------------------------------------------------------------
 ```
 
-La ressource `pdb.daisy01.dbfs` se base sur le script `~/mount-dbfs-daisy01` pour
+La ressource `pdb.pdb01.dbfs` se base sur le script `~/mount-dbfs-pdb01` pour
 gérer le FS.
 
 Avec des ressources de type locale il n'est pas possible de passer des paramètres
-au script ou bien d'utiliser dès variables d'environnement. Le suffix `daisy01`
+au script ou bien d'utiliser dès variables d'environnement. Le suffix `pdb01`
 permet donc au script de connaître le nom du point de montage.
 
 Chaque PDB contenant un DBFS aura donc son script.
@@ -131,7 +136,7 @@ Chaque PDB contenant un DBFS aura donc son script.
 Le contenu du répertoire est maintenant visible :
 
 ```
-oracle@srvdaisy01:DAISY:dbfs> ll /mnt/daisy01/staging_area/
+oracle@srvdaisy01:DAISY:dbfs> ll /mnt/pdb01/staging_area/
 total 20
 -rwxr-xr-- 1 kangs users  686 Dec 16 17:15 automount_dbfs.sh
 -rwxr-xr-- 1 kangs users 3695 Dec 16 17:15 create_crs_resource_for_dbfs.sh
@@ -145,12 +150,14 @@ total 20
 -rw-rw-r-- 1 kangs users  841 Dec 16 17:15 todo.txt
 ```
 
+--------------------------------------------------------------------------------
+
 ### Description des étapes.
 
 #### Compte `oracle`
 * Création du compte Oracle `dbfsadm`
 	```
-	sqlplus sys/Oracle12@pdbDAISY01_oci
+	sqlplus sys/Oracle12@pdb01_oci
 	create tablespace dbfsadm_tbs;
 
 	create user dbfsadm identified by dbfs
@@ -163,7 +170,7 @@ total 20
 
 * Création du dbfs `staging_area`
 	```
-	sqlplus dbfsadm/dbfs@pdbDAISY01_oci
+	sqlplus dbfsadm/dbfs@pdb01_oci
 	@$ORACLE_HOME/rdbms/admin/dbfs_create_filesystem.sql dbfsadm_tbs staging_area nocompress nodeduplicate noencrypt partition
 	```
 
@@ -176,7 +183,7 @@ total 20
 * Ajout de l'utisateur `dbfsadm` dans le wallet
 	```
 	mkstore -wrl $ORACLE_HOME/oracle/wallet	\
-				-createCredential pdbDAISY01_oci dbfsadm dbfs
+				-createCredential pdb01_oci dbfsadm dbfs
 	```
 
 #### Compte `root`
@@ -208,37 +215,45 @@ total 20
 
 * Création du point de montage
 	```
-	mkdir /mnt/daisy01
-	chown oracle.oinstall /mnt/daisy01
+	mkdir /mnt/pdb01
+	chown oracle.oinstall /mnt/pdb01
 	```
 
 * Ajouter `user_allow_other` au fichier `/etc/fuse.conf`
 
 * Ajouter dans `/etc/fstab`
 	```
-	echo '/sbin/mount.dbfs#/@pdbDAISY01_oci /mnt/daisy01 fuse wallet,rw,user,allow_other,direct_io,noauto,default 0 0' >> /etc/fstab
+	echo '/sbin/mount.dbfs#/@pdb01_oci /mnt/pdb01 fuse wallet,rw,user,allow_other,direct_io,noauto,default 0 0' >> /etc/fstab
 	```
 
 #### Compte `grid`
-* Création du script `/home/grid/mount-dbfs-daisy01` qui exécute les actions de
-montage/démontage du point de montage `/mnt/daisy01`
+* Création du script `/home/grid/mount-dbfs-pdb01` qui exécute les actions de
+montage/démontage du point de montage `/mnt/pdb01`
 
 	```
-	cp ~/plescripts/db/dbfs/mount-dbfs ~/mount-dbfs-daisy01
+	cp ~/plescripts/db/dbfs/mount-dbfs ~/mount-dbfs-pdb01
 	```
 
-* Création d'une ressource locale `pdb.daisy01.dbfs`
+* Création d'une ressource locale `pdb.pdb01.dbfs`
 	```
-	crsctl add resource pdb.daisy01.dbfs										\
-		-type local_resource													\
-		-attr "ACTION_SCRIPT='/home/grid/mount-dbfs-daisy01'					\
-			,CHECK_INTERVAL=3600,RESTART_ATTEMPTS=10							\
-			,START_DEPENDENCIES='pullup:always(ora.daisy.pdbdaisy01_oci.svc)'	\
-			,STOP_DEPENDENCIES='hard(intermediate:ora.daisy.db)'				\
+	crsctl add resource pdb.pdb01.dbfs										\
+		-type local_resource												\
+		-attr "ACTION_SCRIPT='/home/grid/mount-dbfs-pdb01'					\
+			,CHECK_INTERVAL=3600,RESTART_ATTEMPTS=10						\
+			,START_DEPENDENCIES='pullup:always(ora.daisy.pdb01_oci.svc)'	\
+			,STOP_DEPENDENCIES='hard(intermediate:ora.daisy.db)'			\
 			,SCRIPT_TIMEOUT=300"
 
-	crsctl start resource pdb.daisy01.dbfs
+	crsctl start resource pdb.pdb01.dbfs
 	```
+
+--------------------------------------------------------------------------------
+
+### Supprimer un DBFS
+* Avec le compte `oracle` exécuter le script : `drop_dbfs.sh -db=... -pdb=....`
+* Pour désinstaller `fuse` complètement avec le compte `root` exécuter le script `root_drop_all.sh ...`
+
+--------------------------------------------------------------------------------
 
 ### TODO
 * Il faudrait que le point de montage soit démonté si le service du PDB est stoppé.
