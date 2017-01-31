@@ -20,7 +20,6 @@ Script :
 
 * Suppression d'un PDB : `plescripts/db/drop_pdb.sh`
 	
-
 --------------------------------------------------------------------------------
 
 ### Création d'un PDB
@@ -33,18 +32,16 @@ Pluggable database created.
 
 ### Création des services
 
-Le script `add_srv_for_dataguard.sh` permet de créer les services sur la base
+Le script `create_srv_for_dataguard.sh` permet de créer les services sur la base
 'primary' et sur la base 'standby'
 
 Ce script doit être exécuté sur le serveur ayant le rôle 'primary'
 
 ```
-oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
+oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 > -standby=right -standby_host=srvright01
-# Running : ./add_srv_for_dataguard.sh -db=left -pdbName=foo -standby=right -standby_host=srvright01
 
 12h45> /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=primary -start=yes
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=primary -start=yes
 
 # ==============================================================================================
 # create service pdbFOO_oci on pluggable FOO (db = left).
@@ -64,10 +61,8 @@ oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
 12h45> srvctl start service -service pdbFOO_oci -db left
 
 12h45> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvleft01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvleft01
 
 12h45> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
 
 # Alias PDBFOO_OCI not found.
 
@@ -92,7 +87,6 @@ oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
 
 
 12h45> /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=physical_standby -start=yes
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=left -pdbName=FOO -role=physical_standby -start=yes
 
 # ==============================================================================================
 # create service pdbFOO_stby_oci on pluggable FOO (db = left).
@@ -112,10 +106,8 @@ oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
 12h45> srvctl start service -service pdbFOO_stby_oci -db left
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvleft01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvleft01
 
 12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
 
 # Alias PDBFOO_STBY_OCI not found.
 
@@ -145,8 +137,6 @@ oracle@srvleft01:LEFT:db> ./add_srv_for_dataguard.sh -db=left -pdbName=foo \
 12h46> srvctl stop service -db left -service pdbFOO_stby_java
 
 12h46> ssh -t srvright01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=primary -start=no"
-The Oracle base remains unchanged with value /u01/app/oracle
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=primary -start=no
 
 # ==============================================================================================
 # create service pdbFOO_oci on pluggable FOO (db = right).
@@ -164,10 +154,8 @@ The Oracle base remains unchanged with value /u01/app/oracle
 			   -rlbgoal        throughput
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
 
 12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
 
 # Alias PDBFOO_OCI not found.
 
@@ -191,8 +179,6 @@ The Oracle base remains unchanged with value /u01/app/oracle
 Connection to srvright01 closed.
 
 12h46> ssh -t srvright01 ". .bash_profile; ~/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=physical_standby -start=yes"
-The Oracle base remains unchanged with value /u01/app/oracle
-# Running : /home/oracle/plescripts/db/create_srv_for_single_db.sh -db=right -pdbName=FOO -role=physical_standby -start=yes
 
 # ==============================================================================================
 # create service pdbFOO_stby_oci on pluggable FOO (db = right).
@@ -212,10 +198,8 @@ The Oracle base remains unchanged with value /u01/app/oracle
 12h46> srvctl start service -service pdbFOO_stby_oci -db right
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvright01
-# Running : /home/oracle/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvright01
 
 12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
-# Running : /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
 
 # Alias PDBFOO_STBY_OCI not found.
 
