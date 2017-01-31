@@ -57,6 +57,9 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
+		Le paramètre `-standby=name` permet d'indiquer le nom du serveur de secours
+		pour la création d'un Dataguard.
+
 	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
 
 	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
@@ -101,7 +104,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		#       S1DISKDAISY11  4Gb
 		#             4 disks 16Gb
 
-		# Run : ./clone_master.sh -db=daisy -node=1
+		# Run : ./create_database_servers.sh -db=daisy
 		```
 
 		La dernière ligne indique le prochain script à lancer avec les arguments
@@ -137,11 +140,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 		* Cloner un serveur standalone : `./clone_master.sh -db=daisy`
 
-		* Cloner le nœud d'un RAC      : `./clone_master.sh -db=daisy -node=1`
-
-		  Exécuter le autant de fois qu'il y a de nœuds en changeant le n° du nœud
-		  à chaque fois. En fin d'exécution le prochain script à exécuter sera
-		  affiché.
+		* Cloner les nœuds d'un RAC    : `./create_database_servers.sh -db=daisy`
 
 	* Visualisation de la configuration DNS :
 
