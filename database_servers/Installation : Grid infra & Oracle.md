@@ -25,9 +25,7 @@ cd ~/plescripts/database_servers
 ```
 
 * Le grid est installé en standalone ou cluster en fonction de la configuration.
-
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
-
 * Les 2 DGs `DATA & FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
 
 Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
@@ -38,10 +36,8 @@ Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire
 
 La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
 si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.
-
-Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
-
-Le flag `-force_MGMTDB` force l'installation de la base `MGMTDB` en conservant
+* Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
+* Le flag `-force_MGMTDB` force l'installation de la base `MGMTDB` en conservant
 les autres hacks.
 
 --------------------------------------------------------------------------------
@@ -75,7 +71,6 @@ cd ~/plescripts/database_servers
 ```
 
 * Oracle est installé en standalone ou cluster.
-
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------
