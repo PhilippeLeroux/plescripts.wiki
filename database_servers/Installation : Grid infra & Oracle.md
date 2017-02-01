@@ -24,11 +24,11 @@ cd ~/plescripts/database_servers
 ./install_grid.sh -db=daisy
 ```
 
-Le grid est installé en standalone ou cluster en fonction de la configuration.
+* Le grid est installé en standalone ou cluster en fonction de la configuration.
 
-Les scripts root sont exécutés sur l'ensemble des nœuds.
+* Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
-Les 2 DGs DATA et FRA sont créées, pour un cluster il y a en plus le DG CRS
+* Les 2 DGs `DATA & FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
 
 Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
 * Réduction de la mémoire ASM
@@ -74,9 +74,9 @@ cd ~/plescripts/database_servers
 ./install_oracle.sh -db=daisy
 ```
 
-Oracle est installé en standalone ou cluster.
+* Oracle est installé en standalone ou cluster.
 
-Les scripts `root` sont exécutés sur l'ensemble des nœuds.
+* Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------
 
