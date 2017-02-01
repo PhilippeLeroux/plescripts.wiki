@@ -111,3 +111,18 @@ Pour un RAC 2 nœuds il faut donc 7 IPs publics et 4 IPs privées.
 
 Pour un serveur en standalone il faut 1 IP public et 1 IP privée.
 La carte eth2 est présente mais non utilisée pour ce type de serveur.
+
+Équivalence ssh :
+=================
+Une équivalence est faite avec le compte utilisateur du virtual-host et
+	- les comptes root des serveurs de BDD et du serveur K2.
+	- les comptes oracle & grid des serveurs de BDD.
+
+Il y a aussi une équivalence entre le compte root du serveur de BDD et du compte root du serveur K2.
+
+Utilisateur et groupe.
+======================
+L'utilisateur du virtual-host est créée sur tous les serveurs (BDD et K2), le compte doit être
+dans le groupe users sur le virtual-host et sur tous les autres serveurs. Il n'est pas possible
+de se connecter avec ce compte, il sert uniquement pour les droits des fichiers et répertoires
+exportés via NFS.
