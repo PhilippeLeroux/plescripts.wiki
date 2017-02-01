@@ -17,6 +17,20 @@ Les VMs `orclmaster & K2` doivent avoir été créées : [instructions](https://
 
 --------------------------------------------------------------------------------
 
+### Vérifications pré requis installation grid (optionnel)
+
+Monter le répertoire d'installation : `ssh root@srvdaisy01 mount /mnt/oracle_install`
+
+Se connecter avec le comptre `grid` :
+
+```
+ssh grid@srvdaisy01
+cd /mnt/oracle_install/grid
+./runcluvfy.sh stage -pre crsinst -fixup -n srvdaisy01,srvdaisy02
+```
+
+--------------------------------------------------------------------------------
+
 ###	Installation du grid
 Depuis le virtual-host :
 ```
