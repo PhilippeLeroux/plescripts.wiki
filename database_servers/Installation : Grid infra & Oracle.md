@@ -10,13 +10,19 @@ Configuration spécifique de mon [virtual-host](https://github.com/PhilippeLerou
 
 ###	Pré requis
 
-Les VMs orclmaster & K2 doivent avoir été créées : [instructions](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
+Les VMs `orclmaster & K2` doivent avoir été créées : [instructions](https://github.com/PhilippeLeroux/plescripts/wiki/CREATE_SERVERS)
+
+* La VM `orclmaster` doit être arrêtées.
+* La VM `K2` doit être démarrées.
+
+--------------------------------------------------------------------------------
 
 ###	Installation du grid
-
-* Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
-
-* Lancer l'installation du grid : `./install_grid.sh -db=daisy`
+Depuis le virtual-host :
+```
+cd ~/plescripts/database_servers
+./install_grid.sh -db=daisy
+```
 
 Le grid est installé en standalone ou cluster en fonction de la configuration.
 
@@ -24,7 +30,7 @@ Les scripts root sont exécutés sur l'ensemble des nœuds.
 
 Les 2 DGs DATA et FRA sont créées, pour un cluster il y a en plus le DG CRS
 
-Par défaut des hacks sont fait pour diminuer la consommation mémoire :
+Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
 * Réduction de la mémoire ASM
 * Arrêt de certains services.
 * Suppression de `tfa`.
@@ -38,23 +44,41 @@ Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 Le flag `-force_MGMTDB` force l'installation de la base `MGMTDB` en conservant
 les autres hacks.
 
+--------------------------------------------------------------------------------
+
+### Vérifications des recommandations et "best practices"
+
+Se connecter avec le comptre `grid` :
+
+```
+ssh grid@srvdaisy01
+cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
+```
+ou
+```
+ssh grid@srvdaisy01
+cd ~/plescripts/database_servers
+./cluster_verify.sh
+```
+On obtient ainsi la liste des améliorations restant à faire...
+
+Le script `cluster_verify.sh` lance, par défaut, la vérification :
+"checks mandatory requirements and/or best practice recommendations"
+
+--------------------------------------------------------------------------------
+
 ###	Installation d'Oracle
-
-* Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
-
-* Lancer l'installation d'oracle : `./install_oracle.sh -db=daisy`
+Depuis le virtual-host :
+```
+cd ~/plescripts/database_servers
+./install_oracle.sh -db=daisy
+```
 
 Oracle est installé en standalone ou cluster.
 
 Les scripts `root` sont exécutés sur l'ensemble des nœuds.
 
-### Vérifications des recommandations et "best practices"
-
-Exécuter, avec le compte `grid`, la commande : `cluvfy comp healthcheck > /tmp/healthcheck.log`
-
-On obtient ainsi la liste des améliorations restant à faire...
-
-Le script `database_servers/cluster_verify.sh` lance, par défaut, la vérification : "checks mandatory requirements and/or best practice recommendations"
+--------------------------------------------------------------------------------
 
 ###	Création d'une base
 
