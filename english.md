@@ -1,6 +1,14 @@
 ### Goal
 Build infrastructure to quickly setup Oracle databases.
 
+The main server is named K2, its role :
+- manage DNS.
+- manage SAN (used target), the iSCSI protocol is used to export disks on the network.
+- manage rpm repository for updates.
+- it's the gateway.
+
+No knowledge required to manage the SAN or the DNS, all actions are scripted.
+
 Don't work if the virtual-host is windows, you must use linux. Script are tested
 only on opensuse (tumbleweed).
 
