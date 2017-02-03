@@ -6,7 +6,7 @@
 
 * [Installer uniquement les serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/03-Installer-uniquement-les-serveurs)
 
-* [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression serveur"
+* [Supprimer serveurs](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
 
 --------------------------------------------------------------------------------
 
