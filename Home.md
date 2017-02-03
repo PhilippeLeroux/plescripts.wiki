@@ -10,6 +10,12 @@
 
 --------------------------------------------------------------------------------
 
+#### Gérer des VMs via le DNS de K2
+
+* [Gérer des VMs via le DNS de K2](https://github.com/PhilippeLeroux/plescripts/wiki/G%C3%A9rer-un-poste-client-sur-le-DNS)
+
+--------------------------------------------------------------------------------
+
 #### Dataguard
 
 * [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/wiki/Create-dataguard)
