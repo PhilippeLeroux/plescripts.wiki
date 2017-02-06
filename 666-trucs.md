@@ -55,14 +55,14 @@ Mais il faut le faire à chaque connexion, trouver autre chose.
 
   Mes souvenirs (donc refaire) : 
 
-  Mes tests avaient donné l'installation OK, le DG crée pendans l'installation
-  était créé sans pbs. Mais impossible de crééer les DGs suivant.
+  Mes tests avaient donné l'installation OK, le DG créé pendant l'installation
+  était créé sans pbs. Mais impossible de créer d'autre DGs.
 
 * Page 28 : yum install ntp
 
 * Page 35 : adaptation de sysctl.conf
 
-  Paramètres appliqués : ca marche vraiment mieux !!!
+  Paramètres appliqués : ça marche vraiment mieux !!!
   Sur un serveur de prod mettre swappiness = 0, sur mes serveurs de démo l'instance
   du master peut planter assez souvent.
 
