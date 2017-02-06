@@ -9,17 +9,16 @@ Table of Contents
 
 --------------------------------------------------------------------------------
 
-### Script
+### Scripts
 Ils fonctionnent pour :
 * une base single
 * des bases single en dataguard
 * un RAC (sans dataguard)
 
-Script :
+Ils automatisent l'ensemble des actions :
 * Création d'un PDB : `plescripts/db/create_pdb.sh`
-
 * Suppression d'un PDB : `plescripts/db/drop_pdb.sh`
-	
+
 --------------------------------------------------------------------------------
 
 ### Création d'un PDB
