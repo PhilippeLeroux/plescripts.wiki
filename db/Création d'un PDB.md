@@ -1,8 +1,8 @@
 Table of Contents
 =================
 
-  * [Script](#script)
-  * [Création d'une PDB](#création-dune-pdb)
+  * [Scripts](#scripts)
+  * [Création d'un PDB](#création-dun-pdb)
   * [Création des services](#création-des-services)
   * [Standby problème 'temporary file'](#standby-problème-temporary-file)
   * [Suppression des services](#suppression-des-services)
@@ -18,6 +18,9 @@ Ils fonctionnent pour :
 Ils automatisent l'ensemble des actions :
 * Création d'un PDB : `plescripts/db/create_pdb.sh`
 * Suppression d'un PDB : `plescripts/db/drop_pdb.sh`
+
+Le reste du document décrit la création d'un PDB avant que ces scripts aient
+été créé.
 
 --------------------------------------------------------------------------------
 
@@ -61,7 +64,7 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 
 12h45> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvleft01
 
-12h45> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+12h45> /home/oracle/plescripts/db/delete_tns_alias.sh -tnsalias=PDBFOO_OCI
 
 # Alias PDBFOO_OCI not found.
 
@@ -106,7 +109,7 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvleft01
 
-12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -tnsalias=PDBFOO_STBY_OCI
 
 # Alias PDBFOO_STBY_OCI not found.
 
@@ -154,7 +157,7 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
 
-12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_OCI
+12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -tnsalias=PDBFOO_OCI
 
 # Alias PDBFOO_OCI not found.
 
@@ -198,7 +201,7 @@ Connection to srvright01 closed.
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_stby_oci -host_name=srvright01
 
-12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -alias_name=PDBFOO_STBY_OCI
+12h46> /home/oracle/plescripts/db/delete_tns_alias.sh -tnsalias=PDBFOO_STBY_OCI
 
 # Alias PDBFOO_STBY_OCI not found.
 
