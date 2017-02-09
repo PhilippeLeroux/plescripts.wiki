@@ -2,10 +2,13 @@ Table of Contents
 =================
 
   * [Scripts](#scripts)
-  * [Création d'un PDB](#création-dun-pdb)
-  * [Création des services](#création-des-services)
-  * [Standby problème 'temporary file'](#standby-problème-temporary-file)
-  * [Suppression des services](#suppression-des-services)
+	* [Création d'un PDB](#création-dun-pdb)
+	* [Suppression d'un PDB](#suppression-dun-pdb)
+  * [Descriptions des étapes](#descriptions-des-étapes)
+	* [Création d'un PDB](#création-dun-pdb-1)
+	* [Création des services](#création-des-services)
+	* [Standby problème 'temporary file'](#standby-problème-temporary-file)
+	* [Suppression des services](#suppression-des-services)
 
 --------------------------------------------------------------------------------
 
@@ -15,16 +18,50 @@ Ils fonctionnent pour :
 * des bases single en dataguard
 * un RAC (sans dataguard)
 
-Ils automatisent l'ensemble des actions :
-* Création d'un PDB : `plescripts/db/create_pdb.sh`
-* Suppression d'un PDB : `plescripts/db/drop_pdb.sh`
+#### Création d'un PDB
+Utiliser le script : `plescripts/db/create_pdb.sh`
+```
+cd plescripts/db
+./create_pdb.sh -db=daisy -pdb=pdb12
+```
 
-Le reste du document décrit la création d'un PDB avant que ces scripts aient
-été créé.
+Pour chaque PDB sont créés :
+* 2 ou 4 services :
+	* `pdb12_oci` : pour les connexions oci.
+	* `pdb12_java` : pour les connexions java.
+	* `pdb12_stby_oci` : pour les connexions oci sur une standby en lecture seule.
+	* `pdb12_stby_java` : pour les connexions java sur une standby en lecture seule.
+
+* 2 alias TNS en local sur le serveur :
+	* `pdb12_oci` : sert pour les connexions utilisateurs normales.
+	* `syspdb12` : permet les connexions `sys` simplifiées par l'utilisation du `wallet` Oracle.
+
+* Le compte `sys` est enregistré dans le `wallet` Oracle avec l'alias `syspdb12`
+	
+	Pour se connecter `sys` sur un PDB il suffit donc de taper : `$ sqlplus /@syspdb12 as sysdba`
+
+Pour lister les connexions enregistrées dans le `wallet` :
+```
+$ ~/plescripts/db/wallet/list_credentials.sh
+```
+Le `wallet` est utilisé pour le compte `sys` d'un PDB est pour le compte utilisateur
+gérant un DBFS (s'il un DBFS est créé).
+
+#### Suppression d'un PDB
+Utiliser le script : `plescripts/db/drop_pdb.sh`
+
+Le script met à jour :
+* tnsnames.ora
+* le `wallet` Oracle
+* Si un `dbfs` est associé toutes les ressources associées sont supprimées.
 
 --------------------------------------------------------------------------------
 
-### Création d'un PDB
+### Descriptions des étapes
+Les chapitres ci dessous sont conservés comme aides mémoire, ils permettent de
+comprendre la logique des scripts ci dessus.
+
+#### Création d'un PDB
 
 ```
 sys@cdb$root> create pluggable database foo ADMIN USER syspdb identified by Oracle12;
@@ -32,7 +69,7 @@ sys@cdb$root> create pluggable database foo ADMIN USER syspdb identified by Orac
 Pluggable database created.
 ```
 
-### Création des services
+#### Création des services
 
 Le script `create_srv_for_dataguard.sh` permet de créer les services sur la base
 'primary' et sur la base 'standby'
@@ -229,7 +266,7 @@ Connection to srvright01 closed.
 oracle@srvleft01:LEFT:db>
 ```
 
-### Standby problème 'temporary file'
+#### Standby problème 'temporary file'
 
 Il est nécessaire de créer le 'temporary file' pour la PDB foo sur la base standby,
 voir l'alertlog de la standby :
@@ -277,7 +314,7 @@ SQL>
 
 Fonctionne car la base est en 'read only'.
 
-### Suppression des services
+#### Suppression des services
 
 Le script `drop_all_services_for_pdb.sh` permet de supprimer tous les services
 associés à un pdb.

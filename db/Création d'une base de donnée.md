@@ -184,6 +184,9 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		MOUNTED  EXTERN  N         512   4096  1048576     32752    30560                0           30560              0             N  FRA/
 		```
 
+	La descriptions des caractéristiques d'un PDB et de leur création est décrite
+	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
 --------------------------------------------------------------------------------
 
 ###	Description des scripts liées à la gestion des services et du TNS.
