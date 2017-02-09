@@ -4,6 +4,7 @@ Table of Contents
   * [Scripts](#scripts)
 	* [Création d'un PDB](#création-dun-pdb)
 	* [Suppression d'un PDB](#suppression-dun-pdb)
+	* [BUG](#BUG)
   * [Descriptions des étapes](#descriptions-des-étapes)
 	* [Création d'un PDB](#création-dun-pdb-1)
 	* [Création des services](#création-des-services)
@@ -54,6 +55,81 @@ Le script met à jour :
 * tnsnames.ora
 * le `wallet` Oracle
 * Si un `dbfs` est associé toutes les ressources associées sont supprimées.
+
+#### BUG
+Bug avec le Wallet Manager pour démarrer une base avec `sqlplus`
+
+Le CDC `tchouri` contient un PDB `pdb1414`, le compte sysdba de `pdb1414` est
+enregistré dans le Wallet Manager :
+```
+oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
+# Connect string : syspdb1414, user : sys
+```
+
+Les connexions suivantes fonctionne correctement :
+* Sur le CDC
+```
+racle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
+
+SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:07 2017
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+and Real Application Testing options
+
+sys@cdb$root> 
+```
+* Sur `pdb1414`
+```
+oracle@srvtchouri01:TCHOURI:db> sqlplus /@syspdb1414 as sysdba
+
+SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:03 2017
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+and Real Application Testing options
+
+sys@pdb1414>
+```
+
+Arrêt de la base `tchouri` avec `sqlplus` aucun problème :
+```
+sys@cdb$root> shutdown immediate
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+sys@cdb$root> 
+```
+
+Démarrage de la base `tchouri` avec `sqlplus` problème :
+```
+idle> startup
+ORA-01078: failure in processing system parameters
+ORA-01565: error in identifying file '+DATA/TCHOURI/spfileTCHOURI.ora'
+ORA-17503: ksfdopn:2 Failed to open file +DATA/TCHOURI/spfileTCHOURI.ora
+ORA-15056: additional error message
+ORA-17503: ksfdopn:2 Failed to open file +DATA/TCHOURI/spfiletchouri.ora
+ORA-12578: TNS:wallet open failed
+ORA-06512: at line 4
+idle>
+```
+
+Par contre le démarrage avec `srvctl` fonctionne :
+```
+oracle@srvtchouri01:TCHOURI:db> srvctl start database -db tchouri
+```
+
+Pour pouvoir démarrer la base avec `sqlplus` il faut supprimer le Wallet Manager.
+
+**Ou ais je merdé ?**
 
 --------------------------------------------------------------------------------
 
