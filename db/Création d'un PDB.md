@@ -46,7 +46,7 @@ Pour lister les connexions enregistrées dans le `wallet` :
 $ ~/plescripts/db/wallet/list_credentials.sh
 ```
 Le `wallet` est utilisé pour le compte `sys` d'un PDB et pour le compte utilisateur
-gérant un DBFS (s'il un DBFS est créé).
+gérant un DBFS (si un DBFS est créé).
 
 #### Suppression d'un PDB
 Utiliser le script : `plescripts/db/drop_pdb.sh`
