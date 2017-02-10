@@ -54,19 +54,19 @@ Utiliser le script : `plescripts/db/drop_pdb.sh`
 Le script met à jour :
 * tnsnames.ora
 * le `wallet` Oracle
-* Si un `dbfs` est associé toutes les ressources associées sont supprimées.
+* Si un `dbfs` existe toutes les ressources associées sont supprimées.
 
 #### BUG
 Bug avec le Wallet Manager pour démarrer une base avec `sqlplus`
 
-Le CDC `tchouri` contient un PDB `pdb1414`, le compte sysdba de `pdb1414` est
+Le CDC `tchouri` contient un PDB `pdb1414`, le compte sys de `pdb1414` est
 enregistré dans le Wallet Manager :
 ```
 oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
 # Connect string : syspdb1414, user : sys
 ```
 
-Les connexions suivantes fonctionne correctement :
+Les connexions suivantes fonctionnent correctement :
 * Sur le CDC
 ```
 racle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
@@ -134,8 +134,8 @@ Pour pouvoir démarrer la base avec `sqlplus` il faut supprimer le Wallet Manage
 --------------------------------------------------------------------------------
 
 ### Descriptions des étapes
-Les chapitres ci dessous sont conservés comme aides mémoire, ils permettent de
-comprendre la logique des scripts ci dessus.
+Les chapitres ci-dessous sont conservés comme aides mémoire, ils permettent de
+comprendre la logique des scripts ci-dessus.
 
 #### Création d'un PDB
 
