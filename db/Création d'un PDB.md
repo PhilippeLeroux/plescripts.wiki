@@ -38,14 +38,14 @@ Pour chaque PDB sont créés :
 	* `syspdb12` : permet les connexions `sys` simplifiées par l'utilisation du `wallet` Oracle.
 
 * Le compte `sys` est enregistré dans le `wallet` Oracle avec l'alias `syspdb12`
-	
+
 	Pour se connecter `sys` sur un PDB il suffit donc de taper : `$ sqlplus /@syspdb12 as sysdba`
 
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
 $ ~/plescripts/db/wallet/list_credentials.sh
 ```
-Le `wallet` est utilisé pour le compte `sys` d'un PDB est pour le compte utilisateur
+Le `wallet` est utilisé pour le compte `sys` d'un PDB et pour le compte utilisateur
 gérant un DBFS (s'il un DBFS est créé).
 
 #### Suppression d'un PDB
@@ -81,7 +81,7 @@ Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
 With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
 and Real Application Testing options
 
-sys@cdb$root> 
+sys@cdb$root>
 ```
 * Sur `pdb1414`
 ```
@@ -106,7 +106,7 @@ sys@cdb$root> shutdown immediate
 Database closed.
 Database dismounted.
 ORACLE instance shut down.
-sys@cdb$root> 
+sys@cdb$root>
 ```
 
 Démarrage de la base `tchouri` avec `sqlplus` problème :
