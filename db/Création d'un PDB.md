@@ -23,8 +23,16 @@ Ils fonctionnent pour :
 
 Attention à l'espace disque avant de créer un PDB, avec la 12c on peut très vite
 créer de nouveaux PDB, mais par défaut la taille de la base est petite.
-L'espace du DG `DATA` peut donc rapidement être saturé pouvant entraîner des
-corruptions de blocs. Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+L'espace du DG `DATA` peut donc rapidement être saturé.
+* Pour visualiser l'espace disponible :
+	```
+	oracle@srvdaisy01:DAISY1:~> asmcmd lsdg
+	State    Type    Rebal  Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
+	MOUNTED  NORMAL  N         512   4096  1048576     18420    17689             6140            5774              0             Y  CRS/
+	MOUNTED  EXTERN  N         512   4096  1048576     16368     5260                0            5260              0             N  DATA/
+	MOUNTED  EXTERN  N         512   4096  1048576     16368    10483                0           10483              0             N  FRA/
+	```
+* Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
 
 Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
