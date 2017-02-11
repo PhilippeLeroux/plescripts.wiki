@@ -25,6 +25,7 @@ Attention à l'espace disque avant de créer un PDB, avec la 12c on peut très v
 créer de nouveaux PDB, mais par défaut la taille de la base est petite.
 L'espace du DG `DATA` peut donc rapidement être saturé.
 * Pour visualiser l'espace disponible :
+
 	```
 	oracle@srvdaisy01:DAISY1:~> asmcmd lsdg
 	State    Type    Rebal  Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
