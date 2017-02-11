@@ -2,9 +2,10 @@ Table of Contents
 =================
 
   * [Scripts](#scripts)
+	* [Espace disque](#espace-disque)
 	* [Création d'un PDB](#création-dun-pdb)
 	* [Suppression d'un PDB](#suppression-dun-pdb)
-	* [BUG](#BUG)
+	* [BUG](#bug)
   * [Descriptions des étapes](#descriptions-des-étapes)
 	* [Création d'un PDB](#création-dun-pdb-1)
 	* [Création des services](#création-des-services)
@@ -19,7 +20,7 @@ Ils fonctionnent pour :
 * des bases single en dataguard
 * un RAC (sans dataguard)
 
-#### Création d'un PDB
+#### Espace disque
 
 Attention à l'espace disque avant de créer un PDB, avec la 12c on peut très vite
 créer de nouveaux PDB, mais par défaut la taille de la base est petite.
@@ -34,6 +35,8 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 	MOUNTED  EXTERN  N         512   4096  1048576     16368    10483                0           10483              0             N  FRA/
 	```
 * Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+
+#### Création d'un PDB
 
 Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
