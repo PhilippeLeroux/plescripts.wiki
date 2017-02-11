@@ -41,6 +41,11 @@ Pour chaque PDB sont créés :
 
 	Pour se connecter `sys` sur un PDB il suffit donc de taper : `$ sqlplus /@syspdb12 as sysdba`
 
+	Il est toujours possible d'utiliser : `sqlplus sys/Oracle12@pdb02_oci as sysdba`
+
+	Dans le cas d'un RAC l'alias `syspdb12` n'utilise pas la `scan` mais le nom du
+	serveur local.
+
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
 $ ~/plescripts/db/wallet/list_credentials.sh
@@ -127,9 +132,8 @@ Par contre le démarrage avec `srvctl` fonctionne :
 oracle@srvtchouri01:TCHOURI:db> srvctl start database -db tchouri
 ```
 
-Pour pouvoir démarrer la base avec `sqlplus` il faut supprimer le Wallet Manager.
-
-**Ou ais je merdé ?**
+Pour pouvoir démarrer la base avec `sqlplus` il faut supprimer le Wallet Manager :
+**ou ais je merdé ?**
 
 --------------------------------------------------------------------------------
 

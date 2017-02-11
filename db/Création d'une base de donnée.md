@@ -184,6 +184,12 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		MOUNTED  EXTERN  N         512   4096  1048576     32752    30560                0           30560              0             N  FRA/
 		```
 
+	Connexions sys :
+	* Pour se connecter sur le `CDB` : `sqlplys sys/Oracle12 as sysdba`
+	* Pour se connecter sur le `pdb01` 2 solutions :
+		* `sqlplus sys/Oracle12@pdb01_oci as sysdba`
+		* `sqlplus /@sysdb01 as sysdba` (Utilisation du wallet Oracle)
+
 	La descriptions des caractéristiques d'un PDB et de leur création est décrite
 	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
 
