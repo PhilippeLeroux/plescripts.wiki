@@ -20,11 +20,21 @@ Ils fonctionnent pour :
 * un RAC (sans dataguard)
 
 #### Création d'un PDB
-Utiliser le script : `plescripts/db/create_pdb.sh`
+
+Attention à l'espace disque avant de créer un PDB, avec la 12c on peut très vite
+créer de nouveaux PDB, mais par défaut la taille de la base est petite.
+L'espace du DG `DATA` peut donc rapidement être saturé pouvant entraîner des
+corruptions de blocs. Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+
+Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
 cd plescripts/db
 ./create_pdb.sh -db=daisy -pdb=pdb12
 ```
+
+Si la base a été créées avec un PDB contenant les schémas de démo Oracle le
+PDB `pdb_samples` a été créé. Utiliser le flag `-from_samples` pour cloner ce
+PDB, sinon c'est le PDB `pdb$seed` qui est utilisé.
 
 Pour chaque PDB sont créés :
 * 2 ou 4 services :
