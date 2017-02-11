@@ -75,6 +75,12 @@ $ ~/plescripts/db/wallet/list_credentials.sh
 Le `wallet` est utilisé pour le compte `sys` d'un PDB et pour le compte utilisateur
 gérant un DBFS (si un DBFS est créé).
 
+Pour effectuer un backup :
+```
+$ cd ~/plescripts/db
+$ ./image_copy_backup.sh
+```
+
 #### Suppression d'un PDB
 Utiliser le script : `plescripts/db/drop_pdb.sh`
 
