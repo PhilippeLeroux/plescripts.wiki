@@ -53,7 +53,7 @@ git push --force --set-upstream origin master
 
 ###	Corriger le message du dernier commit pousser sur GitHub
 ```
-git commit --ammend
+git commit --amend
 git push -f
 ```
 
