@@ -68,6 +68,8 @@ Pour chaque PDB sont créés :
 	Dans le cas d'un RAC l'alias `syspdb12` n'utilise pas la `scan` mais le nom du
 	serveur local.
 
+	Pour ne pas utiliser le Wallet utiliser l'option `-no_wallet`
+
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
 $ ~/plescripts/db/wallet/list_credentials.sh

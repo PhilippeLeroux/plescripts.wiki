@@ -63,6 +63,8 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	avec le compte sys il faut donc utiliser la syntaxe : `sqlplus sys/Oracle12 as sysbda`
 
 	Paramètres utiles :
+	 - `-no_wallet` : Par défaut les connexions `sys` des PDBs sont enregistrées dans le Wallet d'Oracle.
+	 Cette option permet de passer cette étape.
 	 - `-db_type=RACONENODE` : crée un RAC One Node avec le service `ron_'nom_du_serveur ou est crée la base'` (ron = rac one node)
 
 	 - `-pdbName` : permet de nommer la PDB créée.
