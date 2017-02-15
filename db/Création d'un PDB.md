@@ -103,37 +103,37 @@ oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
 
 Les connexions suivantes fonctionnent correctement :
 * Sur le CDC
-```
-racle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
+	```
+	racle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
 
-SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:07 2017
+	SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:07 2017
 
-Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+	Copyright (c) 1982, 2014, Oracle.  All rights reserved.
 
 
-Connected to:
-Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
-With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
-and Real Application Testing options
+	Connected to:
+	Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+	With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+	and Real Application Testing options
 
-sys@cdb$root>
-```
+	sys@cdb$root>
+	```
 * Sur `pdb1414`
-```
-oracle@srvtchouri01:TCHOURI:db> sqlplus /@syspdb1414 as sysdba
+	```
+	oracle@srvtchouri01:TCHOURI:db> sqlplus /@syspdb1414 as sysdba
 
-SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:03 2017
+	SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:03 2017
 
-Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+	Copyright (c) 1982, 2014, Oracle.  All rights reserved.
 
 
-Connected to:
-Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
-With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
-and Real Application Testing options
+	Connected to:
+	Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+	With the Partitioning, Automatic Storage Management, OLAP, Advanced Analytics
+	and Real Application Testing options
 
-sys@pdb1414>
-```
+	sys@pdb1414>
+	```
 
 Arrêt de la base `tchouri` avec `sqlplus` aucun problème :
 ```
