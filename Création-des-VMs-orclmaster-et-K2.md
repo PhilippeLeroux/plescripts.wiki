@@ -273,7 +273,7 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 --------------------------------------------------------------------------------
 
-### Création de la VM d'infrastructure K2
+### Création de la VM d'infrastructure : K2
 
 Exécuter : `./02_install_vm_infra.sh`
 
@@ -283,18 +283,22 @@ Lorque le script se termine la VM est prête.
 
 Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
-Démarrer automatiquement `K2` au démarrage du `virtual-host` :
-* Copier le fichier `setup_first_vms/K2.service` dans le répertoire `/usr/lib/systemd/system`
-* Activer le service : `systemctl enable K2`
+Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 
-__Notes :__ Pour gagner du temps dans les testes de création des 2 VMs il est possible
-de faire une sauvegarde du dépôt de `K2` sur le `virtual-host`. Si le serveur K2
-est recréé le backup sera utilisé ce qui réduit considérablement la durée des tests.
+Pour démarrer le serveur `K2` toujours utiliser :
+* la commande : `start_vm K2`
+* ou : `systemctl start K2` si le service a été créé.
+
+__Notes :__ \
+Pour gagner du temps dans les testes de création des 2 VMs il est possible de
+faire une sauvegarde du dépôt de `K2` sur le `virtual-host`.\
+Si le serveur `K2` est recréé le backup sera utilisé ce qui réduit considérablement
+la durée des tests.\
 Exécuter, après la création de `K2`, le script `yum/backup_infra_repository.sh`.
 
 --------------------------------------------------------------------------------
 
-### Configuration du master orclmaster
+### Configuration du master : orclmaster
 
 Exécuter : `./03_install_vm_master.sh`
 
