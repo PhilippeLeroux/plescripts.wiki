@@ -269,7 +269,7 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
 
-		**Une fois que la fenêtre ci dessus apparaît vous pouvez continuer.**
+		**Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
 
 --------------------------------------------------------------------------------
 
@@ -285,9 +285,9 @@ Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 
-Pour démarrer le serveur `K2` toujours utiliser :
-* la commande : `start_vm K2`
-* ou : `systemctl start K2` si le service a été créé.
+Pour démarrer le serveur `K2` toujours utiliser une des commandes :
+* `start_vm K2`
+* ou si le service a été créé : `systemctl start K2`
 
 __Notes :__ \
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de
