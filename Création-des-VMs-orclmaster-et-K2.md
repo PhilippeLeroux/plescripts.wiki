@@ -289,11 +289,14 @@ Pour démarrer le serveur `K2` toujours utiliser une des commandes :
 * `start_vm K2`
 * ou si le service a été créé : `systemctl start K2`
 
-__Notes :__ \n
+__Notes :__
+
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de
-faire une sauvegarde du dépôt de `K2` sur le `virtual-host`.\n
+faire une sauvegarde du dépôt de `K2` sur le `virtual-host`.
+
 Si le serveur `K2` est recréé le backup sera utilisé ce qui réduit considérablement
-la durée des tests.\n
+la durée des tests.
+
 Exécuter, après la création de `K2`, le script `yum/backup_infra_repository.sh`.
 
 --------------------------------------------------------------------------------
