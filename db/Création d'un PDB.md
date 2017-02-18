@@ -15,6 +15,9 @@ Table of Contents
 --------------------------------------------------------------------------------
 
 ### Scripts
+__Remarque :__ Pour pouvoir créer un PDB il faut avoir créé un CDB (une base avec
+container) instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'une-base-de-donn%C3%A9e)
+
 Ils fonctionnent pour :
 * une base single
 * des bases single en dataguard
