@@ -241,6 +241,8 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 * Define the identifier : `./define_new_server.sh -db=daisy`
 
+	(Add parameter -standby=donald if you project to build a dataguard)
+
 * Clone and setup the server : `./clone_master.sh -db=daisy`
 
 * Install grid software : `./install_grid.sh -db=daisy`
