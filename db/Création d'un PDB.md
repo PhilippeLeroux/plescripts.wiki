@@ -40,8 +40,8 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 
 Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
-cd plescripts/db
-./create_pdb.sh -db=daisy -pdb=pdb12
+oracle@srvdaisy01:DAISY1:~> cd plescripts/db
+oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
 ```
 
 Si la base a été créées avec un PDB contenant les schémas de démo Oracle le
@@ -72,15 +72,15 @@ Pour chaque PDB sont créés :
 
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
-$ ~/plescripts/db/wallet/list_credentials.sh
+oracle@srvdaisy01:DAISY1:~> ~/plescripts/db/wallet/list_credentials.sh
 ```
 Le `wallet` est utilisé pour le compte `sys` d'un PDB et pour le compte utilisateur
 gérant un DBFS (si un DBFS est créé).
 
 Pour effectuer un backup :
 ```
-$ cd ~/plescripts/db
-$ ./image_copy_backup.sh
+oracle@srvdaisy01:DAISY1:~> cd ~/plescripts/db
+oracle@srvdaisy01:DAISY1:db> ./image_copy_backup.sh
 ```
 
 #### Suppression d'un PDB
@@ -104,7 +104,7 @@ oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
 Les connexions suivantes fonctionnent correctement :
 * Sur le CDC
 	```
-	racle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
+	oracle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
 
 	SQL*Plus: Release 12.1.0.2.0 Production on Thu Feb 9 12:24:07 2017
 

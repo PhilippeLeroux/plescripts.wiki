@@ -78,10 +78,12 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	 - `-policyManaged` : permet, dans le cas d'un RAC, d'utiliser des services 'Policy Managed'
 
-	 - `-serverPoolName` : dans le cas d'un RAC 'Policy Managed' permet de spécifier
-	 le nom du 'pool' qui par défaut est `poolAllNodes`.
+		__Remarque :__ Sur une base de donnée 'Policy Managed' le nom des instances change, la
+		création d'une base `daisy` aura 2 instances `DAISY_1` et `DAISY_2`. Ce n'est pas un
+		bug c'est le comportement documenté.
 
-	   L'utilisation de ce paramètre active automatiquement `-policyManaged`
+	 - `-serverPoolName` : dans le cas d'un RAC 'Policy Managed' permet de spécifier
+	 le nom du 'pool' qui, par défaut, est `poolAllNodes`.
 
 	Une sauvegarde est lancée avec `rman` une fois la base créée.
 
