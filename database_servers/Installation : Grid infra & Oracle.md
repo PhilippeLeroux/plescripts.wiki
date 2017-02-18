@@ -2,7 +2,7 @@
 
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
-* Mon virtual-host est mon desktop sous tumbleweed
+* Mon virtual-host est mon desktop sous openSUSE (tumbleweed)
 
 Configuration spécifique de mon [virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 
@@ -22,11 +22,10 @@ Les VMs `orclmaster & K2` doivent avoir été créées : [instructions](https://
 Monter le répertoire d'installation : `ssh root@srvdaisy01 mount /mnt/oracle_install`
 
 Se connecter avec le comptre `grid` :
-
 ```
 ssh grid@srvdaisy01
-cd /mnt/oracle_install/grid
-./runcluvfy.sh stage -pre crsinst -fixup -n srvdaisy01,srvdaisy02
+grid@srvdaisy01:+ASM:~> cd /mnt/oracle_install/grid
+grid@srvdaisy01:+ASM:grid> ./runcluvfy.sh stage -pre crsinst -fixup -n srvdaisy01,srvdaisy02
 ```
 
 --------------------------------------------------------------------------------
@@ -34,8 +33,8 @@ cd /mnt/oracle_install/grid
 ###	Installation du grid
 Depuis le virtual-host :
 ```
-cd ~/plescripts/database_servers
-./install_grid.sh -db=daisy
+$ cd ~/plescripts/database_servers
+$ ./install_grid.sh -db=daisy
 ```
 
 * Le grid est installé en standalone ou cluster en fonction de la configuration.
@@ -58,30 +57,29 @@ les autres hacks.
 
 ### Vérifications des recommandations et "best practices"
 
-Se connecter avec le comptre `grid` :
-
-```
-ssh grid@srvdaisy01
-cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
-```
-ou
-```
-ssh grid@srvdaisy01
-cd ~/plescripts/database_servers
-./cluster_verify.sh
-```
+* Se connecter avec le comptre `grid` :
+	```
+	$ ssh grid@srvdaisy01
+	grid@srvdaisy01:+ASM:~> cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
+	```
+* ou
+	```
+	$ ssh grid@srvdaisy01
+	grid@srvdaisy01:+ASM:~> cd ~/plescripts/database_servers
+	grid@srvdaisy01:+ASM:database_servers> ./cluster_verify.sh
+	```
 On obtient ainsi la liste des améliorations restant à faire...
 
 Le script `cluster_verify.sh` lance, par défaut, la vérification :
-"checks mandatory requirements and/or best practice recommendations"
+- "checks mandatory requirements and/or best practice recommendations"
 
 --------------------------------------------------------------------------------
 
 ###	Installation d'Oracle
 Depuis le virtual-host :
 ```
-cd ~/plescripts/database_servers
-./install_oracle.sh -db=daisy
+$ cd ~/plescripts/database_servers
+$ ./install_oracle.sh -db=daisy
 ```
 
 * Oracle est installé en standalone ou cluster.
