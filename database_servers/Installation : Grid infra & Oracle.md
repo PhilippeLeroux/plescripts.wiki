@@ -91,4 +91,4 @@ $ ./install_oracle.sh -db=daisy
 
 ###	Création d'une base
 
-Instructions [ici](https://github.com/PhilippeLeroux/plescripts/tree/master/db/README.md)
+Instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'une-base-de-donn%C3%A9e)
