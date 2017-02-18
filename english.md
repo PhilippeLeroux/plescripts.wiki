@@ -190,6 +190,7 @@ If there are errors, correct them, do not continue.
 #### Build servers orclmaster and K2
 * orclmaster used to build database servers.
 * K2 server :
+	* DNS
 	* NTP
 	* GATEWAY
 	* SAN (iSCSI with target)
