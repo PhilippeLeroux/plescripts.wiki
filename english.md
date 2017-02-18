@@ -415,6 +415,11 @@ PING google.com (216.58.205.14) 56(84) bytes of data.
 rtt min/avg/max/mdev = 21.087/21.087/21.087/0.000 ms
 ```
 
+#### English translation for other pages
+Sorry but there will be no translation for the other pages. This pages are my
+personal documentation (and write english it's not easy for me). But I make
+effort to translate help within scripts you can used parameter -h.
+
 --------------------------------------------------------------------------------
 
 ### LICENCE
