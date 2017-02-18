@@ -58,11 +58,13 @@ les autres hacks.
 ### Vérifications des recommandations et "best practices"
 
 * Se connecter avec le comptre `grid` :
+
 	```
 	$ ssh grid@srvdaisy01
 	grid@srvdaisy01:+ASM:~> cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
 	```
 * ou
+
 	```
 	$ ssh grid@srvdaisy01
 	grid@srvdaisy01:+ASM:~> cd ~/plescripts/database_servers
