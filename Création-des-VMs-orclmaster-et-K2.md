@@ -289,6 +289,20 @@ Pour démarrer le serveur `K2` toujours utiliser une des commandes :
 * `start_vm K2`
 * ou si le service a été créé : `systemctl start K2`
 
+Par défaut `K2` synchronise sont horloge sur internet via chrony. S'il n'a pas
+d'accés à internet éditer le fichier `/etc/chrony.conf` et remplacer les lignes :
+```
+[root@K2 ~]# cat /etc/chrony.conf
+# Use public servers from the pool.ntp.org project.
+# Please consider joining the pool (http://www.pool.ntp.org/join.html).
+server 0.rhel.pool.ntp.org iburst
+server 1.rhel.pool.ntp.org iburst
+server 2.rhel.pool.ntp.org iburst
+server 3.rhel.pool.ntp.org iburst
+[skipped]
+```
+Par le nom d'un serveur de temps valide, ex : `server <virtual-host> burst`
+
 __Notes :__
 
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de
