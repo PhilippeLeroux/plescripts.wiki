@@ -301,7 +301,7 @@ server 2.rhel.pool.ntp.org iburst
 server 3.rhel.pool.ntp.org iburst
 [skipped]
 ```
-Par le nom d'un serveur de temps valide, ex : `server <virtual-host> burst`
+Par le nom d'un serveur de temps valide, ex : `server <virtual-host> iburst`
 
 __Notes :__
 

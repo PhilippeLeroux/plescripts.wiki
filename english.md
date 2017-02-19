@@ -242,7 +242,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	server 3.rhel.pool.ntp.org iburst
 	[skipped]
 	```
-	with a valide server, ex : `server <virtual-host> burst`
+	with a valide server, ex : `server <virtual-host> iburst`
 
 4. Execute script : `./03_install_vm_master.sh`
 
