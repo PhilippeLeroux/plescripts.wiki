@@ -359,24 +359,24 @@ connect: Network is unreachable
 [root@srvsaturne01 ~]# ifconfig
 eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 192.250.240.101  netmask 255.255.255.0  broadcast 192.250.240.255
-        inet6 fe80::a00:27ff:fe53:72  prefixlen 64  scopeid 0x20<link>
-        ether 08:00:27:53:00:72  txqueuelen 1000  (Ethernet)
-        RX packets 592  bytes 69682 (68.0 KiB)
+        inet6 fe80::a00:27ff:fe97:2a69  prefixlen 64  scopeid 0x20<link>
+        ether 08:00:27:97:2a:69  txqueuelen 1000  (Ethernet)
+        RX packets 15527  bytes 2129584 (2.0 MiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 524  bytes 59138 (57.7 KiB)
+        TX packets 17231  bytes 9325146 (8.8 MiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9000
         inet 66.60.60.101  netmask 255.255.255.0  broadcast 66.60.60.255
-        inet6 fe80::a00:27ff:feb1:a2b9  prefixlen 64  scopeid 0x20<link>
-        ether 08:00:27:b1:a2:b9  txqueuelen 1000  (Ethernet)
-        RX packets 138733  bytes 431231138 (411.2 MiB)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 93572  bytes 51173404 (48.8 MiB)
+        inet6 fe80::a00:27ff:fe59:cad9  prefixlen 64  scopeid 0x20<link>
+        ether 08:00:27:59:ca:d9  txqueuelen 1000  (Ethernet)
+        RX packets 14239027  bytes 173530010390 (161.6 GiB)
+        RX errors 0  dropped 0  overruns 0  frame 81
+        TX packets 8936280  bytes 1948520892 (1.8 GiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        ether 08:00:27:f8:5d:f7  txqueuelen 1000  (Ethernet)
+        ether 08:00:27:f0:18:83  txqueuelen 1000  (Ethernet)
         RX packets 3  bytes 126 (126.0 B)
         RX errors 0  dropped 0  overruns 0  frame 0
         TX packets 0  bytes 0 (0.0 B)
@@ -385,10 +385,10 @@ eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
         inet 127.0.0.1  netmask 255.0.0.0
         inet6 ::1  prefixlen 128  scopeid 0x10<host>
-        loop  txqueuelen 0  (Local Loopback)
-        RX packets 274  bytes 107894 (105.3 KiB)
+        loop  txqueuelen 0  (Boucle locale)
+        RX packets 3838  bytes 744156 (726.7 KiB)
         RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 274  bytes 107894 (105.3 KiB)
+        TX packets 3838  bytes 744156 (726.7 KiB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 

@@ -14,7 +14,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
-1.	Définir le serveur : `define_new_server.sh`
+2.	Définir le serveur : `define_new_server.sh`
 
 	La première étape consiste à créer un identifiant, par la suite
 	cette identifiant sera utilisé par tous les autres scripts.
@@ -120,7 +120,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 		* `-size_dg_gb` permet de choisir la taille des DGs
 
-2.	Clonage des VMs
+3.	Clonage des VMs
 
 	_Pense bête :_  Le script `~/plescripts/yum/update_master.sh` met à jour les
 	RPMs du master à partir du dépôt sur K2, plus d'informations [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-à-Jour-de-lOS)
@@ -229,7 +229,52 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 			./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
 			```
 
-3.	Description des comptes utilisateurs
+4.	Description du réseau
+
+	Chaque serveur possède 3 interfaces réseau :
+	* eth0 : réseau public 192.250.240/24
+	* eth1 : réseau SAN 66.60.60/24
+	* eht2 : réseau RAC 66.60.20/24 non configuré sur un standalone server.
+
+	Ex :
+	```
+	[root@srvsaturne01 ~]# ifconfig
+	eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+			inet 192.250.240.101  netmask 255.255.255.0  broadcast 192.250.240.255
+			inet6 fe80::a00:27ff:fe97:2a69  prefixlen 64  scopeid 0x20<link>
+			ether 08:00:27:97:2a:69  txqueuelen 1000  (Ethernet)
+			RX packets 15527  bytes 2129584 (2.0 MiB)
+			RX errors 0  dropped 0  overruns 0  frame 0
+			TX packets 17231  bytes 9325146 (8.8 MiB)
+			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+	eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9000
+			inet 66.60.60.101  netmask 255.255.255.0  broadcast 66.60.60.255
+			inet6 fe80::a00:27ff:fe59:cad9  prefixlen 64  scopeid 0x20<link>
+			ether 08:00:27:59:ca:d9  txqueuelen 1000  (Ethernet)
+			RX packets 14239027  bytes 173530010390 (161.6 GiB)
+			RX errors 0  dropped 0  overruns 0  frame 81
+			TX packets 8936280  bytes 1948520892 (1.8 GiB)
+			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+	eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+			ether 08:00:27:f0:18:83  txqueuelen 1000  (Ethernet)
+			RX packets 3  bytes 126 (126.0 B)
+			RX errors 0  dropped 0  overruns 0  frame 0
+			TX packets 0  bytes 0 (0.0 B)
+			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+	lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+			inet 127.0.0.1  netmask 255.0.0.0
+			inet6 ::1  prefixlen 128  scopeid 0x10<host>
+			loop  txqueuelen 0  (Boucle locale)
+			RX packets 3838  bytes 744156 (726.7 KiB)
+			RX errors 0  dropped 0  overruns 0  frame 0
+			TX packets 3838  bytes 744156 (726.7 KiB)
+			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+	```
+
+5.	Description des comptes utilisateurs
 
 	En plus de `root` 2 comptes sont créés `oracle` et `grid`. Les 3 comptes doivent
 	pouvoir utiliser les commandes permettant d'agir sur le CRS (crsctl) ou lire
@@ -263,7 +308,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		de l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
 		sont créés pour ça.
 
-4.	Installation des logiciels Oracle
+6.	Installation des logiciels Oracle
 
 	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
 	du logiciel Oracle sont mis en œuvres.
