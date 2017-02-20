@@ -4,6 +4,9 @@
 * virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous tumbleweed.
 
+**20/02/2007 correction bug historique** l'installation avant cette date échouait
+si l'adresse du serveur DNS n'était pas `192.168.1.1` voir [ici](#exécuter-le-script-configure_globalcfgsh)
+
 --------------------------------------------------------------------------------
 
 ### Configuration du virtual-host
@@ -38,7 +41,7 @@
 		* Domain `orcl`
 		* Adresse `192.250.240.3`
 
-		192.168.X.X correspond à l'adresse de la box.
+		`192.168.X.X` correspond à l'adresse de la box ou l'adresse du serveur DNS principal.
 
 		Pour openSUSE (si NetworkManager n'est pas utilisé) éditer le fichier
 		`/etc/sysconfig/network/config` puis modifier :
@@ -110,7 +113,15 @@
 
 * Exécuter le script `configure_global.cfg.sh`
 
-	Met à jour certaines variables du fichier global.cfg
+	**20/02/2007 correction bug historique** l'installation du serveur `K2` échouait si
+	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` (l'accès
+	internet n'était pas possible) une nouvelle variable a été ajoutée, il est
+	nécessaire de rafraîchir les scripts et de relancer la configuration.
+
+	Met à jour certaines variables du fichier `global.cfg`.
+
+	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
+	sur `enter` sinon saisir une autre valeur.
 
 	```
 	$ cd $HOME/plescripts
@@ -121,17 +132,23 @@
 	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 
-	# ===========================================================================
-	16h01> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+	# Main DNS/box IP :
+	# Press <enter> to select : 192.168.1.1
 
-	16h01> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+	# ================================================================================================
+	10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
 
-	16h01> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+	10h59> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
-	16h01> sed -i 's~vm_path=.*$~vm_path="/home/kangs/VirtualBox VMs"~g' ~/plescripts/global.cfg
+	10h59> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
 
-	16h01> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="/home/kangs/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-	16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+	10h59> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+	10h59> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+
+	10h59> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+
+	10h59> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+	10h59> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 	```
 
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
@@ -140,49 +157,50 @@
 
 	```
 	$ ./validate_config.sh
-	# Running : ./validate_config.sh
+	# ================================================================================================
+	# Directory exists '/home/kangs/plescripts' [ok]
 
-	# ===========================================================================
-	# Directory exist '/home/kangs/plescripts' [ok]
-
+	# ================================================================================================
 	# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+
 	# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
 
-	# Validate NFS exports from kangs :
+	# ================================================================================================
+	# Validate NFS exports from kangs on network 192.250.240.0 :
 	#       - /home/kangs/plescripts [ok]
 	#       - /home/kangs/oracle_install/12.1 [ok]
 	#       - /home/kangs/ISO/oracle_linux_7 [ok]
 
-	# ===========================================================================
-	# ISO Oracle Linux 7 exist /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+	# ================================================================================================
+	# ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
-	# ===========================================================================
+	# ================================================================================================
+	# Validate main DNS 192.168.1.1 [ok]
+
+	# ================================================================================================
 	# Validate resolv.conf
 	#  - Test : search orcl [ok]
-	#  - Test : nameserver 192.240.230.3 [ok]
+	#  - Test : nameserver 192.250.240.3 [ok]
 
-	# ===========================================================================
+	# ================================================================================================
 	# $PATH contains ~/plescripts/shell [ok]
 
 	# Installed :
-	# VBoxManage [ok]
-	# nc         [ok]
-	# ssh        [ok]
-	# git        [ok]
-	# tmux       [ok]
+	#   VBoxManage [ok]
+	#   nc         [ok]
+	#   ssh        [ok]
+	#   git        [ok]
+	#   tmux       [ok]
 
-	# ===========================================================================
-	08h37> ~/plescripts/shell/set_plescripts_acl.sh
-	# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
-
-	# ===========================================================================
+	# ================================================================================================
 	# ~/plescripts/configure_global.cfg.sh executed [ok]
 
-	# ===========================================================================
+	# ================================================================================================
+	11h06> ~/plescripts/shell/set_plescripts_acl.sh
 	# Positionne les acls sur ~/plescripts
-	08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
+	11h06> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x ~/plescripts/
 
-	# ===========================================================================
+	# ================================================================================================
 	# Configuration [ok]
 	```
 

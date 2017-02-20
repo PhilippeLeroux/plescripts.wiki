@@ -56,7 +56,7 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 How to do this depend of your distribution.
 
-192.168.X.X is your ISP.
+`192.168.X.X` is your ISP or main DNS server.
 
 For openSUSE (without NetworkManager) edit `/etc/sysconfig/network/config` and modify :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
@@ -111,6 +111,9 @@ $ cat /etc/exports
 ```
 
 #### Update file global.cfg
+
+If default value it's ok press `return` key or enter appropriate value.
+
 Execute script `configure_global.cfg.sh`, output sample :
 ```
 $ cd $HOME/plescripts
@@ -121,71 +124,77 @@ $ ./configure_global.cfg.sh
 # Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 # Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 
-# ===========================================================================
-16h01> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+# Main DNS/box IP :
+# Press <enter> to select : 192.168.1.1
 
-16h01> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+# ================================================================================================
+10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
 
-16h01> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+10h59> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
-16h01> sed -i 's~vm_path=.*$~vm_path="/home/kangs/VirtualBox VMs"~g' ~/plescripts/global.cfg
+10h59> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
 
-16h01> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="/home/kangs/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-16h01> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+10h59> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+10h59> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+
+10h59> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+
+10h59> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+10h59> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 ```
 
 #### Validate the configuration
 Execute script `validate_config.sh`, output sample :
 ```
 $ cd ~/plescripts
-$ ./validate_config.sh
-# Running : ./validate_config.sh
+# ================================================================================================
+# Directory exists '/home/kangs/plescripts' [ok]
 
-# ===========================================================================
-# Directory exist '/home/kangs/plescripts' [ok]
-
+# ================================================================================================
 # Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+
 # Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
 
-# Validate NFS exports from kangs :
+# ================================================================================================
+# Validate NFS exports from kangs on network 192.250.240.0 :
 #       - /home/kangs/plescripts [ok]
 #       - /home/kangs/oracle_install/12.1 [ok]
 #       - /home/kangs/ISO/oracle_linux_7 [ok]
 
-# ===========================================================================
-# ISO Oracle Linux 7 exist /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+# ================================================================================================
+# ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
-# ===========================================================================
+# ================================================================================================
+# Validate main DNS 192.168.1.1 [ok]
+
+# ================================================================================================
 # Validate resolv.conf
 #  - Test : search orcl [ok]
-#  - Test : nameserver 192.240.230.3 [ok]
+#  - Test : nameserver 192.250.240.3 [ok]
 
-# ===========================================================================
+# ================================================================================================
 # $PATH contains ~/plescripts/shell [ok]
 
 # Installed :
-# VBoxManage [ok]
-# nc         [ok]
-# ssh        [ok]
-# git        [ok]
-# tmux       [ok]
+#   VBoxManage [ok]
+#   nc         [ok]
+#   ssh        [ok]
+#   git        [ok]
+#   tmux       [ok]
 
-# ===========================================================================
-08h37> ~/plescripts/shell/set_plescripts_acl.sh
-# Running : /home/kangs/plescripts/shell/set_plescripts_acl.sh
-
-# ===========================================================================
+# ================================================================================================
 # ~/plescripts/configure_global.cfg.sh executed [ok]
 
-# ===========================================================================
+# ================================================================================================
+11h06> ~/plescripts/shell/set_plescripts_acl.sh
 # Positionne les acls sur ~/plescripts
-08h37> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x /home/kangs/plescripts/
+11h06> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x ~/plescripts/
 
-# ===========================================================================
+# ================================================================================================
 # Configuration [ok]
 ```
 
-If there are errors, correct them, do not continue.
+If there are **errors**, correct them, **do not continue**.
 
 #### Build servers orclmaster and K2
 * orclmaster used to build database servers.
