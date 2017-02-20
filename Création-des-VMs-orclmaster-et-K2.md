@@ -5,7 +5,7 @@
 * Mon virtual-host est mon desktop sous tumbleweed.
 
 **20/02/2007 correction bug historique** l'installation avant cette date échouait
-si l'adresse du serveur DNS n'était pas `192.168.1.1` voir [ici](#exécuter-le-script-configure_globalcfgsh)
+si l'adresse du serveur DNS n'était pas `192.168.1.1` voir section : Exécuter le script configure_global.cfg.sh
 
 --------------------------------------------------------------------------------
 
@@ -232,7 +232,6 @@ $ ./00_create_install_iso.sh -h
 		[-keymap=detect]   Keyboard mapping.
 		[-locale=detect]   Locale.
 		[-timezone=detect] Timezone.
-
 ```
 
 Le script demande le mot de passe root qui sera utilisé par toutes les VMs, par
