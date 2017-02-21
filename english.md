@@ -10,7 +10,7 @@ The main server is named K2, its role :
 No knowledge required to manage the SAN or the DNS, all actions are scripted.
 
 Don't work if the virtual-host is windows, you must use linux. Script are tested
-only on opensuse (tumbleweed).
+only on openSUSE (tumbleweed).
 
 virtual-host : machine that run VirtualBox.
 
@@ -23,6 +23,9 @@ virtual-guest : virtual machine (server).
 * Oracle Linux 7 : only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html)
+
+	Oracle versions that are newer than 12.1 are not available for public, look this blog [Tim Hall](https://oracle-base.com/blog/2017/01/08/how-to-get-started-with-oracle-database-12c-release-2-12-2-today/)
+	if you want work with Oracle 12.2
 
 * `plescripts` must be extrated in your `$HOME` :
 	```
