@@ -111,14 +111,14 @@ si l'adresse du serveur DNS n'était pas `192.168.1.1` voir section : Exécuter 
 		```
 		Pour rendre l'export effectif : `exportfs -au; exportfs -a`
 
-* Exécuter le script `configure_global.cfg.sh`
+* Mise à jour du fichier `global.cfg`
 
-	**20/02/2007 correction bug historique** l'installation du serveur `K2` échouait si
+	**20/02/2017 correction bug historique** l'installation du serveur `K2` échouait si
 	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` (l'accès
 	internet n'était pas possible) une nouvelle variable a été ajoutée, il est
 	nécessaire de rafraîchir les scripts et de relancer la configuration.
 
-	Met à jour certaines variables du fichier `global.cfg`.
+	Exécuter le script `configure_global.cfg.sh`
 
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
@@ -305,20 +305,6 @@ Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter l
 Pour démarrer le serveur `K2` toujours utiliser une des commandes :
 * `start_vm K2`
 * ou si le service a été créé : `systemctl start K2`
-
-Par défaut `K2` synchronise sont horloge sur internet via chrony. S'il n'a pas
-d'accés à internet éditer le fichier `/etc/chrony.conf` et remplacer les lignes :
-```
-[root@K2 ~]# cat /etc/chrony.conf
-# Use public servers from the pool.ntp.org project.
-# Please consider joining the pool (http://www.pool.ntp.org/join.html).
-server 0.rhel.pool.ntp.org iburst
-server 1.rhel.pool.ntp.org iburst
-server 2.rhel.pool.ntp.org iburst
-server 3.rhel.pool.ntp.org iburst
-[skipped]
-```
-Par le nom d'un serveur de temps valide, ex : `server <virtual-host> iburst`
 
 __Notes :__
 
