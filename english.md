@@ -242,20 +242,6 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	**Server K2 is ready.**
 
-	If `K2` cannot access to internet chrony don't work, edit file `/etc/chrony.conf`
-	and replace lines :
-	```
-	[root@K2 ~]# cat /etc/chrony.conf
-	# Use public servers from the pool.ntp.org project.
-	# Please consider joining the pool (http://www.pool.ntp.org/join.html).
-	server 0.rhel.pool.ntp.org iburst
-	server 1.rhel.pool.ntp.org iburst
-	server 2.rhel.pool.ntp.org iburst
-	server 3.rhel.pool.ntp.org iburst
-	[skipped]
-	```
-	with a valide server, ex : `server <virtual-host> iburst`
-
 4. Execute script : `./03_install_vm_master.sh`
 
 	The scripts runs : ~10mn.
