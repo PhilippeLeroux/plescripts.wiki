@@ -26,7 +26,7 @@ passe `root` :
   ```
 
 ### Extensions du `profile` du compte du virtual-host
-Le fichier `~/plescripts/myconfig/bashrc_extensions` contient quelque extensions
+Le fichier `~/plescripts/myconfig/bashrc_extensions` contient quelques extensions
 pouvant être utiles.
 * Copier le fichier dans le `$HOME`
 	```
@@ -43,7 +43,7 @@ Extensions ajoutées :
 * Simplification des connexions aux serveurs de base de données
 	* Définie la fonction `set_db`
 
-		Cette fonction permet de de definir l'identifiant du serveur actif.
+		Cette fonction permet de de définir l'identifiant du serveur actif.
 		Par exemple : `set_db plutot` défini le/lès serveurs identifié par `plutot`
 		comme étant actif
 
@@ -56,9 +56,16 @@ Extensions ajoutées :
 		* `oracle_logs` affiche l'alerte log de la base.
 		* ...
 
+		Pour fonctionner correctement certains scripts, comme `grid_logs` ou `oracle_logs`
+		ont besoin que `tmux` soit installé, un fichier de configuration est disponible
+		dans `~/plescripts/myconfig/mytmux.conf`.
+
+		Copier ce fichier dans le `$HOME` : `cp ~/plescripts/myconfig/mytmux.conf ~/.tmux.conf`
+
 	* Définie les alias `oracle`, `grid` et `root`
 
-		Ces alias fonctionnent si la fonction `set_db` a été appellée, ex :
+		Ces alias fonctionnent si la fonction `set_db` a été appelée, ils permettent
+		de se connecter sur les serveurs avec les comptes correspondant, ex :
 		```
 		[kangs<<undef>>~]$ set_db plutot
 		[kangs<<plutot>>~]$ oracle
@@ -74,4 +81,4 @@ Extensions ajoutées :
 		oracle@srvplutot01:PLUTOT:~>
 		```
 
-		Pour ce connecter sur le second noeud d'un RAC : `oracle 2`
+		Pour se connecter sur le second nœud d'un RAC : `oracle 2`
