@@ -139,7 +139,14 @@ scripts échoueront.
 	**20/02/2017 correction bug historique** l'installation du serveur `K2` échouait si
 	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` (l'accès
 	internet n'était pas possible) une nouvelle variable a été ajoutée, il est
-	nécessaire de rafraîchir les scripts et de relancer la configuration.
+	nécessaire de synchroniser les scripts et de relancer la configuration.
+
+	Synchronisation du dépôt `plescripts`
+	```
+	$ cd ~/plescripts
+	$ git checkout .
+	$ git pull
+	```
 
 	Exécuter le script `configure_global.cfg.sh`
 
