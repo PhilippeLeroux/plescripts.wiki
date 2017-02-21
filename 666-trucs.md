@@ -1,6 +1,5 @@
 ## Table of Contents
 
- * [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
  * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
  * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
  * [RedHat Best Practices](#redhat-best-practices)
@@ -11,25 +10,6 @@
  * [ACFS &amp; Linux 7](#acfs--linux-7)
 
 --------------------------------------------------------------------------------
-
-### Ne plus taper le mot de passe root avec sudo
-
-Comment autoriser l'utilisateur `kangs` à utiliser `sudo` sans saisir le mot de
-passe `root` :
-
-* Éditer le fichier de configuration : `sudo visudo`
-
-* Rechercher 'User privilege specification'
-
-* Ajouter la ligne : kangs ALL=(root) NOPASSWD: ALL
-
-  ```
-  ##
-  ## User privilege specification
-  ##
-  root ALL=(ALL) ALL
-  kangs ALL=(root) NOPASSWD: ALL
-  ```
 
 ### Limiter la taille du journal de systemd
 Editer /etc/systemd/journald.conf positionner :
