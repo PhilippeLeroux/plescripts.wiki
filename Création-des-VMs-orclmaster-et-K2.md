@@ -36,6 +36,8 @@ si l'adresse du serveur DNS n'était pas `192.168.1.1` voir section : Exécuter 
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
 
+	Ou bien effectuer la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
+
 * Réseaux :
 	* DNS ajouter un serveur de nom (nameserver) et son domaine :
 		* Domain `orcl`
