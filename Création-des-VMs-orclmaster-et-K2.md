@@ -4,8 +4,29 @@
 * virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous tumbleweed.
 
-**20/02/2007 correction bug historique** l'installation avant cette date échouait
-si l'adresse du serveur DNS n'était pas `192.168.1.1` voir section : Exécuter le script configure_global.cfg.sh
+* Certains scripts utilisent `sudo` pour effectuer certaines actions, vous n'êtes
+pas obliger de saisir le mot passe `root` de votre poste, mais dans ce cas là lès
+scripts échoueront.
+
+	* Pour lister les commandes `root` utilisées :
+		```
+		$ cd ~/plescripts/setup_first_vms/vbox_scripts/
+		$ ll
+		total 28
+		-rw-rw-r--+ 1 kangs users 1224 23 nov.  22:16 master-ks.cfg
+		-rwxrwxr--  1 kangs users 6842 20 févr. 13:39 00_create_install_iso.sh
+		-rwxrwxr-x+ 1 kangs users 3988 20 févr. 13:53 01_create_vm_and_install_ol7.sh
+		-rwxrwxr-x+ 1 kangs users 5488 20 févr. 13:53 02_install_vm_infra.sh
+		-rwxrwxr-x+ 1 kangs users 3019 20 févr. 13:53 03_install_vm_master.sh
+		$ grep sudo *
+		00_create_install_iso.sh:       exec_cmd sudo mount -o loop -t iso9660 $full_linux_iso_name $working_mp
+		00_create_install_iso.sh:       exec_cmd "sudo umount $working_mp"
+		00_create_install_iso.sh:exec_dynamic_cmd "sudo genisoimage"
+		00_create_install_iso.sh:       exec_cmd "sudo rm -rf $iso_copy"
+		02_install_vm_infra.sh:exec_cmd -ci "sudo systemctl restart nscd.service"
+		```
+
+	* Dans tous les cas, la commande exécutée est visible sur le terminal.
 
 --------------------------------------------------------------------------------
 
