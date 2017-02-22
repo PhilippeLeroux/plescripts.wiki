@@ -158,12 +158,15 @@ scripts échoueront.
 	$ ./configure_global.cfg.sh
 	# VMs folder :
 	# Press <enter> to select : /home/kangs/VirtualBox VMs
+	# Or new value : 
 
 	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+	# Or new value : 
 
 	# Main DNS/box IP :
 	# Press <enter> to select : 192.168.1.1
+	# Or new value : 
 
 	# ================================================================================================
 	10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
