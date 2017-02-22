@@ -29,8 +29,8 @@ virtual-guest : virtual machine (server).
 
 * `plescripts` must be extrated in your `$HOME` :
 	```
-	cd $HOME
-	git clone https://github.com/PhilippeLeroux/plescripts.git
+	$ cd $HOME
+	$ git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
 
 ###	Setup the virtual-host
@@ -101,11 +101,11 @@ nameserver 192.168.1.1
 
 #### NFS
 You must configure an NFS server and export directories :
-* ~/plescripts
-* ~/oracle_install/12.1
-* ~/ISO/oracle_linux_7
+* `~/plescripts` read write.
+* `~/oracle_install/12.1` read only.
+* `~/ISO/oracle_linux_7` read only.
 
-My /etc/exports :
+My /etc/exports (`/home/kangs` is my home directory) :
 ```
 $ cat /etc/exports
 /home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
@@ -123,12 +123,15 @@ $ cd $HOME/plescripts
 $ ./configure_global.cfg.sh
 # VMs folder :
 # Press <enter> to select : /home/kangs/VirtualBox VMs
+# Or new value :
 
 # Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 # Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+# Or new value :
 
 # Main DNS/box IP :
 # Press <enter> to select : 192.168.1.1
+# Or new value :
 
 # ================================================================================================
 10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
@@ -210,8 +213,6 @@ If there are **errors**, correct them, **do not continue**.
 Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 1. Execute script : `./00_create_install_iso.sh`
-
-	`root` password for VM will be asked, default is `R00T_P@SSW0RD`
 
 	Settings are loaded from your OS, you must confirm them.
 
@@ -404,9 +405,9 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 
-- Public network : eth0
-- SAN network : eth1
-- RAC network : eth2 (not configured for a standalone server like `srvsaturne01`)
+- Public network : `eth0`
+- SAN network : `eth1`
+- RAC network : `eth2` (not configured for a standalone server like `srvsaturne01`)
 
 The gateway is `K2` :
 ```
@@ -414,7 +415,7 @@ The gateway is `K2` :
 K2.orcl has address 192.250.240.3
 ```
 
-Add IP `192.250.240.3` to iface eth0 and restart network :
+Add IP `192.250.240.3` to iface `eth0` and restart network :
 ```
 [root@srvsaturne01 ~]# nmcli connection modify eth0 ipv4.gateway 192.250.240.3
 [root@srvsaturne01 ~]# systemctl restart network
