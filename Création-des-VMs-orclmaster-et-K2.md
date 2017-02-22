@@ -7,7 +7,7 @@
 * Certains scripts utilisent `sudo` pour effectuer certaines actions, le mot de
 passe `root` du virtual-host sera demandé.
 
-	* Pour lister les commandes `root` un grep fait l'affaire :
+	* Pour lister les commandes `root` un `grep` fait l'affaire :
 		```
 		$ cd ~/plescripts/setup_first_vms/vbox_scripts/
 		$ ll
