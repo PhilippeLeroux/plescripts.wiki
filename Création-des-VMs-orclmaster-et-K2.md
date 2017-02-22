@@ -46,12 +46,40 @@ passe `root` du virtual-host sera demandé.
 		$ cd $HOME
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
+
 	* Extraire dans `~/oracle_install/12.1/database` les zips :
 		* linuxamd64_12102_database_1of2.zip
 		* linuxamd64_12102_database_2of2.zip
+
+		Contenu du répertoire après extraction :
+		```
+		$ ls -1  ~/oracle_install/12.1/database
+		install
+		response
+		rpm
+		runInstaller
+		sshsetup
+		stage
+		welcome.html
+		```
+
 	* Extraire dans `~/oracle_install/12.1/grid` les zips :
 		* linuxamd64_12102_grid_1of2.zip
 		* linuxamd64_12102_grid_2of2.zip
+
+		Contenu du répertoire après extraction :
+		```
+		$ ls -1  ~/oracle_install/12.1/grid/
+		install
+		response
+		rpm
+		runcluvfy.sh
+		runInstaller
+		sshsetup
+		stage
+		welcome.html
+		```
+
 	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` (Oracle Linux 7)
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.

@@ -39,9 +39,34 @@ virtual-guest : virtual machine (server).
 	* linuxamd64_12102_database_1of2.zip
 	* linuxamd64_12102_database_2of2.zip
 
+	Directory content after extraction :
+	```
+	$ ls -1  ~/oracle_install/12.1/database
+	install
+	response
+	rpm
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+	```
+
 * Extract to `~/oracle_install/12.1/grid` zips :
 	* linuxamd64_12102_grid_1of2.zip
 	* linuxamd64_12102_grid_2of2.zip
+
+	Directory content after extraction :
+	```
+	$ ls -1  ~/oracle_install/12.1/grid/
+	install
+	response
+	rpm
+	runcluvfy.sh
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+	```
 
 * Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
 
