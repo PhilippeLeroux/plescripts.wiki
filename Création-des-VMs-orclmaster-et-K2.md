@@ -136,10 +136,10 @@ scripts échoueront.
 
 * Mise à jour du fichier `global.cfg`
 
-	**20/02/2017 correction bug historique** l'installation du serveur `K2` échouait si
-	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` (l'accès
-	internet n'était pas possible) une nouvelle variable a été ajoutée, il est
-	nécessaire de synchroniser les scripts et de relancer la configuration.
+	**20/02/2017 correction bug** l'installation du serveur `K2` échouait si
+	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` une nouvelle
+	variable a été ajoutée. Il est nécessaire de synchroniser les scripts et de
+	relancer la configuration si le dépôt a été cloné avant cette date.
 
 	Synchronisation du dépôt `plescripts`
 	```
