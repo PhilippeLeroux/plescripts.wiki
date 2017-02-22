@@ -33,9 +33,9 @@ pouvant être utiles.
 	cp ~/plescripts/myconfig/bashrc_extension ~/.bashrc_extensions
 	```
 
-* Ajouter la ligne suivante dans le fichier `.bash_profile` ou `.profile`
+* Ajouter la ligne suivante dans le fichier `.bashrc`.
 	```
-	echo "[ -f ~/.bashrc_extensions ] && . ~/.bashrc_extensions || true" >> .profile
+	echo "[ -f ~/.bashrc_extensions ] && . ~/.bashrc_extensions || true" >> ~/.bashrc
 	```
 
 Extensions ajoutées :
@@ -44,8 +44,8 @@ Extensions ajoutées :
 	* Définie la fonction `set_db`
 
 		Cette fonction permet de de définir l'identifiant du serveur actif.
-		Par exemple : `set_db plutot` défini le/lès serveurs identifié par `plutot`
-		comme étant actif
+		Par exemple : `set_db plutot` défini le/lès serveurs identifiés par `plutot`
+		comme étant actif.
 
 		Certains scripts n'auront plus besoins de paramètres, ex :
 		* `start_vm` démarre les VMs correspondantes à l'identifiant.

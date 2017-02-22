@@ -4,9 +4,8 @@
 * virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous tumbleweed.
 
-* Certains scripts utilisent `sudo` pour effectuer certaines actions, vous n'êtes
-pas obliger de saisir le mot passe `root` de votre poste, mais dans ce cas là lès
-scripts échoueront.
+* Certains scripts utilisent `sudo` pour effectuer certaines actions, le mot de
+passe `root` du virtual-host sera demandé.
 
 	* Pour lister les commandes `root` utilisées :
 		```
@@ -44,8 +43,8 @@ scripts échoueront.
 	* Cloner le dépôt dans le répertoire `~/plescripts`
 
 		```
-		cd $HOME
-		git clone https://github.com/PhilippeLeroux/plescripts.git
+		$ cd $HOME
+		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
 	* Extraire dans `~/oracle_install/12.1/database` les zips :
 		* linuxamd64_12102_database_1of2.zip
@@ -78,7 +77,7 @@ scripts échoueront.
 		* and execute `sudo resolvconf -u`
 
 		La façon de faire dépend des distributions, mais finalement c'est le
-		fichier `/etc/resolv.conf` qui est mis à jour, exemple sur openSUSE
+		fichier `/etc/resolv.conf` qui est mis à jour, exemple sur openSUSE :
 
 		```
 		$ cat /etc/resolv.conf
@@ -121,9 +120,9 @@ scripts échoueront.
 		* Ouvrir, si besoins, le port NFS.
 
 	* Exporter, via NFS, les répertoires :
-		* ~/plescripts
-		* ~/oracle_install/12.1
-		* ~/ISO/oracle_linux_7 (Le nom de ce répertoire peut facilement être changé, cf plus bas)
+		* ~/plescripts en lecture écriture.
+		* ~/oracle_install/12.1 en lecture seule.
+		* ~/ISO/oracle_linux_7 en lecture seule.
 
 		Exemple de configuration :
 		```
@@ -132,7 +131,7 @@ scripts échoueront.
 		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		/home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
-		Pour rendre l'export effectif : `exportfs -au; exportfs -a`
+		Pour rendre l'export effectif : `sudo exportfs -au` puis `sudo exportfs -a`
 
 * Mise à jour du fichier `global.cfg`
 
@@ -158,15 +157,15 @@ scripts échoueront.
 	$ ./configure_global.cfg.sh
 	# VMs folder :
 	# Press <enter> to select : /home/kangs/VirtualBox VMs
-	# Or new value : 
+	# Or new value :
 
 	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
-	# Or new value : 
+	# Or new value :
 
 	# Main DNS/box IP :
 	# Press <enter> to select : 192.168.1.1
-	# Or new value : 
+	# Or new value :
 
 	# ================================================================================================
 	10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
