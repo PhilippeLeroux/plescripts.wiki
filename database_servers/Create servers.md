@@ -308,7 +308,11 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		de l'un à l'autre sans saisir de mot de passe, les alias sugrid et suoracle
 		sont créés pour ça.
 
-6.	Installation des logiciels Oracle
+6.	Supprimer serveur
+
+	Ne pas supprimer la VM via l'IHM ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
+
+7.	Installation des logiciels Oracle
 
 	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
 	du logiciel Oracle sont mis en œuvres.

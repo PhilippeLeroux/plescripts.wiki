@@ -1,7 +1,7 @@
 ### Supprimer toutes les traces d'un serveur.
 --------------------------------------------------------------------------------
 
-Depuis le poste client :
+Depuis le `virtual-host` :
 * $ cd ~/plescripts/database_servers
 * $ ./cleanup_infra.sh -db=daisy
 
