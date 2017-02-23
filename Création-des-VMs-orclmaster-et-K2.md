@@ -295,14 +295,11 @@ $ ./00_create_install_iso.sh -h
 		[-timezone=detect] Timezone.
 ```
 
-Le script demande le mot de passe root qui sera utilisé par toutes les VMs, par
-défaut le mot de passe est : `R00T_P@SSW0RD`
-
 Exécution :
 ```
 $ ./00_create_install_iso.sh
 07h07> cp /home/kangs/plescripts/setup_first_vms/vbox_scripts/master-ks.cfg /home/kangs/ISO/oracle_linux_7/ks.cfg
-# Root password : R00T_P@SSW0RD
+# Define root password for VM (Press enter for : R00T_P@SSW0RD) :
 
 # Update ks file.
 #  * update keymap to fr
