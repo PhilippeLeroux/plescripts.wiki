@@ -326,7 +326,13 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	manières, en exécutant le script `show_info_server -db=daisy` ou en lisant les
 	fichiers /etc/hosts du ou dès serveurs.
 
+		Le répertoire d'installation est accessible depuis le serveur n° 1, pour
+		le monter : 
+		```
+		$ ssh root@srvdaisy01 mount /mnt/oracle_install
+		```
+
 		Pour pouvoir exécuter les outils graphique d'Oracle utiliser le paramètre `-Y`
 		avec la commande `ssh`, ex :
-		* `ssh -Y grid@srvdaisy01`
-		* `ssh -Y oracle@srvdaisy01`
+		* `$ ssh -Y grid@srvdaisy01`
+		* `$ ssh -Y oracle@srvdaisy01`
