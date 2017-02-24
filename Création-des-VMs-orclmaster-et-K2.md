@@ -150,14 +150,12 @@ passe `root` du virtual-host sera demandé.
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.
 		* `~/oracle_install/12.1` en lecture seule.
-		* `~/ISO/oracle_linux_7` en lecture seule.
 
 		Exemple de configuration (`/home/kangs` correspond à mon répertoire `$HOME`) :
 		```
 		$ cat /etc/exports
 		/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
 		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
-		/home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
 
 		Pour rendre l'export effectif : `sudo exportfs -au` puis `sudo exportfs -a`

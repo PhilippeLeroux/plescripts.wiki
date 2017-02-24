@@ -128,14 +128,12 @@ nameserver 192.168.1.1
 You must configure an NFS server and export directories :
 * `~/plescripts` read write.
 * `~/oracle_install/12.1` read only.
-* `~/ISO/oracle_linux_7` read only.
 
 My /etc/exports (`/home/kangs` is my home directory) :
 ```
 $ cat /etc/exports
 /home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
 /home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
-/home/kangs/ISO/oracle_linux_7 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 ```
 
 #### Update file global.cfg
