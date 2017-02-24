@@ -188,7 +188,6 @@ $ cd ~/plescripts
 # Validate NFS exports from kangs on network 192.250.240.0 :
 #       - /home/kangs/plescripts [ok]
 #       - /home/kangs/oracle_install/12.1 [ok]
-#       - /home/kangs/ISO/oracle_linux_7 [ok]
 
 # ================================================================================================
 # ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
