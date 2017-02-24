@@ -162,18 +162,6 @@ passe `root` du virtual-host sera demandé.
 
 * Mise à jour du fichier `global.cfg`
 
-	**20/02/2017 correction bug** l'installation du serveur `K2` échouait si
-	l'adresse de la Box/du DNS principal n'était pas `192.168.1.1` une nouvelle
-	variable a été ajoutée. Il est nécessaire de synchroniser les scripts et de
-	relancer la configuration si le dépôt a été cloné avant cette date.
-
-	Synchronisation du dépôt `plescripts`
-	```
-	$ cd ~/plescripts
-	$ git checkout .
-	$ git pull
-	```
-
 	Exécuter le script `configure_global.cfg.sh`
 
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
