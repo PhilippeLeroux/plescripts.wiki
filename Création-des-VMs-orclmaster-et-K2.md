@@ -87,9 +87,12 @@ passe `root` du virtual-host sera demandé.
 	Ou bien effectuer la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
 
 * Réseaux :
+	
+	* Le réseau public des VMs est `192.250.240.0/24`
+
 	* DNS ajouter un serveur de nom (nameserver) et son domaine :
 		* Domain `orcl`
-		* Adresse `192.250.240.3`
+		* Adresse `192.250.240.3` qui correspondra à l'adresse du serveur DNS des VMs.
 
 		`192.168.X.X` correspond à l'adresse de la box ou l'adresse du serveur DNS principal.
 
