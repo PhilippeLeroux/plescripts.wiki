@@ -23,7 +23,6 @@ Pré requis :
    Doivent être exportés via NFS les répertoires :
         - $HOME/plescripts
         - $HOME/oracle_install/12.1
-        - $HOME/ISO/oracle_linux_7
 
    Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
@@ -70,7 +69,7 @@ Adressage statique pour
   eth1 correspond au réseau 66.60.60
 
 Adressage dynamique pour
-  eth2 correspond au réseau 192.168.1 de la box internet.
+  eth2 correspond au réseau 192.168.1 de la ma box internet.
 
 Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 (qui est la GATEWAY) pour aller sur le net.
 
