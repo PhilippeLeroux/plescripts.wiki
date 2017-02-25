@@ -134,8 +134,8 @@ nameserver 192.168.1.1
 	sudo systemctl enable nfs-server
 	sudo systemctl start nfs-server
 	```
-Export directories :
 
+Export directories :
 * `~/plescripts` read write.
 * `~/oracle_install/12.1` read only.
 
