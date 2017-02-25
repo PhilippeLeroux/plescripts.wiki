@@ -138,14 +138,15 @@ passe `root` du virtual-host sera demandé.
 		Sous openSUSE la commande `sudo zypper install yast2-nfs-server` permet
 		d'installer un serveur NFS.
 
-		Le script `~/plescripts/myconfig/enable_nfs_server.sh` fonctionne chez moi
-		sous tumbleweed. Il peut servir d'exemple, si vous l'exécuter vous prenez
-		un risque.
+		Pour activer le serveur NFS :
+		```
+		sudo systemctl enable rpcbind
+		sudo systemctl start rpcbind
+		sudo systemctl enable nfs-server
+		sudo systemctl start nfs-server
+		```
 
-		Les actions à faire sont, sous tumbleweed (openSUSE) :
-		* rpcbind : enable & start (avec systemd)
-		* nfs-server : enable & start (avec systemd)
-		* Ouvrir, si besoins, le port NFS.
+		Puis vérifier que le port NFS n'est pas bloqué par le firewall.
 
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.

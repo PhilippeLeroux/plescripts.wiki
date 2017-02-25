@@ -125,7 +125,16 @@ nameserver 192.168.1.1
 ```
 
 #### NFS
-You must configure an NFS server and export directories :
+* Install packages `rcpbind` & `nfs-server`
+
+* Enable NFS server :
+	```
+	sudo systemctl enable rpcbind
+	sudo systemctl start rpcbind
+	sudo systemctl enable nfs-server
+	sudo systemctl start nfs-server
+	```
+Export directories :
 * `~/plescripts` read write.
 * `~/oracle_install/12.1` read only.
 
@@ -135,6 +144,8 @@ $ cat /etc/exports
 /home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
 /home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 ```
+
+And execute : `sudo exportfs -au` and `sudo exportfs -a`
 
 #### Update file global.cfg
 
