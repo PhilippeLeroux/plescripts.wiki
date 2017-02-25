@@ -146,8 +146,6 @@ passe `root` du virtual-host sera demandé.
 		sudo systemctl start nfs-server
 		```
 
-		Puis vérifier que le port NFS n'est pas bloqué par le firewall.
-
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.
 		* `~/oracle_install/12.1` en lecture seule.
@@ -338,9 +336,7 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 Exécuter : `./02_install_vm_infra.sh`
 
-Le mot de passe `root` de la VM sera demandé.
-
-Lorque le script se termine la VM est prête.
+Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
 
 Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
@@ -353,6 +349,18 @@ Pour démarrer le serveur `K2` toujours utiliser une des commandes :
 Enregistrement `dhcp` :
 * Ce serveur demande une IP dynamique via `dhcp`.
 * Ce serveur envoie son nom `K2` via `dhcp`, son nom est donc visible sur la box du FAI.
+
+Sur le serveur le firewall est actif est les interfaces réseaux sont dans des zones :
+```
+$ ssh root@K2
+[root@K2 ~]# firewall-cmd --get-active-zones
+public
+  interfaces: eth2
+trusted
+  interfaces: eth0 eth1
+```
+* Zone public : internet
+* Zone trusted : les réseaux internes des VMs.
 
 __Notes personnel :__
 
