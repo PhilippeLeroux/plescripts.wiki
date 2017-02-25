@@ -47,11 +47,15 @@ passe `root` du virtual-host sera demandé.
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
 
-	* Extraire dans `~/oracle_install/12.1/database` les zips :
+	* Copier dans le répertoire `~/oracle_install/12.1` les zips :
 		* linuxamd64_12102_database_1of2.zip
 		* linuxamd64_12102_database_2of2.zip
+		* linuxamd64_12102_grid_1of2.zip
+		* linuxamd64_12102_grid_2of2.zip
 
-		Contenu du répertoire après extraction :
+	* Dézipper tous les fichiers `zip`
+		
+	* Contenu du répertoire après extraction :
 		```
 		$ ls -1  ~/oracle_install/12.1/database
 		install
@@ -61,14 +65,7 @@ passe `root` du virtual-host sera demandé.
 		sshsetup
 		stage
 		welcome.html
-		```
 
-	* Extraire dans `~/oracle_install/12.1/grid` les zips :
-		* linuxamd64_12102_grid_1of2.zip
-		* linuxamd64_12102_grid_2of2.zip
-
-		Contenu du répertoire après extraction :
-		```
 		$ ls -1  ~/oracle_install/12.1/grid/
 		install
 		response
