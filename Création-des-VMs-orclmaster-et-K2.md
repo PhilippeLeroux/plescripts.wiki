@@ -31,11 +31,10 @@ passe `root` du virtual-host sera demandé.
 
 ### Configuration du virtual-host
 
-* Logiciels utilisés
+* Logiciels à installer :
 	* VirtualBox, la commande VBoxManage doit être dans le PATH.
 	* nc (from the netcat-openbsd package)
 	* ssh
-	* serveur dns.
 	* git (optionnel)
 	* tmux (optionnel)
 
@@ -46,6 +45,9 @@ passe `root` du virtual-host sera demandé.
 		$ cd $HOME
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
+
+		Si `git` n'est pas installer télécharger le `zip` depuis github et l'extraire
+		dans le répertoire `$HOME/plescripts`
 
 	* Copier dans le répertoire `~/oracle_install/12.1` les zips :
 		* linuxamd64_12102_database_1of2.zip
