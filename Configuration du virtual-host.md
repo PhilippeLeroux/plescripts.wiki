@@ -152,8 +152,10 @@
 	# Directory exists '/home/kangs/plescripts' [ok]
 
 	# ================================================================================================
+	# Oracle extracted :
 	# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
 
+	# Grid extracted :
 	# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
 
 	# ================================================================================================
