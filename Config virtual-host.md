@@ -33,7 +33,7 @@ pouvant être utiles.
 	cp ~/plescripts/myconfig/bashrc_extension ~/.bashrc_extensions
 	```
 
-* Ajouter la ligne suivante dans le fichier `.bashrc`.
+* Exécuter la commande suivante :
 	```
 	echo "[ -f ~/.bashrc_extensions ] && . ~/.bashrc_extensions || true" >> ~/.bashrc
 	```
