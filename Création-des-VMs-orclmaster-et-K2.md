@@ -58,6 +58,14 @@ $ ./00_create_install_iso.sh -h
 Exécution :
 ```
 $ ./00_create_install_iso.sh
+# =============================================================================================================
+# Keymap    = fr
+# Locale    = fr_FR.UTF-8
+# Time zone = Europe/Paris
+
+# Loaded settings from your configuration are correct : y/n ? n
+# y
+
 07h07> cp /home/kangs/plescripts/setup_first_vms/vbox_scripts/master-ks.cfg /home/kangs/ISO/oracle_linux_7/ks.cfg
 # Define root password for VM (Press enter for : R00T_P@SSW0RD) :
 
