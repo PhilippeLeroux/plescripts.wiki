@@ -91,7 +91,7 @@ passe `root` du virtual-host sera demandé.
 		* Domain `orcl`
 		* Adresse `192.250.240.3` qui correspondra à l'adresse du serveur DNS des VMs.
 
-		[Exemples de configuration](https://github.com/PhilippeLeroux/plescripts/wiki/ajouter_nameserver_exemples)
+		[Exemples de configuration](https://github.com/PhilippeLeroux/plescripts/wiki/Exemples-d'ajout-d'un-nameserver)
 
 	* Installer/Démarrer/configurer un serveur NFS
 
@@ -116,6 +116,8 @@ passe `root` du virtual-host sera demandé.
 		/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
 		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
+
+		Recopier le fichier en changeant `/home/kangs`.
 
 		Pour rendre l'export effectif : `sudo exportfs -au` puis `sudo exportfs -a`
 

@@ -1,4 +1,3 @@
-### Exemples d'ajout d'un nameserver
 `192.168.X.X` correspond à l'adresse de la box ou l'adresse du serveur DNS principal.
 
 #### openSUSE (sans NetworkManager)
