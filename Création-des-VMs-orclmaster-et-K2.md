@@ -46,18 +46,18 @@ passe `root` du virtual-host sera demandé.
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
 
-		Si `git` n'est pas installer télécharger le `zip` depuis github et l'extraire
-		dans le répertoire `$HOME/plescripts`
+		Si `git` n'est pas installer télécharger l'archive zip depuis github et
+		l'extraire dans le répertoire `$HOME/plescripts`
 
-	* Copier dans le répertoire `~/oracle_install/12.1` les zips :
+	* Copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
 		* linuxamd64_12102_database_1of2.zip
 		* linuxamd64_12102_database_2of2.zip
 		* linuxamd64_12102_grid_1of2.zip
 		* linuxamd64_12102_grid_2of2.zip
 
-	* Dézipper tous les fichiers `zip`
+		Dézipper tous les fichiers zip.
 		
-	* Contenu du répertoire après extraction :
+		Contenu du répertoire après extraction :
 		```
 		$ ls -1  ~/oracle_install/12.1/database
 		install
@@ -79,7 +79,7 @@ passe `root` du virtual-host sera demandé.
 		welcome.html
 		```
 
-	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` (Oracle Linux 7)
+	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` [Oracle Linux 7](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
 
@@ -125,6 +125,8 @@ passe `root` du virtual-host sera demandé.
 
 * Mise à jour du fichier `global.cfg`
 
+	Se positionner dans le répertoire `~/plescripts` : `cd ~/plescripts`
+
 	Exécuter le script `configure_global.cfg.sh`
 
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
@@ -162,6 +164,8 @@ passe `root` du virtual-host sera demandé.
 	```
 
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
+
+	Se positionner dans le répertoire `~/plescripts` : `cd ~/plescripts`
 
 	Exemple de sortie :
 
