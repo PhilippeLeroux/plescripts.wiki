@@ -23,7 +23,7 @@
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
 
-		Si `git` n'est pas installer télécharger l'archive zip depuis github et
+		Si `git` n'est pas installé télécharger l'archive zip depuis github et
 		l'extraire dans le répertoire `$HOME/plescripts`
 
 	* Copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
@@ -33,7 +33,7 @@
 		* linuxamd64_12102_grid_2of2.zip
 
 		Dézipper tous les fichiers zip.
-		
+
 		Contenu du répertoire après extraction :
 		```
 		$ ls -1  ~/oracle_install/12.1/database
@@ -56,6 +56,10 @@
 		welcome.html
 		```
 
+		Pour Oracle 12cR2 extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+
+		Pour le Grid 12cR2 copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
+
 	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` [Oracle Linux 7](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
@@ -63,7 +67,7 @@
 	Ou bien effectuer la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
 
 * Réseaux :
-	
+
 	* Le réseau public des VMs est `192.250.240.0/24`
 
 	* DNS ajouter un serveur de nom (nameserver) et son domaine :
@@ -88,17 +92,19 @@
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.
 		* `~/oracle_install/12.1` en lecture seule.
+		* `~/oracle_install/12.2` en lecture seule.
 
 		Exemple de configuration (`/home/kangs` correspond à mon répertoire `$HOME`) :
 		```
 		$ cat /etc/exports
 		/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
 		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
+		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
 		```
 
 		Recopier le fichier en changeant `/home/kangs`.
 
-		Pour rendre l'export effectif : `sudo exportfs -au` puis `sudo exportfs -a`
+		Pour rendre l'export effectif : `sudo exportfs -au && sudo exportfs -a && sudo exportfs`
 
 * Mise à jour du fichier `global.cfg`
 

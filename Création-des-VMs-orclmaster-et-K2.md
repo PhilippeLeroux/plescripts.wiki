@@ -45,7 +45,7 @@ Le script `00_create_install_iso.sh` va créer une ISO bootable configurée par 
 La commande `sudo` est utilisée par le script, le mot de passe `root` du `virtual-host`
 peut être demandé.
 
-Le script détecte certains paramètres, s'ils sont incorrectes ils peuvent être
+Le script détecte certains paramètres, s'ils sont incorrects ils peuvent être
 précisés :
 ```
 $ ./00_create_install_iso.sh -h

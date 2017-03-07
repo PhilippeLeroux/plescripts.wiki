@@ -17,7 +17,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 2.	Définir le serveur : `define_new_server.sh`
 
 	La première étape consiste à créer un identifiant, par la suite
-	cette identifiant sera utilisé par tous les autres scripts.
+	cet identifiant sera utilisé par tous les autres scripts.
 
 	À partir de l'identifiant le script construit les noms des serveurs, les noms
 	des disques et éventuellement le nom du cluster.
@@ -114,7 +114,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN
 		ou VBox : `-luns_hosted_by=san|vbox`
 
-			Initialement j'avais prévu un disque dédié pour le SAN mais ce dernier
+			Initialement j'avais prévu un disque dédié pour le SAN, mais ce dernier
 			est mort, le disque du SAN est donc un fichier vdi. Le choix par défaut
 			est définie par la variable `disks_hosted_by` du fichier global.cfg
 

@@ -59,7 +59,7 @@ Pour chaque PDB sont créés :
 	* `pdb12_stby_java` : pour les connexions java sur une standby en lecture seule.
 
 * 2 alias TNS en local sur le serveur :
-	* `pdb12_oci` : sert pour les connexions utilisateurs normales.
+	* `pdb12_oci` : sers pour les connexions utilisateurs normales.
 	* `syspdb12` : permet les connexions `sys` simplifiées par l'utilisation du `wallet` Oracle.
 
 * Le compte `sys` est enregistré dans le `wallet` Oracle avec l'alias `syspdb12`
@@ -164,9 +164,6 @@ Par contre le démarrage avec `srvctl` fonctionne :
 ```
 oracle@srvtchouri01:TCHOURI:db> srvctl start database -db tchouri
 ```
-
-Pour pouvoir démarrer la base avec `sqlplus` il faut supprimer le Wallet Manager :
-**ou ais je merdé ?**
 
 --------------------------------------------------------------------------------
 

@@ -194,7 +194,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		* `sqlplus sys/Oracle12@pdb01_oci as sysdba`
 		* `sqlplus /@sysdb01 as sysdba` (Utilisation du wallet Oracle)
 
-	La descriptions des caractéristiques d'un PDB et de leur création est décrite
+	La description des caractéristiques d'un PDB et de leur création est décrite
 	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
 
 --------------------------------------------------------------------------------

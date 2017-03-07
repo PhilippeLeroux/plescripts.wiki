@@ -61,7 +61,7 @@ performance soit null voir dégradé dans ce cas.
 
 * compute_sga_hugepages.sh
 
-	Calcule le nombre de 'Huge pages' nécessaire pour une taille donné de SGA.
+	Calcule le nombre de 'Huge pages' nécessaire pour une taille donnée de SGA.
 
 * hugepages_settings.sh : script documentation Oracle 12cR1.
 

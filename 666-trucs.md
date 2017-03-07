@@ -1,15 +1,64 @@
-## Table of Contents
+Table of Contents
+=================
 
- * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
- * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
- * [RedHat Best Practices](#redhat-best-practices)
- * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
- * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
- * [Virer tous les disques.](#virer-tous-les-disques)
- * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
- * [ACFS &amp; Linux 7](#acfs--linux-7)
+  * [Pas bon : 'Avoid a DoS attack iface iSCSII'](#pas-bon--avoid-a-dos-attack-iface-iscsii)
+  * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
+  * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
+  * [RedHat Best Practices](#redhat-best-practices)
+  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
+  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
+  * [Virer tous les disques.](#virer-tous-les-disques)
+  * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+  * [ACFS &amp; Linux 7](#acfs--linux-7)
 
 --------------------------------------------------------------------------------
+
+### Pas bon : 'Avoid a DoS attack iface iSCSII ?'
+[source](https://bani.com.br/2015/06/linux-getting-rid-of-net_ratelimit-n-callbacks-suppressed-messages/)
+
+Valable pour Oracle 12.2.
+
+L'interface `eth1` est utilisée pour les disques du SAN.
+
+ASM est agressif sur les IOs, les logs systèmes montre le message
+```
+kernel: net eth1: Unexpected TXQ (0) queue failure: -28
+kernel: net_ratelimit: 8 callbacks suppressed
+kernel: net eth1: Unexpected TXQ (0) queue failure: -28
+```
+
+Désactivation du mécanisme anti 'Dos attack' : `sysctl -w net.core.message_cost=0`
+
+Le message `net_ratelimit: ...` disparait.
+
+Mise en oeuvre via les 'tuned profile' par le script `oracle_preinstall/create_tuned_profiles.sh`
+
+Par contre pas de piste pour le message `kernel: net eth1: Unexpected TXQ (0) queue failure: -28`
+mais après reboot leurs nombres est devenu très faible.
+
+Le serveur SAN a également des erreurs :
+```
+[skipped]
+kernel: eth1: bad gso type 13.
+kernel: skbuff: bad partial csum: csum=256/56978 len=128
+kernel: eth1: bad gso type 162.
+kernel: eth1: bad gso type 162.
+kernel: eth1: bad gso type 162.
+kernel: skbuff: bad partial csum: csum=256/29366 len=128
+kernel: skbuff: bad partial csum: csum=256/39211 len=128
+kernel: eth1: bad gso type 162.
+kernel: eth1: bad gso type 162.
+kernel: eth1: bad gso type 162.
+[skipped]
+```
+
+Augment la taille que la queue réseau mais comment ? (ethtool ne fonctionnne pas avec VBox)
+
+**Note :** Les performances ont considérablement augmentées et le taux
+de charge du serveur ne monte plus à 60 lors de la création d'une base single en 12.2
+et le temps de création de la base est divisé par 2 (~1.9).
+
+Voir l'impacte sur les 12.1.
 
 ### Limiter la taille du journal de systemd
 Editer /etc/systemd/journald.conf positionner :

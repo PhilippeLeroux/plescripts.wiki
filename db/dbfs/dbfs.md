@@ -70,7 +70,7 @@ informations.
 Sur un RAC le script doit être exécuté sur un seul nœud, le 'wallet store' sera
 dupliqué sur les autres nœuds s'il n'est pas stocké sur un CFS.
 
-**Note :** Maintenant le script appel le script `root` via `su` qui lui même appel le script `grid`.
+**Note :** Maintenant le script appel le script `root` via `su` qui lui-même appel le script `grid`.
 L'exécution du script `root` pouvant être annulée, l'utilisation de ces scripts et
 décrite ci dessous.
 
@@ -98,7 +98,7 @@ et démonter le FS.
 
 Actuellement l'option `automount` n'est pas supportée par `fuse`.
 
-Sur un RAC le script s'exécute de lui même sur les autres nœuds.
+Sur un RAC le script s'exécute de lui-même sur les autres nœuds.
 
 #### Monter le FS à l'ouverture du PDB
 
