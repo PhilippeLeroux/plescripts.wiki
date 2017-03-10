@@ -201,19 +201,71 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		# Connected !
 		```
 
-	* Le mapping des disques est fait avec `oracleasm`.
+	* Gestion des disques :
 
-		```
-		[root@srvdaisy01 ~]# oracleasm listdisks
-		S1DISKDAISY01
-		S1DISKDAISY02
-		S1DISKDAISY03
-		S1DISKDAISY04
-		S1DISKDAISY05
-		S1DISKDAISY06
-		S1DISKDAISY07
-		S1DISKDAISY08
-		```
+		* 12.1 le script attache les disques avec `oracleasm`
+
+			```
+			[root@srvdaisy01 ~]# oracleasm listdisks
+			S1DISKDAISY01
+			S1DISKDAISY02
+			S1DISKDAISY03
+			S1DISKDAISY04
+			S1DISKDAISY05
+			S1DISKDAISY06
+			S1DISKDAISY07
+			S1DISKDAISY08
+			```
+
+			Les disques sont donc automatiquement visible par `runInstaller`
+
+		* 12.2 le script ne s'occupe plus d'attacher les disques, `oracleasm` étant
+		remplacé par `AFD`.
+
+			Pour pouvoir connaître les disques utilisables par Oracle, depuis le
+			compte `root` exécuter le script :
+			```
+			[root@srvdaisy01 ~]# cd ~/disk
+			[root@srvdaisy01 disk]# ./check_disks_type.sh 
+			# disk /dev/sda 24.00Gb type dos, partitions :
+			#       -/dev/sda1 type xfs
+			#       -/dev/sda2 type LVM2_member
+			#       lsblk /dev/sda2
+							NAME                 MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+							sda2                   8:2    0 23,5G  0 part
+							├─ol_orclmaster-root 252:0    0 21,1G  0 lvm  /
+							└─ol_orclmaster-swap 252:1    0  2,4G  0 lvm  [SWAP]
+
+			# disk /dev/sdb 20.00Gb type dos, partitions :
+			#       -/dev/sdb1 type LVM2_member
+			#       lsblk /dev/sdb1
+							NAME            MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+							sdb1              8:17   0  20G  0 part
+							└─vggrid-lvgrid 252:2    0  20G  0 lvm  /u01
+
+			# disk /dev/sdc 20.00Gb type dos, partitions :
+			#       -/dev/sdc1 type LVM2_member
+			#       lsblk /dev/sdc1
+							NAME            MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
+							sdc1              8:33   0  20G  0 part
+							└─vgorcl-lvorcl 252:3    0  20G  0 lvm  /u02
+
+			# disk /dev/sdd 4.00Gb type unused
+
+			# disk /dev/sde 4.00Gb type unused
+
+			# disk /dev/sdf 4.00Gb type unused
+
+			# disk /dev/sdg 4.00Gb type unused
+
+			# disk /dev/sdh 4.00Gb type unused
+			[skipped]
+			```
+
+			Tous les disques marqués `unused` sont disponibles.
+
+			Lorsqu'ils seront utilisés par le Grid leur type sera `oracleasm`, même
+			si c'est `AFD` qui est utilisé.
 
 	* Conformité RAC
 

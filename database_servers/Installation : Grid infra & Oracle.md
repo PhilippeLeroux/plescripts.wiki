@@ -31,11 +31,15 @@ grid@srvdaisy01:+ASM:grid> ./runcluvfy.sh stage -pre crsinst -fixup -n srvdaisy0
 --------------------------------------------------------------------------------
 
 ###	Installation du grid
+
+Remplacer [RELEASE] par 12cR1 ou 12cR2.
+
 Depuis le virtual-host :
 ```
 $ cd ~/plescripts/database_servers
-$ ./install_grid.sh -db=daisy
+$ ./install_grid[RELEASE].sh -db=daisy
 ```
+
 
 * Le grid est installé en standalone ou cluster en fonction de la configuration.
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
