@@ -89,6 +89,9 @@ $ ./install_oracle.sh -db=daisy
 ```
 
 * Oracle est installé en standalone ou cluster.
+* Edition par défaut
+	* 12.1 Enterprise Edition non modifiable.
+	* 12.2 Standard Edititon 2 (SE2), pour l'Enterprise ajouter `-edition=EE`
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------

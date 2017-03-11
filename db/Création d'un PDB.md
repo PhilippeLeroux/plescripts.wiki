@@ -51,6 +51,10 @@ Si la base a été créées avec un PDB contenant les schémas de démo Oracle l
 PDB `pdb_samples` a été créé. Utiliser le flag `-from_samples` pour cloner ce
 PDB, sinon c'est le PDB `pdb$seed` qui est utilisé.
 
+**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
+la base ne peut plus être démarrée. Pour forcer son utilisation utiliser le paramètre
+`-wallet=yes`
+
 Pour chaque PDB sont créés :
 * 2 ou 4 services :
 	* `pdb12_oci` : pour les connexions oci.
@@ -160,7 +164,7 @@ ORA-06512: at line 4
 idle>
 ```
 
-Par contre le démarrage avec `srvctl` fonctionne :
+Par contre le démarrage avec `srvctl` (12.1.0.2) fonctionne :
 ```
 oracle@srvtchouri01:TCHOURI:db> srvctl start database -db tchouri
 ```

@@ -22,8 +22,12 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	Note : par défaut les schémas de démo sont créés, le paramètre `-sampleSchema=false`
+	**Note :** par défaut les schémas de démo sont créés, le paramètre `-sampleSchema=false`
 	permet de ne pas les créer.
+
+	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
+	la base ne peut plus être démarrée.
+	Pour forcer son utilisation utiliser le paramètre `-wallet=yes`
 
 	```
 	oracle@srvdaisy01:NOSID:db> ./create_db.sh -db=daisy
@@ -63,8 +67,8 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	avec le compte sys il faut donc utiliser la syntaxe : `sqlplus sys/Oracle12 as sysbda`
 
 	Paramètres utiles :
-	 - `-no_wallet` : Par défaut les connexions `sys` des PDBs sont enregistrées dans le Wallet d'Oracle.
-	 Cette option permet de passer cette étape.
+	 - `-wallet=yes|no` : `yes` les connexions `sys` des PDBs sont enregistrées dans le Wallet d'Oracle.
+
 	 - `-db_type=RACONENODE` : crée un RAC One Node avec le service `ron_'nom_du_serveur ou est crée la base'` (ron = rac one node)
 
 	 - `-pdbName` : permet de nommer la PDB créée.

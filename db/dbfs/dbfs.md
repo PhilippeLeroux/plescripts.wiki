@@ -30,7 +30,10 @@ La PDB contiendra un FS nommé `staging_area` qui sera visible de l'OS depuis le
 point de montage `/mnt/pdb01`. Le point de montage sera monté automatiquement à
 l'ouverture de la PDB et démonté à la fermeture de la base.
 
-Pour ne pas avoir à saisir de mot de passe, 'Wallet Manager' est utilisé.
+Oracle 12.1, pour ne pas avoir à saisir de mot de passe, 'Wallet Manager' est utilisé.
+
+Oracle 12.2, par défaut le `wallet` n'est pas utiliser, pour l'utiliser utiliser
+l'option `-wallet=yes`, mais la base ne pourra plus démarrer.
 
 #### Création du FS `staging_area` dans la PDB
 
