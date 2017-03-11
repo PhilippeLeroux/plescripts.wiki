@@ -116,7 +116,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 			Initialement j'avais prévu un disque dédié pour le SAN, mais ce dernier
 			est mort, le disque du SAN est donc un fichier vdi. Le choix par défaut
-			est définie par la variable `disks_hosted_by` du fichier global.cfg
+			est défini par la variable `disks_hosted_by` du fichier global.cfg
 
 		* `-size_dg_gb` permet de choisir la taille des DGs
 
@@ -133,7 +133,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		* Création des disques.
 		* Création des comptes `oracle` & `grid`.
 		* Application des près requis Oracle.
-		* Établie les connections ssh sans mot de passe entre le virtual-host et le
+		* Établie les connexions ssh sans mot de passe entre le virtual-host et le
 		serveur avec les comptes `root`, `grid` et `oracle`.
 
 	* Création des serveurs :
@@ -217,7 +217,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 			S1DISKDAISY08
 			```
 
-			Les disques sont donc automatiquement visible par `runInstaller`
+			Les disques sont donc automatiquement visibles par `runInstaller`
 
 		* 12.2 le script ne s'occupe plus d'attacher les disques, `oracleasm` étant
 		remplacé par [AFD](http://docs.oracle.com/database/122/OSTMG/asmcmd-filterdriver-commands.htm#OSTMG95948).
@@ -378,8 +378,8 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	manières, en exécutant le script `show_info_server -db=daisy` ou en lisant les
 	fichiers /etc/hosts du ou dès serveurs.
 
-		Pour Oracle 12.2 visualiser les disques disponible avec le script
-		check_disks_type.sh décrit à la section "Clonage des VMs"
+		Pour Oracle 12.2 visualiser les disques disponibles avec le script
+		`check_disks_type.sh` décrit à la section "Clonage des VMs"
 
 		Le répertoire d'installation est accessible depuis le serveur n° 1, pour
 		le monter : 
@@ -387,7 +387,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		$ ssh root@srvdaisy01 mount /mnt/oracle_install
 		```
 
-		Pour pouvoir exécuter les outils graphique d'Oracle utiliser le paramètre `-Y`
+		Pour pouvoir exécuter les outils graphiques d'Oracle utiliser le paramètre `-Y`
 		avec la commande `ssh`, ex :
 		* `$ ssh -Y grid@srvdaisy01`
 		* `$ ssh -Y oracle@srvdaisy01`
