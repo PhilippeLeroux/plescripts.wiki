@@ -220,7 +220,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 			Les disques sont donc automatiquement visible par `runInstaller`
 
 		* 12.2 le script ne s'occupe plus d'attacher les disques, `oracleasm` étant
-		remplacé par `AFD`.
+		remplacé par [AFD](http://docs.oracle.com/database/122/OSTMG/asmcmd-filterdriver-commands.htm#OSTMG95948).
 
 			Pour pouvoir connaître les disques utilisables par Oracle, depuis le
 			compte `root` exécuter le script :
@@ -377,6 +377,9 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	* DIY : les informations de configuration peuvent être trouvées de plusieurs
 	manières, en exécutant le script `show_info_server -db=daisy` ou en lisant les
 	fichiers /etc/hosts du ou dès serveurs.
+
+		Pour Oracle 12.2 visualiser les disques disponible avec le script
+		[check_disks_type.sh](#gestion-des-disques-:)
 
 		Le répertoire d'installation est accessible depuis le serveur n° 1, pour
 		le monter : 
