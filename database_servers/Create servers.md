@@ -378,8 +378,8 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	manières, en exécutant le script `show_info_server -db=daisy` ou en lisant les
 	fichiers /etc/hosts du ou dès serveurs.
 
-		Pour Oracle 12.2 visualiser les disques disponibles avec le script
-		`check_disks_type.sh` décrit à la section "Clonage des VMs"
+		Pour Oracle 12.2 visualiser les disques disponibles avec le script `check_disks_type.sh`
+		décrit à la section "Clonage des VMs"
 
 		Le répertoire d'installation est accessible depuis le serveur n° 1, pour
 		le monter : 
