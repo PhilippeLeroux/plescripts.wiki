@@ -26,7 +26,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	conflit avec les serveurs existants. Pour les serveurs de base de données les
 	IP commencent à partir de 100.
 
-	* Définition d'un serveur standalone : `./define_new_server.sh -db=daisy`
+	* Définition d'un serveur standalone : `./define_new_server.sh -db=daisy -rel=12.1|12.2`
 
 	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
@@ -60,11 +60,13 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		Le paramètre `-standby=name` permet d'indiquer le nom du serveur de secours
 		pour la création d'un Dataguard.
 
-	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2`
+	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1`
 
-	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
+		**Note :** -rel=12.2 il faut un virtual-host puissant en CPU et 16Gb de RAM. 
 
-	  Le script affiche la configuration du réseau et des disques :
+		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
+
+		Le script affiche la configuration du réseau et des disques :
 
 		```c
 		# Node #1 RAC :
