@@ -78,7 +78,11 @@ Mais il faut le faire à chaque connexion, trouver autre chose.
 --------------------------------------------------------------------------------
 
 ### RedHat Best Practices
-[Redhat 7 Best Practices](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
+[Redhat 7 Best Practices 2015](https://www.redhat.com/fr/files/resources/en-rhel-deploy-oracle-rac-database-12c-rhel-7.pdf)
+
+[Redhat 7 Best Practices 2016](https://access.redhat.com/sites/default/files/attachments/deploying_oracle_12c_rhel7_updated-aug-1-2016.pdf)
+
+**En attente des "Best Practices Redhat" pour la 12cR2**
 
 * Page 15 2.8 Security: SELinux
 
