@@ -1,18 +1,18 @@
-###	Utilisation d'un client depuis un poste client standard.
+###	Adresse de scan depuis et poste client standard.
 
 #### Problème du cache DNS.
 
 Sur le poste client les adresses de scan ne fonctionnent pas correctement, le
-script ~plescripts/test_scan.sh permet de le vérifier.
+script `~/plescripts/test_scan.sh` permet de le vérifier.
 
 L'adresse de scan ne retourne qu'une seule adresse (la première lue) car le DNS
 n'est intérogé qu'une seule fois et l'IP obtenue est mise en cache.
-Sous Linux c'est le service nscd qui s'occupe de ce cache.
+Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
 
 Avant de lancer un client, pour ce connecter sur un RAC, il peut être souhaitable
 de désactiver ce cache si l'on désire faire des tests de bascules.
 
-Pour sqldeveloper j'ai modifié le script sqldeveloper.sh pour activer/désactiver le cache :
+Pour sqldeveloper j'ai modifié le script `sqldeveloper.sh` pour activer/désactiver le cache :
 
 ```
 [kangs<<plouf>>sqldeveloper]$ cat sqldeveloper.sh
@@ -30,34 +30,57 @@ echo "Start nscd.service"
 sudo systemctl start nscd.service
 ```
 
-nscd est stoppé pendant l'exécution de sqldeveloper et démarré un fois que
+`nscd` est stoppé pendant l'exécution de sqldeveloper et démarré un fois que
 sqldeveloper se termine.
 
 #### Fichier tnsnames.ora
 
-Pour avoir un fichier tnsnames.ora accessible il suffit de déclarer la variable
-TNS_ADMIN, le script ci dessus définie cette variable avant de lancer sqldeveloper.
+Deux scripts sont disponibles :
+* `~/plescripts/shell/tnssqldev.sh`
 
-`~/plescripts/shell/gen_tns_alias.sh` permet de générer un alias TNS, exemple :
+	Si la variable `TNS_ADMIN` n'est pas définie utilise `$HOME/sqldeveloper`
+
+	Ce base sur les fichiers de configuration, les alias seront donc adaptés à
+	l'architecture (SINGLE, RAC ou Dataguard)
+
+* `~/plescripts/shell/gen_tns_alias.sh`
+
+	Utiliser par le premier script, affiche sur stdout la définition de l'alias.
+
 ```
-[kangs<<plouf>>sqldeveloper]$ gen_tns_alias.sh -service=pdbDAISY01_java -server_list="srvdaisy01 srvdonald01"
-PDBDAISY01_JAVA =
-        (DESCRIPTION =
-                (CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
-                (FAILOVER=on)
-                (LOAD_BALANCE=off)
-                (ADDRESS_LIST=
-                        (ADDRESS = (PROTOCOL = TCP) (HOST = srvdaisy01) (PORT = 1521) )
-                        (ADDRESS = (PROTOCOL = TCP) (HOST = srvdonald01) (PORT = 1521) )
-                )
-                (CONNECT_DATA =
-                        (SERVER = DEDICATED)
-                        (SERVICE_NAME = pdbDAISY01_java)
-                )
-        )
+[kangs<<undef>>sqldeveloper]$ tnssqldev.sh -db=philae -pdb=pdb01
+# Configuration for philae exist : [ok]
+
+# philae #1 nodes.
+
+# Update /home/kangs/sqldeveloper/tnsnames.ora
+#     alias   PHILAE_PDB01
+#     service pdb01_oci
+#     server  'srvphilae01 srvtchouri01'
+
+09h23> ~/plescripts/db/delete_tns_alias.sh -tnsalias=PHILAE_PDB01
+# Delete alias PHILAE_PDB01 between lines 100 & $
+09h23> sed -i '100,$d' ~/sqldeveloper/tnsnames.ora
+
+09h23> ~/plescripts/shell/gen_tns_alias.sh -service=pdb01_oci -server_list='srvphilae01 srvtchouri01' -alias_name=PHILAE_PDB01 >> ~/sqldeveloper/tnsnames.ora
+
+09h23> sed -i 's/PHILAE_PDB01 =$/PHILAE_PDB01 = #tnssqldev.sh/' ~/sqldeveloper/tnsnames.ora
 ```
 
-Le script affiche l'alias sur la sortie standard, il suffit donc de la rediriger
-dans le fichier tnsnames.ora
-
-La configuration pour un dataguard est faite si -server_list contient plus de 1 serveur.
+La base `philae` étant en dataguard avec la base `tchouri` l'alias produit est :
+```
+PHILAE_PDB01 = #tnssqldev.sh
+	(DESCRIPTION =
+		(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
+		(FAILOVER=on)
+		(LOAD_BALANCE=off)
+		(ADDRESS_LIST=
+			(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
+			(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+		)
+		(CONNECT_DATA =
+			(SERVER = DEDICATED)
+			(SERVICE_NAME = pdb01_oci)
+		)
+	)
+```
