@@ -84,3 +84,19 @@ PHILAE_PDB01 = #tnssqldev.sh
 		)
 	)
 ```
+
+Pour un base en RAC l'adresse de scan est utilisée :
+```
+DAISY_PDB01 = #tnssqldev.sh
+	(DESCRIPTION =
+		(ADDRESS =
+			(PROTOCOL = TCP)
+			(HOST = daisy-scan)
+			(PORT = 1521)
+		)
+		(CONNECT_DATA =
+			(SERVER = DEDICATED)
+			(SERVICE_NAME = pdb01_oci)
+		)
+	)
+```
