@@ -33,12 +33,12 @@ sudo systemctl start nscd.service
 `nscd` est stoppé pendant l'exécution de sqldeveloper et démarré un fois que
 sqldeveloper se termine.
 
-#### Fichier tnsnames.ora
+#### Gestion du fichier tnsnames.ora
 
 Deux scripts sont disponibles :
 * `~/plescripts/shell/tnssqldev.sh`
 
-	Si la variable `TNS_ADMIN` n'est pas définie utilise `$HOME/sqldeveloper`
+	Si la variable `TNS_ADMIN` n'est pas définie utilise `$HOME/sqldeveloper` par défaut.
 
 	Ce base sur les fichiers de configuration, les alias seront donc adaptés à
 	l'architecture (SINGLE, RAC ou Dataguard)
@@ -46,6 +46,8 @@ Deux scripts sont disponibles :
 * `~/plescripts/shell/gen_tns_alias.sh`
 
 	Utiliser par le premier script, affiche sur stdout la définition de l'alias.
+
+Exemple d'utilisation du script `tnssqldev.sh`
 
 ```
 [kangs<<undef>>sqldeveloper]$ tnssqldev.sh -db=philae -pdb=pdb01
