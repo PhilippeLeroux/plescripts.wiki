@@ -1,33 +1,29 @@
 Table of Contents
 =================
 
-  * [A tester : <a href="http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507">Référence</a>](#a-tester--référence)
-      * [1.18 PDB State Management Across CDB Restart](#118-pdb-state-management-across-cdb-restart)
-      * [1.13 PDB Logging Clause](#113-pdb-logging-clause)
-      * [1.15 PDB Remote Clone](#115-pdb-remote-clone)
-      * [1.20 Rapid Home Provisioning](#120-rapid-home-provisioning)
-  * [ksplice à tester un jour...](#ksplice-à-tester-un-jour)
+  * [PDB](#pdb)
+	  * [1.15 PDB Remote Clone](#115-pdb-remote-clone)
+	  * [1.20 Rapid Home Provisioning](#120-rapid-home-provisioning)
+  * [Dynamic DNS avec bind9 et isc-dhcp-server](#dynamic-dns-avec-bind9-et-isc-dhcp-server)
+
 
 --------------------------------------------------------------------------------
 
-### A tester : [Référence](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
-
-##### 1.18 PDB State Management Across CDB Restart
- * Comment ca se comporte avec les services ?
-   Un service existe sur la PDB, mais le CDB est rebooté alors que le PDB est closed.
-
-##### 1.13 PDB Logging Clause
- * À essayer avec les CDB en dataguard. 
- * cf aussi "1.17 PDB STANDBYS Clause"
+### PDB
 
 ##### 1.15 PDB Remote Clone
  * Créer une base 12c sans container (-cdc=no pour create_db.sh)
  * Créer une base 12c normal sur un autre server.
 
- Et CLONER !
+Reste pour mémo, voir les nouveautés de la 12.2
+
+[Référence ancienne, prendre la 12.2](http://docs.oracle.com/database/121/NEWFT/chapter12102.htm#NEWFT507)
 
 ##### 1.20 Rapid Home Provisioning
  * A essayer.
 
-### ksplice à tester un jour...
-  [ici](http://docs.oracle.com/database/121/CWLIN/olinrpm.htm#CHDIEGEA)
+### Dynamic DNS avec bind9 et isc-dhcp-server
+
+[Je ne l'ai pas lue, mais je marque le lien.](https://www.supinfo.com/articles/single/1715-dynamic-dns-avec-bind9-isc-dhcp-server)
+
+Pourra être util pour gérer les VIPs et IPs des RACs via dhcp.
