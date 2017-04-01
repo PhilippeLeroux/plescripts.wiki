@@ -1,5 +1,3 @@
-###	Adresse de scan depuis et poste client standard.
-
 #### Problème du cache DNS sur les desktops
 
 Sur un desktop les adresses de scan ne fonctionnent pas correctement, le
