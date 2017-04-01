@@ -1,15 +1,15 @@
 ###	Adresse de scan depuis et poste client standard.
 
-#### Problème du cache DNS.
+#### Problème du cache DNS sur les desktops
 
-Sur le poste client les adresses de scan ne fonctionnent pas correctement, le
+Sur un desktop les adresses de scan ne fonctionnent pas correctement, le
 script `~/plescripts/test_scan.sh` permet de le vérifier.
 
 L'adresse de scan ne retourne qu'une seule adresse (la première lue) car le DNS
 n'est interrogé qu'une seule fois et l'IP obtenue est mise en cache.
 Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
 
-Avant de lancer un client, pour ce connecter sur un RAC, il peut être souhaitable
+Avant de lancer un client Oracle, pour ce connecter sur un RAC, il peut être souhaitable
 de désactiver ce cache si l'on désire faire des tests de bascules.
 
 Pour sqldeveloper j'ai modifié le script `sqldeveloper.sh` pour activer/désactiver le cache :
