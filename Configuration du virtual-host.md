@@ -23,7 +23,7 @@
 		$ git clone https://github.com/PhilippeLeroux/plescripts.git
 		```
 
-		Si `git` n'est pas installé télécharger l'archive zip depuis github et
+		Si `git` n'est pas installé, télécharger l'archive zip depuis github et
 		l'extraire dans le répertoire `$HOME/plescripts`
 
 	* Copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
@@ -121,38 +121,48 @@
 	# VMs folder :
 	# Press <enter> to select : /home/kangs/VirtualBox VMs
 	# Or new value :
+	# Exists /home/kangs/VirtualBox VMs : [ok]
 
-	# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
+	# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 	# Or new value :
+	# Exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
 	# Main DNS/box IP :
 	# Press <enter> to select : 192.168.1.1
 	# Or new value :
+	# Ping 192.168.1.1 : [ok]
 
-	# ================================================================================================
-	10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
+	# Disks managed by san or vbox (vbox = VirtualBox) :
+	# Press <enter> to select : san
+	# Or new value :
 
-	10h59> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+	# ========================================================================================================
+	09h44> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
 
-	10h59> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+	09h44> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
-	10h59> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-	10h59> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+	09h44> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
 
-	10h59> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+	09h44> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+	09h44> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
 
-	10h59> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-	10h59> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+	09h44> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+
+	09h44> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=san~g' ~/plescripts/global.cfg
+
+	# Setup Oracle Linux 7.2
+	09h44> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
+	09h44> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+	09h44> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 	```
 
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
 
-	Se positionner dans le répertoire `~/plescripts` : `cd ~/plescripts`
-
 	Exemple de sortie :
 
 	```
+	$ cd ~/plescripts
 	$ ./validate_config.sh
 	# ================================================================================================
 	# Directory exists '/home/kangs/plescripts' [ok]
