@@ -6,7 +6,7 @@ Sur le poste client les adresses de scan ne fonctionnent pas correctement, le
 script `~/plescripts/test_scan.sh` permet de le vérifier.
 
 L'adresse de scan ne retourne qu'une seule adresse (la première lue) car le DNS
-n'est intérogé qu'une seule fois et l'IP obtenue est mise en cache.
+n'est interrogé qu'une seule fois et l'IP obtenue est mise en cache.
 Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
 
 Avant de lancer un client, pour ce connecter sur un RAC, il peut être souhaitable
@@ -38,14 +38,14 @@ sqldeveloper se termine.
 Deux scripts sont disponibles :
 * `~/plescripts/shell/tnssqldev.sh`
 
-	Si la variable `TNS_ADMIN` n'est pas définie utilise `$HOME/sqldeveloper` par défaut.
+	Si la variable `TNS_ADMIN` n'est pas définie, utilise `$HOME/sqldeveloper` par défaut.
 
 	Ce base sur les fichiers de configuration, les alias seront donc adaptés à
 	l'architecture (SINGLE, RAC ou Dataguard)
 
 * `~/plescripts/shell/gen_tns_alias.sh`
 
-	Utiliser par le premier script, affiche sur stdout la définition de l'alias.
+	Utilisé par le premier script, affiche sur stdout la définition de l'alias.
 
 Exemple d'utilisation du script `tnssqldev.sh`
 
