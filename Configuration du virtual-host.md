@@ -117,6 +117,9 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
+	**Note :** Choisir vbox pour la gestion des disques, à moins d'avoir un virtual-host
+	puissant.
+
 	```
 	$ cd $HOME/plescripts
 	$ ./configure_global.cfg.sh
@@ -136,7 +139,7 @@
 	# Ping 192.168.1.1 : [ok]
 
 	# Disks managed by san or vbox (vbox = VirtualBox) :
-	# Press <enter> to select : san
+	# Press <enter> to select : vbox
 	# Or new value :
 
 	# ========================================================================================================
@@ -151,7 +154,7 @@
 
 	09h44> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
 
-	09h44> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=san~g' ~/plescripts/global.cfg
+	09h44> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=vbox~g' ~/plescripts/global.cfg
 
 	# Setup Oracle Linux 7.2
 	09h44> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
