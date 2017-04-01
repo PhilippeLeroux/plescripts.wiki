@@ -26,7 +26,7 @@
 		Si `git` n'est pas installé, télécharger l'archive zip depuis github et
 		l'extraire dans le répertoire `$HOME/plescripts`
 
-	* Copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
+	* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
 		* linuxamd64_12102_database_1of2.zip
 		* linuxamd64_12102_database_2of2.zip
 		* linuxamd64_12102_grid_1of2.zip
@@ -56,9 +56,11 @@
 		welcome.html
 		```
 
-		Pour Oracle 12cR2 extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+	* Oracle [12.2](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle12c-linux-12201-3608234.html)
 
-		Pour le Grid 12cR2 copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
+		* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+
+		* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
 	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` [Oracle Linux 7](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 
