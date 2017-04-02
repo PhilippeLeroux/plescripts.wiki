@@ -38,6 +38,8 @@
 
 * [Erreur target au démarrage de K2](https://github.com/PhilippeLeroux/plescripts/wiki/SAN-disks-errors)
 
+* [Création/suppression du VG asm01](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-du-VG-asm01-sur-le-serveur-d'infra)
+
 --------------------------------------------------------------------------------
 
 #### Configuration du virtual-host (sur un desktop pas un serveur)
