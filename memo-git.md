@@ -6,6 +6,7 @@ Table of Contents
   * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
   * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
   * [Corriger le message du dernier commit pousser sur GitHub](#corriger-le-message-du-dernier-commit-pousser-sur-github)
+  * [Annuler le dernier commit local](#annuler-le-dernier-commit-local)
   * [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
   * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
   * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
@@ -55,6 +56,11 @@ git push --force --set-upstream origin master
 ```
 git commit --amend
 git push -f
+```
+
+### Annuler le dernier commit local
+```
+git reset HEAD~1
 ```
 
 ###	Corriger le message de plusieurs commit
