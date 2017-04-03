@@ -19,6 +19,8 @@ créer le VG asm01 et d'activer target.
 		sudo VBoxManage internalcommands createrawvmdk -filename "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk" -rawdisk /dev/sda1
 		sudo chown kangs:users "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk"
 		```
+		Ensuite attacher le fichier "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk"
+		au serveur K2.
 
 	La seconde méthode offre de bien meilleurs performances.
 

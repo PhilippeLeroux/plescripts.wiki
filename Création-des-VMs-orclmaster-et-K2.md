@@ -130,6 +130,8 @@ Pour démarrer le serveur `K2` toujours utiliser une des commandes :
 * `start_vm K2`
 * ou si le service a été créé : `systemctl start K2`
 
+**Pour utiliser une partition dédié au serveur `K2`**, suivez les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-du-VG-asm01-sur-le-serveur-d'infra#Ajout%20d%27un%20disque%20brut,%20par%20example)
+
 Enregistrement `dhcp` :
 * Ce serveur demande une IP dynamique via `dhcp`.
 * Ce serveur envoie son nom `K2` via `dhcp`, son nom est donc visible sur la box du FAI.

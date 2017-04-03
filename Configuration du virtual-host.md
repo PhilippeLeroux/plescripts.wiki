@@ -117,8 +117,13 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	**Note :** Choisir vbox pour la gestion des disques, à moins d'avoir un virtual-host
+	**Note :** Choisir `vbox` pour la gestion des disques, à moins d'avoir un virtual-host
 	puissant.
+
+	Pour utiliser une partition plutôt qu'un fichier `.vdi` choisissez `vbox`, une fois
+	le server K2 construit, suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-du-VG-asm01-sur-le-serveur-d'infra#Ajout%20d%27un%20disque%20brut,%20par%20example)
+	pour ajouter la partition. Une fois le disques ajouter au serveur K2 exécuter
+	de nouveau ce script et choisissez `san`.
 
 	```
 	$ cd $HOME/plescripts
