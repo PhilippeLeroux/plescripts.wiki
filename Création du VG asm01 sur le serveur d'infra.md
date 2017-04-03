@@ -4,13 +4,23 @@ Si K2 a été créé sans disque pour le SAN, il est possible de le créer plus 
 La configuration du réseau est faite, il suffit d'ajouter un disque à la VM, de
 créer le VG asm01 et d'activer target.
 
-* Ajout d'un disque de 128Gb sur K2
-	```
-	stop_vm K2
-	cd ~/plescripts/virtualbox
-	./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -disk_mb=$(( 128 * 1024 )) -fixed_size
-	start_vm K2
-	```
+* Ajouter un disque 2 méthodes :
+	* Ajout d'une image vdi de 128Gb sur K2
+		```
+		stop_vm K2
+		cd ~/plescripts/virtualbox
+		./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -disk_mb=$(( 128 * 1024 )) -fixed_size
+		start_vm K2
+		```
+
+	* Ajout d'un disque brut, par example /dev/sda1
+		```
+		sudo chown kangs:users "/dev/sda1"
+		sudo VBoxManage internalcommands createrawvmdk -filename "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk" -rawdisk /dev/sda1
+		sudo chown kangs:users "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk"
+		```
+
+	La seconde méthode offre de bien meilleurs performances.
 
 * Création du VG asm01
 	```
