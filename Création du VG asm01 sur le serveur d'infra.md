@@ -45,8 +45,7 @@ créer le VG asm01 et d'activer target.
 
 ```
 ssh root@K2
-cd ~/plescripts/san
-drop_san_disk_and_disable_target.sh
+~/plescripts/san/drop_san_disk_and_disable_target.sh
 ```
 
 Ensuite depuis VirtualBox Manager supprimer le disque physiquement.
