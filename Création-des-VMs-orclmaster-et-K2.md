@@ -63,7 +63,7 @@ $ ./00_create_install_iso.sh
 # Locale    = fr_FR.UTF-8
 # Time zone = Europe/Paris
 
-# Loaded settings from your configuration are correct : y/n ? n
+# Loaded settings from your configuration are correct : y/n ? y
 # y
 
 07h07> cp /home/kangs/plescripts/setup_first_vms/vbox_scripts/master-ks.cfg /home/kangs/ISO/oracle_linux_7/ks.cfg
