@@ -5,26 +5,31 @@ La configuration du réseau est faite, il suffit d'ajouter un disque à la VM, d
 créer le VG asm01 et d'activer target.
 
 * Ajouter un disque 2 méthodes :
-	* Ajout d'une image vdi de 128Gb sur K2
+	* Ajout d'une image vdi de 128Gb sur K2.
 		```
-		stop_vm K2
-		cd ~/plescripts/virtualbox
-		./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -disk_mb=$(( 128 * 1024 )) -fixed_size
-		start_vm K2
+		$ stop_vm K2
+		$ cd ~/plescripts/virtualbox
+		$ ./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -disk_mb=$(( 128 * 1024 )) -fixed_size
+		$ start_vm K2
 		```
 
-	* Ajout d'un disque brut, par example /dev/sda1
-		```
-		sudo chown kangs:users "/dev/sda1"
-		sudo VBoxManage internalcommands createrawvmdk -filename "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk" -rawdisk /dev/sda1
-		sudo chown kangs:users "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk"
-		```
-		Ensuite attacher le fichier "/home/kangs/VirtualBox VMs/K2/raw_disk_asm01.vmdk"
-		au serveur K2.
+	* Ajout d'un disque brut.
 
-	La seconde méthode offre de bien meilleurs performances.
+		Le script utilise le disque définie par la variable `san_disk` du fichier
+		de configuration `global.cfg`.
+
+		La commande `sudo` est utilisée, le mot de passe `root` peut être demandé.
+
+		```
+		$ cd ~/plescripts/virtualbox
+		$ ./add_raw_disk.sh -vm_name=K2 -disk_name=asm01_disk01
+		```
+	La seconde méthode peut offrir de meilleurs performances.
 
 * Création du VG asm01
+
+	Le script détecte s'il faut utiliser une partition.
+
 	```
 	ssh root@K2
 	~/plescripts/san/create_vg.sh -device=auto -vg=asm01

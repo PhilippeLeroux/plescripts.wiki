@@ -110,21 +110,17 @@
 
 * Mise à jour du fichier `global.cfg`
 
-	Se positionner dans le répertoire `~/plescripts` : `cd ~/plescripts`
-
 	Exécuter le script `configure_global.cfg.sh`
 
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	**Note :** Choisir `vbox` pour la gestion des disques, à moins d'avoir un virtual-host
-	puissant.
+	Si les disques ne sont pas gérées par VirtualBox, il faut préciser s'il faut
+	utiliser un disque virtuelle ou physique :
+	* Pour un disque virtuelle : saisir `vdi`
+	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz1`
 
-	Pour utiliser une partition plutôt qu'un fichier `.vdi` choisissez `vbox`, une fois
-	le server K2 construit, suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-du-VG-asm01-sur-le-serveur-d'infra#Ajout%20d%27un%20disque%20brut,%20par%20example)
-	pour ajouter la partition. Une fois le disques ajouter au serveur K2 exécuter
-	de nouveau ce script et choisissez `san`.
-
+	Exécution du script :
 	```
 	$ cd $HOME/plescripts
 	$ ./configure_global.cfg.sh
