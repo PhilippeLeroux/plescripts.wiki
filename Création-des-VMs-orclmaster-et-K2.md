@@ -48,7 +48,7 @@ peut être demandé.
 Le script détecte certains paramètres, s'ils sont incorrects ils peuvent être
 précisés :
 ```
-$ ~/plescripts/setup_first_vms/vbox_scripts
+$ cd ~/plescripts/setup_first_vms/vbox_scripts
 $ ./00_create_install_iso.sh -h
 # Usage :
 		[-keymap=detect]   Keyboard mapping.
@@ -58,7 +58,7 @@ $ ./00_create_install_iso.sh -h
 
 Exécution :
 ```
-$ ~/plescripts/setup_first_vms/vbox_scripts
+$ cd ~/plescripts/setup_first_vms/vbox_scripts
 $ ./00_create_install_iso.sh
 # =============================================================================================================
 # Keymap    = fr
