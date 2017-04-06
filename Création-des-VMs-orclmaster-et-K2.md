@@ -112,9 +112,14 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 	* Le script s'exécute en ~10mn, attendre le reboot avant de continuer.
 
-		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
+	```
+	$ cd ~/plescripts/setup_first_vms/vbox_scripts
+	$ ./01_create_vm_and_install_ol7.sh
+	$ [output skipped]
+	```
+	![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
 
-		**Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
+	**Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
 
 --------------------------------------------------------------------------------
 
