@@ -126,10 +126,6 @@ Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 
-Pour démarrer le serveur `K2` toujours utiliser une des commandes :
-* `start_vm K2`
-* ou si le service a été créé : `systemctl start K2`
-
 Enregistrement `dhcp` :
 * Ce serveur demande une IP dynamique via `dhcp`.
 * Ce serveur envoie son nom `K2` via `dhcp`, son nom est donc visible sur la box du FAI.
