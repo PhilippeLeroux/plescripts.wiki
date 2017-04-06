@@ -1,10 +1,11 @@
 Table of Contents
 =================
 
-  * [Pas bon : 'Avoid a DoS attack iface iSCSII'](#pas-bon--avoid-a-dos-attack-iface-iscsii)
+  * [Pas bon : 'Avoid a DoS attack iface iSCSII ?'](#pas-bon--avoid-a-dos-attack-iface-iscsii-)
   * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
   * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
   * [RedHat Best Practices](#redhat-best-practices)
+  * [Redhat IO scheduler](#redhat-io-scheduler)
   * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
   * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
   * [Virer tous les disques.](#virer-tous-les-disques)
@@ -108,6 +109,9 @@ Mais il faut le faire à chaque connexion, trouver autre chose.
 	vm.dirty_expire_centisecs = 500
 	vm.dirty_writeback_centisecs = 100
 	```
+
+### Redhat IO scheduler
+[What is the suggested I/O scheduler to improve disk performance when using Red Hat Enterprise Linux with virtualization?](https://access.redhat.com/solutions/5427)
 
 --------------------------------------------------------------------------------
 

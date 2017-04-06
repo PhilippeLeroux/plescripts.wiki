@@ -1,5 +1,5 @@
 ### Création du VG asm01 sur le serveur K2
-Si K2 a été créé sans disque pour le SAN, il est possible de le créer plus tard.
+Si `K2` a été créé sans disque pour le SAN, il est possible de le créer plus tard.
 
 La configuration du réseau est faite, il suffit d'ajouter un disque à la VM, de
 créer le VG asm01 et d'activer target.
@@ -15,20 +15,14 @@ créer le VG asm01 et d'activer target.
 
 	* Ajout d'un disque brut.
 
-		Le script utilise le disque définie par la variable `san_disk` du fichier
-		de configuration `global.cfg`.
-
-		La commande `sudo` est utilisée, le mot de passe `root` peut être demandé.
+		L'utilisateur doit appartenir au groupe auquel le disque appartient.
 
 		```
 		$ cd ~/plescripts/virtualbox
-		$ ./add_raw_disk.sh -vm_name=K2 -disk_name=asm01_disk01
+		$ ./add_raw_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -os_device=/dev/sda3
 		```
-	La seconde méthode peut offrir de meilleurs performances.
 
 * Création du VG asm01
-
-	Le script détecte s'il faut utiliser une partition.
 
 	```
 	ssh root@K2

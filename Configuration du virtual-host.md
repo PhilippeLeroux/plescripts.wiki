@@ -115,10 +115,10 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	Si les disques ne sont pas gérées par VirtualBox, il faut préciser s'il faut
-	utiliser un disque virtuelle ou physique :
-	* Pour un disque virtuelle : saisir `vdi`
-	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz1`
+	Si les disques ne sont pas gérées par VirtualBox, il faut préciser si le disque
+	utilisé pour le `SAN` est virtuel ou physique :
+	* Pour un disque virtuel : saisir `vdi`
+	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
 
 	Exécution du script :
 	```
