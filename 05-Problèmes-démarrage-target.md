@@ -1,3 +1,12 @@
+### Problème résolu.
+Pour ne plus avoir d'erreur avec `target` au démarrage du serveur il suffit
+que le nom du serveur soit dans /etc/hosts
+```
+[root@K2 ~]# cat /etc/hosts
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 K2
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 K2
+```
+
 ### Rétablir les disques d'un serveur.
 
 Parfois, sur le serveur K2, target.service ne démarre pas correctement, si un
