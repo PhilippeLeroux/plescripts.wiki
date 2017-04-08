@@ -288,45 +288,28 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	Chaque serveur possède 3 interfaces réseau :
 	* eth0 : réseau public 192.250.240/24
 	* eth1 : réseau SAN 66.60.60/24
-	* eht2 : réseau RAC 66.60.20/24 non configuré sur un standalone server.
+	* eth2 : réseau RAC 66.60.20/24 non configuré sur un standalone server.
 
 	Ex :
 	```
-	[root@srvsaturne01 ~]# ifconfig
-	eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-			inet 192.250.240.101  netmask 255.255.255.0  broadcast 192.250.240.255
-			inet6 fe80::a00:27ff:fe97:2a69  prefixlen 64  scopeid 0x20<link>
-			ether 08:00:27:97:2a:69  txqueuelen 1000  (Ethernet)
-			RX packets 15527  bytes 2129584 (2.0 MiB)
-			RX errors 0  dropped 0  overruns 0  frame 0
-			TX packets 17231  bytes 9325146 (8.8 MiB)
-			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-	eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9000
-			inet 66.60.60.101  netmask 255.255.255.0  broadcast 66.60.60.255
-			inet6 fe80::a00:27ff:fe59:cad9  prefixlen 64  scopeid 0x20<link>
-			ether 08:00:27:59:ca:d9  txqueuelen 1000  (Ethernet)
-			RX packets 14239027  bytes 173530010390 (161.6 GiB)
-			RX errors 0  dropped 0  overruns 0  frame 81
-			TX packets 8936280  bytes 1948520892 (1.8 GiB)
-			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-	eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-			ether 08:00:27:f0:18:83  txqueuelen 1000  (Ethernet)
-			RX packets 3  bytes 126 (126.0 B)
-			RX errors 0  dropped 0  overruns 0  frame 0
-			TX packets 0  bytes 0 (0.0 B)
-			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-	lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
-			inet 127.0.0.1  netmask 255.0.0.0
-			inet6 ::1  prefixlen 128  scopeid 0x10<host>
-			loop  txqueuelen 0  (Boucle locale)
-			RX packets 3838  bytes 744156 (726.7 KiB)
-			RX errors 0  dropped 0  overruns 0  frame 0
-			TX packets 3838  bytes 744156 (726.7 KiB)
-			TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+	[root@srvsaturne01 ~]# ip link show
+	1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT
+		link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:d4:c8:5c brd ff:ff:ff:ff:ff:ff
+	3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:a1:56:ee brd ff:ff:ff:ff:ff:ff
+	4: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:35:04:62 brd ff:ff:ff:ff:ff:ff
 	```
+
+	Par défaut les serveurs n'ont pas d'accès à internet
+	* Ouvrir l'accès : `nmcli connection modify eth0 ipv4.gateway 192.250.240.3`
+	* Fermer l'accès : `nmcli connection modify eth0 ipv4.gateway ""`
+	
+	Redémarrer le réseau pour que la modification soit prise en compte.
+
+	Pour afficher les IPs : `ip address`
 
 5.	Description des comptes utilisateurs
 
