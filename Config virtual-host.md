@@ -28,7 +28,7 @@ passe `root` :
 ### Extensions du `profile` du compte du virtual-host
 Le fichier `~/plescripts/myconfig/bashrc_extensions` contient quelques extensions
 pouvant être utiles.
-* Copier le fichier dans le `$HOME`
+* Copier le fichier dans le répertoire `$HOME`
 	```
 	cp ~/plescripts/myconfig/bashrc_extension ~/.bashrc_extensions
 	```
@@ -43,7 +43,7 @@ Extensions ajoutées :
 * Simplification des connexions aux serveurs de base de données
 	* Définie la fonction `set_db`
 
-		Cette fonction permet de de définir l'identifiant du serveur actif.
+		Cette fonction permet de définir l'identifiant du serveur actif.
 		Par exemple : `set_db plutot` défini le/lès serveurs identifiés par `plutot`
 		comme étant actif.
 
@@ -51,7 +51,7 @@ Extensions ajoutées :
 		* `start_vm` démarre les VMs correspondantes à l'identifiant.
 		* `stop_vm` arrête les VMs correspondantes à l'identifiant.
 		* `reboot_vm` reboot les VMs correspondantes à l'identifiant.
-		* `show_grid_status` exécute la commande crsctl stat res -t
+		* `lscrs` exécute la commande crsctl stat res -t
 		* `grid_logs` affiche les logs de l'agent Grid et ASM.
 		* `oracle_logs` affiche l'alerte log de la base.
 		* ...
@@ -60,7 +60,7 @@ Extensions ajoutées :
 		ont besoin que `tmux` soit installé, un fichier de configuration est disponible
 		dans `~/plescripts/myconfig/mytmux.conf`.
 
-		Copier ce fichier dans le `$HOME` : `cp ~/plescripts/myconfig/mytmux.conf ~/.tmux.conf`
+		Copier ce fichier dans le répertoire `$HOME` : `cp ~/plescripts/myconfig/mytmux.conf ~/.tmux.conf`
 
 	* Définie les alias `oracle`, `grid` et `root`
 

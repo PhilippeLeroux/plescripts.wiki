@@ -8,8 +8,8 @@
 
 ### Configuration du virtual-host
 
-* Logiciels à installer :
-	* VirtualBox, la commande VBoxManage doit être dans le PATH.
+* Logiciels utilisés et devant être dans `PATH` :
+	* VirtualBox : la commande VBoxManage doit être dans le PATH.
 	* nc (from the netcat-openbsd package)
 	* ssh
 	* git (optionnel)
