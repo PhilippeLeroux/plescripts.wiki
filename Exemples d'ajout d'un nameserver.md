@@ -4,7 +4,9 @@
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
-* et redémarrer le réseau : `sudo systemctl restart network`
+* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1 rotate"`
+
+Redémarrer le réseau : `sudo systemctl restart network`
 
 Visualiser le fichier `/etc/resolv.conf`
 ```
@@ -28,6 +30,7 @@ $ cat /etc/resolv.conf
 # file and in case of a "netconfig update -f" call.
 #
 ### Please remove (at least) this line when you modify the file!
+options timeout:1 attempts:1 rotate
 search orcl
 nameserver 192.250.240.3
 nameserver 192.168.1.1
@@ -37,6 +40,7 @@ nameserver 192.168.1.1
 Éditer `/etc/network/interfaces` puis modifier :
 * `dns-nameserver 192.250.240.3 192.168.X.X`
 * `dns-search orcl`
-* and execute `sudo resolvconf -u`
+
+Execute `sudo resolvconf -u`
 
 Valider en vérifiant le contenu du fichier `/etc/resolv.conf`
