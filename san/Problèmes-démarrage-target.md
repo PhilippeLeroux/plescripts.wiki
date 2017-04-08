@@ -9,7 +9,7 @@ que le nom du serveur soit dans /etc/hosts
 
 ### Rétablir les disques d'un serveur.
 
-Parfois, sur le serveur K2, target.service ne démarre pas correctement, si un
+Parfois, sur le serveur `K2`, `target.service` ne démarre pas correctement, si un
 serveur de BDD est lancé il ne voit pas les disques et rien ne peut démarrer.
 
 Exemple sur un serveur standalone :
@@ -48,7 +48,7 @@ ora.saturn.pdbsaturn01.svc
 
 Et la commande `oracleasm listdisks` ne renvoie rien.
 
-Dans se cas vérifier sur K2 le status de target, en se connectant root on a un
+Dans se cas vérifier sur `K2` le status de `target`, en se connectant `root` on a un
 message indiquant un incident et comment visualiser l'incident :
 
 ```
@@ -165,7 +165,7 @@ Instantiating disk "S1DISKSATURN07"
 Instantiating disk "S1DISKSATURN08"
 ```
 
-Les disques sont de nouveaux visibles, ASM peut donc de nouveau les monter :
+Les disques sont de nouveaux visibles, `ASM` peut donc de nouveau les monter :
 ```
 [root@srvsaturn01 disk]# su - grid -c "asmcmd mount DATA; asmcmd mount FRA"
 [root@srvsaturn01 disk]# crsctl stat res -t
