@@ -48,7 +48,7 @@ ora.saturn.pdbsaturn01.svc
 
 Et la commande `oracleasm listdisks` ne renvoie rien.
 
-Dans se cas vérifier sur `K2` le status de `target`, en se connectant `root` on a un
+Dans ce cas vérifier sur `K2` le status de `target`, en se connectant `root` on a un
 message indiquant un incident et comment visualiser l'incident :
 
 ```
@@ -69,7 +69,7 @@ La fonction de rapport automatique « Autoreporting » est désactivée. Veuil
 la commande « abrt-auto-reporting enabled » en tant qu'utilisateur root.
 ```
 
-La commande journalctl -b n'apporte pas vraiment plus d'informations, n'ayant pas
+La commande `journalctl -b` n'apporte pas vraiment plus d'informations, n'ayant pas
 trouvé le moyen de corriger le problème voici les étapes à suivre pour remettre
 en marche tout ce bordel.
 
@@ -113,7 +113,7 @@ Aug 30 09:11:53 K2.orcl systemd[1]: Starting Restore LIO kernel target configura
 Aug 30 09:11:54 K2.orcl systemd[1]: Started Restore LIO kernel target configuration.
 ```
 
-Simplement relancer le service target permet de résoudre le problème (jusque présent ca
+Simplement relancer le service `target` permet de résoudre le problème (jusque présent ca
 à toujours fonctionné).
 
 Revenir sur le serveur de BDD
