@@ -4,7 +4,7 @@
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
-* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1 rotate"`
+* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1"`
 
 Redémarrer le réseau : `sudo systemctl restart network`
 
@@ -30,7 +30,7 @@ $ cat /etc/resolv.conf
 # file and in case of a "netconfig update -f" call.
 #
 ### Please remove (at least) this line when you modify the file!
-options timeout:1 attempts:1 rotate
+options timeout:1 attempts:1
 search orcl
 nameserver 192.250.240.3
 nameserver 192.168.1.1
