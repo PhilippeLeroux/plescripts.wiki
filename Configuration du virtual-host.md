@@ -119,6 +119,7 @@
 	utilisé pour le `SAN` est virtuel ou physique :
 	* Pour un disque virtuel : saisir `vdi`
 	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
+	* Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
 
 	Exécution du script :
 	```
