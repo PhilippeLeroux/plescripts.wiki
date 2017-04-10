@@ -213,8 +213,6 @@ contient donc des données mais pas `sdc`.
 
 * Migration des données du disque `sdb` vers `sdc`
 
-	Ajout du disque `sdc` au VG `asm01` :
-
 	```
 	[root@K2 san]# pvs -o+pv_used
 	  PV         VG            Fmt  Attr PSize   PFree   Used
