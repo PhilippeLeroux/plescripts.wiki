@@ -69,9 +69,9 @@
 
 --------------------------------------------------------------------------------
 
-#### Benchs divers
+#### Benchmarks divers
 
-* [Benchs Vbox VS iSCSI](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
+* [I/O benchmarks](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
 
 * [Tests OCFS2 pour les binaires Oracle (RAC)](https://github.com/PhilippeLeroux/plescripts/wiki/Tests-OCFS2-pour-les-binaires-Oracle-(RAC))
 
