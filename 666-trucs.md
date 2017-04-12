@@ -4,6 +4,7 @@ Table of Contents
   * [Pas bon : 'Avoid a DoS attack iface iSCSII ?'](#pas-bon--avoid-a-dos-attack-iface-iscsii-)
   * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
   * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
+  * [Doc IBM sur Linux](#doc-ibm-sur-linux)
   * [RedHat Best Practices](#redhat-best-practices)
   * [Redhat IO scheduler](#redhat-io-scheduler)
   * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
@@ -75,6 +76,13 @@ Avec le compte root :
 `xauth -f /home/grid/.Xauthority add $(xauth -f /home/oracle/.Xauthority list)`
 
 Mais il faut le faire à chaque connexion, trouver autre chose.
+
+--------------------------------------------------------------------------------
+
+### Doc IBM sur Linux
+
+[Linux Performance and Tuning Guideline](https://lenovopress.com/redp4285.pdf), date
+de 2007 et concerne le kernel 2.6, mais contient de bonnes explications génériques sur le fonctionnement de Linux.
 
 --------------------------------------------------------------------------------
 
