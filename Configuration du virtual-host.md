@@ -96,12 +96,15 @@
 		* `~/oracle_install/12.1` en lecture seule.
 		* `~/oracle_install/12.2` en lecture seule.
 
+		L'option `no_root_squash` est nécessaire pour le répertoire `/home/kangs/plescripts`,
+		le compte `root` des VMs exécute les scripts présents dans ce répertoire.
+
 		Exemple de configuration (`/home/kangs` correspond à mon répertoire `$HOME`) :
 		```
 		$ cat /etc/exports
-		/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
-		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
-		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
+		/home/kangs/plescripts  192.250.240.0/24(rw,sync,no_root_squash,no_subtree_check)
+		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_subtree_check)
+		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,async,no_subtree_check)
 		```
 
 		Recopier le fichier en changeant `/home/kangs`.

@@ -24,9 +24,6 @@ virtual-guest : virtual machine (server).
 
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html)
 
-	Oracle versions that are newer than 12.1 are not available for public, look this blog [Tim Hall](https://oracle-base.com/blog/2017/01/08/how-to-get-started-with-oracle-database-12c-release-2-12-2-today/)
-	if you want work with Oracle 12.2
-
 * `plescripts` must be extrated in your `$HOME` :
 	```
 	$ cd $HOME
@@ -142,8 +139,8 @@ Export directories :
 My /etc/exports (`/home/kangs` is my home directory) :
 ```
 $ cat /etc/exports
-/home/kangs/plescripts  192.250.240.0/24(rw,async,no_root_squash,no_subtree_check)
-/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_root_squash,no_subtree_check)
+/home/kangs/plescripts  192.250.240.0/24(rw,no_root_squash,no_subtree_check)
+/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_subtree_check)
 ```
 
 And execute : `sudo exportfs -au` and `sudo exportfs -a`
