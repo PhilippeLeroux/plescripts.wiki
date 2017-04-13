@@ -129,7 +129,9 @@ Exécuter : `./02_install_vm_infra.sh`
 
 Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
 
-Temps estimé : **1h00** (Le clonage du dépôt OL7 est long)
+Temps :
+* Oracle Linux 7.2 15mn, le dépôt `yum` sera créé à partir du DVD.
+* Oracle Linux 7.3 1h, le dépôt `yum` sera cloné depuis les serveurs Oracle.
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 

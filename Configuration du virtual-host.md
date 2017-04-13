@@ -128,14 +128,9 @@
 	```
 	$ cd $HOME/plescripts
 	$ ./configure_global.cfg.sh
-	# VMs folder :
-	# Press <enter> to select : /home/kangs/VirtualBox VMs
-	# Or new value :
-	# Exists /home/kangs/VirtualBox VMs : [ok]
-
 	# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
-	# Or new value :
+	# Or new value : 
 	# Exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
 	# Main DNS/box IP :
@@ -144,27 +139,51 @@
 	# Ping 192.168.1.1 : [ok]
 
 	# Disks managed by san or vbox (vbox = VirtualBox) :
-	# Press <enter> to select : vbox
+	# Press <enter> to select : san
 	# Or new value :
 
-	# ========================================================================================================
-	09h44> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
+	# Use virtual disk (enter vdi) or physical disk (enter full device name) :
+	# Press <enter> to select : vdi
+	# Or new value :
 
-	09h44> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+	# Network interface
+	08h07> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+	2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 
-	09h44> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+	# Network interface to used for internet access.
+	# Press <enter> to select : enp3s0
+	# Or new value :
 
-	09h44> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-	09h44> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
+	# Press <enter> to select : DVD
+	# Or new value :
 
-	09h44> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+	# =============================================================================================
+	08h07> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
 
-	09h44> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=vbox~g' ~/plescripts/global.cfg
+	08h07> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+
+	08h07> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+
+	08h07> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+	08h07> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+
+	08h07> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=enp3s0/g' ~/plescripts/global.cfg
+
+	08h07> sed -i 's~vm_path=.*$~vm_path="${VM_PATH:-}"~g' ~/plescripts/global.cfg
+
+	08h07> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=san~g' ~/plescripts/global.cfg
+	08h07> sed -i 's~san_disk=.*$~san_disk=vdi~g' ~/plescripts/global.cfg
 
 	# Setup Oracle Linux 7.2
-	09h44> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
-	09h44> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-	09h44> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+	08h07> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
+	08h07> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="$HOME/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+	08h07> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+
+	# Configure repository OL7
+	08h07> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=DVD/g' ~/plescripts/global.cfg
+	08h07> sed -i 's/master_yum_repository_release=.*/master_yum_repository_release=DVD/g' ~/plescripts/global.cfg
+	08h07> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=DVD/g' ~/plescripts/global.cfg
 	```
 
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
