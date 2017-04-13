@@ -2,12 +2,12 @@
 
 Aucun serveur Oracle ne doit être actif.
 
-*	Ajouter un disque de 64Gb sur la VM K2 :
+*	Ajouter un disque sur la VM K2 :
 	* Stopper la VM K2 : `stop_vm K2`
-	* Ajouter une disque :
+	* Ajouter une disque de 128Mb :
 		```
 		cd ~/plescripts/virtualbox
-		./add_disk.sh -vm_name=K2 -disk_name=asm01_disk02 -disk_mb=65536 -fixed_size
+		./add_disk.sh -vm_name=K2 -disk_name=asm01_disk02 -mtype=writethrough -fixed_size -disk_mb=$((128*1024))
 		```
 
 	* Démarrer la VM K2 : `start_vm K2`

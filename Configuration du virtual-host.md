@@ -102,9 +102,9 @@
 		Exemple de configuration (`/home/kangs` correspond à mon répertoire `$HOME`) :
 		```
 		$ cat /etc/exports
-		/home/kangs/plescripts  192.250.240.0/24(rw,sync,no_root_squash,no_subtree_check)
-		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_subtree_check)
-		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,async,no_subtree_check)
+		/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
+		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
+		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
 		```
 
 		Recopier le fichier en changeant `/home/kangs`.
