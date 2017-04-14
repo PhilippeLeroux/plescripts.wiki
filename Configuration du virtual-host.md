@@ -118,7 +118,12 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	Si les disques ne sont pas gérées par VirtualBox, il faut préciser si le disque
+	Choix de la version d'Oracle Linux 7 :
+	* 7.2 : le dépôt `yum` sera créé à partir de l'image ISO.
+	* 7.3 : le dépôt `yum` sera créé depuis le dépôt Oracle, le temps de clonage,
+	effectué lors de la création du serveur `K2` sera d'environ 1h.
+
+	Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
 	utilisé pour le `SAN` est virtuel ou physique :
 	* Pour un disque virtuel : saisir `vdi`
 	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
@@ -136,6 +141,10 @@
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 	# Or new value : 
 	# Exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso : [ok]
+
+	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
+	# Press <enter> to select : DVD
+	# Or new value :
 
 	# Main DNS/box IP :
 	# Press <enter> to select : 192.168.1.1
@@ -156,10 +165,6 @@
 
 	# Network interface to used for internet access.
 	# Press <enter> to select : enp3s0
-	# Or new value :
-
-	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
-	# Press <enter> to select : DVD
 	# Or new value :
 
 	# =============================================================================================
