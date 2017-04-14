@@ -128,6 +128,10 @@
 	```
 	$ cd $HOME/plescripts
 	$ ./configure_global.cfg.sh
+	# VMs folder :
+	# Press <enter> to select : /home/kangs/VBoxVMs
+	# Or new value :
+
 	# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 	# Or new value : 
