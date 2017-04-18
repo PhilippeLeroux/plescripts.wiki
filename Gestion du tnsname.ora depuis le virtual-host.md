@@ -14,6 +14,14 @@ Un script a été créer pour désactiver le cache DNS `sqld`, ce script lance s
 
 L'alias `sqlcl` sur `sqld` lance `sqlcl` d'Oracle mais en désactivant le cache.
 
+Par défaut le script utilise :
+* $HOME/sqldeveloper/sqldeveloper.sh
+* $HOME/sqldeveloper/sqldeveloper/bin/sql (sqlcl)
+
+Les emplacements peuvent être modifiée avec les variables :
+* SQLDEVELOPER_PATH
+* SQLCL_PATH
+
 Si la variable `TNS_ADMIN` n'est pas définie elle sera alors positionnée par défaut
 sur le répertoire `~/plescripts/tnsadmin`
 
