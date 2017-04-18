@@ -52,15 +52,10 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 				   -recoveryGroupName FRA           \
 			   -templateName General_Purpose.dbc    \
 			   -createAsContainerDatabase true      \
-				   -numberOfPDBs     1              \
-				   -pdbName          pdb01          \
-				   -pdbAdminPassword Oracle12       \
-			   -sampleSchema true                   \
 			   -sysPassword    Oracle12             \
 			   -systemPassword Oracle12             \
-			   -redoLogFileSize 128                 \
-			   -totalMemory 640                     \
-			   -initParams threaded_execution=true,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=256M
+			   -redoLogFileSize 64                  \
+			   -initParams threaded_execution=true,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=344M
 	# Continue y/n ? y
 	# y
 	```
