@@ -42,20 +42,20 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	#    - Backup database       : yes
 
 	11h49> dbca                                     \
-			   -createDatabase -silent              \
-			   -databaseConfType RAC                \
-			   -nodelist srvdaisy01,srvdaisy02      \
-			   -gdbName DAISY                       \
-			   -characterSet AL32UTF8               \
-			   -storageType ASM                     \
-				   -diskGroupName     DATA          \
-				   -recoveryGroupName FRA           \
-			   -templateName General_Purpose.dbc    \
-			   -createAsContainerDatabase true      \
-			   -sysPassword    Oracle12             \
-			   -systemPassword Oracle12             \
-			   -redoLogFileSize 64                  \
-			   -initParams threaded_execution=true,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=344M
+	           -createDatabase -silent              \
+	           -databaseConfType RAC                \
+	           -nodelist srvdaisy01,srvdaisy02      \
+	           -gdbName DAISY                       \
+	           -characterSet AL32UTF8               \
+	           -storageType ASM                     \
+	               -diskGroupName     DATA          \
+	               -recoveryGroupName FRA           \
+	           -templateName General_Purpose.dbc    \
+	           -createAsContainerDatabase true      \
+	           -sysPassword    Oracle12             \
+	           -systemPassword Oracle12             \
+	           -redoLogFileSize 64                  \
+	           -initParams threaded_execution=true,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=344M
 	# Continue y/n ? y
 	# y
 	```
