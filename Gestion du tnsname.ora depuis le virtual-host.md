@@ -10,36 +10,27 @@ Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
 Avant de lancer un client Oracle, pour ce connecter sur un RAC, il peut être souhaitable
 de désactiver ce cache si l'on désire faire des tests de bascules.
 
-Pour sqldeveloper j'ai modifié le script `sqldeveloper.sh` pour activer/désactiver le cache :
+Un script a été créer pour désactiver le cache DNS `sqld`, ce script lance sqldevelopper.
 
-```
-[kangs<<plouf>>sqldeveloper]$ cat sqldeveloper.sh
-#!/bin/bash
-echo "Stop nscd.service"
-sudo systemctl stop nscd.service
-echo
+L'alias `sqlcl` sur `sqld` lance `sqlcl` d'Oracle mais en désactivant le cache.
 
-export TNS_ADMIN=$HOME/sqldeveloper
-
-cd "`dirname $0`"/sqldeveloper/bin && bash sqldeveloper $*
-
-echo
-echo "Start nscd.service"
-sudo systemctl start nscd.service
-```
-
-`nscd` est stoppé pendant l'exécution de sqldeveloper et démarré un fois que
-sqldeveloper se termine.
+Si la variable `TNS_ADMIN` n'est pas définie elle sera alors positionnée par défaut
+sur le répertoire `~/plescripts/tnsadmin`
 
 #### Gestion du fichier tnsnames.ora
 
 Deux scripts sont disponibles :
 * `~/plescripts/shell/tnssqldev.sh`
 
-	Si la variable `TNS_ADMIN` n'est pas définie, utilise `$HOME/sqldeveloper` par défaut.
+	Si la variable `TNS_ADMIN` n'est pas définie, le répertoire `~/plescripts/tnsadmin`
+	sera crée.
 
 	Ce base sur les fichiers de configuration, les alias seront donc adaptés à
 	l'architecture (SINGLE, RAC ou Dataguard)
+
+	Utilisation :
+	* `tnssqldev.sh -db=daisy` : création d'un alias TNS pour se connecter sur le CDB.
+	* `tnssqldev.sh -db=daisy -pdb=pdb01` : création d'un alias TNS pour se connecter sur la PDB `pdb01`.
 
 * `~/plescripts/shell/gen_tns_alias.sh`
 
