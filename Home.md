@@ -44,8 +44,7 @@
 
 #### Configuration du virtual-host (sur un desktop pas un serveur)
 
-* [Configuration d'un client depuis un poste standard](https://github.com/PhilippeLeroux/plescripts/wiki/Utilisation-d'un-client-depuis-un-poste-standard)
-(Problème du cache DNS)
+* [Poste client configuration TNS et problème du cache DNS](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
 
 * [Ajustement configuration du virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 

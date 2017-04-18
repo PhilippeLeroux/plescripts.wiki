@@ -2,10 +2,12 @@ Table of Contents
 =================
 
   * [Création d'une base de donnée.](#création-dune-base-de-donnée)
-  * [Description des scripts liées à la gestion des services.](#description-des-scripts-liées-à-la-gestion-des-services)
-    * [Création de services et alias TNS](#Création-de-services-et-alias-TNS)
-    * [Suppression de services et alias TNS](#suppression-de-services-et-alias-tns)
-    * [Scripts pour la gestion des alias TNS](#scripts-pour-la-gestion-des-alias-tns)
+  * [Création d'un PDB](#création-dun-pdb)
+  * [Connexion depuis un poste client](#connexion-depuis-un-poste-client)
+  * [Description des scripts liées à la gestion des services et du TNS.](#description-des-scripts-liées-à-la-gestion-des-services-et-du-tns)
+	* [Création de services et alias TNS](#création-de-services-et-alias-tns)
+	* [Suppression de services et alias TNS](#suppression-de-services-et-alias-tns)
+	* [Scripts pour la gestion des alias TNS](#scripts-pour-la-gestion-des-alias-tns)
 
 --------------------------------------------------------------------------------
 
@@ -22,20 +24,22 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	**Note :** par défaut les schémas de démo sont créés, le paramètre `-sampleSchema=false`
-	permet de ne pas les créer.
-
 	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
 	la base ne peut plus être démarrée.
 	Pour forcer son utilisation utiliser le paramètre `-wallet=yes`
 
 	```
 	oracle@srvdaisy01:NOSID:db> ./create_db.sh -db=daisy
-	# Running : ./create_db.sh -db=daisy
-	# ===============================================================================
-	# Remove all files on srvdaisy01
-	11h49> rm -rf /u01/app/oracle/cfgtoollogs/dbca/*
-	11h49> rm -rf /u01/app/oracle/diag/rdbms/daisy
+	# Remove glogin.sql
+	11h49> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
+
+	11h49> rm -rf $ORACLE_BASE/cfgtoollogs/dbca/
+
+	# Create database DAISY
+	#    - Create pdb            : pdb01
+	#    - Wallet Manager        : yes
+	#    - Create sample schemas : no
+	#    - Backup database       : yes
 
 	11h49> dbca                                     \
 			   -createDatabase -silent              \
@@ -71,7 +75,9 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	 - `-db_type=RACONENODE` : crée un RAC One Node avec le service `ron_'nom_du_serveur ou est crée la base'` (ron = rac one node)
 
-	 - `-pdbName` : permet de nommer la PDB créée.
+	 - `-pdb=pdbName` : permet de nommer la PDB créée.
+
+		Pour ne pas créer de PDB utiliser : `-pdb=no`
 
 		Par défaut le nom de la PDB est `pdb01`, deux services seront créés l'un
 		pour les connexions java et l'autre pour les connexions oci :
@@ -200,6 +206,16 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	La description des caractéristiques d'un PDB et de leur création est décrite
 	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
+--------------------------------------------------------------------------------
+
+### Création d'un PDB
+
+Pour créer d'autre PDBs suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
+### Connexion depuis un poste client
+
+Documentation [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
 
 --------------------------------------------------------------------------------
 

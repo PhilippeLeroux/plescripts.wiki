@@ -47,7 +47,7 @@ oracle@srvdaisy01:DAISY1:~> cd plescripts/db
 oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
 ```
 
-Si la base a été créées avec un PDB contenant les schémas de démo Oracle le
+Si la base a été créée avec un PDB contenant les schémas de démo Oracle le
 PDB `pdb_samples` a été créé. Utiliser le flag `-from_samples` pour cloner ce
 PDB, sinon c'est le PDB `pdb$seed` qui est utilisé.
 
