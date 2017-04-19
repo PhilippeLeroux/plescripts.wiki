@@ -30,6 +30,8 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
+	   Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
+
 	   Le script affiche la configuration du réseau et des disques :
 
 		```c
