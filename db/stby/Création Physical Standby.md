@@ -8,6 +8,7 @@
 * listener.ora : ajouter 2 entrées statiques :
 	* la base	exemple :
 	* le broker exemple : 
+
 Arrêt/démarrage du listener pour prendre en compte la config.
 
 ### Sur la 'Primary' PRIMDB
