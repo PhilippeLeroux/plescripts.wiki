@@ -161,6 +161,8 @@ Table of Contents
    * Les 2 instances sont ajoutées.
    * La base standby est ouverte en RO, les services nécessaires sont donc démarrés.
 
+ * [pense bête création Dataguard base sur FS](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-Physical-Standby)
+
 --------------------------------------------------------------------------------
 
 ### Actions testées :
