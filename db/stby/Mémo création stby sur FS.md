@@ -18,6 +18,7 @@ Arrêt/démarrage du listener pour prendre en compte la config.
 alter database add standby logfile thread 1 size 64M;
 [...]
 ```
+La taille des SRLs doit être identique à la taille des redos.
 
 #### Adapter la configuration pour un Dataguard géré pour le broker :
 ```
@@ -33,7 +34,7 @@ alter database force logging;
 ```
 CONFIGURE ARCHIVELOG DELETION POLICY TO APPLIED ON ALL STANDBY;
 ```
-(ignoré la warning)
+(ignorer la warning)
 
 #### Copie du fichier password
 ```
