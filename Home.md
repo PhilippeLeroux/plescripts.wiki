@@ -24,6 +24,8 @@
 
 * [Ajout d'une pluggable database](https://github.com/PhilippeLeroux/plescripts/wiki/Création-d'un-PDB)
 
+* [Mémo création Dataguard base sur FS](https://github.com/PhilippeLeroux/plescripts/wiki/M%C3%A9mo-cr%C3%A9ation-stby-sur-FS)
+
 --------------------------------------------------------------------------------
 
 #### Gestion des disques
