@@ -33,6 +33,8 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	# Remove glogin.sql
 	11h49> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
 
+	11h49> rm -rf $ORACLE_BASE/cfgtoollogs/dbca/
+
 	# Create database DAISY
 	#    - Create pdb            : pdb01
 	#    - Wallet Manager        : yes

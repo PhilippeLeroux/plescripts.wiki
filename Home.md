@@ -32,9 +32,9 @@
 
 * [Augmenter la taille disque du SAN](https://github.com/PhilippeLeroux/plescripts/wiki/san_extend_vg)
 
-* [Ajouter des disques à un DG](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+* [Ajouter des disques à un DG](https://github.com/PhilippeLeroux/plescripts/wiki/Disk-Group-ajout-disque)
 
-* [Supprimer des disques d'un DG.](https://github.com/PhilippeLeroux/plescripts/wiki/02-Suppression-de-disques-sur-des-DGs-Oracle)
+* [Supprimer des disques d'un DG.](https://github.com/PhilippeLeroux/plescripts/wiki/Disk-Group-suppression-disque)
 
 * [Migration de disques](https://github.com/PhilippeLeroux/plescripts/wiki/VG-:-migration-disques)
 
