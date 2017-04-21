@@ -9,13 +9,20 @@ créer le VG asm01 et d'activer target.
 		```
 		$ stop_vm K2
 		$ cd ~/plescripts/virtualbox
-		$ ./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -disk_mb=$(( 128 * 1024 )) -fixed_size
+		$ ./add_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -mtype=writethrough -disk_mb=$(( 128 * 1024 )) -fixed_size
 		$ start_vm K2
 		```
 
 	* Ajout d'un disque brut.
 
-		L'utilisateur doit appartenir au groupe auquel le disque appartient.
+		L'utilisateur doit appartenir au groupe auquel le disque appartient, j'ai
+		ajouté le groupe `disk` à mon compte :
+		```
+		$ id
+		uid=1000(kangs) gid=100(users) groupes=100(users),6(disk),470(vboxusers)
+		```
+		
+		Le script `add_raw_disk.sh` vérifie que le compte est dans le bon groupe.
 
 		```
 		$ cd ~/plescripts/virtualbox
