@@ -149,7 +149,7 @@ trusted
 * Zone public : internet
 * Zone trusted : les réseaux internes des VMs.
 
-__Notes personnel :__
+__Note personnel :__
 
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de
 faire une sauvegarde du dépôt de `K2` sur le `virtual-host`.
