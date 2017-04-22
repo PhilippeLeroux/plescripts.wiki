@@ -135,9 +135,7 @@ Temps :
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 
-Enregistrement `dhcp` :
-* Ce serveur demande une IP dynamique via `dhcp`.
-* Ce serveur envoie son nom `K2` via `dhcp`, son nom est donc visible sur la box du FAI.
+Ce serveur demande une IP dynamique via `dhcp`.
 
 Sur le serveur le firewall est actif est les interfaces réseaux sont dans des zones :
 ```

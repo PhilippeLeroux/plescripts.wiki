@@ -54,7 +54,7 @@ Pour associer la VM `kdeneon` à l'adresse IP 9 :
 ```
 
 Pour que la VM puisse accéder à internet ne pas oublier d'indiquer dans la
-configuration réseau la passeralle (gateway) K2 : `192.250.240.3`
+configuration réseau la passerelle (gateway) K2 : `192.250.240.3`
 
 Dans la liste ci dessus `tumbleweed`, `orclkangs`, `ubuntu`, `leap` et `kdeneon`
 sont toutes des VMs avec des distributions installées pour un desktop.

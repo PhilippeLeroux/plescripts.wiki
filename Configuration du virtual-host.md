@@ -135,18 +135,20 @@
 	$ ./configure_global.cfg.sh
 	# VMs folder :
 	# Press <enter> to select : /home/kangs/VBoxVMs
-	# Or new value :
+	# Or new value : 
+	# Exists /home/kangs/VBoxVMs : [ok]
 
 	# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
 	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 	# Or new value : 
 	# Exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
+	# Oracle Linux release.
 	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
-	# Press <enter> to select : DVD
+	# Press <enter> to select : R3
 	# Or new value :
 
-	# Main DNS/box IP :
+	# Gateway IP
 	# Press <enter> to select : 192.168.1.1
 	# Or new value :
 	# Ping 192.168.1.1 : [ok]
@@ -160,39 +162,39 @@
 	# Or new value :
 
 	# Network interface
-	08h07> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
-	2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	20h55> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+	3: wlp0s26u1u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
 
 	# Network interface to used for internet access.
-	# Press <enter> to select : enp3s0
+	# Press <enter> to select : wlp0s26u1u3
 	# Or new value :
 
-	# =============================================================================================
-	08h07> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
+	# ========================================================================================================
+	20h55> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-	08h07> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=enp3s0/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=wlp0s26u1u3/g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's~vm_path=.*$~vm_path="${VM_PATH:-}"~g' ~/plescripts/global.cfg
+	20h55> sed -i 's~vm_path=.*$~vm_path="${VM_PATH:-$HOME/VBoxVMs}"~g' ~/plescripts/global.cfg
 
-	08h07> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=san~g' ~/plescripts/global.cfg
-	08h07> sed -i 's~san_disk=.*$~san_disk=vdi~g' ~/plescripts/global.cfg
+	20h55> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
+	20h55> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
 
 	# Setup Oracle Linux 7.2
-	08h07> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
-	08h07> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="$HOME/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-	08h07> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+	20h55> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
+	20h55> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="$HOME/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+	20h55> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
 
 	# Configure repository OL7
-	08h07> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=DVD/g' ~/plescripts/global.cfg
-	08h07> sed -i 's/master_yum_repository_release=.*/master_yum_repository_release=DVD/g' ~/plescripts/global.cfg
-	08h07> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=DVD/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=R3/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/master_yum_repository_release=.*/master_yum_repository_release=R3/g' ~/plescripts/global.cfg
+	20h55> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=${ORCL_YUM_REPOSITORY_RELEASE:-R3}/g' ~/plescripts/global.cfg
 	```
 
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
@@ -202,33 +204,33 @@
 	```
 	$ cd ~/plescripts
 	$ ./validate_config.sh
-	# ================================================================================================
+	# ========================================================================================================
 	# Directory exists '/home/kangs/plescripts' [ok]
 
-	# ================================================================================================
-	# Oracle extracted :
-	# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+	# ========================================================================================================
+	# Oracle 12.2 extracted :
+	# Exist /home/kangs/oracle_install/12.2/database/runInstaller [ok]
 
-	# Grid extracted :
-	# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
+	# Grid zip 12.2 :
+	# Exist /home/kangs/oracle_install/12.2/grid/linuxx64_12201_grid_home.zip [ok]
 
-	# ================================================================================================
+	# ========================================================================================================
 	# Validate NFS exports from kangs on network 192.250.240.0 :
 	#       - /home/kangs/plescripts [ok]
-	#       - /home/kangs/oracle_install/12.1 [ok]
+	#       - /home/kangs/oracle_install/12.2 [ok]
 
-	# ================================================================================================
-	# ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+	# ========================================================================================================
+	# ISO Oracle Linux 7.2 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
-	# ================================================================================================
-	# Validate main DNS 192.168.1.1 [ok]
+	# ========================================================================================================
+	# Validate gateway 192.168.1.1 [ok]
 
-	# ================================================================================================
+	# ========================================================================================================
 	# Validate resolv.conf
 	#  - Test : search orcl [ok]
 	#  - Test : nameserver 192.250.240.3 [ok]
 
-	# ================================================================================================
+	# ========================================================================================================
 	# $PATH contains ~/plescripts/shell [ok]
 
 	# Installed :
@@ -238,15 +240,15 @@
 	#   git        [ok]
 	#   tmux       [ok]
 
-	# ================================================================================================
+	# ========================================================================================================
 	# ~/plescripts/configure_global.cfg.sh executed [ok]
 
-	# ================================================================================================
-	11h06> ~/plescripts/shell/set_plescripts_acl.sh
+	# ========================================================================================================
+	21h06> ~/plescripts/shell/set_plescripts_acl.sh
 	# Positionne les acls sur ~/plescripts
-	11h06> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x ~/plescripts/
+	21h06> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x $HOME/plescripts/
 
-	# ================================================================================================
+	# ========================================================================================================
 	# Configuration [ok]
 	```
 

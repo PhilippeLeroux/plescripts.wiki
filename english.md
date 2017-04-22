@@ -161,12 +161,12 @@ $ ./configure_global.cfg.sh
 # Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
 # Or new value :
 
-# Main DNS/box IP :
+# Gateway IP
 # Press <enter> to select : 192.168.1.1
 # Or new value :
 
 # ================================================================================================
-10h59> sed -i 's/dns_main=.*$/dns_main=192.168.1.1/g' ~/plescripts/global.cfg
+10h59> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
 
 10h59> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
@@ -202,7 +202,7 @@ $ cd ~/plescripts
 # ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
 
 # ================================================================================================
-# Validate main DNS 192.168.1.1 [ok]
+# Validate gateway 192.168.1.1 [ok]
 
 # ================================================================================================
 # Validate resolv.conf
@@ -299,7 +299,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	cd ~/plescripts/db
 	./create_db.sh -db=daisy
 	```
-	`create_db.sh -h` print all parameters.
+	`create_db.sh -h` show all parameters.
 
 #### Create RAC database servers
 * Go to directory : `cd ~/plescripts/database_servers`

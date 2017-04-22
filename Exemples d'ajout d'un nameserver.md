@@ -1,6 +1,6 @@
-`192.168.X.X` correspond à l'adresse de la box ou l'adresse du serveur DNS principal.
+`192.168.X.X` correspond à l'adresse de la box qui est la passerelle.
 
-#### openSUSE (sans NetworkManager)
+#### openSUSE
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
