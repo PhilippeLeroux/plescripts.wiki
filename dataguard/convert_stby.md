@@ -69,6 +69,7 @@ Base de donnees modifiee.
 Ecoule : 00 :00 :55.65
 
 # ======================================================================================================
+12h47> dgmgrl
 connect sys/Oracle12
 Connected to "PLUTARD"
 remove database PLUTARD;
@@ -204,6 +205,7 @@ The Oracle base remains unchanged with value /u02/app/oracle
 
 # PLUTOT role=primary, role read from configuration : primary
 # ======================================================================================================
+12h53> dgmgrl
 connect sys/Oracle12
 Connected to "PLUTOT"
 disable configuration;
