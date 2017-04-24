@@ -66,23 +66,41 @@ Exemple d'utilisation du script `tnssqldev.sh`
 09h23> sed -i 's/PHILAE_PDB01 =$/PHILAE_PDB01 = #tnssqldev.sh/' ~/sqldeveloper/tnsnames.ora
 ```
 
-La base `philae` étant en dataguard avec la base `tchouri` l'alias produit est :
-```
-PHILAE_PDB01 = #tnssqldev.sh
-	(DESCRIPTION =
-		(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
-		(FAILOVER=on)
-		(LOAD_BALANCE=off)
-		(ADDRESS_LIST=
-			(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
-			(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+La base `philae` étant en dataguard avec la base `tchouri` 2 alias sont crées.
+* Le premier permet de se connecter sur la 'Primary' :
+	```
+	PHILAE_PDB01 = #tnssqldev.sh
+		(DESCRIPTION =
+			(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
+			(FAILOVER=on)
+			(LOAD_BALANCE=off)
+			(ADDRESS_LIST=
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+			)
+			(CONNECT_DATA =
+				(SERVER = DEDICATED)
+				(SERVICE_NAME = pdb01_java)
+			)
 		)
-		(CONNECT_DATA =
-			(SERVER = DEDICATED)
-			(SERVICE_NAME = pdb01_oci)
+	```
+* Le second permet de se connecter sur la 'Pysical' en lecture seule :
+	```
+	PHILAE_PDB01_STBY = #tnssqldev.sh
+		(DESCRIPTION =
+			(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
+			(FAILOVER=on)
+			(LOAD_BALANCE=off)
+			(ADDRESS_LIST=
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+			)
+			(CONNECT_DATA =
+				(SERVER = DEDICATED)
+				(SERVICE_NAME = pdb01_stby_java)
+			)
 		)
-	)
-```
+	```
 
 Pour un base en RAC l'adresse de scan est utilisée :
 ```
@@ -95,7 +113,7 @@ DAISY_PDB01 = #tnssqldev.sh
 		)
 		(CONNECT_DATA =
 			(SERVER = DEDICATED)
-			(SERVICE_NAME = pdb01_oci)
+			(SERVICE_NAME = pdb01_java)
 		)
 	)
 ```
