@@ -47,10 +47,6 @@ oracle@srvdaisy01:DAISY1:~> cd plescripts/db
 oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
 ```
 
-Si la base a été créée avec un PDB contenant les schémas de démo Oracle le
-PDB `pdb_samples` a été créé. Utiliser le flag `-from_samples` pour cloner ce
-PDB, sinon c'est le PDB `pdb$seed` qui est utilisé.
-
 **Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
 la base ne peut plus être démarrée. Pour forcer son utilisation utiliser le paramètre
 `-wallet=yes`
