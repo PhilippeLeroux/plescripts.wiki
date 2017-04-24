@@ -49,9 +49,13 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	* R3 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R3`
 	* R4 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
 
-	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
+	Pour supprimer une variable, passer `remove` au paramètre `-value`, par exemple
+	pour supprimmer la variable `ORCL_YUM_REPOSITORY_RELEASE` :
+	```
+	./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=remove
+	```
 
-	Pour supprimer une variable, éditer le fichier et supprimer la variable.
+	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
 
 	Attention aucun contrôle sur la validité des paramètres n'est effectué, si un
 	paramètre est invalide les scripts échoueront.
