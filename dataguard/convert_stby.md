@@ -1,3 +1,13 @@
+Table of Contents
+=================
+
+  * [Supprimer la configuration d'un Dataguard](#supprimer-la-configuration-dun-dataguard)
+	* [Configuration du Dataguard](#configuration-du-dataguard)
+	* [Convertir la 'Physical standby' plutard en base 'Primary'](#convertir-la-physical-standby-plutard-en-base-primary)
+	* [Supprimer la configuration Dataguard de la base plutot (Primary)](#supprimer-la-configuration-dataguard-de-la-base-plutot-primary)
+
+--------------------------------------------------------------------------------
+
 ### Supprimer la configuration d'un Dataguard
 
 #### Configuration du Dataguard
