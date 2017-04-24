@@ -80,6 +80,9 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	   Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
 
+	   Le paramètre `-standby=name` permet d'indiquer le nom du serveur qui aura
+	   le rôle 'Physical standby' la création d'un Dataguard.
+
 	   Le script affiche la configuration du réseau et des disques :
 
 		```c
@@ -106,9 +109,6 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
-
-		Le paramètre `-standby=name` permet d'indiquer le nom du serveur de secours
-		pour la création d'un Dataguard.
 
 	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1`
 
@@ -162,13 +162,9 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
-	* Paramètres utiles :
+	* Paramètres permettant de controler la configuration des LUNs :
 		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN
 		ou VBox : `-luns_hosted_by=san|vbox`
-
-			Initialement j'avais prévu un disque dédié pour le SAN, mais ce dernier
-			est mort, le disque du SAN est donc un fichier vdi. Le choix par défaut
-			est défini par la variable `disks_hosted_by` du fichier global.cfg
 
 		* `-size_dg_gb` permet de choisir la taille des DGs
 
