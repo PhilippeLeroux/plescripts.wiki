@@ -412,10 +412,9 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		Pour Oracle 12.2 visualiser les disques disponibles avec le script `check_disks_type.sh`
 		décrit à la section "Clonage des VMs"
 
-		Le répertoire d'installation est accessible depuis le serveur n° 1, pour
-		le monter : 
+	    Monter le répertoire d'installation Oracle :
 		```
-		$ ssh root@srvdaisy01 mount /mnt/oracle_install
+		$ ssh root@srvdaisy01 mount /mnt/oracle_install`
 		```
 
 		Pour pouvoir exécuter les outils graphiques d'Oracle utiliser le paramètre `-Y`
