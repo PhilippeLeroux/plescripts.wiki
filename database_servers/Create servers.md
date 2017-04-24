@@ -12,6 +12,50 @@ Si les serveurs `orclmaster` et `K2` viennent d'être créés il est préférabl
 d'installer un serveur standalone pour valider rapidement la configuration
 du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
+
+1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
+
+	La configuration par défaut de la mémoire et du nombre de CPU des VMs est
+	basse, elle convient pour des bases singles ou un RAC 12.1 mais pas pour un RAC 12.2.
+
+	La configuration du nombre de CPUs et la quantitée de mémoire peut être ajustée
+	en fonction de la version d'Oracle et du type de base :
+
+	* Base single 12.1 : 
+		```
+		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
+		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_121 -value=2
+		```
+
+	* Base RAC 12.1 :
+		```
+		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_121 -value=$((4*1024))
+		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_121 -value=4
+		```
+
+	* Base single 12.2 :
+		```
+		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_122 -value=$((6*1024))
+		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_122 -value=4
+		```
+
+	* Base RAC 12.2 :
+		```
+		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_122 -value=$((8*1024))
+		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_122 -value=4
+		```
+
+	Activation d'un dépôt Oracle Linux 7
+	* R3 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R3`
+	* R4 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
+
+	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
+
+	Pour supprimer une variable, éditer le fichier et supprimer la variable.
+
+	Attention aucun contrôle sur la validité des paramètres n'est effectué, si un
+	paramètre est invalide les scripts échoueront.
+
 1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
 
 2.	Définir le serveur : `define_new_server.sh`
