@@ -1,5 +1,7 @@
 #### Synchroniser une Physical Standby Database via le réseau en 12c
 
+**aka** : Rolling Forward a Physical Standby Database Using the RECOVER Command
+
 * La [doc](https://docs.oracle.com/database/121/BRADV/rcmadvre.htm#BRADV685) Oracle.
 
 * Création de l'incident
