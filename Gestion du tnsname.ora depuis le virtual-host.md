@@ -10,7 +10,7 @@ Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
 Avant de lancer un client Oracle, pour ce connecter sur un RAC, il peut être souhaitable
 de désactiver ce cache si l'on désire faire des tests de bascules.
 
-Le script `sqld` désactive le cache DNS avant de lancer `sqldevelopper`.
+Le script `plescripts/shell/sqld` désactive le cache DNS avant de lancer `sqldevelopper`.
 
 L'alias `sqlcl` sur `sqld` lance `sqlcl` en désactivant le cache.
 
