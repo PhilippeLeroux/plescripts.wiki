@@ -3,8 +3,8 @@
 * La doc Oracle [Rolling Forward a Physical Standby Database Using the RECOVER Command](https://docs.oracle.com/database/121/BRADV/rcmadvre.htm#BRADV685)
 
 * Création de l'incident
-	* Stopper la Physical (superman)
-	* Sur la Primary (batman)
+	* Stopper la Standby (plutard)
+	* Sur la Primary (plutot)
 		* Sur un PDB
 			```
 			drop table my_objects;
@@ -24,9 +24,9 @@
 
 			Et faire un `rm -f *` dans le répertoire des archivelogs.
 
-	* Démarrer la Physical
+	* Démarrer la Standby
 
-* Sur la Physical : préparer les commandes qui vont permettre de mettre à jour les ORLs et SRLs
+* Sur la Standby : préparer les commandes qui vont permettre de mettre à jour les ORLs et SRLs
 	```
 	select
 		'alter database clear logfile group '||group#||';'
@@ -46,17 +46,17 @@
 * Stopper la synchro
 	```
 	dgmgrl sys/Oracle12
-	edit database superman set state='APPLY-OFF';
+	edit database plutard set state='APPLY-OFF';
 	```
 
-* Récupérer le SCN de la Physical (Permet de savoir si des fichiers ont été
+* Récupérer le SCN de la Standby (Permet de savoir si des fichiers ont été
 ajoutées sur la Primary alors que la synchro était HS)
 	```
 	select current_scn from v$database;
 	3,460,007
 	```
 
-* Démarrer en `nomount` la Physical
+* Démarrer en `nomount` la Standby
 	```
 	shu immediate
 	startup nomount
@@ -65,21 +65,21 @@ ajoutées sur la Primary alors que la synchro était HS)
 * Restaurer le `standby controlfile` depuis la Primary puis démarrer en `mount`
 	```
 	rman target sys/Oracle12
-	restore standby controlfile from service batman;
+	restore standby controlfile from service plutot;
 	alter database mount;
 	```
 
 * Cataloger la FRA
 	* Avec un catalog : `RECOVER DATABASE NOREDO;`
-	* Sans catalog (ma `FRA` : `/u03/recovery/`)
+	* Sans catalog (`/u03/recovery/` est ma `FRA`)
 		```
 		catalog start with '/u03/recovery/';
 		switch database to copy;
 		```
 
-* Rafraîchir la Physical
+* Rafraîchir la Standby
 	```
-	recover database from service batman  noredo using compressed backupset;
+	recover database from service plutot  noredo using compressed backupset;
 	```
 
 * Tester le SCN pour vérifier si des datafiles ont été ajoutés.
@@ -97,15 +97,20 @@ ajoutées sur la Primary alors que la synchro était HS)
 	alter database clear logfile group 7;
 	```
 
-* Sur la Primary passer sur l'archive log suivante
+* Sur la Primary archiver le redolog courant
 	```
 	alter system archive log current;
 	```
 
-* Sur la Physical : recover redo data et ouvir la base
+* Sur la Standby : recover redo data et ouvir la base
 
 	J'ai ajouté le flashback, car il n'est plus actif, la doc ne le précise pas :(
 
+	Si la commande recover hang, faire un `alter system switch log current;` sur la
+	Primary Database.
+
+	Avec rman :
+	
 	```
 	alter database recover managed standby database until consistent;	-- un peu long...
 	alter database flashback on;	--	On perd le flashback durant la synchro.
@@ -115,11 +120,11 @@ ajoutées sur la Primary alors que la synchro était HS)
 * On démarre la synchro
 	```
 	dgmgrl sys/Oracle12
-	edit database superman set state='APPLY-ON';
+	edit database plutard set state='APPLY-ON';
 	```
 
 * J'ai testé un switchover dans les 2 sens et pas de problème.
 
-* TODO tester avec ASM
+* Testé avec ASM en 12.2 (en 12.1 ne fonctionne pas si wallet utilisé)
 
-* TODO Automatiser le tout.
+* voir le script `plescripts/db/rolling_forward_physical.sh`
