@@ -110,10 +110,10 @@ ajoutées sur la Primary alors que la synchro était HS)
 	Primary Database.
 
 	Avec rman :
-	
+
 	```
-	alter database recover managed standby database until consistent;	-- un peu long...
-	alter database flashback on;	--	On perd le flashback durant la synchro.
+	alter database recover managed standby database until consistent;
+	alter database flashback on;
 	alter database open read only;
 	```
 
