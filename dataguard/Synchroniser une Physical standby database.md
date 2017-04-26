@@ -125,6 +125,11 @@ ajoutées sur la Primary alors que la synchro était HS)
 
 * J'ai testé un switchover dans les 2 sens et pas de problème.
 
-* Testé avec ASM en 12.2 (en 12.1 ne fonctionne pas si wallet utilisé)
+* Testé avec
+	* 12.2 sur ASM
+	* 12.2 sur FS
+	* 12.1 sur FS : la procédure décrite dans la doc Oracle est la même qu'en 12.2
+	mais elle ne fonctionne pas correctement, il y a un problème avec les redologs
+	de la standby (le clear ne fonctionne pas), working in progress...
 
 * voir le script `plescripts/db/rolling_forward_physical.sh`
