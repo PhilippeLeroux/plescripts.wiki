@@ -91,3 +91,9 @@
 #### Mise à jour
 
 * [Mise à jour de l'OS](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-%C3%A0-Jour-de-lOS)
+
+--------------------------------------------------------------------------------
+
+#### Liens utiles
+
+* [Index définitions](https://jonathanlewis.wordpress.com/index-definitions/)

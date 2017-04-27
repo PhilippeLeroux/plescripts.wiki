@@ -133,3 +133,6 @@ ajoutées sur la Primary alors que la synchro était HS)
 	de la standby (le clear ne fonctionne pas), working in progress...
 
 * voir le script `plescripts/db/rolling_forward_physical.sh`
+
+	Le script `db/crash/desynchronize_physical_stby.sh` permet de désynchroniser
+	une standby.
