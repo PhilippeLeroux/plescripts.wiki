@@ -20,11 +20,13 @@ virtual-guest : virtual machine (server).
 
 * VirtualBox : `zypper install [...]` or `yum install [...]` or `apt-get install [...]`
 
-* Oracle Linux 7 : only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+* Oracle Linux 7.2 download only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+do not download Oracle Linux 7.3.
 
-* [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html)
+* [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html).
+Releases 12.1, 12.2 or both
 
-* `plescripts` must be extrated in your `$HOME` :
+* `plescripts` must be extracted in your `$HOME` :
 	```
 	$ cd $HOME
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
@@ -32,9 +34,15 @@ virtual-guest : virtual machine (server).
 
 ###	Setup the virtual-host
 #### Directories :
-* Extract to `~/oracle_install/12.1/database` zips :
+* Extract zips for Oracle 12.1
+
+	Copy files to `~/oracle_install/12.1/`
 	* linuxamd64_12102_database_1of2.zip
 	* linuxamd64_12102_database_2of2.zip
+
+	and extract them
+	* `unzip linuxamd64_12102_database_1of2.zip`
+	* `unzip linuxamd64_12102_database_2of2.zip`
 
 	Directory content after extraction :
 	```
@@ -48,9 +56,15 @@ virtual-guest : virtual machine (server).
 	welcome.html
 	```
 
-* Extract to `~/oracle_install/12.1/grid` zips :
+* Extract zips for Grid 12.1
+
+	Copy files to `~/oracle_install/12.1/grid` zips :
 	* linuxamd64_12102_grid_1of2.zip
 	* linuxamd64_12102_grid_2of2.zip
+
+	And extract them
+	* `unzip linuxamd64_12102_grid_1of2.zip`
+	* `unzip linuxamd64_12102_grid_2of2.zip`
 
 	Directory content after extraction :
 	```
@@ -64,6 +78,10 @@ virtual-guest : virtual machine (server).
 	stage
 	welcome.html
 	```
+
+* For Oracle 12cR2 extract zip to `~/oracle_install/12.2/database`
+
+* For Oracle Grid 12cR2 : copy `linuxx64_12201_grid_home.zip` to directory `~/oracle_install/12.2/grid`
 
 * Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
 
@@ -135,12 +153,14 @@ nameserver 192.168.1.1
 Export directories :
 * `~/plescripts` read write.
 * `~/oracle_install/12.1` read only.
+* `~/oracle_install/12.2` read only.
 
 My /etc/exports (`/home/kangs` is my home directory) :
 ```
 $ cat /etc/exports
-/home/kangs/plescripts  192.250.240.0/24(rw,no_root_squash,no_subtree_check)
-/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,async,no_subtree_check)
+/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
+/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
+/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
 ```
 
 And execute : `sudo exportfs -au` and `sudo exportfs -a`
@@ -281,11 +301,24 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	**Server orclmaster is ready.**
 
 #### Create standalone database server
+
+* Default memory for VM is 2,256 Mb for 12.1 and 4,096 Mb for 12.2, to update :
+	```
+	cd ~/plescripts
+	./update_local_cfg.sh -h
+	```
+
 * Go to directory : `cd ~/plescripts/database_servers`
 
-* Define the identifier : `./define_new_server.sh -db=daisy`
+* Define the identifier : `./define_new_server.sh -rel=12.1|12.2 -db=daisy`
 
-	(Add parameter -standby=donald if you project to build a dataguard)
+	Values for parameter `-rel`
+	* `12.1` Install Oracle 12cR1
+	* `12.2` Install Oracle 12cR2
+
+	Others Parameters :
+	* -storage=FS don't install Grid Infra
+	* -standby=donald if you project to build a dataguard
 
 * Clone and setup the server : `./clone_master.sh -db=daisy`
 
@@ -302,9 +335,20 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	`create_db.sh -h` show all parameters.
 
 #### Create RAC database servers
+
+* Default memory by VM is 2,368 Mb for 12.1 and 6,144 Mb for 12.2, to update :
+	```
+	cd ~/plescripts
+	./update_local_cfg.sh -h
+	```
+
 * Go to directory : `cd ~/plescripts/database_servers`
 
-* Define the identifier : `./define_new_server.sh -db=daisy -max_nodes=2`
+* Define the identifier : `./define_new_server.sh -rel=12.1|12.2 -db=daisy -max_nodes=2`
+
+	Values for parameter `-rel`
+	* `12.1` Install Oracle 12cR1
+	* `12.2` Install Oracle 12cR2
 
 * Clone and setup servers : `./create_database_servers.sh -db=daisy`
 
@@ -389,51 +433,29 @@ show_info_server -db=daisy
 During the cloning (clone_master.sh) all IPs are registered into the DNS,
 disks are created on the SAN and LUNs are exported and registered on the servers.
 
-You can show information directly on the server :
+You can show information directly on the server (with root) :
 * To show all IPs : `cat /etc/hosts`
-* To show all disks : `oracleasm listdisks`
+* To show all disks 
+	* Oracle 12.1 : `oracleasm listdisks`
+	* Oracle 12.2 : `cd plescripts/disk && ./check_disks_type.sh` you can used all
+	disks marked `unused`
 
 #### Internet access for database server
-**Be careful the firewall is disabled.**
+Be careful the firewall is disabled.
 
-There are 3 ifaces per server :
+There are 3 NICs per server :
 ```
 [root@srvsaturne01 ~]# ping google.com
 connect: Network is unreachable
-[root@srvsaturne01 ~]# ifconfig
-eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        inet 192.250.240.101  netmask 255.255.255.0  broadcast 192.250.240.255
-        inet6 fe80::a00:27ff:fe97:2a69  prefixlen 64  scopeid 0x20<link>
-        ether 08:00:27:97:2a:69  txqueuelen 1000  (Ethernet)
-        RX packets 15527  bytes 2129584 (2.0 MiB)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 17231  bytes 9325146 (8.8 MiB)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 9000
-        inet 66.60.60.101  netmask 255.255.255.0  broadcast 66.60.60.255
-        inet6 fe80::a00:27ff:fe59:cad9  prefixlen 64  scopeid 0x20<link>
-        ether 08:00:27:59:ca:d9  txqueuelen 1000  (Ethernet)
-        RX packets 14239027  bytes 173530010390 (161.6 GiB)
-        RX errors 0  dropped 0  overruns 0  frame 81
-        TX packets 8936280  bytes 1948520892 (1.8 GiB)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-eth2: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        ether 08:00:27:f0:18:83  txqueuelen 1000  (Ethernet)
-        RX packets 3  bytes 126 (126.0 B)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 0  bytes 0 (0.0 B)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
-        inet 127.0.0.1  netmask 255.0.0.0
-        inet6 ::1  prefixlen 128  scopeid 0x10<host>
-        loop  txqueuelen 0  (Boucle locale)
-        RX packets 3838  bytes 744156 (726.7 KiB)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 3838  bytes 744156 (726.7 KiB)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+ip link show
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT
+	link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+	link/ether 08:00:27:d4:c8:5c brd ff:ff:ff:ff:ff:ff
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+	link/ether 08:00:27:a1:56:ee brd ff:ff:ff:ff:ff:ff
+4: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+	link/ether 08:00:27:35:04:62 brd ff:ff:ff:ff:ff:ff
 ```
 
 - Public network : `eth0`
@@ -459,9 +481,11 @@ PING google.com (216.58.205.14) 56(84) bytes of data.
 rtt min/avg/max/mdev = 21.087/21.087/21.087/0.000 ms
 ```
 
+To close internet access : `nmcli connection modify eth0 ipv4.gateway ""`
+
 #### English translation for other pages
 Sorry but there will be no translation for the other pages. This pages are my
-personal documentation (and write english it's not easy for me). But I make
+personal documentation (and to write to english it's not easy for me). But I make
 effort to translate help within scripts you can used parameter -h.
 
 --------------------------------------------------------------------------------
