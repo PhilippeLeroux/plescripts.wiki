@@ -50,7 +50,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	* R4 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
 
 	Pour supprimer une variable, passer `remove` au paramètre `-value`, par exemple
-	pour supprimmer la variable `ORCL_YUM_REPOSITORY_RELEASE` :
+	pour supprimer la variable `ORCL_YUM_REPOSITORY_RELEASE` :
 	```
 	./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=remove
 	```
