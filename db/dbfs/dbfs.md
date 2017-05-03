@@ -105,6 +105,9 @@ Sur un RAC le script s'exécute de lui-même sur les autres nœuds.
 
 #### Monter le FS à l'ouverture du PDB
 
+Si le grid n'est pas installé (base sur FS) le montage doit se faire manuellement
+depuis le compte `oracle` : `mount /mnt/pdb01`
+
 Le point de montage `/mnt/pdb01` doit être démonté sur tous les nœuds sinon
 le script échouera.
 
