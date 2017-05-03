@@ -8,6 +8,7 @@
 	* 12.2 sur ASM
 	* 12.2 sur FS
 	* 12.1 sur FS
+	* 12.1 sur ASM
 
 * Le script `plescripts/db/stby/rolling_forward_physical.sh` automatise l'ensemble des actions.
 
@@ -110,8 +111,8 @@ ajoutées sur la Primary alors que la synchro était HS)
 
 * Mise à jour des ORLs et SRLs
 
-	En 12.1.0.2 il est nécessaire de renommer les logfiles 'online', la commande
-	clear ne le faisant pas.
+	Pour une base en 12.1 sur FS il est nécessaire de renommer les logfiles
+	'online', la commande clear ne le faisant pas.
 	```
 	SQL> alter system set standby_file_management='manual';
 	SQL> alter database rename file '/u02/database/PLUTOT/redo03.log' to '/u02/database/PLUTARD/redo03.log';                        
