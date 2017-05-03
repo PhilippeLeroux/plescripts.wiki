@@ -9,7 +9,7 @@
 	* 12.2 sur FS
 	* 12.1 sur FS
 
-* Le script `plescripts/db/rolling_forward_physical.sh` automatise l'ensemble des actions.
+* Le script `plescripts/db/stby/rolling_forward_physical.sh` automatise l'ensemble des actions.
 
 	Le script `db/crash/desynchronize_physical_stby.sh` permet de désynchroniser
 	une standby.
@@ -158,7 +158,7 @@ ajoutées sur la Primary alors que la synchro était HS)
 
 * J'ai testé un switchover dans les 2 sens et pas de problème.
 
-##### Log du script `plescripts/db/rolling_forward_physical.sh`
+##### Log du script `plescripts/db/stby/rolling_forward_physical.sh`
 ```
 # Database version 12.2
 # Primary database : plutot
