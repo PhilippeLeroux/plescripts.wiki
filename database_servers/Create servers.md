@@ -15,13 +15,11 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
 
-	La configuration par défaut de la mémoire et du nombre de CPU des VMs est
-	basse, elle convient pour des bases singles ou un RAC 12.1 mais pas pour un RAC 12.2.
-
 	La configuration du nombre de CPUs et la quantitée de mémoire peut être ajustée
 	en fonction de la version d'Oracle et du type de base :
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
+
 	* Base single 12.1 : 
 		```
 		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
