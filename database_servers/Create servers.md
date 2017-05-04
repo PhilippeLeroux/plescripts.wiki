@@ -80,7 +80,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	   Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
 
 	   Le paramètre `-standby=name` permet d'indiquer le nom du serveur qui aura
-	   le rôle 'Physical standby' la création d'un Dataguard.
+	   le rôle 'Physical standby' pour la création d'un Dataguard.
 
 	   Le script affiche la configuration du réseau et des disques :
 
