@@ -10,7 +10,7 @@ Le disque défecteux est asm01_disk01.vdi, le nouveau disque sera asm01_disk02.v
 * Ajouter un nouveau disque :
 	```
 	cd ~/plescripts/virtualbox
-	./add_disk.sh -vm_name=K2 -disk_name=asm01_disk02 -disk_mb=131072 -fixed_size
+	./add_disk.sh -vm_name=K2 -disk_name=asm01_disk02  -mtype=writethrough -fixed_size -disk_mb=$((128*1024))
 	```
 * Démarrer la VM K2 : `start_vm K2`
 
