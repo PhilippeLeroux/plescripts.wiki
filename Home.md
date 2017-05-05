@@ -40,7 +40,7 @@
 
 * [Supprimer des disques d'un DG.](https://github.com/PhilippeLeroux/plescripts/wiki/Disk-Group-suppression-disque)
 
-* [Migration de disques](https://github.com/PhilippeLeroux/plescripts/wiki/VG-:-migration-disques)
+* [Suppression / Migration de disques](https://github.com/PhilippeLeroux/plescripts/wiki/VG-:-migration-disques)
 
 * [Erreur target au démarrage de K2](https://github.com/PhilippeLeroux/plescripts/wiki/Problèmes-démarrage-target)
 
