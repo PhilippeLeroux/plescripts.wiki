@@ -22,36 +22,37 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* Base single 12.1 : 
 		```
-		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
-		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_121 -value=2
+		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
+		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_121 -value=2
 		```
 
 	* Base RAC 12.1 :
 		```
-		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_121 -value=$((4*1024))
-		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_121 -value=4
+		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_121 -value=$((4*1024))
+		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_121 -value=4
 		```
 
 	* Base single 12.2 :
 		```
-		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_122 -value=$((6*1024))
-		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_122 -value=4
+		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_122 -value=$((6*1024))
+		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_122 -value=4
 		```
 
 	* Base RAC 12.2 :
 		```
-		./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_122 -value=$((8*1024))
-		./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_122 -value=4
+		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_122 -value=$((8*1024))
+		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_122 -value=4
 		```
 
 	Activation d'un dépôt Oracle Linux 7
-	* R3 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R3`
-	* R4 : `./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
+	* R3 : `$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R3`
+	* R4 : `$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
 
 	Pour supprimer une variable, passer `remove` au paramètre `-value`, par exemple
-	pour supprimer la variable `ORCL_YUM_REPOSITORY_RELEASE` :
+	pour supprimer la variable `ORCL_YUM_REPOSITORY_RELEASE` et donc restaurer sa
+	valeur par défaut :
 	```
-	./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=remove
+	$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=remove
 	```
 
 	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
@@ -318,14 +319,14 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 		* Monter le répertoire contenant les binaires d'installation :
 			```
-			ssh root@srvdaisy01 mount /mnt/oracle_install
+			$ ssh root@srvdaisy01 mount /mnt/oracle_install
 			```
 
 		* Exécuter les commandes :
 			```
-			ssh grid@srvdaisy01
-			cd /mnt/oracle_install/grid
-			./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
+			$ ssh grid@srvdaisy01
+			$ cd /mnt/oracle_install/grid
+			$ ./runcluvfy.sh stage -pre crsinst -n srvdaisy01,srvdaisy02
 			```
 
 4.	Description du réseau
