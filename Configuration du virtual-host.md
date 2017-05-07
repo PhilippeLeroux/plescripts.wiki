@@ -197,6 +197,8 @@
 	20h55> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=${ORCL_YUM_REPOSITORY_RELEASE:-R3}/g' ~/plescripts/global.cfg
 	```
 
+	**Ne pas continuer s'il y a des erreurs, les corriger et relancer le script.**
+
 * Valider la configuration du virtual-host exécuter : `./validate_config.sh`
 
 	Exemple de sortie :
@@ -253,6 +255,9 @@
 	```
 
 	**Ne pas continuer s'il y a des sections en erreur.**
+
+	Si ce script échoue c'est que le script `configure_global.cfg.sh` ne c'est
+	pas correctement déroulé. La création et l'installation des VMs échoueront.
 
 --------------------------------------------------------------------------------
 
