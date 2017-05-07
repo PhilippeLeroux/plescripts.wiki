@@ -96,10 +96,10 @@
 		* `~/oracle_install/12.1` en lecture seule.
 		* `~/oracle_install/12.2` en lecture seule.
 
-		L'option `no_root_squash` est nécessaire pour le répertoire `/home/kangs/plescripts`,
+		L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
 		le compte `root` des VMs exécute les scripts présents dans ce répertoire.
 
-		Exemple de configuration (`/home/kangs` correspond à mon répertoire `$HOME`) :
+		Exemple de configuration (`/home/kangs` correspond à mon répertoire `HOME`) :
 		```
 		$ cat /etc/exports
 		/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
@@ -131,17 +131,17 @@
 
 	Exécution du script :
 	```
-	$ cd $HOME/plescripts
+	$ cd ~/plescripts
 	$ ./configure_global.cfg.sh
 	# VMs folder :
-	# Press <enter> to select : /home/kangs/VBoxVMs
+	# Press <enter> to select : $HOME/VBoxVMs
 	# Or new value : 
-	# Exists /home/kangs/VBoxVMs : [ok]
+	# Exists $HOME/VBoxVMs : [ok]
 
 	# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
-	# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+	# Press <enter> to select : $HOME/ISO/oracle_linux_7/V100082-01.iso
 	# Or new value : 
-	# Exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso : [ok]
+	# Exists $HOME/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
 	# Oracle Linux release.
 	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
@@ -207,22 +207,22 @@
 	$ cd ~/plescripts
 	$ ./validate_config.sh
 	# ========================================================================================================
-	# Directory exists '/home/kangs/plescripts' [ok]
+	# Directory exists $HOME/plescripts [ok]
 
 	# ========================================================================================================
 	# Oracle 12.2 extracted :
-	# Exist /home/kangs/oracle_install/12.2/database/runInstaller [ok]
+	# Exist $HOME/oracle_install/12.2/database/runInstaller [ok]
 
 	# Grid zip 12.2 :
-	# Exist /home/kangs/oracle_install/12.2/grid/linuxx64_12201_grid_home.zip [ok]
+	# Exist $HOME/oracle_install/12.2/grid/linuxx64_12201_grid_home.zip [ok]
 
 	# ========================================================================================================
 	# Validate NFS exports from kangs on network 192.250.240.0 :
-	#       - /home/kangs/plescripts [ok]
-	#       - /home/kangs/oracle_install/12.2 [ok]
+	#       - $HOME/plescripts [ok]
+	#       - $HOME/oracle_install/12.2 [ok]
 
 	# ========================================================================================================
-	# ISO Oracle Linux 7.2 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+	# ISO Oracle Linux 7.2 exists $HOME/ISO/oracle_linux_7/V100082-01.iso [ok]
 
 	# ========================================================================================================
 	# Validate gateway 192.168.1.1 [ok]
