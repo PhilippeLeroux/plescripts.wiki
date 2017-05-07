@@ -271,7 +271,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		remplacé par [AFD](http://docs.oracle.com/database/122/OSTMG/asmcmd-filterdriver-commands.htm#OSTMG95948).
 
 			Pour pouvoir connaître les disques utilisables par Oracle, depuis le
-			compte `root` exécuter le script :
+			compte `root`, exécuter le script :
 			```
 			[root@srvdaisy01 ~]# cd ~/disk
 			[root@srvdaisy01 disk]# ./check_disks_type.sh 
