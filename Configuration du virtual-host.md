@@ -100,10 +100,10 @@
 
 		Pour activer le serveur NFS :
 		```
-		sudo systemctl enable rpcbind
-		sudo systemctl start rpcbind
-		sudo systemctl enable nfs-server
-		sudo systemctl start nfs-server
+		$ sudo systemctl enable rpcbind
+		$ sudo systemctl start rpcbind
+		$ sudo systemctl enable nfs-server
+		$ sudo systemctl start nfs-server
 		```
 
 	* Exporter, via NFS, les répertoires :
