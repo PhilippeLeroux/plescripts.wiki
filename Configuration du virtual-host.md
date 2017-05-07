@@ -16,6 +16,7 @@
 	* tmux (optionnel)
 
 * Répertoires
+
 	* Cloner le dépôt dans le répertoire `~/plescripts`
 
 		```
@@ -25,6 +26,20 @@
 
 		Si `git` n'est pas installé, télécharger l'archive zip depuis github et
 		l'extraire dans le répertoire `$HOME/plescripts`
+
+	* Version d'Oracle
+
+		Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
+		
+		Par défaut c'est la version `12.1.0.2` qui est activée, pour activer la version
+		`12.2.0.1` exécuter les commandes suivantes :
+		```
+		$ cd ~/plescripts
+		$ ./update_local_cfg.sh -var=ORACLE_RELEASE -release=12.2.0.1
+		```
+
+		Si ces commandes sont exécutées, il n'est pas nécessaire de télécharger
+		les `zips 12.1.0.2`
 
 	* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
 		* linuxamd64_12102_database_1of2.zip
