@@ -161,12 +161,13 @@
 	# Press <enter> to select : vdi
 	# Or new value :
 
-	# Network interface
+	# Network interfaces
 	20h55> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+	2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	3: wlp0s26u1u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
 
 	# Network interface to used for internet access.
-	# Press <enter> to select : wlp0s26u1u3
+	# Press <enter> to select : enp3s0
 	# Or new value :
 
 	# ========================================================================================================
