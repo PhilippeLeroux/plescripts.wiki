@@ -38,7 +38,7 @@
 		$ ./update_local_cfg.sh -var=ORACLE_RELEASE -release=12.2.0.1
 		```
 
-		Si ces commandes sont exécutées, il n'est pas nécessaire de télécharger
+		Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger
 		les `zips 12.1.0.2`
 
 	* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
