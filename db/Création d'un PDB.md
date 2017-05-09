@@ -41,6 +41,8 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 
 #### Création d'un PDB
 
+**Note** un PDB peut aussi être créé en le clonant d'un autre serveur, [description des étapes](https://github.com/PhilippeLeroux/plescripts/wiki/Clonage-d'un-PDB).
+
 Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
 oracle@srvdaisy01:DAISY1:~> cd plescripts/db

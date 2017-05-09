@@ -144,9 +144,11 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	3 lignes selectionnees.
 	```
 
-	Les services sont présents, avec le grid il faut créer les services via srvctl.
+	Liste des services :
 
-	Le fichier `tnsnames.ora` doit être mis à jour, pour pouvoir utiliser les services.
+	Les services sont présents mais pas renommés, il faut donc les supprimer.
+
+	Avec le Grid Infra ils ne sont peut-être pas cloné ?
 
 	```
 	sys@cdb$root> @lssrv
