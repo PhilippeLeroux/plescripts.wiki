@@ -160,7 +160,7 @@
 
 	# Oracle Linux release.
 	# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
-	# Press <enter> to select : R3
+	# Press <enter> to select : DVD
 	# Or new value :
 
 	# Gateway IP
