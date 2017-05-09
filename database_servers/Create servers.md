@@ -104,7 +104,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		#       S1DISKDAISY08  4Gb
 		#             4 disks 16Gb
 
-		# Run : ./clone_master.sh -db=daisy
+		# Execute : ./clone_master.sh -db=daisy
 		```
 
 		La dernière ligne indique le prochain script à lancer avec les arguments
@@ -156,7 +156,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		#       S1DISKDAISY11  4Gb
 		#             4 disks 16Gb
 
-		# Run : ./create_database_servers.sh -db=daisy
+		# Execute : ./create_database_servers.sh -db=daisy
 		```
 
 		La dernière ligne indique le prochain script à lancer avec les arguments
