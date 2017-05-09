@@ -46,7 +46,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 
 ### But cloner le PDB01 de PLUTOT sur PLUTARD
 
-1. Ajout de l'alias pdb01_remote sur le serveur srvplutard01 :
+1. Ajout de l'alias `pdb01_remote` sur le serveur srvplutard01 :
 
 	J'utilise le service par défaut du PDB.
 	```
