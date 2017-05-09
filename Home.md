@@ -16,6 +16,14 @@
 
 --------------------------------------------------------------------------------
 
+#### PDB
+
+* [Création d'un PDB](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
+* [Cloner un PDB à travers le réseau](https://github.com/PhilippeLeroux/plescripts/wiki/Clonage-d'un-PDB)
+
+--------------------------------------------------------------------------------
+
 #### Dataguard
 
 * [Création d'un dataguard](https://github.com/PhilippeLeroux/plescripts/wiki/Create-dataguard)
