@@ -138,7 +138,7 @@
 	* dans le choix de la version d'Oracle Linux 7 choisir DVD.
 
 		Attention je n'ai pas re-testé cette configuration, il pourrait y avoir
-		un problème avec les zones sur les serveur `K2`.
+		un problème avec les zones sur le serveur `K2`.
 
 	Choix de la version d'Oracle Linux 7 :
 	* 7.2 : le dépôt `yum` sera créé à partir de l'image ISO.
