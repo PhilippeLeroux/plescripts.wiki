@@ -133,12 +133,9 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	ISO Oracle Linux 7.3 sans connexion internet :
+	ISO Oracle Linux 7.3 sans connexion internet (non re-testée) :
 	* saisir le nom de l'ISO 7.3 lorsque le nom de l'ISO 7.2 est demandé.
 	* dans le choix de la version d'Oracle Linux 7 choisir DVD.
-
-		Attention je n'ai pas re-testé cette configuration, il pourrait y avoir
-		un problème avec les zones sur le serveur `K2`.
 
 	Choix de la version d'Oracle Linux 7 :
 	* 7.2 : le dépôt `yum` sera créé à partir de l'image ISO.
