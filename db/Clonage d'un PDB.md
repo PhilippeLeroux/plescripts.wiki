@@ -160,8 +160,8 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	pdb01_cloned     pdb01_cloned     NO       PDB01_CLONED
 	SYS$BACKGROUND                    NO       CDB$ROOT
 	SYS$USERS                         NO       CDB$ROOT
-	PLUTARDXDB        PLUTARDXDB      NO       CDB$ROOT
-	PLUTARD           PLUTARD         NO       CDB$ROOT
+	PLUTARDXDB       PLUTARDXDB       NO       CDB$ROOT
+	PLUTARD          PLUTARD          NO       CDB$ROOT
 
 	7 lignes selectionnees.
 	```
