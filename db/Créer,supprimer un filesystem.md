@@ -7,8 +7,9 @@ Création d'un FS nommé /u10
 	```
 	ssh K2 'plescripts/san/add_and_export_lv.sh -export_to="srvdaisy02" -vg_name=asm01 -count=4'
 	```
-	Les disques peuvent être créer sur VBox, mais il faut stopper la VM. Le script
-	`virtualbox/add_disk.sh` permet de le faire.
+	Les disques peuvent être créer sur VBox, mais il faut stopper la VM.
+
+	Le script `virtualbox/add_disk.sh` permet de le faire, ou bien utiliser le GUI.
 
 * Le script `create_fs.sh` se charge de créer le LV et le FS sur le ou les disques
 disponibles. L'option `-netdev` n'est pas utile si le disque vient du VBox.
@@ -66,7 +67,7 @@ disponibles. L'option `-netdev` n'est pas utile si le disque vient du VBox.
 			 =                       sectsz=512   sunit=0 blks, lazy-count=1
 	realtime =none                   extsz=4096   blocks=0, rtextents=0
 	11h19> mkdir -p /u10
-	11h19> echo "/dev/mapper/vggrid2-lvgrid2 /u10 xfs defaults 0 0" >> /etc/fstab
+	11h19> echo "/dev/mapper/vggrid2-lvgrid2 /u10 xfs _netdev,noatime,defaults 0 0" >> /etc/fstab
 	11h19> mount /u10
 	```
 
