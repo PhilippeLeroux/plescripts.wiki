@@ -5,7 +5,8 @@ Création d'un FS nommé /u10
 
 * Créer les LUNs sur K2 :
 	```
-	ssh K2 'plescripts/san/add_and_export_lv.sh -export_to="srvdaisy02" -vg_name=asm01 -count=4'
+	$ ssh K2 'plescripts/san/add_and_export_lv.sh -export_to="srvdaisy02" -vg_name=asm01 -count=4'
+	$ iscsiadm -m node --rescan
 	```
 	Les disques peuvent être créer sur VBox, mais il faut stopper la VM.
 
