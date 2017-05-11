@@ -64,6 +64,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 			)
 		)
 	```
+	Cet alias sera utilisé par le dblink.
 
 2. Test de connexion
 
@@ -89,10 +90,12 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	1 ligne selectionnee.
 	```
 
-3. Création du dblink sur le CDB `PLUTARD`.
+	On est bien connecté sur le serveur `srvplutot01`.
+
+3. Sur le CDB `PLUTARD` création d'un dblink pointant sur le PDB `pdb01` de `PLUTOT`
 
 	Le compte `pdbadmin` et le mot passe `Oracle12` sont ceux utilisés lors de la
-	création de PDB01.
+	création de `PDB01`.
 
 	```
 	sys@cdb$root> create database link pdb01_link
@@ -101,7 +104,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	Lien de base de donnees cree.
 	```
 
-4. Clonage du PDB01
+4. Clonage du PDB
 	```
 	sys@cdb$root> create pluggable database pdb01_cloned from pdb01@pdb01_link;
 
