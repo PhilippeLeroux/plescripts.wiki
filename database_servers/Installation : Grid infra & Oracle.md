@@ -19,14 +19,16 @@ Les VMs `orclmaster & K2` doivent avoir été créées : [instructions](https://
 
 ###	Installation du grid
 
-Remplacer [RELEASE] par 12cR1 ou 12cR2.
+**Note :** Si la mémoire de la VM est trop faible le link du binaire `oracle`
+peut échouer.
+
+Remplacer `[RELEASE]` par `12cR1` ou `12cR2`.
 
 Depuis le virtual-host :
 ```
 $ cd ~/plescripts/database_servers
 $ ./install_grid[RELEASE].sh -db=daisy
 ```
-
 
 * Le grid est installé en standalone ou cluster en fonction de la configuration.
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
@@ -46,7 +48,7 @@ les autres hacks.
 
 --------------------------------------------------------------------------------
 
-### Vérifications des recommandations et "best practices"
+### Cluster : vérifications des recommandations et "best practices"
 
 * Se connecter avec le comptre `grid` :
 
@@ -69,6 +71,10 @@ Le script `cluster_verify.sh` lance, par défaut, la vérification :
 --------------------------------------------------------------------------------
 
 ###	Installation d'Oracle
+
+**Note :** Si la mémoire de la VM est trop faible le link du binaire `oracle`
+peut échouer.
+
 Depuis le virtual-host :
 ```
 $ cd ~/plescripts/database_servers
