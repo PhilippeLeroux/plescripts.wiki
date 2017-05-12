@@ -235,7 +235,7 @@ Pour chaque service OCI un alias TNS est créé localement.
 	 * *_oci et *_java qui ont le rôle 'primary'
 	 * *_stby_oci et *_stby_java qui ont le rôle 'standby'
 
- * Pour un RAC One Node il n'y a pas de script spécifique, todo ?
+ * `create_srv_for_rac_one_node_db.sh` : crée des service pour un RAC One Node.
 
 #### Suppression de services et alias TNS
 
