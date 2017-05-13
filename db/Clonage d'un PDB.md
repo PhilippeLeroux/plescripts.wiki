@@ -46,12 +46,12 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 
 ### But cloner le PDB01 de PLUTOT sur PLUTARD
 
-1. Ajout de l'alias `pdb01_remote` sur le serveur srvplutard01 :
+1. Ajout de l'alias `pdb01_on_plutot` sur le serveur srvplutard01 :
 
 	J'utilise le service par défaut du PDB.
 	```
 	oracle@srvplutard01:PLUTARD:admin> cat tnsnames.ora
-	pdb01_remote =
+	pdb01_on_plutot =
 		(DESCRIPTION =
 			(ADDRESS =
 				(PROTOCOL = TCP)
@@ -71,7 +71,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	Se positionner dans le répertoire `~/plescripts/db/sql`
 
 	```
-	oracle@srvplutard01:PLUTARD:sql> sqlplus sys/Oracle12@pdb01_remote as sysdba
+	oracle@srvplutard01:PLUTARD:sql> sqlplus sys/Oracle12@pdb01_on_plutot as sysdba
 
 	SQL*Plus: Release 12.2.0.1.0 Production on Tue May 9 09:47:55 2017
 
@@ -98,22 +98,22 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	création de `PDB01`.
 
 	```
-	sys@cdb$root> create database link pdb01_link
-	connect to pdbadmin identified by Oracle12 using 'pdb01_remote';
+	sys@cdb$root> create database link pdb01_on_plutot
+	connect to pdbadmin identified by Oracle12 using 'pdb01_on_plutot';
 
 	Lien de base de donnees cree.
 	```
 
 4. Clonage du PDB
 	```
-	sys@cdb$root> create pluggable database pdb01_cloned from pdb01@pdb01_link;
+	sys@cdb$root> create pluggable database pdb01_cloned from pdb01@pdb01_on_plutot;
 
 	Base de donnees pluggable creee.
 
 	Ecoule : 00 :00 :52.27
 	```
 
-	Validation :
+5. Validation
 	```
 	sys@cdb$root> @lspdbs
 
@@ -126,7 +126,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	3 lignes selectionnees.
 	```
 
-	Ouverture du PDB :
+6. Ouverture du PDB :
 	```
 	sys@cdb$root> alter pluggable database PDB01_CLONED open;
 
@@ -147,11 +147,7 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	3 lignes selectionnees.
 	```
 
-	Liste des services :
-
-	Les services sont présents mais pas renommés, il faut donc les supprimer.
-
-	Avec le Grid Infra ils ne sont peut-être pas cloné ?
+7. Liste des services :
 
 	```
 	sys@cdb$root> @lssrv
@@ -169,3 +165,6 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	7 lignes selectionnees.
 	```
 
+	Les services sont présents mais pas renommés, il faut donc les supprimer.
+
+	Avec le Grid Infra, il faut les supprimer puis les recréer avec `srvctl`.
