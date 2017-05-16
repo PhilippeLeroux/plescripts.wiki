@@ -107,3 +107,5 @@
 #### Liens utiles
 
 * [Index définitions](https://jonathanlewis.wordpress.com/index-definitions/)
+
+* [Upgrade 12c : Avoid Query Regression](https://blogs.oracle.com/optimizer/upgrade-to-oracle-database-12c-and-avoid-query-regression-v2)
