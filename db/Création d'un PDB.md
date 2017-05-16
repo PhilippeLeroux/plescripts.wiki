@@ -71,7 +71,7 @@ Pour chaque PDB sont créés :
 	Dans le cas d'un RAC l'alias `syspdb12` n'utilise pas la `scan` mais le nom du
 	serveur local.
 
-	Pour ne pas utiliser le Wallet utiliser l'option `-no_wallet`
+	Pour ne pas utiliser le Wallet ajouter l'option `-wallet=no`
 
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
@@ -95,7 +95,8 @@ Le script met à jour :
 * Si un `dbfs` existe toutes les ressources associées sont supprimées.
 
 #### BUG
-Bug avec le Wallet Manager pour démarrer une base avec `sqlplus`
+Avec le Wallet Manager pour démarrer une base avec `sqlplus` si le Grid Infra
+est utilisé (il n'y a pas de problème sans le Grid Infra).
 
 Le CDC `tchouri` contient un PDB `pdb1414`, le compte sys de `pdb1414` est
 enregistré dans le Wallet Manager :
@@ -164,6 +165,12 @@ Par contre le démarrage avec `srvctl` (12.1.0.2) fonctionne :
 ```
 oracle@srvtchouri01:TCHOURI:db> srvctl start database -db tchouri
 ```
+
+Avec Oracle 12cR2 et le Grid Infra d'installé, il est impossible de démarrer la
+base avec `sqlplus` ou `srvctl`. La seul solution que j'ai trouvé étant :
+* positionner la variable `SQLNET.WALLET_OVERRIDE` à `FALSE`
+* démarrer la base.
+* positionner la variable `SQLNET.WALLET_OVERRIDE` à `TRUE`
 
 --------------------------------------------------------------------------------
 

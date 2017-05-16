@@ -20,7 +20,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
 
-	* Base single 12.1 : 
+	* Base single 12.1 :
 		```
 		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
 		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_121 -value=2
@@ -61,6 +61,21 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	paramètre est invalide les scripts échoueront.
 
 1.	Se positionner dans le répertoire : `cd ~/plescripts/database_servers`
+
+2.	Guest Additions
+
+	Pour les VMs non RAC il peut être pratique d'installer les 'Guest Additions'
+	ce qui permet de sauver l'état de la VM plutôt que de la stopper ou bien de
+	pouvoir mettre la VM en pause. Sans les 'Guest' l'horloge n'est pas ajustée
+	au démarrage de la VM.
+
+	Pour installer les 'Guest', depuis le terminal exécuter : `export INSTALL_GUESTADDITIONS=yes`
+
+	Mais attention, à chaque mise à jour de Virtual Box il sera nécessaire de mettre
+	à jour le module des 'Guest' sur le serveur avec le script :
+	```
+	$ ~/plescripts/virtualbox/guest/test_guestadditions.sh -host=<vm_name>
+	```
 
 2.	Définir le serveur : `define_new_server.sh`
 
@@ -112,7 +127,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1`
 
-		**Note :** -rel=12.2 il faut un virtual-host puissant en CPU et 16Gb de RAM. 
+		**Note :** -rel=12.2 il faut un virtual-host puissant en CPU et 16Gb de RAM.
 
 		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
@@ -274,7 +289,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 			compte `root`, exécuter le script :
 			```
 			[root@srvdaisy01 ~]# cd ~/disk
-			[root@srvdaisy01 disk]# ./check_disks_type.sh 
+			[root@srvdaisy01 disk]# ./check_disks_type.sh
 			# disk /dev/sda 24.00Gb type dos, partitions :
 			#       -/dev/sda1 type xfs
 			#       -/dev/sda2 type LVM2_member
@@ -352,7 +367,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	Par défaut les serveurs n'ont pas d'accès à internet
 	* Ouvrir l'accès : `nmcli connection modify eth0 ipv4.gateway 192.250.240.3`
 	* Fermer l'accès : `nmcli connection modify eth0 ipv4.gateway ""`
-	
+
 	Redémarrer le réseau pour que la modification soit prise en compte.
 
 	Pour afficher les IPs : `ip address`
