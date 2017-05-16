@@ -16,26 +16,23 @@ virtual-host poste exécutant VirtualBox
                          -----------------------------------------------------
 
 H est dynamique (normalement), cette IP n'a aucune importance pour les VMs.
-enp3s0 est le nom de ma carte en wired sur tumbleweed mais il peut changer et n'a aucune importance pour les VMs.
+enp3s0 est le nom de ma carte en wired sur tumbleweed mais elle peut changer et n'a aucune importance pour les VMs.
+vboxnet1 est une interface 'Host-only', les VMs ne peuvent pas sortir de ce réseau.
 
 Pré requis :
    Le virtual-host doit avoir la possibilité de faire des exports NFS.
    Doivent être exportés via NFS les répertoires :
         - $HOME/plescripts
         - $HOME/oracle_install/12.1
+        - $HOME/oracle_install/12.2
 
-   Il doit également avoir un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
-
-   Pour le firewall la commande sudo netstat -taup[e|n] permet de visualiser les ports ouverts
-   et les connexions actives.
-
-Cette partie n'est pas scriptée car elle dépend trop de l'OS, mais le répertoire myconfig
-contient des scripts permettant d'activer certains composants comme le serveur NFS et des
-screenshots existes permettant de se faire une idée de ce qu'il y a à faire.
-Les scripts de ce répertoire sont fait pour tourner sur ma machine et pas ailleurs.
+   Il faut également ajouter un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
 Le virtual-host héberge donc les VMs :
 ======================================
+
+VM orclmaster : installé avec l'option "Serveur d'infrastructure" et l'option NFS.
+Cette VM sera clonée pour chaque nouveau serveur de BDD.
 
                          -----------------------------------------------------
                         |    orclmaster : cloné pour nouveau serveur          |
@@ -47,8 +44,8 @@ Le virtual-host héberge donc les VMs :
                         | eth2                  Internal Network              |
                         |                                                     |
                          -----------------------------------------------------
-Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
 
+VM d'infrastructure K2 : créée à partir de la VM orclmaster.
                          -----------------------------------------------------
                         |      K2                                             |
                         |                                                     |
@@ -65,18 +62,13 @@ Serveur installé avec l'option "Serveur d'infrastructure" et l'option NFS.
                          -----------------------------------------------------
 
 Adressage statique pour
-  eth0 correspond au réseau 192.250.240
-  eth1 correspond au réseau 66.60.60
+  eth0 correspond au réseau public : 192.250.240/24
+  eth1 correspond au réseau privée (iscsi) : 66.60.60/24
 
 Adressage dynamique pour
-  eth2 correspond au réseau 192.168.1 de la ma box internet.
+  eth2 correspond au réseau 192.168.1/24 de la ma box internet.
 
-Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 (qui est la GATEWAY) pour aller sur le net.
-
-Sur le virtual-host l'utilisation de l'Iface vboxnet1 est forcée. (Configurable : variable hostifname de global.cfg)
-Certains softs reconfigurent vboxnet0 à leur façon sans se préocupper de l'existant.
-
-Les noms des serveurs, les réseaux et les n° des nœuds (X et Y) sont configurables dans global.cfg.
+Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 qui est la GATEWAY.
 
 L'adressage dans RAC 2 nœuds donne :
 ====================================
