@@ -25,6 +25,8 @@ Les emplacements peuvent être modifiée avec les variables :
 Si la variable `TNS_ADMIN` n'est pas définie elle sera alors positionnée par défaut
 sur le répertoire `~/plescripts/tnsadmin`
 
+--------------------------------------------------------------------------------
+
 #### Gestion du fichier tnsnames.ora
 
 Deux scripts sont disponibles :
@@ -117,6 +119,32 @@ DAISY_PDB01 = #tnssqldev.sh
 		)
 	)
 ```
+
+--------------------------------------------------------------------------------
+
+#### Exécuter sqldeveloper sur les serveurs de base de données
+
+* `sqldeveloper` peut être lancé depuis le serveur, ajouter l'option `-Y` à la
+commande `ssh`.
+
+* `sql` aka `sqlcl` par contre ne fonctionne pas du tout :
+	```
+	$ cd $ORACLE_HOME/sqldeveloper/sqlcl/bin
+	$ ./sql sys/Oracle12@pdb01_java as sysdba
+	java.lang.NullPointerException
+			at oracle.dbtools.raptor.console.clone.ConsoleKeys.isViEditMode(ConsoleKeys.java:39)
+			at oracle.dbtools.raptor.console.clone.ConsoleKeys.loadKeys(ConsoleKeys.java:132)
+			at oracle.dbtools.raptor.console.clone.ConsoleKeys.loadKeys(ConsoleKeys.java:74)
+			at oracle.dbtools.raptor.console.clone.ConsoleKeys.<init>(ConsoleKeys.java:35)
+			at oracle.dbtools.raptor.console.clone.DbtoolsConsoleReader.<init>(DbtoolsConsoleReader.java:263)
+			at oracle.dbtools.raptor.console.clone.DbtoolsConsoleReader.<init>(DbtoolsConsoleReader.java:236)
+			at oracle.dbtools.raptor.console.SQLPlusConsoleReader.<init>(SQLPlusConsoleReader.java:36)
+			at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.startConsole(SqlCli.java:217)
+			at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.<init>(SqlCli.java:201)
+			at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.main(SqlCli.java:365)
+	```
+
+--------------------------------------------------------------------------------
 
 #### Augmenter la taille de la font de sqldeveloper
 
