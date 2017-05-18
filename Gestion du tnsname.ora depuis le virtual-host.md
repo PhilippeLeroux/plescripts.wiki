@@ -117,3 +117,33 @@ DAISY_PDB01 = #tnssqldev.sh
 		)
 	)
 ```
+
+#### Augmenter la taille de la font de sqldeveloper
+
+* Rechercher le fichier `ide.properties`
+	```
+	$ find ~/.sqldeveloper/ -name "ide.properties"
+	~/.sqldeveloper/system4.1.3.20.78/o.sqldeveloper.12.2.0.20.78/ide.properties
+	~/.sqldeveloper/system4.2.0.17.089.1709/o.sqldeveloper.12.2.1.17.89.1709/ide.properties
+	```
+
+* Ouvrir le plus récent
+
+	Modifier la ligne : `Ide.FontSize`
+	```
+	[...]
+	# To modify the font size for all look-and-feels in all locales, set
+	# the Ide.FontSize property.  For example:
+	#   Ide.FontSize=11
+	#
+	[...]
+	```
+	Par
+	```
+	[...]
+	# To modify the font size for all look-and-feels in all locales, set
+	# the Ide.FontSize property.  For example:
+	Ide.FontSize=14
+	#
+	[...]
+	```
