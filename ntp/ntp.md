@@ -59,9 +59,9 @@ de CPUs.
 	démarrage de la VM l'OS a plus de 1 seconde d'avance et le temps fait des
 	sauts brutaux de 3 à 10 secondes.
 
-	Pour que `ntp` fonctionne bien il faut désactiver `kvmclock` au niveau de
-	l'os 'Guest', voir le script `disable_kvmclock.sh` et mettre en place le
-	script `force_sync_ntp.sh` qui ajustera `ntp` si la dérive atteint 1 ms.
+	`force_sync_ntp.sh` force la synchronisation `ntp` si la dérive atteint 1 ms.
+
+	Désactiver `kvmclock` n'est pas vraiment utile.
 
 * Synchro par VBox
 
