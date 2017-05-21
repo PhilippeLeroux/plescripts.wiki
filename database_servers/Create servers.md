@@ -69,7 +69,10 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	pouvoir mettre la VM en pause. Sans les 'Guest' l'horloge n'est pas ajustée
 	au démarrage de la VM.
 
-	Pour installer les 'Guest', depuis le terminal exécuter : `export INSTALL_GUESTADDITIONS=yes`
+	Pour installer les 'Guest', depuis le terminal exécuter :
+	```
+	$ export INSTALL_GUESTADDITIONS=yes
+	```
 
 	Mais attention, à chaque mise à jour de Virtual Box il sera nécessaire de mettre
 	à jour le module des 'Guest' sur le serveur avec le script :
