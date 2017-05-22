@@ -94,7 +94,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* Définition d'un serveur standalone :
 		```
-		./define_new_server.sh -db=daisy -rel=12.1|12.2
+		$ ./define_new_server.sh -db=daisy -rel=12.1|12.2
 		```
 
 		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
@@ -135,7 +135,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* Définition d'un RAC 2 nœuds : 
 		```
-		./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1
+		$ ./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1
 		```
 
 		**Note :** `-rel=12.2` il faut un virtual-host puissant en CPU et 16Gb de RAM.
