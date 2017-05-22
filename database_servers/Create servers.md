@@ -92,16 +92,21 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	conflit avec les serveurs existants. Pour les serveurs de base de données les
 	IP commencent à partir de 100.
 
-	* Définition d'un serveur standalone : `./define_new_server.sh -db=daisy -rel=12.1|12.2`
+	* Définition d'un serveur standalone :
+		```
+		./define_new_server.sh -db=daisy -rel=12.1|12.2
+		```
 
-	  `daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
+		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
-	   Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
+		`-rel` permet de choisir la version d'Oracle 12.1 ou 12.2
 
-	   Le paramètre `-standby=name` permet d'indiquer le nom du serveur qui aura
-	   le rôle 'Physical standby' pour la création d'un Dataguard.
+		Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
 
-	   Le script affiche la configuration du réseau et des disques :
+		Le paramètre `-standby=name` permet d'indiquer le nom du serveur qui aura
+		le rôle 'Physical standby' pour la création d'un Dataguard.
+
+		Le script affiche la configuration du réseau et des disques :
 
 		```c
 		# Node #1 standalone :
@@ -128,9 +133,12 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
-	* Définition d'un RAC 2 nœuds : `./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1`
+	* Définition d'un RAC 2 nœuds : 
+		```
+		./define_new_server.sh -db=daisy -max_nodes=2 -rel=12.1
+		```
 
-		**Note :** -rel=12.2 il faut un virtual-host puissant en CPU et 16Gb de RAM.
+		**Note :** `-rel=12.2` il faut un virtual-host puissant en CPU et 16Gb de RAM.
 
 		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
@@ -180,11 +188,13 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
-	* Paramètres permettant de controler la configuration des LUNs :
+	* Paramètres permettant de contrôler la configuration des LUNs :
 		* `-luns_hosted_by` permet de choisir si les disques sont gérés par le SAN
 		ou VBox : `-luns_hosted_by=san|vbox`
 
 		* `-size_dg_gb` permet de choisir la taille des DGs
+
+		* `-min_lun` permet de définir le nombre minimum de LUNs par DG.
 
 3.	Clonage des VMs
 
