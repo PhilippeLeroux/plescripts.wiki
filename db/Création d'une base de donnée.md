@@ -24,9 +24,11 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
-	la base ne peut plus être démarrée.
+	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec
+	Oracle 12.2 lorsque le Grid Infra est installé, sinon la base ne peut plus démarrer.
 	Pour forcer son utilisation utiliser le paramètre `-wallet=yes`
+
+	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
 	```
 	oracle@srvdaisy01:NOSID:db> ./create_db.sh -db=daisy
@@ -74,7 +76,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 		Pour ne pas créer de PDB utiliser : `-pdb=no`
 
-		Par défaut le nom de la PDB est `pdb01`, deux services seront créés l'un
+		Par défaut le nom du PDB est `pdb01`, deux services seront créés l'un
 		pour les connexions java et l'autre pour les connexions oci :
 		 * Nom du service oci (ajout du suffix '_oci') : `pdb01_oci`
 		 * Nom du service java (ajout du suffix '_java') : `pdb01_java`
@@ -84,8 +86,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	 - `-policyManaged` : permet, dans le cas d'un RAC, d'utiliser des services 'Policy Managed'
 
 		__Remarque :__ Sur une base de donnée 'Policy Managed' le nom des instances change, la
-		création d'une base `daisy` aura 2 instances `DAISY_1` et `DAISY_2`. Ce n'est pas un
-		bug c'est le comportement documenté.
+		création d'une base `daisy` aura 2 instances `DAISY_1` et `DAISY_2`.
 
 	 - `-serverPoolName` : dans le cas d'un RAC 'Policy Managed' permet de spécifier
 	 le nom du 'pool' qui, par défaut, est `poolAllNodes`.

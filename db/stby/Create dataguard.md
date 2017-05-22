@@ -116,7 +116,6 @@ Table of Contents
    * Configuration de la base primaire :
      * Ajout des SRLs : 1 groupe de plus que pour les redologs.
      * standby_file_management = AUTO
-     * fal_server= standby name
      * dg_broker_config_file1 ='+DATA/....' & dg_broker_config_file2='+FRA/....'
      * dg_broker_start = true
      * Passe la base en force logging
@@ -137,11 +136,10 @@ Table of Contents
 	11> 		set db_recovery_file_dest='+FRA'
 	12> 		set control_files='+DATA','+FRA'
 	13> 		set cluster_database='false'
-	14> 		set fal_server='URANUS'
-	15> 		nofilenamecheck
-	16> 	 ;
-	17> }
-	18> 
+	14> 		nofilenamecheck
+	15> 	 ;
+	16> }
+	17> 
 	```
 
  * Après le duplicate :
@@ -303,12 +301,6 @@ System altered.
 
 Elapsed: 00:00:00.02
 
-SQL> alter system set fal_server='URANUS' scope=both sid='*';
-
-System altered.
-
-Elapsed: 00:00:00.01
-
 SQL> alter system set dg_broker_config_file1 = '+DATA/VENUS/dr1db_VENUS.dat' scope=both sid='*';
 
 System altered.
@@ -422,8 +414,7 @@ RMAN> run {
 11> 		set db_recovery_file_dest='+FRA'
 12> 		set control_files='+DATA','+FRA'
 13> 		set cluster_database='false'
-14> 		set fal_server='VENUS'
-15> 		nofilenamecheck
+14> 		nofilenamecheck
 16> 	 ;
 17> }
 18> 
@@ -496,9 +487,6 @@ contents of Memory Script:
    sql clone "alter system set  cluster_database = 
  false comment=
  '''' scope=spfile";
-   sql clone "alter system set  fal_server = 
- ''VENUS'' comment=
- '''' scope=spfile";
    shutdown clone immediate;
    startup clone nomount;
 }
@@ -521,8 +509,6 @@ sql statement: alter system set  db_recovery_file_dest =  ''+FRA'' comment= ''''
 sql statement: alter system set  control_files =  ''+DATA'', ''+FRA'' comment= '''' scope=spfile
 
 sql statement: alter system set  cluster_database =  false comment= '''' scope=spfile
-
-sql statement: alter system set  fal_server =  ''VENUS'' comment= '''' scope=spfile
 
 Oracle instance shut down
 
