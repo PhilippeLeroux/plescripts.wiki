@@ -23,7 +23,6 @@ La taille des SRLs doit être identique à la taille des redos.
 #### Adapter la configuration pour un Dataguard géré pour le broker :
 ```
 alter system set standby_file_management='AUTO' scope=both sid='*';
-alter system set fal_server='PHYDB' scope=both sid='*';
 alter system set dg_broker_config_file1 = '/u02/database/PRIMDB/dr1db_PRIMDB.dat' scope=both sid='*';
 alter system set dg_broker_config_file2 = '/u03/recovery/PRIMDB/dr2db_PRIMDB.dat' scope=both sid='*';
 alter system set dg_broker_start=true scope=both sid='*';
@@ -96,11 +95,10 @@ RMAN> run {
 13> 		set db_recovery_file_dest='/u03/recovery'
 14> 		set control_files='/u02/database/PHYDB/control01.ctl','/u03/recovery/PHYDB/control02.ctl'
 15> 		set cluster_database='false'
-16> 		set fal_server='PHYDB'
-17> 		nofilenamecheck
-18> 	;
-19> }
-20> 
+16> 		nofilenamecheck
+17> 	;
+18> }
+19> 
 ```
 
 #### Configuration du broker
