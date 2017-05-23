@@ -33,7 +33,7 @@ créer le VG asm01 et d'activer target.
 
 	```
 	ssh root@K2
-	~/plescripts/san/create_vg.sh -device=auto -vg=asm01
+	~/plescripts/san/create_vg.sh -device=auto -vg=asm01 -io_scheduler=cfg
 	```
 
 * Activation et configuration de target

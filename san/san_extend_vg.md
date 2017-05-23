@@ -20,8 +20,7 @@ Aucun serveur Oracle ne doit être actif.
 
 	```
 	[root@K2 ~]# cd ~/plescripts/san
-	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01
-	# Running : ./add_disk_to_vg.sh -device=auto -vg=asm01
+	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01 -io_scheduler=cfg
 
 	# ======================================================================================================
 	# Search unused disk...
