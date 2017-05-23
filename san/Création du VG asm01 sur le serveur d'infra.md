@@ -36,6 +36,9 @@ créer le VG asm01 et d'activer target.
 	~/plescripts/san/create_vg.sh -device=auto -vg=asm01 -io_scheduler=cfg
 	```
 
+	J'utilise le scheduler `cfq` qui d'après mes tests est le plus adapté, le
+	disque de mon virtual-host est également en `cfq`.
+
 * Activation et configuration de target
 	```
 	ssh root@K2
