@@ -20,32 +20,49 @@ Aucun serveur Oracle ne doit être actif.
 
 	```
 	[root@K2 ~]# cd ~/plescripts/san
-	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01 -io_scheduler=cfg
-
-	# ======================================================================================================
+	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01 -io_scheduler=cfq
+	# ==========================================================================================================
 	# Search unused disk...
 	# Disk found : sdc
 
-	# ======================================================================================================
+	# ==========================================================================================================
 	# Create VG asm01 on device sdc
-	# ======================================================================================================
+	# ==========================================================================================================
 
 	# Test if sdc exists.
-	19h48> lvmdiskscan | grep sdc >/dev/null 2>&1
+	13h52> lvmdiskscan | grep sdc >/dev/null 2>&1
 
 	# Actual size :
-	19h48> vgs asm01
+	13h52> vgs asm01
 	  VG    #PV #LV #SN Attr   VSize   VFree
-	  asm01   1  27   0 wz--n- 128.00g 14.00g
+	  asm01   1  27   0 wz--n- 128,00g 14,00g
 
-	19h48> pvcreate /dev/sdc
-	  Physical volume "/dev/sdc" successfully created
+	13h52> pvcreate /dev/sdc
+	  Physical volume "/dev/sdc" successfully created.
 
-	19h48> vgextend asm01 /dev/sdc
+	13h52> vgextend asm01 /dev/sdc
 	  Volume group "asm01" successfully extended
 
 	# New size :
-	19h48> vgs asm01
+	13h52> vgs asm01
 	  VG    #PV #LV #SN Attr   VSize   VFree
-	  asm01   2  27   0 wz--n- 191.99g 77.99g
+	  asm01   2  27   0 wz--n- 255,99g 141,99g
+
+	# ==========================================================================================================
+	13h52> $HOME/plescripts/disk/create_udev_rule_io_scheduler.sh -device_list=sdc -io_scheduler=cfq
+	< File exists : /etc/udev/rules.d/60-san-disk-schedulers.rules
+	< Backup this file.
+	13h52> cp /etc/udev/rules.d/60-san-disk-schedulers.rules $HOME/60-san-disk-schedulers.rules.back
+
+	# Create file /etc/udev/rules.d/60-san-disk-schedulers.rules
+	#    device sdc set io scheduler cfq
+	13h52> cat /etc/udev/rules.d/60-san-disk-schedulers.rules
+	ACTION=="add|change", KERNEL=="sdb", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="cfq"
+	ACTION=="add|change", KERNEL=="sdc", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="cfq"
+
+	# Reload rules
+	13h52> udevadm control --reload-rules
+	13h52> udevadm trigger
+
+	# 5/5s ||||
 	```
