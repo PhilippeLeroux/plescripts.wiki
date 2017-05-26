@@ -7,8 +7,7 @@ que le nom du serveur soit dans /etc/hosts
 	::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 K2
 	```
 
-* Pour résoudre le problème des LVs effacés qui réapparaissent application des
-précos [Datera](http://www.linux-iscsi.org/Doc/LIO%20Admin%20Manual.pdf), configuration de `/etc/lvm/lvm.conf` :
+* Application des précos [Datera](http://www.linux-iscsi.org/Doc/LIO%20Admin%20Manual.pdf), configuration de `/etc/lvm/lvm.conf` :
 	* write_cache_state = 0
 	* readahead = "none"
 
