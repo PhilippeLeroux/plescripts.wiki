@@ -1,11 +1,16 @@
 ### Problème résolu.
-Pour ne plus avoir d'erreur avec `target` au démarrage du serveur il suffit
+* Pour ne plus avoir d'erreur avec `target` au démarrage du serveur il suffit
 que le nom du serveur soit dans /etc/hosts
-```
-[root@K2 ~]# cat /etc/hosts
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 K2
-::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 K2
-```
+	```
+	[root@K2 ~]# cat /etc/hosts
+	127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 K2
+	::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 K2
+	```
+
+* Pour résoudre le problème des LVs effacés qui réapparaissent application des
+précos [Datera](http://www.linux-iscsi.org/Doc/LIO%20Admin%20Manual.pdf), configuration de `/etc/lvm/lvm.conf` :
+	* write_cache_state = 0
+	* readahead = "none"
 
 ### Rétablir les disques d'un serveur.
 
