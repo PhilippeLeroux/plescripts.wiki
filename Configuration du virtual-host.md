@@ -84,7 +84,6 @@
 		```
 		$ cd ~/plescripts
 		$ ./wget_ol7_iso.sh
-		SSO Password:[kangs<<batman>>:18s:plescripts]$ ./wget_ol7_iso.sh 
 		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
 		SSO Password:
 		[...]
