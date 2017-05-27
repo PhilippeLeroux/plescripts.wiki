@@ -22,7 +22,7 @@ Table of Contents
  - [Créer une base sur le serveur mars.](https://github.com/PhilippeLeroux/plescripts/tree/master/db/README.md)
 
 #### Etablir les équivalences ssh entre les 2 serveurs pour le compte Oracle.
- - Sur le poste client aller dans le répertoire `~/plescripts/ssh`
+ - Sur le virtual-host aller dans le répertoire `~/plescripts/ssh`
 
  - Etablir l'équivalence ssh entre les comptes oracle des 2 serveurs.
 
