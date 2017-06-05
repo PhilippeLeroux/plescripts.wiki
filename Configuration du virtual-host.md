@@ -39,7 +39,7 @@
 		```
 
 		Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger
-		les `zips 12.1.0.2`
+		les `zips 12.1.0.2` et inversement.
 
 	* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
 		* linuxamd64_12102_database_1of2.zip
