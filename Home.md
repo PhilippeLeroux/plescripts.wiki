@@ -12,7 +12,9 @@
 
 * [Upgrade 12c : Avoid Query Regression](https://blogs.oracle.com/optimizer/upgrade-to-oracle-database-12c-and-avoid-query-regression-v2)
 
-* [buffer cache or serial direct path](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-1)
+* buffer cache or serial direct path
+	* [p1](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-1)
+	* [p2](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-2)
 
 --------------------------------------------------------------------------------
 
