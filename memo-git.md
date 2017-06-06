@@ -10,6 +10,7 @@ Table of Contents
   * [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
   * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
   * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
+  * [Afficher l'historique d'un fichier](#afficher-lhistorique-dun-fichier)
 
 --------------------------------------------------------------------------------
 
@@ -100,3 +101,7 @@ git reset HEAD~1
 ###	Supprimer un fichier de l'index mais pas sur le disque
 
 	Commande : `git rm --cached`
+
+### Afficher l'historique d'un fichier
+
+	Commande : `git log -p filename`
