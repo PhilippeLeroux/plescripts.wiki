@@ -12,6 +12,8 @@
 
 * [Upgrade 12c : Avoid Query Regression](https://blogs.oracle.com/optimizer/upgrade-to-oracle-database-12c-and-avoid-query-regression-v2)
 
+* [buffer cache or serial direct path](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-1)
+
 --------------------------------------------------------------------------------
 
 #### Gérer des VMs via le DNS de K2
