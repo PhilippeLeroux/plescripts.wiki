@@ -33,7 +33,7 @@ Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
 ple@pdb01>
 ```
 
-#### Enregisterment dans le Wallet Manager
+#### Enregistrement dans le Wallet Manager
 Si le Grid Infra est installé, le Wallet Manager n'est pas activé avec une 12.2.
 La base `BABAR` ne l'utilise pas, on peut donc enregistrer `PLE`.
 * Création d'un alias TNS :
