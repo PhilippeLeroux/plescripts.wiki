@@ -1,11 +1,14 @@
 ### Création d'un utilisateur de base de donnée
 
 #### Création de l'utilisateur `PLE`
+
+Le script demande de saisir le nom d'utilisateur.
+
 ```
 oracle@srvbabar01:BABAR:wallet> cd ~/plescripts/db/sql
-oracle@srvbabar01:BABAR:sql> sqlplus /@syspdb01 as sysdba
+oracle@srvbabar01:BABAR:sql> sqlplus /@syspdb01 as sysdba @create_user.sql
 
-SQL*Plus: Release 12.2.0.1.0 Production on Wed Jun 7 11:09:35 2017
+SQL*Plus: Release 12.2.0.1.0 Production on Wed Jun 7 11:40:38 2017
 
 Copyright (c) 1982, 2016, Oracle.  All rights reserved.
 
@@ -13,7 +16,6 @@ Copyright (c) 1982, 2016, Oracle.  All rights reserved.
 Connecte a :
 Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
 
-sys@pdb01> @create_user.sql
 User name : ple
 [ output skipped]
 ```
