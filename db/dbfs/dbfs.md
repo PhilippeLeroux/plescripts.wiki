@@ -12,6 +12,7 @@ Table of Contents
 	* [Compte grid](#compte-grid)
   * [Supprimer un DBFS](#supprimer-un-dbfs)
   * [TODO](#todo)
+  * [BUG Dataguard](#bug-dataguard)
 
 --------------------------------------------------------------------------------
 
@@ -268,3 +269,10 @@ montage/démontage du point de montage `/mnt/pdb01`
 ### TODO
 * Il faudrait que le point de montage soit démonté si le service du PDB est stoppé.
 * Ne pas être obliger d'utiliser -f pour stopper la DB.
+
+--------------------------------------------------------------------------------
+
+### BUG Dataguard
+Sur un Dataguard avec le Grid Infra la bascule se passe correctement.
+Sans le Grid Infra il est impossible de monter le DBFS sur le nœud ou a été
+construit la physical.
