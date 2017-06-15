@@ -20,9 +20,6 @@ virtual-guest : virtual machine (server).
 
 * VirtualBox : `zypper install [...]` or `yum install [...]` or `apt-get install [...]`
 
-* Oracle Linux 7.2 download only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
-do not download Oracle Linux 7.3.
-
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html).
 Releases 12.1, 12.2 or both
 
@@ -32,7 +29,26 @@ Releases 12.1, 12.2 or both
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
 
+* Oracle Linux 7.2 :
+	* Download only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+	do not download Oracle Linux 7.3.
+
+	* Or use script `wget_ol7_iso.sh` :
+		```
+		$ cd ~/plescripts
+		$ ./wget_ol7_iso.sh
+		```
+
 ###	Setup the virtual-host
+#### Oracle version
+
+Default release is 12.1. If you want only 12.2 enable it :
+```
+$ cd ~/plescripts
+$ ./update_local_cfg.sh -var=ORACLE_RELEASE -release=12.2.0.1
+```
+You can skip instructions for Oracle 12.1.
+
 #### Directories :
 * Extract zips for Oracle 12.1
 
@@ -79,9 +95,10 @@ Releases 12.1, 12.2 or both
 	welcome.html
 	```
 
-* For Oracle 12cR2 extract zip to `~/oracle_install/12.2/database`
+* For Oracle 12cR2 copy and extract `linuxx64_12201_database.zip` to `~/oracle_install/12.2/database`
 
 * For Oracle Grid 12cR2 : copy `linuxx64_12201_grid_home.zip` to directory `~/oracle_install/12.2/grid`
+, don't unzip it.
 
 * Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
 
@@ -101,9 +118,10 @@ How to do this depend of your distribution.
 
 `192.168.X.X` is your ISP or main DNS server.
 
-For openSUSE (without NetworkManager) edit `/etc/sysconfig/network/config` and modify :
+For openSUSE edit `/etc/sysconfig/network/config` and modify :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
+* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1"`
 * restart network : `sudo systemctl restart network`
 
 
@@ -134,6 +152,7 @@ $ cat /etc/resolv.conf
 # file and in case of a "netconfig update -f" call.
 #
 ### Please remove (at least) this line when you modify the file!
+options timeout:1 attempts:1
 search orcl
 nameserver 192.250.240.3
 nameserver 192.168.1.1
@@ -435,7 +454,7 @@ disks are created on the SAN and LUNs are exported and registered on the servers
 
 You can show information directly on the server (with root) :
 * To show all IPs : `cat /etc/hosts`
-* To show all disks 
+* To show all disks
 	* Oracle 12.1 : `oracleasm listdisks`
 	* Oracle 12.2 : `cd plescripts/disk && ./check_disks_type.sh` you can used all
 	disks marked `unused`
