@@ -1,7 +1,7 @@
 ### Description des scripts.
 
 __Remarque :__ Les VMs n'utilisent pas de 'Huge pages', il se peut que le gain en
-performance soit null voir dégradé dans ce cas.
+performance soit null voire dégradé dans ce cas.
 
 * show_pages.sh
 
@@ -46,8 +46,6 @@ performance soit null voir dégradé dans ce cas.
 
 * convert_to_hpages.sh
 
-	__Note :__ ne pas utiliser sur un RAC.
-
 	Par défaut les 'Huge pages' ne sont pas configurées, ce script configure l'OS
 	et les bases pour les utiliser.
 
@@ -55,9 +53,10 @@ performance soit null voir dégradé dans ce cas.
 
 	Actions effectués :
 	* Configurations de toutes les instances pour ne plus utiliser `memory_target`
-	* Configuration de la taille de `/dev/shm` à 0
 	* Configuration et activation du 'tuned profile' `ple-horacle` avec le nombre
 	de 'Huge pages' nécessaires.
+
+	Si le nombre de 'Huge Pages' n'a pu être alloué, redémarrer les VMs.
 
 * compute_sga_hugepages.sh
 
