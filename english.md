@@ -32,11 +32,18 @@ Releases 12.1, 12.2 or both
 * Oracle Linux 7.2 :
 	* Download only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 	do not download Oracle Linux 7.3.
+		
+		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol7_iso_selection.png)
 
 	* Or use script `wget_ol7_iso.sh` :
 		```
 		$ cd ~/plescripts
 		$ ./wget_ol7_iso.sh
+		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
+		SSO Password:
+		[...]
+		$ mkdir -p ~/ISO/oracle_linux_7
+		$ mv V100082-01.iso ~/ISO/oracle_linux_7
 		```
 
 ###	Setup the virtual-host

@@ -77,20 +77,24 @@
 
 		* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
-	* Copier dans `~/ISO/oracle_linux_7` le fichier `V100082-01.iso` [Oracle Linux 7](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+	* Oracle Linux 7.2, 2 façons pour récupérer l'image ISO :
+		* Télécharger [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+		ne sélectionner que la première ISO :
 
-		Le script `wget_ol7_iso.sh` permet de télécharger l'ISO, les identifiants
+			![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol7_iso_selection.png)
+
+		* Le script `wget_ol7_iso.sh` permet de télécharger l'ISO, les identifiants
 		Oracle sont à saisir :
-		```
-		$ cd ~/plescripts
-		$ ./wget_ol7_iso.sh
-		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
-		SSO Password:
-		[...]
-		$ mkdir -p ~/ISO/oracle_linux_7
-		$ mv V100082-01.iso ~/ISO/oracle_linux_7
-		```
-		Le script a été adapté pour ne télécharger que l'ISO nécessaire. 
+			```
+			$ cd ~/plescripts
+			$ ./wget_ol7_iso.sh
+			SSO User Name:xxxxxxxxxxxx@yyyy.zzz
+			SSO Password:
+			[...]
+			$ mkdir -p ~/ISO/oracle_linux_7
+			$ mv V100082-01.iso ~/ISO/oracle_linux_7
+			```
+			Le script a été adapté pour ne télécharger que l'ISO nécessaire. 
 
 * Ajouter le répertoire `~/plescripts/shell` dans le PATH.
 
