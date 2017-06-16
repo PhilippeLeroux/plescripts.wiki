@@ -81,7 +81,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		 * Nom du service oci (ajout du suffix '_oci') : `pdb01_oci`
 		 * Nom du service java (ajout du suffix '_java') : `pdb01_java`
 
-		Un alias 'TNS' est créé sur tous les nœuds pour les services 'oci'.
+		Un alias 'TNS' est créé sur tous les nœuds pour les services oci et java.
 
 	 - `-policyManaged` : permet, dans le cas d'un RAC, d'utiliser des services 'Policy Managed'
 
