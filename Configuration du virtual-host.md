@@ -230,7 +230,6 @@
 
 	# Configure repository OL7
 	20h55> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=R3/g' ~/plescripts/global.cfg
-	20h55> sed -i 's/master_yum_repository_release=.*/master_yum_repository_release=R3/g' ~/plescripts/global.cfg
 	20h55> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=${ORCL_YUM_REPOSITORY_RELEASE:-R3}/g' ~/plescripts/global.cfg
 	```
 
