@@ -150,14 +150,14 @@
 	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
 	sur `enter` sinon saisir une autre valeur.
 
-	ISO Oracle Linux 7.3 sans connexion internet (non re-testée) :
-	* saisir le nom de l'ISO 7.3 lorsque le nom de l'ISO 7.2 est demandé.
-	* dans le choix de la version d'Oracle Linux 7 choisir DVD.
-
 	Choix de la version d'Oracle Linux 7 :
 	* 7.2 : le dépôt `yum` sera créé à partir de l'image ISO.
 	* 7.3 : le dépôt `yum` sera créé depuis le dépôt Oracle, le temps de clonage,
 	effectué lors de la création du serveur `K2`, sera d'environ 1h.
+
+		_Mémo personnel : ISO Oracle Linux 7.3 sans connexion internet (non re-testée) :_
+		* _saisir le nom de l'ISO 7.3 lorsque le nom de l'ISO 7.2 est demandé._
+		* _dans le choix de la version d'Oracle Linux 7 choisir DVD._
 
 	Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
 	utilisé pour le `SAN` est virtuel ou physique (le disque physique sera complètement effacé) :
