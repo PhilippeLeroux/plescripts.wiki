@@ -9,7 +9,6 @@ Table of Contents
   * [Redhat IO scheduler](#redhat-io-scheduler)
   * [Documentation Datera (targetcli)](#documentation-datera-targetcli)
   * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
-  * [VIRTUALBOX : compiler les 'Guest Additions' après un update.](#virtualbox--compiler-les-guest-additions-après-un-update)
   * [Virer tous les disques.](#virer-tous-les-disques)
   * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
   * [ACFS &amp; Linux 7](#acfs--linux-7)
@@ -157,56 +156,6 @@ Il faut simplement ajuster la mémoire.
 
 --------------------------------------------------------------------------------
 
-### VIRTUALBOX : compiler les 'Guest Additions' après un update.
-
-Si le kernel est mis à jour il y a des risques que les 'Guest Additions' ne
-fonctionnent plus.
-
-Note : le cd des 'Guest Additions' doit être présent au niveau de la VM.
-
-Depuis le poste client aller dans le répertoire ~/plescripts/virtualbox puis
-exécuter le script :
-```sh
-./compile_guest_additions.sh -host=srvdaisy01
-# ./compile_guest_additions.sh -host=srvdaisy01
-modinfo: ERROR: Module vboxguest not found.
-# ============================================================================================
-# VirtualBox version : 5.0.18
-# vboxguest version  :
-# Le module des 'Guest Additions' n'est pas à jour sur srvdaisy01
-
-Pseudo-terminal will not be allocated because stdin is not a terminal.
-yum -y install deltarpm gcc kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64
-Modules complémentaires chargés : langpacks, ulninfo
-Le paquet deltarpm-3.6-3.el7.x86_64 est déjà installé dans sa dernière version
-Le paquet gcc-4.8.5-4.el7.x86_64 est déjà installé dans sa dernière version
-Le paquet kernel-uek-devel-3.8.13-118.8.1.el7uek.x86_64 est déjà installé dans sa dernière version
-Rien à faire
-mount /dev/cdrom /media/cdrom
-mount: /dev/sr0 est protégé en écriture, sera monté en lecture seule
-cd /media/cdrom && ./VBoxLinuxAdditions.run
-Verifying archive integrity... All good.
-Uncompressing VirtualBox 5.0.18 Guest Additions for Linux............
-VirtualBox Guest Additions installer
-Removing installed version 5.0.18 of VirtualBox Guest Additions...
-Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
-Copying additional installer modules ...
-Installing additional modules ...
-Removing existing VirtualBox non-DKMS kernel modules[  OK  ]
-Building the VirtualBox Guest Additions kernel modules
-Building the main Guest Additions module[  OK  ]
-Building the shared folder support module[  OK  ]
-Building the graphics driver module[  OK  ]
-Doing non-kernel setup of the Guest Additions[  OK  ]
-Starting the VirtualBox Guest Additions Installing the Window System drivers
-Could not find the X.Org or XFree86 Window System, skipping.
-[  OK  ]
-```
-
-Le serveur est rebooté si la compilation se fait.
-
---------------------------------------------------------------------------------
-
 ### Virer tous les disques.
 - `cd plescripts/disk`
 - Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
@@ -256,7 +205,7 @@ Le serveur est rebooté si la compilation se fait.
 
 ### ACFS & Linux 7
 
-ACFS n'est pas supporté sur Linux 7, si mais avec les bons patchs.
+ACFS avec la 12.1.0.2 n'est pas supporté sur Linux 7
 
 En root `acfsdriverstate -orahome $GRID_HOME` donne :
 ```sh
@@ -268,6 +217,9 @@ ACFS-9201: Not Supported
 [root@srvdaisy01 ~]# uname -a
 Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
 ```
+
+ACFS fonctionne avec la 12.2.0.1, mais il faut que la VM ait suffisement de
+mémoire.
 
 _Marche pas ignorer la suite pour le moment._
 - Création d'un FS ACFS
