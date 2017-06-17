@@ -64,8 +64,6 @@
 
 #### Huge pages
 
-__Note :__ les scripts ne fonctionnent probablement plus.
-
 * [Configuration des huge pages](https://github.com/PhilippeLeroux/plescripts/wiki/huge_pages_configuration)
 
 --------------------------------------------------------------------------------
