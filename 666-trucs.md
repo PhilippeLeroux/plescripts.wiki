@@ -95,7 +95,7 @@ de 2007 et concerne le kernel 2.6, mais contient de bonnes explications généri
 
 * Page 15 2.8 Security: SELinux
 
-  Mes souvenirs (donc refaire) : 
+  Mes souvenirs (donc refaire) :
 
   Mes tests avaient donné l'installation OK, le DG créé pendant l'installation
   était créé sans pbs. Mais impossible de créer d'autre DGs.
@@ -153,6 +153,12 @@ memory_target needs larger /dev/shm
 ```
 
 Il faut simplement ajuster la mémoire.
+
+__BUG dbca__ paramètre `-totalMemory` ?
+
+`-totalMemory` est ignoré lors de la création d'une base SINGLE, il faut donc
+préciser la valeur de `memory_target` via le paramètre `-initParams`. Pour les
+base RAC pas de problème.
 
 --------------------------------------------------------------------------------
 

@@ -69,6 +69,8 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	pouvoir mettre la VM en pause. Sans les 'Guest' l'horloge n'est pas ajustée
 	au démarrage de la VM.
 
+	_Note : si une VM est mise en pause son horloge n'est pas ajustée, bug ?_
+
 	Pour installer les 'Guest', depuis le terminal exécuter :
 	```
 	$ export INSTALL_GUESTADDITIONS=yes
