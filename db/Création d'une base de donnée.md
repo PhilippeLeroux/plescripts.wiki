@@ -57,12 +57,13 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	           -sysPassword    Oracle12             \
 	           -systemPassword Oracle12             \
 	           -redoLogFileSize 64                  \
+	           -totalMemory 880                     \
 	           -initParams threaded_execution=true,nls_language=FRENCH,NLS_TERRITORY=FRANCE,shared_pool_size=344M
 	# Continue y/n ? y
 	# y
 	```
-	
-	La configuration de la base SINGLE ou RAC est détectée automatiquement. 
+
+	La configuration de la base SINGLE ou RAC est détectée automatiquement.
 
 	Les bases sont créées avec l'option threaded_execution=true, pour se connecter
 	avec le compte sys il faut donc utiliser la syntaxe : `sqlplus sys/Oracle12 as sysbda`
@@ -117,7 +118,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		OSDBA group:
 		OSOPER group:
 		Database instance: DAISY
-		
+
 		# ==============================================================================
 		21h30> crsctl stat res ora.daisy.db -t
 		--------------------------------------------------------------------------------
@@ -169,7 +170,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		Database instances: DAISY1,DAISY2
 		Configured nodes: srvdaisy01,srvdaisy02
 		Database is administrator managed
-		
+
 		# ==============================================================================
 		00h33> crsctl stat res ora.daisy.db -t
 		--------------------------------------------------------------------------------
@@ -202,6 +203,24 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	La description des caractéristiques d'un PDB et de leur création est décrite
 	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
+--------------------------------------------------------------------------------
+
+### Paramètre `memory_target` et `/dev/shm`
+
+La taille de `/dev/shm` n'est pas définie (sauf si le paramètre `max_shm_size` vaut
+`config`) l'OS attribue donc au maximum la moitié de la RAM.
+
+Avant d'augmenter le paramètre `memory_target` il faut vérifier la taille maximum
+de `/dev/shm` :
+```
+cat /etc/fstab|grep "/dev/shm"
+tmpfs   /dev/shm        tmpfs   defaults 0 0
+```
+Pour pouvoir avoir une SGA de 3Gb, utiliser l'option `size` :
+```
+tmpfs   /dev/shm        tmpfs   defaults,size=3221225472 0 0
+```
 
 --------------------------------------------------------------------------------
 
