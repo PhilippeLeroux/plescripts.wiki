@@ -2,6 +2,7 @@ Table of Contents
 =================
 
   * [Création d'une base de donnée.](#création-dune-base-de-donnée)
+  * [Paramètre memory_target d'une base ou <code>-totalMemory</code> de dbca et <code>/dev/shm</code>](#paramètre-memory_target-dune-base-ou--totalmemory-de-dbca-et-devshm)
   * [Création d'un PDB](#création-dun-pdb)
   * [Connexion depuis un poste client](#connexion-depuis-un-poste-client)
   * [Description des scripts liées à la gestion des services et du TNS.](#description-des-scripts-liées-à-la-gestion-des-services-et-du-tns)
@@ -206,13 +207,13 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 --------------------------------------------------------------------------------
 
-### Paramètre `memory_target` et `/dev/shm`
+### Paramètre `memory_target` d'une base ou `-totalMemory` de dbca et `/dev/shm`
 
-La taille de `/dev/shm` n'est pas définie (sauf si le paramètre `max_shm_size` vaut
-`config`) l'OS attribue donc au maximum la moitié de la RAM.
+La taille de `/dev/shm` n'est pas définie (sauf si le paramètre `max_shm_size`,
+de `global.cfg` vaut `config`) l'OS attribue donc au maximum la moitié de la RAM.
 
-Avant d'augmenter le paramètre `memory_target` il faut vérifier la taille maximum
-de `/dev/shm` :
+Avant d'augmenter le paramètre `memory_target` ou d'utiliser le paramètre `-totalMemory`
+du script `create_db.sh`, il faut vérifier la taille maximum de `/dev/shm` :
 ```
 cat /etc/fstab|grep "/dev/shm"
 tmpfs   /dev/shm        tmpfs   defaults 0 0
