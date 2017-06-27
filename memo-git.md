@@ -96,12 +96,12 @@ git reset HEAD~1
 
 ###	Annuler les modifications apportées au fichier
 
-	Commande : `git checkout le_fichier_qui_va`
+Commande : `git checkout le_fichier_qui_va`
 
 ###	Supprimer un fichier de l'index mais pas sur le disque
 
-	Commande : `git rm --cached`
+Commande : `git rm --cached`
 
 ### Afficher l'historique d'un fichier
 
-	Commande : `git log -p filename`
+Commande : `git log -p filename`
