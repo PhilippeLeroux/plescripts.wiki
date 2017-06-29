@@ -16,6 +16,8 @@
 	* [p1](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-1)
 	* [p2](https://blogs.oracle.com/smartscan-deep-dive/when-bloggers-get-it-wrong-part-2)
 
+* [Understanding Linux Process States](https://access.redhat.com/sites/default/files/attachments/processstates_20120831.pdf)
+
 --------------------------------------------------------------------------------
 
 #### Gérer des VMs via le DNS de K2
