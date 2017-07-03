@@ -10,7 +10,7 @@ Création d'un FS nommé /u10
 	```
 	Les disques peuvent être créer sur VBox, mais il faut stopper la VM.
 
-	Le script `virtualbox/add_disk.sh` permet de le faire, ou bien utiliser le
+	Le script `virtualbox/add_disk.sh` permet de le faire, ou bien utiliser
 	l'interface graphique.
 
 * Le script `create_fs.sh` se charge de créer le LV et le FS sur le ou les disques
