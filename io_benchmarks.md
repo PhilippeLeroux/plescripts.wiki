@@ -91,7 +91,7 @@ sur FS `fs.aio.nr` varie.
 * Le script `db/sql/show_if_async_on.sql` montre que les fichiers de la base sont
 en `async off`.
 
-* Ce message n'apparaît pas en 12.1 et 12.2 sur FS.
+* Ce message n'apparaît pas en 12.1 (RAC et SINGLE) et pas en 12.2 sur FS.
 
 * En passant la VM à 4Gb de RAM et à 4 CPU rien ne change.
 
