@@ -16,7 +16,7 @@
 	Par contre je continue mon activité normale pendant les tests, il y a donc forcément
 	des impacts sur les mesures.
 
-* Disque SAN de K2 
+* Disque SAN de K2
 
 	Par défaut K2 [deadline] disque /dev/sdb en `raw access` sur le disque `sda2`
 	du virtual-host.
@@ -66,7 +66,7 @@
 	* uname -a : `Linux <server name> 3.8.13-118.16.4.el7uek.x86_64 #2 SMP [...] x86_64 x86_64 x86_64 GNU/Linux`
 
 * Mon PC :
-	* 7.8 Gb de RAM 
+	* 7.8 Gb de RAM
 	* processeur i5-4460 3.20GHz (4 cores)
 	* VirtualBox 5.1.18
 	* uname -a `Linux kangs 4.10.4-1-default #1 SMP PREEMPT [...] x86_64 x86_64 x86_64 GNU/Linux`
@@ -310,4 +310,4 @@ contient donc des données mais pas `sdc`.
 	Quand le disque vdi est plein les perfs sont équivalentes au disque en `raw acces` ?
 
 	Je soupçonne que `hdparm` sur un `vdi` peut renvoyer n'importe quoi, même sur
-	un disque remplie, cf mesures pour les bases.
+	un disque contenant des données, cf mesures pour les bases.
