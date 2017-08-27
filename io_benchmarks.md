@@ -31,7 +31,7 @@
 
 	Le host I/O cache est laissé désactivé sur les contrôleurs disques de toutes les VMs.
 
-	Une migration des données du disque `sdb` sur le disque `sdb` sera faite, `sdb`
+	Une migration des données du disque `sdb` sur le disque `sdc` sera faite, `sdb`
 	utilisant un fichier `vdi` présenté par VBox.
 
 --------------------------------------------------------------------------------
@@ -53,11 +53,12 @@
 		[...]
 		```
 
-* K2 ra  : Les LUNs sont sur le SAN dont le disque est en `raw acces`
+* Lexique :
+	* K2 ra  : Les LUNs sont sur le SAN dont le disque est en `raw acces`
 
-* K2 vdi : Les LUNs sont sur le SAN dont le disque est un fichier `vdi`
+	* K2 vdi : Les LUNs sont sur le SAN dont le disque est un fichier `vdi`
 
-* vbox   : les LUNs sont gérées par VBox
+	* vbox   : les LUNs sont gérées par VBox
 
 * Configuration des VMs :
 	* 2 cpus.
@@ -74,7 +75,7 @@
 
 ### Problème Grid Infra 12.2
 
-Le fichier d'alerte de la base affiche se message lors du lancement de la commande
+Le fichier d'alerte de la base affiche ce message lors du lancement de la commande
 `dbms_resource_manager.calibrate_io` :
 
 ```
@@ -140,7 +141,7 @@ DAISY   | RAC  | 12.1  | ASM    | K2 vdi | 71   | 50   | 45     | 57
 DONALD  | RAC  | 12.1  | ASM    | vbox   | 74   | 44   | 44     | 26
 
 Les écarts sont trop faibles pour tirer une réelle conclusion, mais il y a toujours
-une léger avantage pour VBox.
+un léger avantage pour VBox.
 
 Pas vraiment de différence si le disque du SAN est en `raw acces` ou sur un fichier `vdi`.
 
@@ -166,18 +167,18 @@ BATGIRL | STD  | 12.2  | vbox   | 1 136M | 3s   | 375
 DAISY   | RAC  | 12.1  | K2 vdi | 376Mb  | 3s   | 125
 DONALD  | RAC  | 12.1  | vbox   | 3 219M | 3s   | 1 072
 
-* `hdparm` sur un disque `vdi` renvoie des résulats bizarre (optim VBox), pas de
+* `hdparm` sur un disque `vdi` renvoie des résultats bizarres (optim VBox), pas de
 conclusion à en tirer.
 
-* en K2 vdi `hdparm` renvoit des résultats différents celon le disque.
+* en K2 vdi `hdparm` renvoie des résultats différents celons le disque.
 
-* en K2 ra `hdparm` renvoirt des résultats proches sur tous les disques.
+* en K2 ra `hdparm` renvoie des résultats proches sur tous les disques.
 
 --------------------------------------------------------------------------------
 
 ### Migration du disque du SAN
 
-A l'exception de DAISY & DONALD toutes les autres bases ont été crées, `sdb`
+À l'exception de DAISY & DONALD toutes les autres bases ont été créées, `sdb`
 contient donc des données mais pas `sdc`.
 
 * `sdb` disque en `raw acces`
@@ -258,7 +259,7 @@ contient donc des données mais pas `sdc`.
 	#     Mb/sec  : 90
 	```
 
-	`hdparm` renvoie des résultats cohérent si le fichier `vdi` est plein ?
+	`hdparm` renvoie des résultats cohèrents si le fichier `vdi` est plein ?
 
 * vgreduce asm01 /dev/sdb
 	```
@@ -308,5 +309,5 @@ contient donc des données mais pas `sdc`.
 
 	Quand le disque vdi est plein les perfs sont équivalentes au disque en `raw acces` ?
 
-	Je soupconne que `hdparm` sur un `vdi` peut renvoyer n'importe quoi, même sur
-	une disque remplie, cf mesures pour les bases.
+	Je soupçonne que `hdparm` sur un `vdi` peut renvoyer n'importe quoi, même sur
+	un disque remplie, cf mesures pour les bases.
