@@ -195,36 +195,75 @@ And execute : `sudo exportfs -au` and `sudo exportfs -a`
 
 If default value it's ok press `return` key or enter appropriate value.
 
+***For Oracle Linux release select DVD, Oracle Linux 7.3 is broken since update
+of august 2017***
+
 Execute script `configure_global.cfg.sh`, output sample :
 ```
 $ cd $HOME/plescripts
 $ ./configure_global.cfg.sh
 # VMs folder :
-# Press <enter> to select : /home/kangs/VirtualBox VMs
-# Or new value :
+# Press <enter> to select : $HOME/VBoxVMs
+# Or new value : 
+# Exists $HOME/VBoxVMs : [ok]
 
-# Full path for Oracle Linux 7 ISO (...V100082-01.iso) :
-# Press <enter> to select : /home/kangs/ISO/oracle_linux_7/V100082-01.iso
+# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
+# Press <enter> to select : $HOME/ISO/oracle_linux_7/V100082-01.iso
+# Or new value : 
+# Exists $HOME/ISO/oracle_linux_7/V100082-01.iso : [ok]
+
+# Oracle Linux release.
+# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
+# Press <enter> to select : DVD
 # Or new value :
 
 # Gateway IP
 # Press <enter> to select : 192.168.1.1
 # Or new value :
+# Ping 192.168.1.1 : [ok]
 
-# ================================================================================================
-10h59> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
+# Disks managed by san or vbox (vbox = VirtualBox) :
+# Press <enter> to select : san
+# Or new value :
 
-10h59> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+# Use virtual disk (enter vdi) or physical disk (enter full device name) :
+# Press <enter> to select : vdi
+# Or new value :
 
-10h59> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+# Network interfaces
+20h55> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+3: wlp0s26u1u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
 
-10h59> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-10h59> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+# Network interface to used for internet access.
+# Press <enter> to select : enp3s0
+# Or new value :
 
-10h59> sed -i 's~vm_path=.*$~vm_path="~/VirtualBox VMs"~g' ~/plescripts/global.cfg
+# ========================================================================================================
+20h55> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
 
-10h59> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="~/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-10h59> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+20h55> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+
+20h55> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+
+20h55> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+20h55> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+
+20h55> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=wlp0s26u1u3/g' ~/plescripts/global.cfg
+
+20h55> sed -i 's~vm_path=.*$~vm_path="${VM_PATH:-$HOME/VBoxVMs}"~g' ~/plescripts/global.cfg
+
+20h55> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
+20h55> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
+
+# Setup Oracle Linux 7.2
+20h55> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
+20h55> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="$HOME/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
+20h55> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+
+# Configure repository OL7
+20h55> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=R3/g' ~/plescripts/global.cfg
+20h55> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=${ORCL_YUM_REPOSITORY_RELEASE:-R3}/g' ~/plescripts/global.cfg
 ```
 
 #### Validate the configuration
