@@ -123,6 +123,14 @@
 		$ sudo systemctl start nfs-server
 		```
 
+	* Ouvrir le port 53 pour que les VMs puissent monter les répertoires
+
+		Par défaut l'interface réseau est `vboxnet1`
+
+		Dans le firewall de votre OS, placer cette interface dans une zone interne. Une fois fait
+		tous les n° de port seront ouverts. Mais vous avez la possibilité de configurer des rêgles
+		spécifiques, dans ce cas ouvrez les ports 22 et 53.
+
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.
 		* `~/oracle_install/12.1` en lecture seule.

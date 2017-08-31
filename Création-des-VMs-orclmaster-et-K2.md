@@ -135,6 +135,7 @@ Temps :
 * Oracle Linux 7.3 1h, le dépôt `yum` sera cloné depuis les serveurs Oracle.
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
+dans le répertoire `~/plescripts/setup_first_vms`
 
 Ce serveur demande une IP dynamique via `dhcp`.
 
