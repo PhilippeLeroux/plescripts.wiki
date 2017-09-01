@@ -2,7 +2,7 @@
 
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
-* Mon virtual-host est mon desktop sous tumbleweed.
+* Mon virtual-host est mon desktop sous LEAP.
 
 --------------------------------------------------------------------------------
 
@@ -163,12 +163,13 @@
 	* 7.3 : le dépôt `yum` sera créé depuis le dépôt Oracle, le temps de clonage,
 	effectué lors de la création du serveur `K2`, sera d'environ 1h.
 
-	***La version Oracle 7.3 ne fonctionne plus depuis la mise à jour d'aout 2017,
-	saisir DVD impérativement.***
+	***Depuis la mise à jour d'aout 2017, Oracle Linux ne fonctionne plus,
+	saisir DVD impérativement et ne pas faire de mise à jour du dépôt. Sinon il
+	sera impossible de créer les FS.***
 
-		_Mémo personnel : ISO Oracle Linux 7.3 sans connexion internet (non re-testée) :_
-		* _saisir le nom de l'ISO 7.3 lorsque le nom de l'ISO 7.2 est demandé._
-		* _dans le choix de la version d'Oracle Linux 7 choisir DVD._
+	_Mémo personnel : ISO Oracle Linux 7.3 sans connexion internet (non re-testée) :_
+	* _saisir le nom de l'ISO 7.3 lorsque le nom de l'ISO 7.2 est demandé._
+	* _dans le choix de la version d'Oracle Linux 7 choisir DVD._
 
 	Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
 	utilisé pour le `SAN` est virtuel ou physique (le disque physique sera complètement effacé) :

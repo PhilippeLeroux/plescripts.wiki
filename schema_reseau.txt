@@ -16,7 +16,7 @@ virtual-host poste exécutant VirtualBox
                          -----------------------------------------------------
 
 H est dynamique (normalement), cette IP n'a aucune importance pour les VMs.
-enp3s0 est le nom de ma carte en wired sur tumbleweed mais elle peut changer et n'a aucune importance pour les VMs.
+enp3s0 est le nom de ma carte en wired sur LEAP mais elle peut changer et n'a aucune importance pour les VMs.
 vboxnet1 est une interface 'Host-only', les VMs ne peuvent pas sortir de ce réseau.
 
 Pré requis :

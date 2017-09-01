@@ -2,7 +2,7 @@
 
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
-* Mon virtual-host est mon desktop sous tumbleweed.
+* Mon virtual-host est mon desktop sous LEAP.
 
 --------------------------------------------------------------------------------
 

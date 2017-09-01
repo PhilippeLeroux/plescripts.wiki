@@ -17,7 +17,7 @@ Visualiser les IPs utilisées :
 # kangs              | 192.250.240.1
 # orclmaster         | 192.250.240.2
 # K2                 | 192.250.240.3
-# tumbleweed         | 192.250.240.4
+# leap         | 192.250.240.4
 # orclkangs          | 192.250.240.5
 # ubuntu             | 192.250.240.6
 # leap               | 192.250.240.7
@@ -56,5 +56,5 @@ Pour associer la VM `kdeneon` à l'adresse IP 9 :
 Pour que la VM puisse accéder à internet ne pas oublier d'indiquer dans la
 configuration réseau la passerelle (gateway) K2 : `192.250.240.3`
 
-Dans la liste ci dessus `tumbleweed`, `orclkangs`, `ubuntu`, `leap` et `kdeneon`
+Dans la liste ci dessus `leap`, `orclkangs`, `ubuntu`, `leap` et `kdeneon`
 sont toutes des VMs avec des distributions installées pour un desktop.

@@ -10,7 +10,7 @@ The main server is named K2, its role :
 No knowledge required to manage the SAN or the DNS, all actions are scripted.
 
 Don't work if the virtual-host is windows, you must use linux. Script are tested
-only on openSUSE (tumbleweed).
+only on openSUSE (LEAP).
 
 virtual-host : machine that run VirtualBox.
 

@@ -2,7 +2,7 @@
 
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
-* Mon virtual-host est mon desktop sous openSUSE (tumbleweed)
+* Mon virtual-host est mon desktop sous openSUSE (LEAP)
 
 Configuration spécifique de mon [virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
 

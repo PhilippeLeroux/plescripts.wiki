@@ -2,7 +2,7 @@
 
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
-* Mon virtual-host est mon desktop sous tumbleweed.
+* Mon virtual-host est mon desktop sous LEAP.
 * **Le virtual-host doit avoir été configuré**, suivre ces [instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Configuration-du-virtual-host)
 * Certains scripts utilisent `sudo` pour effectuer certaines actions, le mot de
 passe `root` du virtual-host sera demandé.
