@@ -2,13 +2,9 @@ Table of Contents
 =================
 
   * [Création d'une base de donnée.](#création-dune-base-de-donnée)
-  * [Paramètre memory_target d'une base ou <code>-totalMemory</code> de dbca et <code>/dev/shm</code>](#paramètre-memory_target-dune-base-ou--totalmemory-de-dbca-et-devshm)
   * [Création d'un PDB](#création-dun-pdb)
   * [Connexion depuis un poste client](#connexion-depuis-un-poste-client)
-  * [Description des scripts liées à la gestion des services et du TNS.](#description-des-scripts-liées-à-la-gestion-des-services-et-du-tns)
-	* [Création de services et alias TNS](#création-de-services-et-alias-tns)
-	* [Suppression de services et alias TNS](#suppression-de-services-et-alias-tns)
-	* [Scripts pour la gestion des alias TNS](#scripts-pour-la-gestion-des-alias-tns)
+  * [Paramètre memory_target d'une base ou <code>-totalMemory</code> de dbca et <code>/dev/shm</code>](#paramètre-memory_target-dune-base-ou--totalmemory-de-dbca-et-devshm)
 
 --------------------------------------------------------------------------------
 
@@ -181,8 +177,17 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	Pour se connecter sur le `CDB` : `sqlplys sys/Oracle12 as sysdba`
 
-	La description des caractéristiques d'un PDB et de leur création est décrite
-	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+--------------------------------------------------------------------------------
+
+### Création d'un PDB
+
+Pour créer d'autre PDBs suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+
+--------------------------------------------------------------------------------
+
+### Connexion depuis un poste client
+
+Documentation [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
 
 --------------------------------------------------------------------------------
 
@@ -201,56 +206,3 @@ Pour pouvoir avoir une SGA de 3Gb, utiliser l'option `size` :
 ```
 tmpfs   /dev/shm        tmpfs   defaults,size=3221225472 0 0
 ```
-
---------------------------------------------------------------------------------
-
-### Création d'un PDB
-
-Pour créer d'autre PDBs suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
-
-### Connexion depuis un poste client
-
-Documentation [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
-
---------------------------------------------------------------------------------
-
-###	Description des scripts liées à la gestion des services et du TNS.
-
-#### Création de services et alias TNS
-
-2 types de services sont créés, un pour les connexions OCI et l'autre pour les
-connexions Java. Pour les bases en dataguard 2 autres services sont nécessaires.
-
-Pour chaque service OCI un alias TNS est créé localement.
-
- * `create_srv_for_rac_db.sh` : crée des services pour un RAC
-
- * `create_srv_for_single_db.sh` : crée des services pour une mono instance.
-
- * `add_srv_for_dataguard.sh` : crée des services pour une base en dataguard.
-
-	L'équivalence ssh entre les comptes `oracle` des 2 serveurs doit être faite.
-
-	4 services sont créés sur les 2 bases du dataguard :
-	 * *_oci et *_java qui ont le rôle 'primary'
-	 * *_stby_oci et *_stby_java qui ont le rôle 'standby'
-
- * `create_srv_for_rac_one_node_db.sh` : crée des service pour un RAC One Node.
-
-#### Suppression de services et alias TNS
-
- * `drop_all_services.sh` : supprime tous les services existant et les alias TNS associées.
-
- * `drop_all_services_for_pdb.sh` : supprime tous les services d'un PDB et les alias TNS associées.
-
- * `drop_service.sh` : supprime un service et son alias TNS s'il existe.
-
-#### Scripts pour la gestion des alias TNS
-
-Ces 2 scripts sont utilisés par les scripts de gestion des services.
-
- * `add_tns_alias.sh`
- * `delete_tns_alias.sh`
-
-[Exemples](https://github.com/PhilippeLeroux/plescripts/wiki/Création-d'un-PDB)
-d'utilisation lors de la création d'un nouveau PDB.
