@@ -21,7 +21,9 @@ Livebox-70AD        8bc3d2be-38b5-4dc1-9165-f8c8be3a6828  802-11-wireless  --
 vboxnet1            d8a526c8-d20f-4c8f-9c65-95bd45bfc6ff  802-3-ethernet   vboxnet1
 ```
 
-`Wired connection 1` correcpond à `eth0`, donc c'est ce nom qui sera utilisé pour
+J'utilise une connexion filaire, la connexion wifi n'est pas activée.
+
+`Wired connection 1` correspond à `eth0`, donc c'est ce nom qui sera utilisé pour
 configurer le DNS.
 
 ```
