@@ -12,47 +12,51 @@ Si les serveurs `orclmaster` et `K2` viennent d'être créés il est préférabl
 d'installer un serveur standalone pour valider rapidement la configuration
 du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
+1. Définir la version d'Oracle à utiliser :
+
+	Soit la 12.1.0.2 ou la 12.2.0.1 :
+	```
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh -set=ORACLE_RELEASE=12.2.0.1
+	```
 
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
 
-	La configuration du nombre de CPUs et la quantitée de mémoire peut être ajustée
+	La configuration du nombre de CPUs et la quantité de mémoire peut être ajustée
 	en fonction de la version d'Oracle et du type de base :
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
 
-	* Base single 12.1 :
-		```
-		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_121 -value=$((3*1024))
-		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_121 -value=2
-		```
+		Les variables `VM_MEMORY_MB_FOR_SINGLE_DB_xxx` et `VM_NR_CPUS_FOR_SINGLE_DB_xxx`
+		permettent d'ajuster les VMs en fonction de la puissance du virtual-host.
 
-	* Base RAC 12.1 :
+	* ***Note :*** Depuis aout 2017, avec OL7 3 ou 4 sur VBox 5.1.26, les fichiers de base de
+	données sont souvent corrompus. Il est préférable de laisser VirtualBox gérer
+	les disques. Pour éviter de préciser à chaque création d'un serveur que la
+	gestion des disques doit être faite par VBox, exécuter :
 		```
-		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_121 -value=$((4*1024))
-		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_121 -value=4
+		$ ./update_local_cfg.sh -set=DISKS_HOSTED_BY=vbox
 		```
+		Globalement c'est le réseaux qui a des problèmes, NFSv4 a été désactivé
+		et NFS semble maintenant fonctionner, mais pour les problèmes iSCSI je
+		n'ai pas de solutions
 
-	* Base single 12.2 :
-		```
-		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_SINGLE_DB_122 -value=$((6*1024))
-		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_SINGLE_DB_122 -value=4
-		```
+		Le temps se désynchronise très rapidement, ça faisait 1 an que je n'avais
+		plus de problème avec. Je soupçonne que ce soit la raison qui provoque
+		la corruption des datafiles Oracle.
 
-	* Base RAC 12.2 :
-		```
-		$ ./update_local_cfg.sh -var=VM_MEMORY_MB_FOR_RAC_DB_122 -value=$((8*1024))
-		$ ./update_local_cfg.sh -var=VM_NR_CPUS_FOR_RAC_DB_122 -value=4
-		```
+		Je ne sais pas si tous ces problèmes viennent de VirtualBox, Oracle Linux
+		ou de moi (PC pas assez puissant ?).
 
-	Activation d'un dépôt Oracle Linux 7
-	* R3 : `$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R3`
-	* R4 : `$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=R4`
+		Versions logicielles utilisées actuellement :
+		* VirtualBox 5.1.26
+		* Oracle Linux 7.4 mise à jour d'aout :
+			* Linux K2.orcl 4.1.12-103.3.8.el7uek.x86_64 #2 SMP Mon Aug 21 17:27:54 PDT 2017 x86_64 x86_64 x86_64 GNU/Linux
+			* /usr/bin/targetcli version 2.1.fb46
 
-	Pour supprimer une variable, passer `remove` au paramètre `-value`, par exemple
-	pour supprimer la variable `ORCL_YUM_REPOSITORY_RELEASE` et donc restaurer sa
-	valeur par défaut :
+	Pour supprimer une variable, passer `remove` comme valeur :
 	```
-	$ ./update_local_cfg.sh -var=ORCL_YUM_REPOSITORY_RELEASE -value=remove
+	$ ./update_local_cfg.sh -set=VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
 	```
 
 	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
@@ -103,7 +107,11 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 		`-rel` permet de choisir la version d'Oracle 12.1 ou 12.2
 
-		Pour ne pas installer le Grid Infra ajouter l'option : `-storage=FS`
+		Pour ne pas installer le Grid Infra, ajouter l'option : `-storage=FS`
+
+		Le paramètre `-luns_hosted_by` permet de changer la gestion des disques,
+		pour gérer les disques avec VirtualBox passer l'option `vbox`, par les
+		gérer avec le SAN passer l'option `san`
 
 		Le paramètre `-standby=name` permet d'indiquer le nom du serveur qui aura
 		le rôle 'Physical standby' pour la création d'un Dataguard.

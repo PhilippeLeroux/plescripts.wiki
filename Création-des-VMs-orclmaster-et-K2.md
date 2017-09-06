@@ -90,15 +90,15 @@ $ ./00_create_install_iso.sh
 07h09> cd /home/kangs/ISO/oracle_linux_7/KS_ISO
 
 # ===============================================================================
-# Mount V100082-01.iso on /tmp/mnt
+# Mount V921569-01.iso on /tmp/mnt
 07h09> mkdir /tmp/mnt
-07h09> sudo mount -o loop -t iso9660 /home/kangs/ISO/oracle_linux_7/V100082-01.iso /tmp/mnt
+07h09> sudo mount -o loop -t iso9660 /home/kangs/ISO/oracle_linux_7/V921569-01.iso /tmp/mnt
 mount: /dev/loop0 is write-protected, mounting read-only
 
 # ===============================================================================
-# Copy V100082-01.iso to directory ./COPY_OF_V100082-01.iso/
-07h09> mkdir ./COPY_OF_V100082-01.iso
-07h09> cp -pRf /tmp/mnt/EFI /tmp/mnt/EULA /tmp/mnt/GPL /tmp/mnt/LiveOS /tmp/mnt/Packages /tmp/mnt/RELEASE-NOTES-U2-en /tmp/mnt/RELEASE-NOTES-U2-en.html /tmp/mnt/RPM-GPG-KEY /tmp/mnt/RPM-GPG-KEY-oracle /tmp/mnt/TRANS.TBL /tmp/mnt/addons /tmp/mnt/images /tmp/mnt/isolinux /tmp/mnt/repodata ./COPY_OF_V100082-01.iso/
+# Copy V921569-01.iso to directory ./COPY_OF_V921569-01.iso/
+07h09> mkdir ./COPY_OF_V921569-01.iso
+07h09> cp -pRf /tmp/mnt/EFI /tmp/mnt/EULA /tmp/mnt/GPL /tmp/mnt/LiveOS /tmp/mnt/Packages /tmp/mnt/RELEASE-NOTES-U2-en /tmp/mnt/RELEASE-NOTES-U2-en.html /tmp/mnt/RPM-GPG-KEY /tmp/mnt/RPM-GPG-KEY-oracle /tmp/mnt/TRANS.TBL /tmp/mnt/addons /tmp/mnt/images /tmp/mnt/isolinux /tmp/mnt/repodata ./COPY_OF_V921569-01.iso/
 [skipped]
 ```
 
@@ -130,9 +130,8 @@ Exécuter : `./02_install_vm_infra.sh`
 
 Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
 
-Temps :
-* Oracle Linux 7.2 15mn, le dépôt `yum` sera créé à partir du DVD.
-* Oracle Linux 7.3 1h, le dépôt `yum` sera cloné depuis les serveurs Oracle.
+S'il n'y a pas de mise à jour du dépôt Oracle, le temps d'installation sera
+d'environ 15mn, sinon il sera d'environ 1h.
 
 Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
 dans le répertoire `~/plescripts/setup_first_vms`

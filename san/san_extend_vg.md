@@ -20,7 +20,7 @@ Aucun serveur Oracle ne doit être actif.
 
 	```
 	[root@K2 ~]# cd ~/plescripts/san
-	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01 -io_scheduler=cfq
+	[root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01
 	# ==========================================================================================================
 	# Search unused disk...
 	# Disk found : sdc
@@ -47,22 +47,6 @@ Aucun serveur Oracle ne doit être actif.
 	13h52> vgs asm01
 	  VG    #PV #LV #SN Attr   VSize   VFree
 	  asm01   2  27   0 wz--n- 255,99g 141,99g
-
-	# ==========================================================================================================
-	13h52> $HOME/plescripts/disk/create_udev_rule_io_scheduler.sh -device_list=sdc -io_scheduler=cfq
-	< File exists : /etc/udev/rules.d/60-san-disk-schedulers.rules
-	< Backup this file.
-	13h52> cp /etc/udev/rules.d/60-san-disk-schedulers.rules $HOME/60-san-disk-schedulers.rules.back
-
-	# Create file /etc/udev/rules.d/60-san-disk-schedulers.rules
-	#    device sdc set io scheduler cfq
-	13h52> cat /etc/udev/rules.d/60-san-disk-schedulers.rules
-	ACTION=="add|change", KERNEL=="sdb", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="cfq"
-	ACTION=="add|change", KERNEL=="sdc", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="cfq"
-
-	# Reload rules
-	13h52> udevadm control --reload-rules
-	13h52> udevadm trigger
 
 	# 5/5s ||||
 	```

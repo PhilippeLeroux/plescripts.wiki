@@ -21,7 +21,7 @@ créer le VG asm01 et d'activer target.
 		$ id
 		uid=1000(kangs) gid=100(users) groupes=100(users),6(disk),470(vboxusers)
 		```
-		
+
 		Le script `add_raw_disk.sh` vérifie que le compte est dans le bon groupe.
 
 		```
@@ -33,11 +33,8 @@ créer le VG asm01 et d'activer target.
 
 	```
 	ssh root@K2
-	~/plescripts/san/create_vg.sh -device=auto -vg=asm01 -io_scheduler=cfg
+	~/plescripts/san/create_vg.sh -device=auto -vg=asm01
 	```
-
-	J'utilise le scheduler `cfq` qui d'après mes tests est le plus adapté, le
-	disque de mon virtual-host est également en `cfq`.
 
 * Activation et configuration de target
 	```

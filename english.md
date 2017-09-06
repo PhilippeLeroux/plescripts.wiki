@@ -29,21 +29,20 @@ Releases 12.1, 12.2 or both
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
 
-* Oracle Linux 7.2 :
-	* Download only the ISO [V100082-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
-	do not download Oracle Linux 7.3.
+* Oracle Linux 7.4 :
+	* Download only the ISO [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 		
-		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol7_iso_selection.png)
+		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
 	* Or use script `wget_ol7_iso.sh` :
 		```
 		$ cd ~/plescripts
-		$ ./wget_ol7_iso.sh
+		$ ./wget_ol74_iso.sh
 		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
 		SSO Password:
 		[...]
 		$ mkdir -p ~/ISO/oracle_linux_7
-		$ mv V100082-01.iso ~/ISO/oracle_linux_7
+		$ mv V921569-01.iso ~/ISO/oracle_linux_7
 		```
 
 ###	Setup the virtual-host
@@ -52,7 +51,7 @@ Releases 12.1, 12.2 or both
 Default release is 12.1. If you want only 12.2 enable it :
 ```
 $ cd ~/plescripts
-$ ./update_local_cfg.sh -var=ORACLE_RELEASE -release=12.2.0.1
+$ ./update_local_cfg.sh -set=ORACLE_RELEASE=12.2.0.1
 ```
 You can skip instructions for Oracle 12.1.
 
@@ -107,7 +106,7 @@ You can skip instructions for Oracle 12.1.
 * For Oracle Grid 12cR2 : copy `linuxx64_12201_grid_home.zip` to directory `~/oracle_install/12.2/grid`
 , don't unzip it.
 
-* Copy to `~/ISO/oracle_linux_7` file `V100082-01.iso` (Oracle Linux 7)
+* Copy to `~/ISO/oracle_linux_7` file `V921569-01.iso` (Oracle Linux 7)
 
 * Add `~/plescripts/shell` to variable `PATH`
 
@@ -195,107 +194,98 @@ And execute : `sudo exportfs -au` and `sudo exportfs -a`
 
 If default value it's ok press `return` key or enter appropriate value.
 
-***For Oracle Linux release select DVD, Oracle Linux 7.3 is broken since update
-of august 2017***
-
 Execute script `configure_global.cfg.sh`, output sample :
 ```
-$ cd $HOME/plescripts
-$ ./configure_global.cfg.sh
+$ cd ~/plescripts
+$ ./configure_global.cfg.sh 
 # VMs folder :
-# Press <enter> to select : $HOME/VBoxVMs
+# Press <enter> to select : $HOME/VirtualBox VMs
 # Or new value : 
-# Exists $HOME/VBoxVMs : [ok]
+# Exists $HOME/VirtualBox VMs : [ok]
 
-# Full path for Oracle Linux 7.2 ISO V100082-01.iso :
-# Press <enter> to select : $HOME/ISO/oracle_linux_7/V100082-01.iso
+# Oracle Linux release : 7.2, 7.3, 7.4 :
+# Press <enter> to select : 7.2
 # Or new value : 
+
 # Exists $HOME/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
-# Oracle Linux release.
-# Oracle Linux 7.2 select DVD, Oracle Linux 7.3 select internet
-# Press <enter> to select : DVD
-# Or new value :
-
-# Gateway IP
+# Gateway IP (Box address) :
 # Press <enter> to select : 192.168.1.1
-# Or new value :
-# Ping 192.168.1.1 : [ok]
+# Or new value : 
+# Ping 192.168.1.1 [ok]
 
 # Disks managed by san or vbox (vbox = VirtualBox) :
 # Press <enter> to select : san
-# Or new value :
+# Or new value : 
 
-# Use virtual disk (enter vdi) or physical disk (enter full device name) :
+# Use virtual disk (enter vdi) or physical disk (enter full device name) : 
 # Press <enter> to select : vdi
-# Or new value :
+# Or new value : 
 
 # Network interfaces
-20h55> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
-2: enp3s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-3: wlp0s26u1u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
+12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 
 # Network interface to used for internet access.
-# Press <enter> to select : enp3s0
-# Or new value :
+# Press <enter> to select : eth0
+# Or new value : 
 
-# ========================================================================================================
-20h55> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
+# =======================================================================================================
+12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
 
-20h55> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+12h28> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
 
-20h55> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+12h28> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
 
-20h55> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-20h55> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+12h28> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+12h28> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
 
-20h55> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=wlp0s26u1u3/g' ~/plescripts/global.cfg
+12h28> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=eth0/g' ~/plescripts/global.cfg
 
-20h55> sed -i 's~vm_path=.*$~vm_path="${VM_PATH:-$HOME/VBoxVMs}"~g' ~/plescripts/global.cfg
+12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
+12h28> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
 
-20h55> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
-20h55> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
-
-# Setup Oracle Linux 7.2
-20h55> sed -i 's/OL7_LABEL=.*/OL7_LABEL=7.2/g' ~/plescripts/global.cfg
-20h55> sed -i 's~iso_olinux_path=.*$~iso_olinux_path="$HOME/ISO/oracle_linux_7"~g' ~/plescripts/global.cfg
-20h55> sed -i 's~full_linux_iso_name=.*$~full_linux_iso_name="$iso_olinux_path/V100082-01.iso"~g' ~/plescripts/global.cfg
+# Configure Oracle Linux 7 release
+12h28> echo "OL7_LABEL=7.2" >> $HOME/plescripts/local.cfg
 
 # Configure repository OL7
-20h55> sed -i 's/infra_yum_repository_release=.*/infra_yum_repository_release=R3/g' ~/plescripts/global.cfg
-20h55> sed -i 's/orcl_yum_repository_release=.*/orcl_yum_repository_release=${ORCL_YUM_REPOSITORY_RELEASE:-R3}/g' ~/plescripts/global.cfg
+12h28> echo "INFRA_YUM_REPOSITORY_RELEASE=DVD_R2" >> ~/plescripts/local.cfg
+12h28> echo "ORCL_YUM_REPOSITORY_RELEASE=DVD_R2" >> ~/plescripts/local.cfg
 ```
 
 #### Validate the configuration
 Execute script `validate_config.sh`, output sample :
 ```
 $ cd ~/plescripts
-# ================================================================================================
-# Directory exists '/home/kangs/plescripts' [ok]
+$ ./validate_config.sh
+# =======================================================================================================
+# Directory exists $HOME/plescripts [ok]
 
-# ================================================================================================
-# Exist '/home/kangs/oracle_install/12.1/database/runInstaller' [ok]
+# =======================================================================================================
+# Oracle 12.1 extracted :
+# Exist $HOME/oracle_install/12.1/database/runInstaller [ok]
 
-# Exist '/home/kangs/oracle_install/12.1/grid/runInstaller' [ok]
+# Grid 12.1 extracted :
+# Exist $HOME/oracle_install/12.1/grid/runInstaller [ok]
 
-# ================================================================================================
+# =======================================================================================================
 # Validate NFS exports from kangs on network 192.250.240.0 :
-#       - /home/kangs/plescripts [ok]
-#       - /home/kangs/oracle_install/12.1 [ok]
+#   - $HOME/plescripts [ok]
+#   - $HOME/oracle_install/12.1 [ok]
 
-# ================================================================================================
-# ISO Oracle Linux 7 exists /home/kangs/ISO/oracle_linux_7/V100082-01.iso [ok]
+# =======================================================================================================
+# ISO Oracle Linux 7.4 exists $HOME/ISO/oracle_linux_7/V921569-01.iso [ok]
 
-# ================================================================================================
+# =======================================================================================================
 # Validate gateway 192.168.1.1 [ok]
 
-# ================================================================================================
+# =======================================================================================================
 # Validate resolv.conf
 #  - Test : search orcl [ok]
 #  - Test : nameserver 192.250.240.3 [ok]
 
-# ================================================================================================
-# $PATH contains ~/plescripts/shell [ok]
+# =======================================================================================================
+# $PATH contains $HOME/plescripts/shell [ok]
 
 # Installed :
 #   VBoxManage [ok]
@@ -304,15 +294,15 @@ $ cd ~/plescripts
 #   git        [ok]
 #   tmux       [ok]
 
-# ================================================================================================
+# =======================================================================================================
 # ~/plescripts/configure_global.cfg.sh executed [ok]
 
-# ================================================================================================
-11h06> ~/plescripts/shell/set_plescripts_acl.sh
+# =======================================================================================================
+09h48> ~/plescripts/shell/set_plescripts_acl.sh
 # Positionne les acls sur ~/plescripts
-11h06> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x ~/plescripts/
+09h48> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x $HOME/plescripts/
 
-# ================================================================================================
+# =======================================================================================================
 # Configuration [ok]
 ```
 
@@ -369,8 +359,16 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 * Default memory for VM is 2,256 Mb for 12.1 and 4,096 Mb for 12.2, to update :
 	```
-	cd ~/plescripts
-	./update_local_cfg.sh -h
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh -h
+	```
+
+* With latest release of Oracle Linux 7, database files are often corrupted.
+	
+	To manage disque with VirtualBox by default :
+	```
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh -set=DISKS_HOSTED_BY=vbox
 	```
 
 * Go to directory : `cd ~/plescripts/database_servers`
@@ -384,6 +382,7 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	Others Parameters :
 	* -storage=FS don't install Grid Infra
 	* -standby=donald if you project to build a dataguard
+	* -luns_hosted_by=vbox|san
 
 * Clone and setup the server : `./clone_master.sh -db=daisy`
 
@@ -393,18 +392,53 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 * Create database :
 	```
-	ssh -Y oracle@srvdaisy01
-	cd ~/plescripts/db
-	./create_db.sh -db=daisy
+	$ ssh -Y oracle@srvdaisy01
+	$ cd ~/plescripts/db
+	$ ./create_db.sh -db=daisy
 	```
 	`create_db.sh -h` show all parameters.
 
 #### Create RAC database servers
 
-* Default memory by VM is 2,368 Mb for 12.1 and 6,144 Mb for 12.2, to update :
+* To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_SINGLE_DB_xxx`
+or `VM_NR_CPUS_FOR_SINGLE_DB_121` see help :
 	```
-	cd ~/plescripts
-	./update_local_cfg.sh -h
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh
+	✗ Variable 'undef' unknow
+
+	# Usage :
+	./update_local_cfg.sh
+		-set=variable=value
+		Ex to update variable VM_PATH with value ~/VBoxVMs :
+		   $ ./update_local_cfg.sh -set=VM_PATH=~/VBoxVMs
+
+	Used to create a new VM for database :
+		ORACLE_RELEASE=12.1.0.2             *12.1.0.2*|12.2.0.1
+
+		OL7_KERNEL_VERSION=latest           latest or kernel version, only for BDD servers
+
+		VM_MEMORY_MB_FOR_SINGLE_DB_121=2432 VM memory for SINGLE DB 12.1
+		VM_NR_CPUS_FOR_SINGLE_DB_121=2      VM #cpu for SINGLE DB 12.1
+
+		VM_MEMORY_MB_FOR_RAC_DB_121=2432    VM memory for RAC DB 12.1
+		VM_NR_CPUS_FOR_RAC_DB_121=2         VM #cpu for RAC DB 12.1
+
+		ORCL_YUM_REPOSITORY_RELEASE121=R4   DVD_R2|*DVD_R3*|latest|R3|R4 Oracle Linux 7 repository
+
+		VM_PATH=/home/kangs/VBoxVMs         Where to create VM
+
+	Miscs parameters :
+		IOSTAT_ON=BDD *BDD*|ALL for script iostat_on_bdd_disks.sh
+
+	Used only to create K2 and orclmaster :
+		DISKS_HOSTED_BY=vbox vbox|*san*
+		SAN_DISK=vdi         device path for SAN disk|*vdi*
+		SAN_DISK_SIZE_G=128  Size SAN disk if SAN_DISK=vdi
+
+	Internals :
+		INSTALL_GUESTADDITIONS=no     yes|*no*
+		TIMEKEEPING=ntp_with_kvmclock *ntp_with_kvmclock*|ntp_without_kvmclock
 	```
 
 * Go to directory : `cd ~/plescripts/database_servers`
@@ -423,9 +457,9 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 * Create database :
 	```
-	ssh -Y oracle@srvdaisy01
-	cd ~/plescripts/db
-	./create_db.sh -db=daisy
+	$ ssh -Y oracle@srvdaisy01
+	$ cd ~/plescripts/db
+	$ ./create_db.sh -db=daisy
 	```
 	`create_db.sh -h` print all parameters.
 
@@ -439,22 +473,22 @@ Step by step :
 
 * To install grid software :
 	```
-	ssh -Y grid@srvdaisy01
-	cd /mnt/oracle_install/grid
+	$ ssh -Y grid@srvdaisy01
+	$ cd /mnt/oracle_install/grid
 	...
 	```
 
 * To install Oracle software :
 	```
-	ssh -Y oracle@srvdaisy01
-	cd /mnt/oracle_install/database
+	$ ssh -Y oracle@srvdaisy01
+	$ cd /mnt/oracle_install/database
 	...
 	```
 
 To obtain information on the configuration execute the script `show_info_server`
 from your virtual-host :
 ```c
-show_info_server -db=daisy
+$ show_info_server -db=daisy
 # Test if configuration file for daisy exist : [ok]
 
 # Node #1 RAC :

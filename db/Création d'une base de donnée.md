@@ -27,7 +27,6 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec
 	Oracle 12.2 lorsque le Grid Infra est installé, sinon la base ne peut plus démarrer.
-	Pour forcer son utilisation utiliser le paramètre `-wallet=yes`
 
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
@@ -39,9 +38,6 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	11h49> rm -rf $ORACLE_BASE/cfgtoollogs/dbca/
 
 	# Create database DAISY
-	#    - Create pdb            : pdb01
-	#    - Wallet Manager        : yes
-	#    - Create sample schemas : no
 	#    - Backup database       : yes
 
 	11h49> dbca                                     \
@@ -70,20 +66,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	avec le compte sys il faut donc utiliser la syntaxe : `sqlplus sys/Oracle12 as sysbda`
 
 	Paramètres utiles :
-	 - `-wallet=yes|no` : `yes` les connexions `sys` des PDBs sont enregistrées dans le Wallet d'Oracle.
-
 	 - `-db_type=RACONENODE` : crée un RAC One Node avec le service `ron_'nom_du_serveur ou est crée la base'` (ron = rac one node)
-
-	 - `-pdb=pdbName` : permet de nommer la PDB créée.
-
-		Pour ne pas créer de PDB utiliser : `-pdb=no`
-
-		Par défaut le nom du PDB est `pdb01`, deux services seront créés l'un
-		pour les connexions java et l'autre pour les connexions oci :
-		 * Nom du service oci (ajout du suffix '_oci') : `pdb01_oci`
-		 * Nom du service java (ajout du suffix '_java') : `pdb01_java`
-
-		Un alias 'TNS' est créé sur tous les nœuds pour les services oci et java.
 
 	 - `-policyManaged` : permet, dans le cas d'un RAC, d'utiliser des services 'Policy Managed'
 
@@ -196,11 +179,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		MOUNTED  EXTERN  N         512   4096  1048576     32752    30560                0           30560              0             N  FRA/
 		```
 
-	Connexions sys :
-	* Pour se connecter sur le `CDB` : `sqlplys sys/Oracle12 as sysdba`
-	* Pour se connecter sur le `pdb01` 2 solutions :
-		* `sqlplus sys/Oracle12@pdb01_oci as sysdba`
-		* `sqlplus /@sysdb01 as sysdba` (Utilisation du wallet Oracle)
+	Pour se connecter sur le `CDB` : `sqlplys sys/Oracle12 as sysdba`
 
 	La description des caractéristiques d'un PDB et de leur création est décrite
 	[ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)

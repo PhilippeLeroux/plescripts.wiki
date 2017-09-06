@@ -88,7 +88,7 @@ WARNING: OS does not allow async I/Os. Calibrate_IO results will be unreliable.
 toujours à 0 bien que `fs.aio-max-nr=1048576`. Avec une 12.1 sur ASM ou une 12.2
 sur FS `fs.aio.nr` varie.
 
-* Le script `db/sql/show_if_async_on.sql` montre que les fichiers de la base sont
+* Le script `db/sql/lsasync.sql` montre que les fichiers de la base sont
 en `async off`.
 
 * Ce message n'apparaît pas en 12.1 (RAC et SINGLE) et pas en 12.2 sur FS.

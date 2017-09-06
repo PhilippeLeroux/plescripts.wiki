@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+  * [Configuration de snapper](#configuration-de-snapper)
   * [Pas bon : 'Avoid a DoS attack iface iSCSII ?'](#pas-bon--avoid-a-dos-attack-iface-iscsii-)
   * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
   * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
@@ -14,6 +15,71 @@ Table of Contents
   * [ACFS &amp; Linux 7](#acfs--linux-7)
 
 --------------------------------------------------------------------------------
+
+### Configuration de [snapper](http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2)
+
+* Afficher la configuration :
+	```
+	$ sudo snapper get-config
+	Clé                   | Valeur
+	-----------------------+-------
+	ALLOW_GROUPS           |
+	ALLOW_USERS            |
+	BACKGROUND_COMPARISON  | yes
+	EMPTY_PRE_POST_CLEANUP | yes
+	EMPTY_PRE_POST_MIN_AGE | 1800
+	FSTYPE                 | btrfs
+	NUMBER_CLEANUP         | yes
+	NUMBER_LIMIT           | 2-10
+	NUMBER_LIMIT_IMPORTANT | 4-10
+	NUMBER_MIN_AGE         | 1800
+	QGROUP                 | 1/0
+	SPACE_LIMIT            | 0.5
+	SUBVOLUME              | /
+	SYNC_ACL               | no
+	TIMELINE_CLEANUP       | yes
+	TIMELINE_CREATE        | no
+	TIMELINE_LIMIT_DAILY   | 10
+	TIMELINE_LIMIT_HOURLY  | 10
+	TIMELINE_LIMIT_MONTHLY | 10
+	TIMELINE_LIMIT_WEEKLY  | 0
+	TIMELINE_LIMIT_YEARLY  | 10
+	TIMELINE_MIN_AGE       | 1800
+	```
+
+* Modifier la configuration : `snapper set-config CLÉ=VALEUR`
+
+	Pour éviter de saturer `/` :
+
+	```
+	$ sudo snapper set-config NUMBER_LIMIT=4
+	$ sudo snapper set-config NUMBER_LIMIT_IMPORTANT=4
+	$ sudo snapper get-config
+	Clé                   | Valeur
+	-----------------------+-------
+	ALLOW_GROUPS           |
+	ALLOW_USERS            |
+	BACKGROUND_COMPARISON  | yes
+	EMPTY_PRE_POST_CLEANUP | yes
+	EMPTY_PRE_POST_MIN_AGE | 1800
+	FSTYPE                 | btrfs
+	NUMBER_CLEANUP         | yes
+	NUMBER_LIMIT           | 4
+	NUMBER_LIMIT_IMPORTANT | 4
+	NUMBER_MIN_AGE         | 1800
+	QGROUP                 | 1/0
+	SPACE_LIMIT            | 0.5
+	SUBVOLUME              | /
+	SYNC_ACL               | no
+	TIMELINE_CLEANUP       | yes
+	TIMELINE_CREATE        | no
+	TIMELINE_LIMIT_DAILY   | 10
+	TIMELINE_LIMIT_HOURLY  | 10
+	TIMELINE_LIMIT_MONTHLY | 10
+	TIMELINE_LIMIT_WEEKLY  | 0
+	TIMELINE_LIMIT_YEARLY  | 10
+	TIMELINE_MIN_AGE       | 1800
+	```
 
 ### Pas bon : 'Avoid a DoS attack iface iSCSII ?'
 [source](https://bani.com.br/2015/06/linux-getting-rid-of-net_ratelimit-n-callbacks-suppressed-messages/)
@@ -54,7 +120,7 @@ kernel: eth1: bad gso type 162.
 [skipped]
 ```
 
-Augment la taille que la queue réseau mais comment ? (ethtool ne fonctionnne pas avec VBox)
+Augmenter la taille de la queue réseau mais comment ? (ethtool ne fonctionnne pas avec VBox)
 
 **Note :** Les performances ont considérablement augmentées et le taux
 de charge du serveur ne monte plus à 60 lors de la création d'une base single en 12.2
@@ -94,8 +160,6 @@ de 2007 et concerne le kernel 2.6, mais contient de bonnes explications généri
 **En attente des "Best Practices Redhat" pour la 12cR2**
 
 * Page 15 2.8 Security: SELinux
-
-  Mes souvenirs (donc refaire) :
 
   Mes tests avaient donné l'installation OK, le DG créé pendant l'installation
   était créé sans pbs. Mais impossible de créer d'autre DGs.
