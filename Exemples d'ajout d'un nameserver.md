@@ -15,7 +15,7 @@ Cette méthode devrait être applicable à tous les OS.
 	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	```
 	
-	`vboxnet1` est l'interface utilisé par le réseau interne des VMs.
+	`vboxnet1` est l'interface utilisée par le réseau interne des VMs.
 
 	`eth0` est donc le nom de mon interface.
 
@@ -26,7 +26,7 @@ Cette méthode devrait être applicable à tous les OS.
 	Wired connection 1  b8c5a724-d5ed-4cb1-aa9c-faad8e42c2dd  802-3-ethernet   eth0
 	```
 
-	`Wired connection 1` est le nom de ma connection.
+	`Wired connection 1` est le nom de ma connexion.
 
 * Afficher l'IP de votre passerelle
 	```
