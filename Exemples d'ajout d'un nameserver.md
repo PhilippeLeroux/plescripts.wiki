@@ -8,39 +8,39 @@
 #### Configuration avec NetworkManager
 Cette méthode devrait être applicable à tous les OS.
 
-* Repérer le nom de connection de votre interface :
+* Repérer le nom de la carte réseau
 	```
-	$ nmcli connection show
-	NAME                UUID                                  TYPE             DEVICE
+	$ ip link show|grep "state UP"
+	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	```
+	
+	`vboxnet1` est l'interface utilisé par le réseau interne des VMs.
+
+	`eth0` est donc le nom de mon interface.
+
+* Repérer le nom de connection de votre interface :
+
+	```
+	$ nmcli connection show | grep eth0
 	Wired connection 1  b8c5a724-d5ed-4cb1-aa9c-faad8e42c2dd  802-3-ethernet   eth0
-	vboxnet1            88dec2d3-cc54-45a0-a0b5-d305fab19db8  802-3-ethernet   --
-	Livebox-70AD        8bc3d2be-38b5-4dc1-9165-f8c8be3a6828  802-11-wireless  --
-	vboxnet1            d8a526c8-d20f-4c8f-9c65-95bd45bfc6ff  802-3-ethernet   vboxnet1
 	```
 
-	`Wired connection 1` correspond à `eth0`, donc c'est ce nom qui sera utilisé pour
-	configurer le DNS.
+	`Wired connection 1` est le nom de ma connection.
 
 * Afficher l'IP de votre passerelle
 	```
-	$ nmcli device show eth0
-	GENERAL.PÉRIPHÉRIQUE:                   eth0
-	GENERAL.TYPE:                           ethernet
-	GENERAL.ADR.-MAT.:                      C0:3F:D5:AC:74:D6
-	GENERAL.MTU:                            1500
-	GENERAL.ÉTAT:                           100 (connecté)
-	GENERAL.CONNEXION:                      Wired connection 1
-	GENERAL.CON-PATH:                       /org/freedesktop/NetworkManager/ActiveConnection/0
-	WIRED-PROPERTIES.PORTEUSE:              marche
-	IP4.ADRESSE[1]:                         192.168.1.10/24
+	$ nmcli device show eth0 | grep -i passerelle
 	IP4.PASSERELLE:                         192.168.1.1
-	IP4.DNS:                                192.168.1.1
-	IP6.ADRESSE[1]:                         fe80::c23f:d5ff:feac:74d6/64
+	IP6.PASSERELLE:
 	```
+
+	L'IP de ma passerelle est donc `192.168.1.1`
 
 * Mettre à jour la configuration
 
-	Remplacer `192.168.X.X` par l'IP de votre passerelle.
+	Remplacer `192.168.X.X` par l'IP de votre passerelle. Conserver l'ordre des
+	IPs.
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"

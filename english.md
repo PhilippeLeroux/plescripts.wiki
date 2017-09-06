@@ -120,38 +120,38 @@ You can skip instructions for Oracle 12.1.
 #### Configure DNS with NetworkManager
 Add a second nameserver `192.250.240.3` and search domain `orcl`
 
-* Connection name for your NIC :
+* Name of you network interface
 	```
-	$ nmcli connection show
-	NAME                UUID                                  TYPE             DEVICE
+	$ ip link show|grep "state UP"
+	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	```
+
+	`vboxnet1` internal network for VMs
+
+	`eth0` is then name of my network interface.
+
+* Connection name for your NIC :
+
+	```
+	$ nmcli connection show| grep eth0
 	Wired connection 1  b8c5a724-d5ed-4cb1-aa9c-faad8e42c2dd  802-3-ethernet   eth0
-	vboxnet1            88dec2d3-cc54-45a0-a0b5-d305fab19db8  802-3-ethernet   --
-	Livebox-70AD        8bc3d2be-38b5-4dc1-9165-f8c8be3a6828  802-11-wireless  --
-	vboxnet1            d8a526c8-d20f-4c8f-9c65-95bd45bfc6ff  802-3-ethernet   vboxnet1
 	```
 
 	For me it's `Wired connection 1`.
 
 * Read your passerelle IP :
 	```
-	$ nmcli device show eth0
-	GENERAL.PÉRIPHÉRIQUE:                   eth0
-	GENERAL.TYPE:                           ethernet
-	GENERAL.ADR.-MAT.:                      C0:3F:D5:AC:74:D6
-	GENERAL.MTU:                            1500
-	GENERAL.ÉTAT:                           100 (connecté)
-	GENERAL.CONNEXION:                      Wired connection 1
-	GENERAL.CON-PATH:                       /org/freedesktop/NetworkManager/ActiveConnection/0
-	WIRED-PROPERTIES.PORTEUSE:              marche
-	IP4.ADRESSE[1]:                         192.168.1.10/24
+	$ nmcli device show eth0 | grep -i passerelle
 	IP4.PASSERELLE:                         192.168.1.1
-	IP4.DNS:                                192.168.1.1
-	IP6.ADRESSE[1]:                         fe80::c23f:d5ff:feac:74d6/64
+	IP6.PASSERELLE:
 	```
+
+	For me it's `192.168.1.1`.
 
 * Update configuration
 
-	Replace `192.168.X.X` by your passerelle IP.
+	Replace `192.168.X.X` by your passerelle IP. Keep IPs order.
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
