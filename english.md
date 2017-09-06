@@ -145,8 +145,7 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 	WIRED-PROPERTIES.PORTEUSE:              marche
 	IP4.ADRESSE[1]:                         192.168.1.10/24
 	IP4.PASSERELLE:                         192.168.1.1
-	IP4.DNS[1]:                             192.250.240.3
-	IP4.DNS[2]:                             192.168.1.1
+	IP4.DNS:                                192.168.1.1
 	IP6.ADRESSE[1]:                         fe80::c23f:d5ff:feac:74d6/64
 	```
 
