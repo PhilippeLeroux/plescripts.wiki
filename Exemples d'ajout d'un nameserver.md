@@ -4,43 +4,49 @@
 
 * `orcl` est le nom de domaine de mon réseau de machine virtuelle.
 
+* Toutes les VMs sont enregistrées dans le DNS de K2, il faut donc que le
+virtual-host puisse intéroger 2 serveurs DNS.
+
+* Utiliser le compte `root`
+
+--------------------------------------------------------------------------------
 
 #### Configuration avec NetworkManager
-Cette méthode devrait être applicable à tous les OS.
 
-* Repérer le nom de la carte réseau
+* Nom de la carte réseau
 	```
 	$ ip link show|grep "state UP"
 	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	```
-	
-	`vboxnet1` est l'interface utilisée par le réseau interne des VMs.
 
-	`eth0` est donc le nom de mon interface.
+	`vboxnet1` est l'interface utilisée par le réseau des VMs.
 
-* Repérer le nom de connection de votre interface :
+	`eth0` est la carte réseau du virtual-host.
+
+* Nom de connection NetworkManager, pour la carte réseau
 
 	```
 	$ nmcli connection show | grep eth0
 	Wired connection 1  b8c5a724-d5ed-4cb1-aa9c-faad8e42c2dd  802-3-ethernet   eth0
 	```
 
-	`Wired connection 1` est le nom de ma connexion.
+	`Wired connection 1` est le nom de la connexion NetworkManager.
 
-* Afficher l'IP de votre passerelle
+* Afficher l'IP de la passerelle
 	```
 	$ nmcli device show eth0 | grep -i passerelle
 	IP4.PASSERELLE:                         192.168.1.1
 	IP6.PASSERELLE:
 	```
 
-	L'IP de ma passerelle est donc `192.168.1.1`
+	La passerelle est donc `192.168.1.1`
 
 * Mettre à jour la configuration
 
-	Remplacer `192.168.X.X` par l'IP de votre passerelle. Conserver l'ordre des
-	IPs.
+	Remplacer `192.168.X.X` par l'IP de la passerelle.
+
+	Conserver l'ordre des IPs.
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
@@ -53,6 +59,8 @@ Cette méthode devrait être applicable à tous les OS.
 	nameserver 192.250.240.3
 	nameserver 192.168.1.1
 	```
+
+--------------------------------------------------------------------------------
 
 #### openSUSE sans NetworkManager
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
