@@ -1,8 +1,7 @@
 Table of Contents
 =================
 
-  * [Configuration de snapper](#configuration-de-snapper)
-  * [Pas bon : 'Avoid a DoS attack iface iSCSII ?'](#pas-bon--avoid-a-dos-attack-iface-iscsii-)
+  * [Configuration de <a href="http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2">snapper</a>](#configuration-de-snapper)
   * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
   * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
   * [Doc IBM sur Linux](#doc-ibm-sur-linux)
@@ -13,6 +12,7 @@ Table of Contents
   * [Virer tous les disques.](#virer-tous-les-disques)
   * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
   * [ACFS &amp; Linux 7](#acfs--linux-7)
+  * [Message net_ratelimit](#message-net_ratelimit)
 
 --------------------------------------------------------------------------------
 
@@ -81,53 +81,6 @@ Table of Contents
 	TIMELINE_MIN_AGE       | 1800
 	```
 
-### Pas bon : 'Avoid a DoS attack iface iSCSII ?'
-[source](https://bani.com.br/2015/06/linux-getting-rid-of-net_ratelimit-n-callbacks-suppressed-messages/)
-
-Valable pour Oracle 12.2.
-
-L'interface `eth1` est utilisée pour les disques du SAN.
-
-ASM est agressif sur les IOs, les logs systèmes montre le message
-```
-kernel: net eth1: Unexpected TXQ (0) queue failure: -28
-kernel: net_ratelimit: 8 callbacks suppressed
-kernel: net eth1: Unexpected TXQ (0) queue failure: -28
-```
-
-Désactivation du mécanisme anti 'Dos attack' : `sysctl -w net.core.message_cost=0`
-
-Le message `net_ratelimit: ...` disparait.
-
-Mise en oeuvre via les 'tuned profile' par le script `oracle_preinstall/create_tuned_profiles.sh`
-
-Par contre pas de piste pour le message `kernel: net eth1: Unexpected TXQ (0) queue failure: -28`
-mais après reboot leurs nombres est devenu très faible.
-
-Le serveur SAN a également des erreurs :
-```
-[skipped]
-kernel: eth1: bad gso type 13.
-kernel: skbuff: bad partial csum: csum=256/56978 len=128
-kernel: eth1: bad gso type 162.
-kernel: eth1: bad gso type 162.
-kernel: eth1: bad gso type 162.
-kernel: skbuff: bad partial csum: csum=256/29366 len=128
-kernel: skbuff: bad partial csum: csum=256/39211 len=128
-kernel: eth1: bad gso type 162.
-kernel: eth1: bad gso type 162.
-kernel: eth1: bad gso type 162.
-[skipped]
-```
-
-Augmenter la taille de la queue réseau mais comment ? (ethtool ne fonctionnne pas avec VBox)
-
-**Note :** Les performances ont considérablement augmentées et le taux
-de charge du serveur ne monte plus à 60 lors de la création d'une base single en 12.2
-et le temps de création de la base est divisé par 2 (~1.9).
-
-Voir l'impacte sur les 12.1.
-
 ### Limiter la taille du journal de systemd
 Editer /etc/systemd/journald.conf positionner :
 ```
@@ -161,21 +114,22 @@ de 2007 et concerne le kernel 2.6, mais contient de bonnes explications généri
 
 * Page 15 2.8 Security: SELinux
 
-  Mes tests avaient donné l'installation OK, le DG créé pendant l'installation
-  était créé sans pbs. Mais impossible de créer d'autre DGs.
+	Mes tests avaient donné l'installation OK, le DG créé pendant l'installation
+	était créé sans pbs. Mais impossible de créer d'autre DGs.
 
 * Page 28 : yum install ntp
 
 * Page 35 : adaptation de sysctl.conf
 
-  Paramètres appliqués : ça marche vraiment mieux !!!
-  Sur un serveur de prod mettre swappiness = 0, sur mes serveurs de démo l'instance
-  du master peut planter assez souvent.
+	Paramètres appliqués : ça marche vraiment mieux !!!
 
-  Remarque : Mise en œuvre avec les "tuned profile"
+	Mise en œuvre avec les "tuned profile"
+
+	Sur de vrais serveurs avec de la RAM, ne pas toucher à `vm.swappiness` ou
+	être très prudent.
 
 	```
-	vm.swappiness = 1
+	vm.swappiness = 90
 	vm.dirty_background_ratio = 3
 	vm.dirty_ratio = 80
 	vm.dirty_expire_centisecs = 500
@@ -305,5 +259,12 @@ _Marche pas ignorer la suite pour le moment._
 	volinfo -G ACFS volume1
 
 	/sbin/mkfs -t acfs /dev/asm/volume1-123
+
+
+### Message `net_ratelimit`
+[source](https://bani.com.br/2015/06/linux-getting-rid-of-net_ratelimit-n-callbacks-suppressed-messages/)
+
+Lien conservé, mais le message `kernel: net_ratelimit: 8 callbacks suppressed`
+n'apparaît plus sur les versions OL7.4.
 
 --------------------------------------------------------------------------------
