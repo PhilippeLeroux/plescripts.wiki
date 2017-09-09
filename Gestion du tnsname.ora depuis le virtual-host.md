@@ -1,20 +1,18 @@
 #### Problème du cache DNS sur les desktops
 
-Sur un desktop les adresses de scan ne fonctionnent pas correctement, le
-script `~/plescripts/test_scan.sh` permet de le vérifier.
+Sur `tumbleweed` le ping d'une adresse de scan retournait toujours la même `IP`,
+avec `LEAP` plus de problème.
 
-L'adresse de scan ne retourne qu'une seule adresse (la première lue) car le DNS
-n'est interrogé qu'une seule fois et l'IP obtenue est mise en cache.
-Sous Linux c'est le service `nscd` qui s'occupe de ce cache.
+Tester si l'adresse de scan fonctionne avec `~/plescripts/test_scan.sh`, si elle
+ne fonctionne pas ajouter dans `~/plescripts/local.cfg` la variable `DISABLE_DNS_CACHE=yes`
 
-Avant de lancer un client Oracle, pour ce connecter sur un RAC, il peut être souhaitable
-de désactiver ce cache si l'on désire faire des tests de bascules.
 
-Le script `plescripts/shell/sqld` désactive le cache DNS avant de lancer `sqldevelopper`.
+#### Sql Developper
 
-L'alias `sqlcl` sur `sqld` lance `sqlcl` en désactivant le cache.
+* sqld lance SqlDevelopper
+* sqlc lance sqlcl
 
-Par défaut le script utilise :
+Par défaut le script appel :
 * $HOME/sqldeveloper/sqldeveloper.sh
 * $HOME/sqldeveloper/sqldeveloper/bin/sql (sqlcl)
 
