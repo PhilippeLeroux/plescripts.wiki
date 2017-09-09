@@ -5,8 +5,8 @@ avec `LEAP` plus de problème.
 
 Tester si l'adresse de scan fonctionne avec `~/plescripts/test_scan.sh`, si elle
 ne fonctionne pas ajouter dans `~/plescripts/local.cfg` la variable `DISABLE_DNS_CACHE=yes`,
-les scripts comme `lscrs` ou `sqld` (pour lancer SqlDevelopper) désactiveront le
-cache quand ils seront exécutés puis le réactiveront au plus vite.
+les scripts comme `lscrs` ou `sqld` désactiveront le cache quand ils seront
+exécutés puis le réactiveront au plus vite.
 
 #### Sql Developper
 
