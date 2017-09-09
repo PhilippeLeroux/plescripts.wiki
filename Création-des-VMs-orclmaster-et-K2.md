@@ -40,8 +40,6 @@ Pour commencer il faut créer une VM avec une configuration minimum et installer
 Cette VM sera utilisée pour créer les 2 VMs `orclmaster` et `K2`. L'installation d'OL7
 ne se fait qu'une seule fois.
 
-Aller dans le répertoire `~/plescripts/setup_first_vms/vbox_scripts`
-
 Le script `00_create_install_iso.sh` va créer une ISO bootable configurée par kickstart.
 La commande `sudo` est utilisée par le script, le mot de passe `root` du `virtual-host`
 peut être demandé.
