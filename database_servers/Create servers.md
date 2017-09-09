@@ -22,44 +22,20 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
 
-	La configuration du nombre de CPUs et la quantité de mémoire peut être ajustée
-	en fonction de la version d'Oracle et du type de base :
+	Dès valeurs par défaut sont définies, mais elles peuvent être modifiées.
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
 
 		Les variables `VM_MEMORY_MB_FOR_SINGLE_DB_xxx` et `VM_NR_CPUS_FOR_SINGLE_DB_xxx`
 		permettent d'ajuster les VMs en fonction de la puissance du virtual-host.
 
-	* ***Note :*** Depuis aout 2017, avec OL7 3 ou 4 sur VBox 5.1.26, les fichiers de base de
-	données sont souvent corrompus. Il est préférable de laisser VirtualBox gérer
-	les disques. Pour éviter de préciser à chaque création d'un serveur que la
-	gestion des disques doit être faite par VBox, exécuter :
+	* Pour supprimer une variable, passer `remove` comme valeur :
+
 		```
-		$ ./update_local_cfg.sh DISKS_HOSTED_BY=vbox
+		$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
 		```
-		Globalement c'est le réseaux qui a des problèmes, NFSv4 a été désactivé
-		et NFS semble maintenant fonctionner, mais pour les problèmes iSCSI je
-		n'ai pas de solutions
 
-		Le temps se désynchronise très rapidement, ça faisait 1 an que je n'avais
-		plus de problème avec. Je soupçonne que ce soit la raison qui provoque
-		la corruption des datafiles Oracle.
-
-		Je ne sais pas si tous ces problèmes viennent de VirtualBox, Oracle Linux
-		ou de moi (PC pas assez puissant ?).
-
-		Versions logicielles utilisées actuellement :
-		* VirtualBox 5.1.26
-		* Oracle Linux 7.4 mise à jour d'aout :
-			* Linux K2.orcl 4.1.12-103.3.8.el7uek.x86_64 #2 SMP Mon Aug 21 17:27:54 PDT 2017 x86_64 x86_64 x86_64 GNU/Linux
-			* /usr/bin/targetcli version 2.1.fb46
-
-	Pour supprimer une variable, passer `remove` comme valeur :
-	```
-	$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
-	```
-
-	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
+	* Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
 
 	Attention aucun contrôle sur la validité des paramètres n'est effectué, si un
 	paramètre est invalide les scripts échoueront.
