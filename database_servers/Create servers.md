@@ -17,7 +17,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	Soit la 12.1.0.2 ou la 12.2.0.1 :
 	```
 	$ cd ~/plescripts
-	$ ./update_local_cfg.sh -set=ORACLE_RELEASE=12.2.0.1
+	$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
 	```
 
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
@@ -35,7 +35,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 	les disques. Pour éviter de préciser à chaque création d'un serveur que la
 	gestion des disques doit être faite par VBox, exécuter :
 		```
-		$ ./update_local_cfg.sh -set=DISKS_HOSTED_BY=vbox
+		$ ./update_local_cfg.sh DISKS_HOSTED_BY=vbox
 		```
 		Globalement c'est le réseaux qui a des problèmes, NFSv4 a été désactivé
 		et NFS semble maintenant fonctionner, mais pour les problèmes iSCSI je
@@ -56,7 +56,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	Pour supprimer une variable, passer `remove` comme valeur :
 	```
-	$ ./update_local_cfg.sh -set=VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
+	$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
 	```
 
 	Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.

@@ -21,7 +21,7 @@ virtual-host puisse intéroger 2 serveurs DNS.
 
 	`eth0` est la carte réseau du virtual-host.
 
-* Nom de connection NetworkManager, pour la carte réseau `eth0`
+* Nom de connection NetworkManager pour la carte réseau `eth0`
 
 	```
 	$ nmcli connection show | grep eth0

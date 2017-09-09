@@ -51,7 +51,7 @@ Releases 12.1, 12.2 or both
 Default release is 12.1. If you want only 12.2 enable it :
 ```
 $ cd ~/plescripts
-$ ./update_local_cfg.sh -set=ORACLE_RELEASE=12.2.0.1
+$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
 ```
 You can skip instructions for Oracle 12.1.
 
@@ -362,14 +362,16 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 	```
 	$ cd ~/plescripts
 	$ ./update_local_cfg.sh -h
+	[ output skipped ]
 	```
 
-* With latest release of Oracle Linux 7, database files are often corrupted.
+* Change disk manager.
 	
 	To manage disque with VirtualBox by default :
 	```
 	$ cd ~/plescripts
-	$ ./update_local_cfg.sh -set=DISKS_HOSTED_BY=vbox
+	$ ./update_local_cfg.sh DISKS_HOSTED_BY=vbox
+	[ output skipped ]
 	```
 
 * Go to directory : `cd ~/plescripts/database_servers`
@@ -405,41 +407,8 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 or `VM_NR_CPUS_FOR_SINGLE_DB_121` see help :
 	```
 	$ cd ~/plescripts
-	$ ./update_local_cfg.sh
-	✗ Variable 'undef' unknow
-
-	# Usage :
-	./update_local_cfg.sh
-		-set=variable=value
-		Ex to update variable VM_PATH with value ~/VBoxVMs :
-		   $ ./update_local_cfg.sh -set=VM_PATH=~/VBoxVMs
-
-	Used to create a new VM for database :
-		ORACLE_RELEASE=12.1.0.2             *12.1.0.2*|12.2.0.1
-
-		OL7_KERNEL_VERSION=latest           latest or kernel version, only for BDD servers
-
-		VM_MEMORY_MB_FOR_SINGLE_DB_121=2432 VM memory for SINGLE DB 12.1
-		VM_NR_CPUS_FOR_SINGLE_DB_121=2      VM #cpu for SINGLE DB 12.1
-
-		VM_MEMORY_MB_FOR_RAC_DB_121=2432    VM memory for RAC DB 12.1
-		VM_NR_CPUS_FOR_RAC_DB_121=2         VM #cpu for RAC DB 12.1
-
-		ORCL_YUM_REPOSITORY_RELEASE121=R4   DVD_R2|*DVD_R3*|latest|R3|R4 Oracle Linux 7 repository
-
-		VM_PATH=/home/kangs/VBoxVMs         Where to create VM
-
-	Miscs parameters :
-		IOSTAT_ON=BDD *BDD*|ALL for script iostat_on_bdd_disks.sh
-
-	Used only to create K2 and orclmaster :
-		DISKS_HOSTED_BY=vbox vbox|*san*
-		SAN_DISK=vdi         device path for SAN disk|*vdi*
-		SAN_DISK_SIZE_G=128  Size SAN disk if SAN_DISK=vdi
-
-	Internals :
-		INSTALL_GUESTADDITIONS=no     yes|*no*
-		TIMEKEEPING=ntp_with_kvmclock *ntp_with_kvmclock*|ntp_without_kvmclock
+	$ ./update_local_cfg.sh -h
+	[ output skipped ]
 	```
 
 * Go to directory : `cd ~/plescripts/database_servers`

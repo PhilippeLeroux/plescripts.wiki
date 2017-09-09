@@ -3,6 +3,7 @@ Table of Contents
 
   * [Scripts](#scripts)
 	* [Espace disque](#espace-disque)
+	* [Taille mémoire de la base : memory_target](#taille-mémoire-de-la-base--memory_target)
 	* [Création d'un PDB](#création-dun-pdb)
 	* [Suppression d'un PDB](#suppression-dun-pdb)
 	* [BUG](#bug)
@@ -38,6 +39,48 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 	MOUNTED  EXTERN  N         512   4096  1048576     16368    10483                0           10483              0             N  FRA/
 	```
 * Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
+
+#### Taille mémoire de la base : `memory_target`
+S'il y a trop de PDBs, la création du PDB peut échouer.
+
+Pour vérifier si la taille mémoire de la base peut être augementée :
+```
+oracle@srvorion01:ORION:db> ./set_memory_target_to.sh
+# OS free memory : 259.63Mb
+# shm total      : 1.20Gb
+# shm available  : 687.00Mb
+# memory_target  : 800.00Mb, maximum : 1.14Gb (1,166Mb)
+```
+Dans cette exemple `memory_target` peut être augementé.
+
+Pour l'augmenter au maximum, exécuter :
+```
+oracle@srvorion01:ORION:db> ./set_memory_target_to.sh -val=max -apply
+# OS free memory : 296.34Mb
+# shm total      : 1.20Gb
+# shm available  : 687.00Mb
+# memory_target  : 800.00Mb, maximum : 1.14Gb (1,166Mb)
+
+# set memory_target to 1.14Gb : increase of 366.60Mb
+
+# =======================================================================================
+14h41> sqlplus -s sys/Oracle12 as sysdba
+
+SQL> create pfile='/tmp/p.txt' from spfile;
+
+Fichier cree.
+
+Ecoule : 00 :00 :00.00
+
+SQL> alter system set memory_target=1223268762 scope=spfile sid='*';
+
+Systeme modifie.
+
+Ecoule : 00 :00 :00.00
+14h41> ~/plescripts/db/bounce_db.sh
+[output skipped]
+```
+La base est redémarrée.
 
 #### Création d'un PDB
 

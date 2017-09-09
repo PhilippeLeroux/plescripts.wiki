@@ -35,7 +35,7 @@
 		`12.2.0.1` exécuter les commandes suivantes :
 		```
 		$ cd ~/plescripts
-		$ ./update_local_cfg.sh -set=ORACLE_RELEASE=12.2.0.1
+		$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
 		```
 
 		Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger

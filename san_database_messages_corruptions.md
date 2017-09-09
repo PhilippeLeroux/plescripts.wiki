@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+* [Erreur dans l'alert.log](#erreur-dans-lalertlog)
+* [Sur le serveur K2 avec journalctl -f](#sur-le-serveur-k2-avec-journalctl--f)
+* [Résolution](#résolution)
+
+--------------------------------------------------------------------------------
+
+Suite à la mise à jour d'aout 2017, les datafiles des bases de données sont très
+rapidement corrompus, c'est visible en lançant une sauvegarde.
+
 #### Erreur dans l'alert.log
 ```
 2017-09-06T15:55:16.051719+02:00
@@ -103,3 +115,9 @@ sept. 06 15:56:14 K2.orcl kernel: net eth1: Unexpected TXQ (0) queue failure: -2
 sept. 06 15:56:15 K2.orcl kernel: net eth1: Unexpected TXQ (0) queue failure: -28
 sept. 06 15:56:24 K2.orcl kernel: eth1: zero gso size.
 ```
+
+#### Résolution
+Le problème est résolu en passant le serveur d'infra sur le noyau redhat.
+
+Pour les bases sur des FS de type `xfs`, il est aussi nécessaire d'ajouter
+l'option `nobarrier`.
