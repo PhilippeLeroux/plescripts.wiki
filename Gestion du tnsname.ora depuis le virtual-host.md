@@ -3,9 +3,11 @@
 Sur `tumbleweed` le ping d'une adresse de scan retournait toujours la même `IP`,
 avec `LEAP` plus de problème.
 
-Tester si l'adresse de scan fonctionne avec `~/plescripts/test_scan.sh`, si elle
-ne fonctionne pas ajouter dans `~/plescripts/local.cfg` la variable `DISABLE_DNS_CACHE=yes`,
-les scripts comme `lscrs` ou `sqld` désactiveront le cache quand ils seront
+Tester si l'adresse de scan fonctionne avec `~/plescripts/test_scan.sh`
+
+Si elle ne fonctionne pas ajouter dans `~/plescripts/local.cfg` la variable `DISABLE_DNS_CACHE=yes`.
+
+Les scripts comme `lscrs` ou `sqld` désactiveront le cache quand ils seront
 exécutés puis le réactiveront au plus vite.
 
 #### Sql Developper
