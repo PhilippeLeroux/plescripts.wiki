@@ -168,14 +168,6 @@ Le script s'exécute en ~10mn.
 
 --------------------------------------------------------------------------------
 
-###	La mise en place de l'infrastructure est achevée
-
-Visualisation des VMs avec VirtualBox Manager :
-
-![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/show_VMs_orclmaster_K2.png)
-
---------------------------------------------------------------------------------
-
 ### Création du ou dès serveurs Oracle
 
 [Instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers)
