@@ -221,7 +221,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 6.	Supprimer serveur
 
-	**Ne pas supprimer la VM via l'IHM** ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
+	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
 
 7.	Installation des logiciels Oracle
 
