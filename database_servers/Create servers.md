@@ -120,7 +120,7 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* Définition d'un RAC 2 nœuds : 
 
-		**Note :** avec 12.2 il faut de la RAM.
+		**Note :** avec la 12cR2 il faut de la RAM.
 
 		```c
 		$ cd ~/plescripts/database_servers
