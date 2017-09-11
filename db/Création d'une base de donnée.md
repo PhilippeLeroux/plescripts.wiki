@@ -17,8 +17,6 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	Les connexions `root`, `oracle` et `grid` ne nécessitent pas de mot de passe, les
 	clefs du poste client ayant été déployées sur tous les comptes.
 
-2. Se déplacer dans le répertoire `plescripts/db` : `cd plescripts/db`
-
 3. Exécution du script `create_db.sh` :
 
 	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec
@@ -27,6 +25,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
 	```
+	oracle@srvdaisy01:NOSID:~> cd plescripts/db
 	oracle@srvdaisy01:NOSID:db> ./create_db.sh -db=daisy
 	# Remove glogin.sql
 	11h49> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
