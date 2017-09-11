@@ -26,8 +26,23 @@ du `virtual-host` ainsi que la configuration des VMs `orclmaster` et `K2`.
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
 
-		Les variables `VM_MEMORY_MB_FOR_SINGLE_DB_xxx` et `VM_NR_CPUS_FOR_SINGLE_DB_xxx`
-		permettent d'ajuster les VMs en fonction de la puissance du virtual-host.
+		Variables pour ajuste la mémoire :
+		* VM_MEMORY_MB_FOR_SINGLE_DB_121
+		* VM_MEMORY_MB_FOR_RAC_DB_121
+		* VM_MEMORY_MB_FOR_SINGLE_DB_122
+		* VM_MEMORY_MB_FOR_RAC_DB_122
+
+		Variables pour ajuster le nombre de CPU :
+		* VM_NR_CPUS_FOR_SINGLE_DB_121
+		* VM_NR_CPUS_FOR_RAC_DB_121
+		* VM_NR_CPUS_FOR_SINGLE_DB_122
+		* VM_NR_CPUS_FOR_RAC_DB_122
+
+		**Note :** 2 512Mb par VM est correcte sauf pour un RAC 12cR2, il faut
+		plus de mémoire sinon il y aura des lenteurs importantes (swap) et les
+		nœuds risquent de planter de temps à autre et `ACFS` est inutilisable.
+
+		Il faut 2 CPUs, avec 1 seul plantage et lenteur.
 
 	* Pour supprimer une variable, passer `remove` comme valeur :
 

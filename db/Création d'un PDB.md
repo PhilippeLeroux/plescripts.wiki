@@ -90,9 +90,9 @@ oracle@srvdaisy01:DAISY1:~> cd plescripts/db
 oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
 ```
 
-**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec Oracle 12.2 car
-la base ne peut plus être démarrée. Pour forcer son utilisation utiliser le paramètre
-`-wallet=yes`
+**Note :** Le `Wallet` n'est pas utilisé avec la 12cR2 en standalone avec ASM car
+les bases ne peuvent pas démarrer. Pour les RAC ou une standalone sur FS pas de
+problèmes.
 
 Pour chaque PDB sont créés :
 * 2 ou 4 services :
