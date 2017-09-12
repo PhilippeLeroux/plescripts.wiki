@@ -30,7 +30,7 @@
 	* Version d'Oracle
 
 		Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
-		
+
 		Par défaut c'est la version `12.1.0.2` qui est activée, pour activer la version
 		`12.2.0.1` exécuter les commandes suivantes :
 		```
@@ -94,6 +94,9 @@
 			SSO User Name:xxxxxxxxxxxx@yyyy.zzz
 			SSO Password:
 			[...]
+			```
+			Une fois le téléchargement terminé, déplacer l'ISO :
+			```
 			$ mkdir -p ~/ISO/oracle_linux_7
 			$ mv V921569-01.iso ~/ISO/oracle_linux_7
 			```
@@ -134,8 +137,10 @@
 		Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`.
 
 		Dans le firewall de votre OS, placer cette interface dans une zone interne. Une fois fait
-		tous les n° de port seront ouverts. Mais vous avez la possibilité de configurer des règles
-		spécifiques, dans ce cas ouvrez les ports 22 et 53.
+		tous les ports seront ouverts.
+
+		Mais vous avez la possibilité de configurer des règles spécifiques,
+		dans ce cas ouvrez les ports 22 et 53, pour l'interface `vboxnet1`.
 
 	* Exporter, via NFS, les répertoires :
 		* `~/plescripts` en lecture écriture.
@@ -173,30 +178,30 @@
 	Exécution du script :
 	```
 	$ cd ~/plescripts
-	$ ./configure_global.cfg.sh 
+	$ ./configure_global.cfg.sh
 	# VMs folder :
 	# Press <enter> to select : $HOME/VirtualBox VMs
-	# Or new value : 
+	# Or new value :
 	# Exists $HOME/VirtualBox VMs : [ok]
 
 	# Oracle Linux release : 7.2, 7.3, 7.4 :
 	# Press <enter> to select : 7.4
-	# Or new value : 
+	# Or new value :
 
 	# Exists $HOME/ISO/oracle_linux_7/V921569-01.iso : [ok]
 
 	# Gateway IP (Box address) :
 	# Press <enter> to select : 192.168.1.1
-	# Or new value : 
+	# Or new value :
 	# Ping 192.168.1.1 [ok]
 
 	# Disks managed by san or vbox (vbox = VirtualBox) :
 	# Press <enter> to select : san
-	# Or new value : 
+	# Or new value :
 
-	# Use virtual disk (enter vdi) or physical disk (enter full device name) : 
+	# Use virtual disk (enter vdi) or physical disk (enter full device name) :
 	# Press <enter> to select : vdi
-	# Or new value : 
+	# Or new value :
 
 	# Network interfaces
 	12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
@@ -204,7 +209,7 @@
 
 	# Network interface to used for internet access.
 	# Press <enter> to select : eth0
-	# Or new value : 
+	# Or new value :
 
 	# =======================================================================================================
 	12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
