@@ -72,7 +72,7 @@
 		`daisy` est l'identifiant qui devra être fourni à tous les autres scripts.
 
 		Paramètres :
-		
+
 		`-rel` permet de choisir la version d'Oracle 12.1 ou 12.2
 
 		`-standby=name` indiquer le nom du serveur standy à créer, pas pour les RACs.
@@ -129,7 +129,7 @@
 		La dernière ligne indique le prochain script à lancer avec les arguments
 		qui conviennent, tous les scripts donnent cette indication.
 
-	* Définition d'un RAC 2 nœuds : 
+	* Définition d'un RAC 2 nœuds :
 
 		**Note :** avec la 12cR2 il faut de la RAM.
 
@@ -147,7 +147,7 @@
 		# LUNs hosted by : K2 protocol iSCSI
 		# ORACLE_HOME FS : ocfs2 : heartbeat on eth1/66.60.60.100
 
-		# Node #1 RAC : 
+		# Node #1 RAC :
 		#       Server name     srvdaisy01       : 192.250.240.100
 		#       VIP             srvdaisy01-vip   : 192.250.240.101
 		#       Interco RAC     srvdaisy01-rac   : 66.60.20.100
@@ -244,4 +244,7 @@
 	* [Suivre les instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
 	qui automatisent l'ensemble des tâches de manière transparente.
 
-	* DIY informations sur l'infra [ici](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
+	* DIY : pour obtenir des informations sur l'infra (disques, réseau, etc) [documentation ici](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
+
+		_Note :_ pour l'installation du Grid Infra utilisé le réseau `66.60.20.x`
+		et pas le réseau `66.60.60.x`.
