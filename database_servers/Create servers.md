@@ -35,8 +35,8 @@
 		* VM_NR_CPUS_FOR_RAC_DB_122
 
 		**Note :** 2 512Mb par VM est correcte sauf pour un RAC 12cR2, il faut
-		plus de mémoire sinon il y aura des lenteurs importantes (swap) et les
-		nœuds risquent de planter de temps à autre et `ACFS` est inutilisable.
+		plus de mémoire sinon il y aura des lenteurs importantes (swap) et
+		`ACFS` est inutilisable.
 
 		Il faut 2 CPUs, avec 1 seul plantage et lenteur.
 
