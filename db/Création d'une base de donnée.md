@@ -120,7 +120,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		MOUNTED  EXTERN  N         512   4096  1048576     32752    31117                0           31117              0             N  FRA/
 		````
 
-	- Base en RAC :
+	- Base RAC :
 
 		```c
 		# ==============================================================================
