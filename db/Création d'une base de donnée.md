@@ -19,8 +19,8 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	**Note :** avec Oracle 12.1 le `Wallet Manager` est utilisé, mais pas avec
-	Oracle 12.2 lorsque le Grid Infra est installé, sinon la base ne peut plus démarrer.
+	**Note :** Le `Wallet Manager` n'est pas utilisé avec un standalone 12.2 et
+	le Grid Infra car la base ne peut pas démarrer.
 
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
