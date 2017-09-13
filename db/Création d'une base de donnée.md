@@ -19,7 +19,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	**Note :** Le `Wallet Manager` n'est pas utilisé avec un standalone 12.2 et
+	**Note :** Le `Wallet Manager` n'est pas utilisé avec une standalone 12.2 et
 	le Grid Infra car la base ne peut pas démarrer.
 
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
