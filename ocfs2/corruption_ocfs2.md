@@ -10,14 +10,4 @@
 	* monter `/u02` : `mount /u02`
 	* Vérifier si `/u02` est en RW : `mount | grep u02`
 
-* Si les erreurs persistent
-
-	Sur tous les nœuds : `mount /u02`
-
-	Sur une des nœuds :
-	```
-	$ cd plescripts/database_servers/
-	$ ./uninstall.sh -oracle
-	```
-
-	
+	Le scripts `plescripts/db/ocfs2_fsck.sh` automatise le tout.
