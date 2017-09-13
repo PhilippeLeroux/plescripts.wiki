@@ -134,7 +134,9 @@
 
 	* Ouvrir le port 53 pour que les VMs puissent monter les répertoires
 
-		Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`.
+		Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
+		elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
+		entre elles et le virtual-host.
 
 		Dans le firewall de votre OS, placer cette interface dans une zone interne. Une fois fait
 		tous les ports seront ouverts.
