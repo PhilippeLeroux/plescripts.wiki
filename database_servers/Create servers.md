@@ -22,7 +22,7 @@
 
 	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
 
-		Variables pour ajuste la mémoire :
+		Variables pour ajuster la mémoire :
 		* VM_MEMORY_MB_FOR_SINGLE_DB_121
 		* VM_MEMORY_MB_FOR_RAC_DB_121
 		* VM_MEMORY_MB_FOR_SINGLE_DB_122
