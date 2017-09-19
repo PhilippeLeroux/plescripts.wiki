@@ -18,11 +18,12 @@
 
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
 
-	Dès valeurs par défaut sont définies, mais elles peuvent être modifiées.
+	Dès valeurs par défaut sont définies, elles conviennent pour des VMs sur desktop
+	avec un i5 et 8Gb de mémoire. Ces valeurs peuvent être modifiées.
 
-	* La valeur des paramètres peut être affichée : `./update_local_cfg.sh -h`
+	* La valeur des variables peuvent être affichées : `./update_local_cfg.sh -h`
 
-		Variables pour ajuster la mémoire :
+		Variables pour ajuster la mémoire (Unité Mb) :
 		* VM_MEMORY_MB_FOR_SINGLE_DB_121
 		* VM_MEMORY_MB_FOR_RAC_DB_121
 		* VM_MEMORY_MB_FOR_SINGLE_DB_122
@@ -34,9 +35,8 @@
 		* VM_NR_CPUS_FOR_SINGLE_DB_122
 		* VM_NR_CPUS_FOR_RAC_DB_122
 
-		**Note :** 2 512Mb par VM est correcte sauf pour un RAC 12cR2, il faut
-		plus de mémoire sinon il y aura des lenteurs importantes (swap) et
-		`ACFS` est inutilisable.
+		*Note :* 2 512Mb par VM est correcte sauf pour un RAC 12cR2, si l'on
+		souhaite utiliser `ACFS`.
 
 		Il faut 2 CPUs, avec 1 seul plantage et lenteur.
 
@@ -46,7 +46,7 @@
 		$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
 		```
 
-	* Pour restaurer la configuration par défaut supprimer le fichier `~/plescripts/local.cfg`.
+	* Ne jamais supprimer le fichier `~/plescripts/local.cfg`
 
 	Attention aucun contrôle sur la validité des paramètres n'est effectué, si un
 	paramètre est invalide les scripts échoueront.
@@ -77,7 +77,7 @@
 
 		`-standby=name` indiquer le nom du serveur standy à créer, pas pour les RACs.
 
-		`-storage=FS` le grid ne sera pas installé, utilisation de xfs.
+		`-storage=FS` le grid ne sera pas installé, les datafiles seront sur un FS.
 
 		`-max_nodes=X` X correspond au nombre de nœud d'un RAC.
 

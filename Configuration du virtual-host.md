@@ -8,288 +8,229 @@
 
 ### Configuration du virtual-host
 
-* Logiciels utilisés et devant être dans `PATH` :
-	* VirtualBox : la commande VBoxManage doit être dans le PATH.
-	* nc (from the netcat-openbsd package)
-	* ssh
-	* git (optionnel)
-	* tmux (optionnel)
+#### Logiciels utilisés et devant être dans `PATH` :
+* VirtualBox : la commande VBoxManage doit être dans le PATH.
+* nc (from the netcat-openbsd package)
+* ssh
+* git (optionnel)
+* tmux (optionnel)
 
-* Répertoires
+#### Téléchargement du dépôt `plescripts`
 
-	* Cloner le dépôt dans le répertoire `~/plescripts`
+Cloner le dépôt dans le répertoire `~/plescripts`
+```
+$ cd $HOME
+$ git clone https://github.com/PhilippeLeroux/plescripts.git
+```
 
-		```
-		$ cd $HOME
-		$ git clone https://github.com/PhilippeLeroux/plescripts.git
-		```
+Si `git` n'est pas installé, télécharger l'archive zip depuis github et
+l'extraire dans le répertoire `$HOME/plescripts`
 
-		Si `git` n'est pas installé, télécharger l'archive zip depuis github et
-		l'extraire dans le répertoire `$HOME/plescripts`
+Ajouter le répertoire `~/plescripts/shell` dans le PATH, ou bien effectuer
+la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
 
-	* Version d'Oracle
 
-		Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
+#### Téléchargement et extraction des binaires Oracle.
 
-		Par défaut c'est la version `12.1.0.2` qui est activée, pour activer la version
-		`12.2.0.1` exécuter les commandes suivantes :
+* Version d'Oracle
+
+	Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
+
+	Par défaut c'est la version `12.1.0.2` qui est activée, pour activer la version
+	`12.2.0.1` exécuter les commandes suivantes :
+	```
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
+	```
+
+	Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger
+	les `zips` `12.1.0.2` et inversement.
+
+* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
+	* linuxamd64_12102_database_1of2.zip
+	* linuxamd64_12102_database_2of2.zip
+	* linuxamd64_12102_grid_1of2.zip
+	* linuxamd64_12102_grid_2of2.zip
+
+	Dézipper tous les fichiers zip.
+
+	Contenu du répertoire après extraction :
+	```
+	$ ls -1  ~/oracle_install/12.1/database
+	install
+	response
+	rpm
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+
+	$ ls -1  ~/oracle_install/12.1/grid/
+	install
+	response
+	rpm
+	runcluvfy.sh
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+	```
+
+* Oracle [12.2](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle12c-linux-12201-3608234.html)
+
+	* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+
+	* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
+
+* Oracle Linux 7.4, 2 façons pour récupérer l'image ISO :
+
+	* Télécharger [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+	ne sélectionner que la première ISO :
+
+		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
+
+		Pour les versions 7.3 et 7.2 télécharger l'ISO correspondante.
+
+	* Le script `wget_ol74_iso.sh` permet de télécharger l'ISO, les identifiants
+	Oracle sont à saisir :
 		```
 		$ cd ~/plescripts
-		$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
+		$ ./wget_ol74_iso.sh
+		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
+		SSO Password:
+		[...]
+		```
+		Une fois le téléchargement terminé, déplacer l'ISO :
+		```
+		$ mkdir -p ~/ISO/oracle_linux_7
+		$ mv V921569-01.iso ~/ISO/oracle_linux_7
 		```
 
-		Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger
-		les `zips 12.1.0.2` et inversement.
+		Pour les versions 7.3 et 7.2 utiliser le script `wget_ol73_iso.sh` ou `wget_ol72_iso.sh`.
 
-	* Oracle 12.1 copier dans le répertoire `~/oracle_install/12.1` les [zips](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html) :
-		* linuxamd64_12102_database_1of2.zip
-		* linuxamd64_12102_database_2of2.zip
-		* linuxamd64_12102_grid_1of2.zip
-		* linuxamd64_12102_grid_2of2.zip
+		Avec la 7.2 Oracle 12cR2 ne fonctionne pas.
 
-		Dézipper tous les fichiers zip.
+#### Réseaux
 
-		Contenu du répertoire après extraction :
-		```
-		$ ls -1  ~/oracle_install/12.1/database
-		install
-		response
-		rpm
-		runInstaller
-		sshsetup
-		stage
-		welcome.html
+* Le réseau public des VMs est `192.250.240.0/24`
 
-		$ ls -1  ~/oracle_install/12.1/grid/
-		install
-		response
-		rpm
-		runcluvfy.sh
-		runInstaller
-		sshsetup
-		stage
-		welcome.html
-		```
+* DNS ajouter un serveur de nom (nameserver) et son domaine :
+	* Domain `orcl`
+	* Adresse `192.250.240.3` qui correspondra à l'adresse du serveur DNS des VMs.
 
-	* Oracle [12.2](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle12c-linux-12201-3608234.html)
+	[Exemple de configuration avec Network Manager](https://github.com/PhilippeLeroux/plescripts/wiki/Exemples-d'ajout-d'un-nameserver)
 
-		* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+* Installer/Démarrer/configurer un serveur NFS
 
-		* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
+	Sous openSUSE la commande `sudo zypper install yast2-nfs-server` permet
+	d'installer un serveur NFS.
 
-	* Oracle Linux 7.4, 2 façons pour récupérer l'image ISO :
-
-		* Télécharger [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
-		ne sélectionner que la première ISO :
-
-			![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
-
-			Pour les versions 7.3 et 7.2 télécharger l'ISO correspondante.
-
-		* Le script `wget_ol74_iso.sh` permet de télécharger l'ISO, les identifiants
-		Oracle sont à saisir :
-			```
-			$ cd ~/plescripts
-			$ ./wget_ol74_iso.sh
-			SSO User Name:xxxxxxxxxxxx@yyyy.zzz
-			SSO Password:
-			[...]
-			```
-			Une fois le téléchargement terminé, déplacer l'ISO :
-			```
-			$ mkdir -p ~/ISO/oracle_linux_7
-			$ mv V921569-01.iso ~/ISO/oracle_linux_7
-			```
-
-			Pour les versions 7.3 et 7.2 utiliser le script `wget_ol73_iso.sh` ou `wget_ol72_iso.sh`.
-
-			Avec la 7.2 Oracle 12cR2 ne fonctionne pas.
-
-* Ajouter le répertoire `~/plescripts/shell` dans le PATH.
-
-	Ou bien effectuer la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
-
-* Réseaux :
-
-	* Le réseau public des VMs est `192.250.240.0/24`
-
-	* DNS ajouter un serveur de nom (nameserver) et son domaine :
-		* Domain `orcl`
-		* Adresse `192.250.240.3` qui correspondra à l'adresse du serveur DNS des VMs.
-
-		[Exemples de configuration](https://github.com/PhilippeLeroux/plescripts/wiki/Exemples-d'ajout-d'un-nameserver)
-
-	* Installer/Démarrer/configurer un serveur NFS
-
-		Sous openSUSE la commande `sudo zypper install yast2-nfs-server` permet
-		d'installer un serveur NFS.
-
-		Pour activer le serveur NFS :
-		```
-		$ sudo systemctl enable rpcbind
-		$ sudo systemctl start rpcbind
-		$ sudo systemctl enable nfs-server
-		$ sudo systemctl start nfs-server
-		```
-
-	* Ouvrir le port 53 pour que les VMs puissent monter les répertoires
-
-		Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
-		elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
-		entre elles et le virtual-host.
-
-		Dans le firewall de votre OS, placer cette interface dans une zone interne. Une fois fait
-		tous les ports seront ouverts.
-
-		Mais vous avez la possibilité de configurer des règles spécifiques,
-		dans ce cas ouvrez les ports 22 et 53, pour l'interface `vboxnet1`.
-
-	* Exporter, via NFS, les répertoires :
-		* `~/plescripts` en lecture écriture.
-		* `~/oracle_install/12.1` en lecture seule.
-		* `~/oracle_install/12.2` en lecture seule.
-
-		L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
-		le compte `root` des VMs exécute les scripts présents dans ce répertoire.
-
-		Exemple de configuration (`/home/kangs` correspond à mon répertoire `HOME`) :
-		```
-		$ cat /etc/exports
-		/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
-		/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
-		/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
-		```
-
-		Recopier le fichier en changeant `/home/kangs`.
-
-		Pour rendre l'export effectif : `sudo exportfs -au && sudo exportfs -a && sudo exportfs`
-
-* Mise à jour du fichier `global.cfg`
-
-	Exécuter le script `configure_global.cfg.sh`
-
-	Pour chaque variable une valeur par défaut est proposée, si elle convient appuyer
-	sur `enter` sinon saisir une autre valeur.
-
-	Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
-	utilisé pour le `SAN` est virtuel ou physique (le disque physique sera complètement effacé) :
-	* Pour un disque virtuel : saisir `vdi`
-	* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
-	* Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
-
-	Exécution du script :
+	Pour activer le serveur NFS :
 	```
-	$ cd ~/plescripts
-	$ ./configure_global.cfg.sh
-	# VMs folder :
-	# Press <enter> to select : $HOME/VirtualBox VMs
-	# Or new value :
-	# Exists $HOME/VirtualBox VMs : [ok]
-
-	# Oracle Linux release : 7.2, 7.3, 7.4 :
-	# Press <enter> to select : 7.4
-	# Or new value :
-
-	# Exists $HOME/ISO/oracle_linux_7/V921569-01.iso : [ok]
-
-	# Gateway IP (Box address) :
-	# Press <enter> to select : 192.168.1.1
-	# Or new value :
-	# Ping 192.168.1.1 [ok]
-
-	# Disks managed by san or vbox (vbox = VirtualBox) :
-	# Press <enter> to select : san
-	# Or new value :
-
-	# Use virtual disk (enter vdi) or physical disk (enter full device name) :
-	# Press <enter> to select : vdi
-	# Or new value :
-
-	# Network interfaces
-	12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
-	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-
-	# Network interface to used for internet access.
-	# Press <enter> to select : eth0
-	# Or new value :
-
-	# =======================================================================================================
-	12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
-
-	12h28> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
-
-	12h28> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
-
-	12h28> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-	12h28> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
-
-	12h28> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=eth0/g' ~/plescripts/global.cfg
-
-	12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
-	12h28> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
+	$ sudo systemctl enable rpcbind
+	$ sudo systemctl start rpcbind
+	$ sudo systemctl enable nfs-server
+	$ sudo systemctl start nfs-server
 	```
 
-	**Ne pas continuer s'il y a des erreurs, les corriger et relancer le script.**
+* Ouvrir le port 53 pour que les VMs puissent monter les répertoires
 
-* Valider la configuration du virtual-host exécuter : `./validate_config.sh`
+	Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
+	elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
+	entre elles et le virtual-host.
 
-	Exemple de sortie :
+	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted).
+	Une fois fait tous les ports seront ouverts.
 
+	En bref, il faut que les ports 22 et 53 soient ouverts, pour l'interface `vboxnet1`.
+
+* Exporter, via NFS, les répertoires :
+	* `~/plescripts` en lecture écriture.
+	* `~/oracle_install/12.1` en lecture seule.
+	* `~/oracle_install/12.2` en lecture seule.
+
+	L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
+	le compte `root` des VMs exécute les scripts présents dans ce répertoire.
+
+	Exemple de configuration (`/home/kangs` correspond à mon répertoire `HOME`) :
 	```
-	$ cd ~/plescripts
-	$ ./validate_config.sh
-	# =======================================================================================================
-	# Directory exists $HOME/plescripts [ok]
-
-	# =======================================================================================================
-	# Oracle 12.1 extracted :
-	# Exist $HOME/oracle_install/12.1/database/runInstaller [ok]
-
-	# Grid 12.1 extracted :
-	# Exist $HOME/oracle_install/12.1/grid/runInstaller [ok]
-
-	# =======================================================================================================
-	# Validate NFS exports from kangs on network 192.250.240.0 :
-	#   - $HOME/plescripts [ok]
-	#   - $HOME/oracle_install/12.1 [ok]
-
-	# =======================================================================================================
-	# ISO Oracle Linux 7.4 exists $HOME/ISO/oracle_linux_7/V921569-01.iso [ok]
-
-	# =======================================================================================================
-	# Validate gateway 192.168.1.1 [ok]
-
-	# =======================================================================================================
-	# Validate resolv.conf
-	#  - Test : search orcl [ok]
-	#  - Test : nameserver 192.250.240.3 [ok]
-
-	# =======================================================================================================
-	# $PATH contains $HOME/plescripts/shell [ok]
-
-	# Installed :
-	#   VBoxManage [ok]
-	#   nc         [ok]
-	#   ssh        [ok]
-	#   git        [ok]
-	#   tmux       [ok]
-
-	# =======================================================================================================
-	# ~/plescripts/configure_global.cfg.sh executed [ok]
-
-	# =======================================================================================================
-	09h48> ~/plescripts/shell/set_plescripts_acl.sh
-	# Positionne les acls sur ~/plescripts
-	09h48> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x $HOME/plescripts/
-
-	# =======================================================================================================
-	# Configuration [ok]
+	$ cat /etc/exports
+	/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
+	/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
+	/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
 	```
 
-	**Ne pas continuer s'il y a des sections en erreur.**
+	Recopier le fichier en changeant `/home/kangs`.
 
-	Si ce script échoue c'est que le script `configure_global.cfg.sh` ne c'est
-	pas correctement déroulé. La création et l'installation des VMs échoueront.
+	Pour rendre l'export effectif : `sudo exportfs -au && sudo exportfs -a && sudo exportfs`
+
+#### Mise à jour du fichier `global.cfg`
+
+Exécuter le script `configure_global.cfg.sh` qui posera diverses questions,
+a chaque question une valeur par défaut est proposée, si elle convient appuyer
+sur `enter` sinon saisir une autre valeur.
+
+Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
+utilisé pour le `SAN` est virtuel ou physique (le disque physique sera complètement effacé) :
+* Pour un disque virtuel : saisir `vdi`
+* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
+* Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
+
+Exécution du script :
+```
+$ cd ~/plescripts
+$ ./configure_global.cfg.sh
+# VMs folder :
+# Press <enter> to select : $HOME/VirtualBox VMs
+# Or new value :
+# Exists $HOME/VirtualBox VMs : [ok]
+
+# Oracle Linux release : 7.2, 7.3, 7.4 :
+# Press <enter> to select : 7.4
+# Or new value :
+
+# Exists $HOME/ISO/oracle_linux_7/V921569-01.iso : [ok]
+
+# Gateway IP (Box address) :
+# Press <enter> to select : 192.168.1.1
+# Or new value :
+# Ping 192.168.1.1 [ok]
+
+# Disks managed by san or vbox (vbox = VirtualBox) :
+# Press <enter> to select : san
+# Or new value :
+
+# Use virtual disk (enter vdi) or physical disk (enter full device name) :
+# Press <enter> to select : vdi
+# Or new value :
+
+# Network interfaces
+12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+
+# Network interface to used for internet access.
+# Press <enter> to select : eth0
+# Or new value :
+
+# =======================================================================================================
+12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
+
+12h28> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+
+12h28> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
+
+12h28> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
+12h28> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
+
+12h28> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=eth0/g' ~/plescripts/global.cfg
+
+12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
+12h28> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
+```
+
+**Ne pas continuer s'il y a des erreurs, les corriger et relancer le script.**
+
+Valider la configuration du virtual-host exécuter : `./validate_config.sh`
 
 --------------------------------------------------------------------------------
 

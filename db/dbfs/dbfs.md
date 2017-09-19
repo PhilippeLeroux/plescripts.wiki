@@ -31,14 +31,8 @@ La PDB contiendra un FS nommé `staging_area` qui sera visible de l'OS depuis le
 point de montage `/mnt/pdb01`. Le point de montage sera monté automatiquement à
 l'ouverture de la PDB et démonté à la fermeture de la base.
 
-Oracle 12.1, pour ne pas avoir à saisir de mot de passe, le 'Wallet Manager' est utilisé.
-
-Oracle 12.2 avec le Grid Infra d'installé, par défaut le `Wallet` n'est pas utiliser.
-* Pour l'utiliser ajouter l'option `-wallet=yes`, mais la base ne pourra plus démarrer automatiquement.
-* Pour pouvoir démarrer la base modifier dans sqlnet.ora la ligne `SQLNET.WALLET_OVERRIDE = TRUE` en `SQLNET.WALLET_OVERRIDE = FALSE`.
-
-  Une fois la base démarrer penser à remettre la valeur `TRUE` sinon le `CRS` ne
-  pourra pas démarrer la ressource `dbfs` et les connexions ne fonctionneront plus.
+Pour ne pas avoir à saisir de mot de passe, le 'Wallet Manager' est utilisé, sauf
+avec la 12.2 standalone avec le Grid Infra ou le Wallet ne fonctionne pas.
 
 #### Création du FS `staging_area` dans la PDB
 
@@ -84,6 +78,8 @@ décrite ci dessous.
 
 #### Rendre visible le FS `staging_area` depuis l'OS
 
+*Ce script est maintenant appeler par le script `create_dbfs.sh`.*
+
 Avec le compte `root` exécuter le script `configure_fuse_and_dbfs_mount_point.sh` :
 
 ```
@@ -109,6 +105,8 @@ Actuellement l'option `automount` n'est pas supportée par `fuse`.
 Sur un RAC le script s'exécute de lui-même sur les autres nœuds.
 
 #### Monter le FS à l'ouverture du PDB
+
+*Ce script est maintenant appeler par le script `configure_fuse_and_dbfs_mount_point`.*
 
 Si le grid n'est pas installé (base sur FS) le montage doit se faire manuellement
 depuis le compte `oracle` : `mount /mnt/pdb01`
