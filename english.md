@@ -123,11 +123,8 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 * Name of you network interface
 	```
 	$ ip link show|grep "state UP"
-	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	```
-
-	`vboxnet1` internal network for VMs
 
 	`eth0` is then name of my network interface.
 
@@ -149,9 +146,20 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 	For me it's `192.168.1.1`.
 
+* Read your domain name :
+	```
+	$ nmcli connection show Wired\ connection\ 1 | grep search
+	 ipv4.dns-search:                        home
+	```
+
+	My current domain is `home`
+
 * Update configuration
 
-	Replace `192.168.X.X` by your passerelle IP. Keep IPs order.
+	Replace `192.168.X.X` by your passerelle IP and `HHHH` by your current domain
+	name.
+
+	Keep IPs and domain name orders.
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
@@ -358,19 +366,11 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 #### Create standalone database server
 
-* Default memory for VM is 2,256 Mb for 12.1 and 4,096 Mb for 12.2, to update :
+* To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_SINGLE_DB_xxx`
+or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
 	```
 	$ cd ~/plescripts
 	$ ./update_local_cfg.sh -h
-	[ output skipped ]
-	```
-
-* Change disk manager.
-	
-	To manage disque with VirtualBox by default :
-	```
-	$ cd ~/plescripts
-	$ ./update_local_cfg.sh DISKS_HOSTED_BY=vbox
 	[ output skipped ]
 	```
 
@@ -403,8 +403,8 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 #### Create RAC database servers
 
-* To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_SINGLE_DB_xxx`
-or `VM_NR_CPUS_FOR_SINGLE_DB_121` see help :
+* To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_RAC_DB_xxx`
+or `VM_NR_CPUS_FOR_RAC_DB_xxx` see help :
 	```
 	$ cd ~/plescripts
 	$ ./update_local_cfg.sh -h
