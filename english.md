@@ -164,7 +164,7 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
-	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns-search orcl
+	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns-search "orcl HHHH"
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.ignore-auto-dns true
 	$ systemctl restart network
 	$ cat /etc/resolv.conf
