@@ -41,6 +41,9 @@ Releases 12.1, 12.2 or both
 		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
 		SSO Password:
 		[...]
+		```
+		And move ISO :
+		```
 		$ mkdir -p ~/ISO/oracle_linux_7
 		$ mv V921569-01.iso ~/ISO/oracle_linux_7
 		```
