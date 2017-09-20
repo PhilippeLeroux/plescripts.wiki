@@ -72,7 +72,7 @@ informations.
 Sur un RAC le script doit être exécuté sur un seul nœud, le 'wallet store' sera
 dupliqué sur les autres nœuds s'il n'est pas stocké sur un CFS.
 
-**Note :** Maintenant le script appel le script `root` via `su` qui lui-même appel le script `grid`.
+**Note :** Maintenant le script appel les scripts `root` et `grid` via `su`.
 L'exécution du script `root` pouvant être annulée, l'utilisation de ces scripts et
 décrite ci dessous.
 
@@ -106,7 +106,7 @@ Sur un RAC le script s'exécute de lui-même sur les autres nœuds.
 
 #### Monter le FS à l'ouverture du PDB
 
-*Ce script est maintenant appeler par le script `configure_fuse_and_dbfs_mount_point`.*
+*Ce script est maintenant appeler par le script `create_dbfs.sh`.*
 
 Si le grid n'est pas installé (base sur FS) le montage doit se faire manuellement
 depuis le compte `oracle` : `mount /mnt/pdb01`
