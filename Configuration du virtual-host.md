@@ -231,6 +231,58 @@ $ ./configure_global.cfg.sh
 **Ne pas continuer s'il y a des erreurs, les corriger et relancer le script.**
 
 Valider la configuration du virtual-host exécuter : `./validate_config.sh`
+```
+$ ./validate_config.sh
+# ====================================================================================================
+# Directory exists $HOME/plescripts [ok]
+
+# ====================================================================================================
+# Oracle 12.1 extracted :
+# Exist $HOME/oracle_install/12.1/database/runInstaller [ok]
+
+# Grid 12.1 extracted :
+# Exist $HOME/oracle_install/12.1/grid/runInstaller [ok]
+
+# ====================================================================================================
+# Validate NFS exports from kangs on network 192.250.240.0 :
+#   - $HOME/plescripts [ok]
+#   - $HOME/oracle_install/12.1 [ok]
+
+# ====================================================================================================
+# ISO Oracle Linux 7.4 exists $HOME/ISO/oracle_linux_7/V921569-01.iso [ok]
+
+# ====================================================================================================
+# Validate gateway 192.168.1.1 [ok]
+
+# ====================================================================================================
+# Validate resolv.conf
+#  - Test : search orcl [ok]
+#  - Test : nameserver 192.250.240.3 [ok]
+
+# ====================================================================================================
+# $PATH contains $HOME/plescripts/shell [ok]
+
+# Installed :
+#   VBoxManage [ok]
+#   nc         [ok]
+#   ssh        [ok]
+#   git        [ok]
+#   tmux       [ok]
+
+# ====================================================================================================
+# ~/plescripts/configure_global.cfg.sh executed [ok]
+
+# ====================================================================================================
+17h21> ~/plescripts/shell/set_plescripts_acl.sh
+# Positionne les acls sur ~/plescripts
+17h21> setfacl -R -d -m u:kangs:rwx,g:users:rwx,o::r-x $HOME/plescripts/
+
+# ====================================================================================================
+# Configuration [ok]
+```
+
+**Ne pas continuer s'il y a des erreurs, effectuer les correstions et relancer
+le script : `configure_global.cfg.sh`.**
 
 --------------------------------------------------------------------------------
 
