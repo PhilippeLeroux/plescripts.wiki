@@ -18,23 +18,25 @@ Table of Contents
 
 ###	Création d'un FS de type DBFS
 
+[Autre méthode peut être préférable](http://www.oracle.com/technetwork/database/availability/dbfs-data-guard-3127026.pdf)
+
 [Documentation DBFS](http://docs.oracle.com/database/121/ADLOB/adlob_client.htm#ADLOB45997)
 
 [Clusterware Administration](https://docs.oracle.com/database/121/CWADD/crschp.htm#CWADD91277)
 
 * Nom du CDC : `DAISY`
-* Nom de la PDB : `pdb01`
+* Nom du PDB : `pdb01`
 * Nom du service : `pdb01_oci`
 * Point de montage : `/mnt/pdb01`
 
-La PDB contiendra un FS nommé `staging_area` qui sera visible de l'OS depuis le
+Le PDB contiendra un FS nommé `staging_area` qui sera visible de l'OS depuis le
 point de montage `/mnt/pdb01`. Le point de montage sera monté automatiquement à
-l'ouverture de la PDB et démonté à la fermeture de la base.
+l'ouverture du PDB et démonté à la fermeture de la base.
 
 Pour ne pas avoir à saisir de mot de passe, le 'Wallet Manager' est utilisé, sauf
 avec la 12.2 standalone avec le Grid Infra ou le Wallet ne fonctionne pas.
 
-#### Création du FS `staging_area` dans la PDB
+#### Création du FS `staging_area` dans le PDB
 
 Avec le compte `oracle` exécuter le script `create_dbfs.sh` :
 
