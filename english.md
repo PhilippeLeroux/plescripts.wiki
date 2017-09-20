@@ -48,12 +48,13 @@ Releases 12.1, 12.2 or both
 ###	Setup the virtual-host
 #### Oracle version
 
-Default release is 12.1. If you want only 12.2 enable it :
+Default release is 12.1. If you want 12.2 enable it :
 ```
 $ cd ~/plescripts
 $ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
 ```
-You can skip instructions for Oracle 12.1.
+You can skip instructions for Oracle 12.1 if 12.2 is enable, and you can skip
+instructions for 12.2 if 12.1 is enable.
 
 #### Directories :
 * Extract zips for Oracle 12.1
@@ -123,10 +124,10 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 * Name of you network interface
 	```
 	$ ip link show|grep "state UP"
-	4: vboxnet1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 	```
 
-	`eth0` is then name of my network interface.
+	`eth0` is the name of my network interface.
 
 * Connection name for your NIC :
 
@@ -159,7 +160,7 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 	Replace `192.168.X.X` by your passerelle IP and `HHHH` by your current domain
 	name.
 
-	Keep IPs and domain name orders.
+	Keep IPs and domain names orders.
 
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
