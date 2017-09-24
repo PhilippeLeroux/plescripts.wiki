@@ -35,8 +35,12 @@
 		* VM_NR_CPUS_FOR_SINGLE_DB_122
 		* VM_NR_CPUS_FOR_RAC_DB_122
 
-		*Note :* 2 512Mb par VM est correcte sauf pour un RAC 12cR2, si l'on
-		souhaite utiliser `ACFS`.
+		*Note :* 2 512 Mb par VM est correcte sauf pour un RAC 12cR2, si vous le
+		pouvez attribuer 4 096 Mb par VM :
+		```
+		$ cd ~/plescripts
+		$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_RAC_DB_122=4096
+		```
 
 		Il faut 2 CPUs, avec 1 seul plantage et lenteur.
 
