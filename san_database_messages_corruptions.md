@@ -119,5 +119,4 @@ sept. 06 15:56:24 K2.orcl kernel: eth1: zero gso size.
 #### Résolution
 Le problème est résolu en passant le serveur d'infra sur le noyau redhat.
 
-Pour les bases sur des FS de type `xfs`, il est aussi nécessaire d'ajouter
-l'option `nobarrier`.
+Ajouter l'option nobarrier pour les FS était pas bien malin.

@@ -3,10 +3,10 @@ Table of Contents
 
   * [Scripts](#scripts)
 	* [Espace disque](#espace-disque)
-	* [Taille mémoire de la base : memory_target](#taille-mémoire-de-la-base--memory_target)
+	* [Ajustement de memory_max_target](#ajustement-de-memory_max_target)
 	* [Création d'un PDB](#création-dun-pdb)
 	* [Suppression d'un PDB](#suppression-dun-pdb)
-	* [BUG](#bug)
+	* [BUG 12.2 single database   ASM   Wallet Manager.](#bug-122-single-database--asm--wallet-manager)
   * [Descriptions des étapes](#descriptions-des-étapes)
 	* [Création d'un PDB](#création-dun-pdb-1)
 	* [Création des services](#création-des-services)
@@ -40,28 +40,28 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 	```
 * Pour ajouter des disques voir [ici](https://github.com/PhilippeLeroux/plescripts/wiki/01-Ajout-de-disques-sur-des-DGs-Oracle)
 
-#### Taille mémoire de la base : `memory_target`
+#### Ajustement de `memory_max_target`
 S'il y a trop de PDBs, la création du PDB peut échouer.
 
-Pour vérifier si la taille mémoire de la base peut être augementée :
+Pour vérifier si la taille mémoire de la base peut être augmentée :
 ```
 oracle@srvorion01:ORION:db> ./set_memory_target_to.sh
-# OS free memory : 259.63Mb
-# shm total      : 1.20Gb
-# shm available  : 687.00Mb
-# memory_target  : 800.00Mb, maximum : 1.14Gb (1,166Mb)
+# OS free memory    : 259.63Mb
+# shm total         : 1.20Gb
+# shm available     : 687.00Mb
+# memory_max_target : 800.00Mb, maximum : 1.14Gb (1,166Mb)
 ```
-Dans cette exemple `memory_target` peut être augementé.
+Dans cette exemple `memory_max_target` peut être augementé.
 
 Pour l'augmenter au maximum, exécuter :
 ```
 oracle@srvorion01:ORION:db> ./set_memory_target_to.sh -val=max -apply
-# OS free memory : 296.34Mb
-# shm total      : 1.20Gb
-# shm available  : 687.00Mb
-# memory_target  : 800.00Mb, maximum : 1.14Gb (1,166Mb)
+# OS free memory    : 296.34Mb
+# shm total         : 1.20Gb
+# shm available     : 687.00Mb
+# memory_max_target : 800.00Mb, maximum : 1.14Gb (1,166Mb)
 
-# set memory_target to 1.14Gb : increase of 366.60Mb
+# set memory_max_target to 1.14Gb : increase of 366.60Mb
 
 # =======================================================================================
 14h41> sqlplus -s sys/Oracle12 as sysdba
@@ -72,7 +72,7 @@ Fichier cree.
 
 Ecoule : 00 :00 :00.00
 
-SQL> alter system set memory_target=1223268762 scope=spfile sid='*';
+SQL> alter system set memory_max_target=1223268762 scope=spfile sid='*';
 
 Systeme modifie.
 
@@ -94,6 +94,7 @@ oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
 les bases ne peuvent pas démarrer. Pour les RAC ou une standalone sur FS pas de
 problèmes.
 
+
 Pour chaque PDB sont créés :
 * 2 ou 4 services :
 	* `pdb12_oci` : pour les connexions oci.
@@ -114,7 +115,9 @@ Pour chaque PDB sont créés :
 	Dans le cas d'un RAC l'alias `syspdb12` n'utilise pas la `scan` mais le nom du
 	serveur local.
 
-	Pour ne pas utiliser le Wallet ajouter l'option `-wallet=no`
+	Le paramètre `-wallet=no|yes` permet d'utiliser ou pas le Wallet.
+	Pour définir la valeur par défaut de ce paramètre, exporter dans le profile
+	d'Oracle la variable `WALLET` avec comme valeur `yes` ou `no`.
 
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
@@ -137,9 +140,8 @@ Le script met à jour :
 * le `wallet` Oracle
 * Si un `dbfs` existe toutes les ressources associées sont supprimées.
 
-#### BUG
-Avec le Wallet Manager pour démarrer une base avec `sqlplus` si le Grid Infra
-est utilisé (il n'y a pas de problème sans le Grid Infra).
+#### BUG 12.2 single database + ASM + Wallet Manager.
+Il n'est plus possible de démarrer  une base avec `sqlplus`.
 
 Le CDC `tchouri` contient un PDB `pdb1414`, le compte sys de `pdb1414` est
 enregistré dans le Wallet Manager :
