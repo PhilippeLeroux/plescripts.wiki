@@ -17,6 +17,9 @@ Se connecter sur le serveur K2 : `ssh root@K2`
 
 Le script `add_disk_to_vg.sh` ajoute automatiquement le premier disque inutilisé.
 
+*Note :* Avec le noyau UEK les disques utilisent par défaut le scheduler `deadline`,
+le noyau Redhat utilise par défaut le scheduler `cfq`.
+
 ```
 [root@K2 ~]# cd ~/plescripts/san
 [root@K2 san]# ./add_disk_to_vg.sh -device=auto -vg=asm01 -io_scheduler=cfq
