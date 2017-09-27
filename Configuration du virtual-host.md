@@ -114,6 +114,15 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Le réseau public des VMs est `192.250.240.0/24`
 
+* Firewall, placer l'interface réseau `vboxnet1` dans une zone interne.
+
+	Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
+	elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
+	entre elles et le virtual-host.
+
+	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted),
+	ce qui permettra aux VMs de monter des répertoires via NFS.
+
 * DNS ajouter un serveur de nom (nameserver) et son domaine :
 	* Domain `orcl`
 	* Adresse `192.250.240.3` qui correspondra à l'adresse du serveur DNS des VMs.
@@ -132,17 +141,6 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	$ sudo systemctl enable nfs-server
 	$ sudo systemctl start nfs-server
 	```
-
-* Ouvrir le port 53 pour que les VMs puissent monter les répertoires
-
-	Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
-	elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
-	entre elles et le virtual-host.
-
-	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted).
-	Une fois fait tous les ports seront ouverts.
-
-	En bref, il faut que les ports 22 et 53 soient ouverts, pour l'interface `vboxnet1`.
 
 * Exporter, via NFS, les répertoires :
 	* `~/plescripts` en lecture écriture.

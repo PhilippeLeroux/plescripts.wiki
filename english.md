@@ -178,6 +178,8 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 	```
 
 #### NFS
+* Firewall : put iface `vboxnet1` in a trusted zone.
+
 * Install packages `rcpbind` & `nfs-server`
 
 * Enable NFS server :
