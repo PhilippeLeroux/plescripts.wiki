@@ -36,10 +36,6 @@ Sur mon `virtual-host`, mon compte est configuré pour lancer des commandes `roo
 via `sudo` sans qu'il soit nécessaire de saisir son mot passe.
 [Exemple de configuration sur openSUSE](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
 
-Pour commencer il faut créer une VM avec une configuration minimum et installer OL7.
-Cette VM sera utilisée pour créer les 2 VMs `orclmaster` et `K2`. L'installation d'OL7
-ne se fait qu'une seule fois.
-
 Le script `00_create_install_iso.sh` va créer une ISO bootable configurée par kickstart.
 La commande `sudo` est utilisée par le script, le mot de passe `root` du `virtual-host`
 peut être demandé.
