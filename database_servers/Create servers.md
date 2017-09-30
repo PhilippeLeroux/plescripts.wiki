@@ -87,7 +87,8 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 		`-max_nodes=X` X correspond au nombre de nœud d'un RAC.
 
-		`-luns_hosted_by=vbox|san` vbox les disques sont gérés par Virtual Box
+		`-luns_hosted_by=vbox|san` `vbox` les disques sont gérés par Virtual Box
+		`san` par le serveur K2.
 
 		```c
 		$ cd ~/plescripts/database_servers
