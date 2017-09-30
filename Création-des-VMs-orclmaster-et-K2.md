@@ -146,6 +146,10 @@ trusted
 * Zone public : internet
 * Zone trusted : les réseaux internes des VMs.
 
+L'interface `eth2` est fermée par défaut, le script `~/plescripts/yum/sync_oracle_repository.sh`
+l'ouvre avant de synchroniser le dépôt et la referme une fois la synchronisation
+faite.
+
 __Note personnel :__
 
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de
