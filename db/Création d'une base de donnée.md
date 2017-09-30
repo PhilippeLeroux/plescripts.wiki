@@ -69,7 +69,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 		création d'une base `daisy` aura 2 instances `DAISY_1` et `DAISY_2`.
 
 	 - `-serverPoolName` : dans le cas d'un RAC 'Policy Managed' permet de spécifier
-	 le nom du 'pool' qui, par défaut, est `poolAllNodes`.
+	 le nom du 'pool' qui par défaut est `poolAllNodes`.
 
 	Une sauvegarde est lancée avec `rman` une fois la base créée.
 
