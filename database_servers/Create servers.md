@@ -8,6 +8,8 @@
 
 ### Création de nouveaux serveurs
 
+Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/Synchronisation-du-d%C3%A9p%C3%B4t-Oracle)
+
 1. Définir la version d'Oracle à utiliser :
 
 	Soit la 12.1.0.2 ou la 12.2.0.1 :
