@@ -30,7 +30,7 @@ passe `root` du virtual-host sera demandé.
 
 --------------------------------------------------------------------------------
 
-### Création de la VM de démarrage et installation d'Oracle Linux 7
+### Création et configuration de l'ISO Oracle Linux 7
 
 Sur mon `virtual-host`, mon compte est configuré pour lancer des commandes `root`
 via `sudo` sans qu'il soit nécessaire de saisir son mot passe.
@@ -97,6 +97,8 @@ mount: /dev/loop0 is write-protected, mounting read-only
 ```
 
 Le script s'exécute en ~10mn.
+
+### Création de la VM de démarrage
 
 Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actions suivantes :
 
