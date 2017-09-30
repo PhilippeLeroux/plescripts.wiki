@@ -4,11 +4,9 @@ Table of Contents
   * [Visualiser la configuration :](#visualiser-la-configuration-)
   * [Monter le répertoire d'installation Oracle](#monter-le-répertoire-dinstallation-oracle)
   * [Connection aux serveurs](#connection-aux-serveurs)
-  * [Visualisation de la configuration DNS :](#visualisation-de-la-configuration-dns-)
-  * [Visualisation de la configuration SAN](#visualisation-de-la-configuration-san)
   * [Gestion des disques :](#gestion-des-disques-)
     * [12.1 les disques sont gérés avec oracleasm](#121-les-disques-sont-gérés-avec-oracleasm)
-    * [12.2 les disques sont gérés avec AFD](#122-les-disques-sont-gérés-avec-afd)
+    * [12.2 lister les disques disponibles](#122-lister-les-disques-disponibles)
   * [Conformité RAC](#conformité-rac)
   * [Description du réseau](#description-du-réseau)
 
