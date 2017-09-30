@@ -82,6 +82,21 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
+	Contenu du répertoire après extraction :
+	```
+	$ ls -1 ~/oracle_install/12.2/database
+	install
+	response
+	rpm
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+
+	$ ls -1 ~/oracle_install/12.2/grid
+	linuxx64_12201_grid_home.zip
+	```
+
 * Oracle Linux 7.4, 2 façons pour récupérer l'image ISO :
 
 	* Télécharger [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)

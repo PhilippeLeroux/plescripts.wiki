@@ -107,8 +107,26 @@ instructions for 12.2 if 12.1 is enable.
 
 * For Oracle 12cR2 copy and extract `linuxx64_12201_database.zip` to `~/oracle_install/12.2/database`
 
+	Directory content after extraction :
+	```
+	$ ls -1 ~/oracle_install/12.2/database
+	install
+	response
+	rpm
+	runInstaller
+	sshsetup
+	stage
+	welcome.html
+	```
+
 * For Oracle Grid 12cR2 : copy `linuxx64_12201_grid_home.zip` to directory `~/oracle_install/12.2/grid`
 , don't unzip it.
+
+	Directory content after extraction :
+	```
+	$ ls -1 ~/oracle_install/12.2/grid
+	linuxx64_12201_grid_home.zip
+	```
 
 * Copy to `~/ISO/oracle_linux_7` file `V921569-01.iso` (Oracle Linux 7)
 
