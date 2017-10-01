@@ -1,5 +1,12 @@
 ##	Configuration d'un serveur de temps
 
+### Synchronisation
+Il est préférable d'utiliser le virtual-host comme serveur de temps, c'est
+beaucoup plus efficace que d'utiliser le serveur d'infra K2.
+
+Utiliser le serveur K2 comme serveur de temps uniquement si le virtual-host
+ne possède pas de serveur NTP.
+
 ###	Aide mémoire ntpq -p
 ```
      remote           refid      st t when poll reach   delay   offset  jitter
@@ -43,9 +50,6 @@ The first character displayed in the table (Select Field tally code) is a state 
 
 ### Problèmes rencontrés avec Linux 7
 
-Les problèmes décrient sont particulièrement visible si le virtual-host a peu
-de CPUs.
-
 * chrony
 
 	À partir de Linux 7 `chrony` est installé par défaut, pour pouvoir utiliser
@@ -54,6 +58,10 @@ de CPUs.
 	2 démons.
 
 * ntp
+
+	_Note :_ les problèmes avec ntp sont beaucoup plus fréquents quand le serveur
+	de temps est une autre VM. Utiliser le virtual-host comme serveur de temps
+	diminue les problèmes.
 
 	Fonctionne très mal sur des VMs si le virtual-host est peu puissant, au
 	démarrage de la VM l'OS a plus de 1 seconde d'avance et le temps fait des
@@ -65,15 +73,15 @@ de CPUs.
 
 * Synchro par VBox
 
-	Synchroniser par VBox n'est pas une bonne idée, il ne contre pas la dérive du
-	temps mais ajuste périodiquement l'heure du guest.
+	Synchroniser par VBox n'est pas une bonne idée, l'ajustement de l'horloge est
+	trop brutale.
 
 	Par exemple :
 	```
 	VBoxManage guestproperty set <VM NAME> "/VirtualBox/GuestAdd/VBoxService/--timesync-set-threshold" 1
 	```
-	N'est pas une bonne idée, il y aura constamment des 'timeout'. (De plus il est
-	nécessaire de compiler les 'Guest Additions' à chaque mise à jour du noyau.)
+	N'est pas une bonne idée, il y aura constamment des 'timeout'. De plus il est
+	nécessaire de compiler les 'Guest Additions' à chaque mise à jour du noyau.
 
 Description du problème du temps [par RedHat](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-KVM_guest_timing_management.html)
 
