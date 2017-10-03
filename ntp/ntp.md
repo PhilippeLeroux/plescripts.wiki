@@ -7,6 +7,14 @@ beaucoup plus efficace que d'utiliser le serveur d'infra K2.
 Utiliser le serveur K2 comme serveur de temps uniquement si le virtual-host
 ne possède pas de serveur NTP.
 
+### Désynchronisation fréquentes
+Si les serveurs se désyncronise trop souvent if faut stopper complètement
+Virtual Box et le redémarrer.
+
+Utiliser le script `~/plescripts/virtualbox/restart_vboxdrv.sh`, avant de lui
+confirmer de tout redémarrer être sur que plus aucun processus Virtual Box n'est
+actif.
+
 ###	Aide mémoire ntpq -p
 ```
      remote           refid      st t when poll reach   delay   offset  jitter

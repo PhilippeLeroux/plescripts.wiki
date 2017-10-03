@@ -186,12 +186,10 @@ Ex :
 ```
 
 Par défaut les serveurs n'ont pas d'accès à internet, pour leur donner l'accès :
-* Sur le serveur K2 : `ip link set eth2 up`
-* Sur le serveur de BDD : `nmcli connection modify eth0 ipv4.gateway 192.250.240.3`
+* `nmcli connection modify eth0 ipv4.gateway 192.250.240.3`
 
 Pour fermer l'accès :
-* Sur le serveur K2 : `ip link set eth2 down`
-* Sur le serveur de BDD : `nmcli connection modify eth0 ipv4.gateway ""`
+* `nmcli connection modify eth0 ipv4.gateway ""`
 
 Redémarrer le réseau pour que la modification soit prise en compte.
 
