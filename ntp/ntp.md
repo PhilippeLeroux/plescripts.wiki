@@ -8,7 +8,7 @@ Utiliser le serveur K2 comme serveur de temps uniquement si le virtual-host
 ne possède pas de serveur NTP.
 
 ### Désynchronisation fréquentes
-Si les serveurs se désyncronise trop souvent if faut stopper complètement
+Si les serveurs se désynchronisent trop souvent if faut stopper complètement
 Virtual Box et le redémarrer.
 
 Utiliser le script `~/plescripts/virtualbox/restart_vboxdrv.sh`, avant de lui

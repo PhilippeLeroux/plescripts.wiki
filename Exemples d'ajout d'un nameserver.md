@@ -75,14 +75,9 @@ virtual-host puisse intéroger 2 serveurs DNS.
 
 #### openSUSE sans NetworkManager
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
-* `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl"`
-* `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
-* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1"`
-
-_Note :_ si je refais ce type de connexion, tester avec l'ajout de `home` et ne
-pas mettre `NETCONFIG_DNS_RESOLVER_OPTIONS` :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl home"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
+* `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1"`
 
 Redémarrer le réseau : `sudo systemctl restart network`
 
