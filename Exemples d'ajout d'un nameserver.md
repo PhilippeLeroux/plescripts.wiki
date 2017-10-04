@@ -71,6 +71,10 @@ virtual-host puisse intéroger 2 serveurs DNS.
 	nameserver 192.168.1.1
 	```
 
+* Options timeout:1 et attempts:1
+
+	Pas trouvé comment faire.
+
 --------------------------------------------------------------------------------
 
 #### openSUSE sans NetworkManager
