@@ -57,7 +57,6 @@ virtual-host puisse intéroger 2 serveurs DNS.
 	```
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns "192.250.240.3 192.168.X.X"
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.dns-search "orcl HHHH"
-	$ nmcli connection modify Wired\ connection\ 1 ipv4.ignore-auto-dns true
 	$ systemctl restart network
 	```
 
@@ -73,7 +72,19 @@ virtual-host puisse intéroger 2 serveurs DNS.
 
 * Options timeout:1 et attempts:1
 
-	Pas trouvé comment faire.
+	Préciser à NetworkManager de pas gérer le DNS :
+	```
+	$ nmcli connection modify Wired\ connection\ 1 ipv4.ignore-auto-dns true
+	```
+
+	Éditer `/etc/resolv.conf` puis ajouter la ligne `options timeout:1 attempts:1`
+	```
+	$ cat /etc/resolv.conf
+	options timeout:1 attempts:1
+	search orcl home
+	nameserver 192.250.240.3
+	nameserver 192.168.1.1
+	```
 
 --------------------------------------------------------------------------------
 
