@@ -1,11 +1,10 @@
 ##	Configuration d'un serveur de temps
 
-### Synchronisation
-Il est préférable d'utiliser le virtual-host comme serveur de temps, c'est
-beaucoup plus efficace que d'utiliser le serveur d'infra K2.
+### Synchronisation LEAP / Virtual Box
 
-Utiliser le serveur K2 comme serveur de temps uniquement si le virtual-host
-ne possède pas de serveur NTP.
+Si dès problèmes de synchronisation deviennent fréquent il suffit de redémarrer
+Virtual Box. Le script `~/plescripts/virtualbox/restart_vboxdrv.sh` se charge
+de la faire correctement.
 
 ### Désynchronisation fréquentes
 Si les serveurs se désynchronisent trop souvent if faut stopper complètement
