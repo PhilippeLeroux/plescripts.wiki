@@ -33,16 +33,14 @@ $ ./install_grid[RELEASE].sh -db=daisy
 * Les 2 DGs `DATA` et `FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
 
 Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
-* Réduction de la mémoire ASM
+* Réduction de la mémoire d'ASM
 * Arrêt de certains services.
-* Suppression de `tfa`.
-* La base `MGMTDB` n'est pas crées.
+* Désactivation de `tfa`.
+* Désactivation de la base `MGMTDB`.
 
 La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
 si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.
 * Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
-* Le flag `-force_MGMTDB` force l'installation de la base `MGMTDB` en conservant
-les autres hacks.
 
 --------------------------------------------------------------------------------
 
@@ -81,8 +79,8 @@ $ ./install_oracle.sh -db=daisy
 
 * Oracle est installé en standalone ou cluster.
 * Edition par défaut
-	* 12.1 Enterprise Edition non modifiable.
-	* 12.2 Enterprise Edition par défaut ou Standard Edititon 2 (SE2) : `-edition=EE|SE2`
+	* 12.1 Enterprise Edition uniquement.
+	* 12.2 Enterprise Edition par défaut ou Standard Edititon 2 : `-edition=EE|SE2`
 * Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------
