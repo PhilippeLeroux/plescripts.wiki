@@ -24,7 +24,7 @@ $ git clone https://github.com/PhilippeLeroux/plescripts.git
 ```
 
 Si `git` n'est pas installé, télécharger l'archive zip depuis github et
-l'extraire dans le répertoire `$HOME/plescripts`
+l'extraire dans le répertoire `~/plescripts`
 
 Ajouter le répertoire `~/plescripts/shell` dans le PATH, ou bien effectuer
 la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
