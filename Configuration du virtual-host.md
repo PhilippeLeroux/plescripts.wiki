@@ -104,7 +104,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
-		Pour les versions 7.3 et 7.2 télécharger l'ISO correspondante.
+		Une fois le téléchargement terminé, déplacer l'ISO dans `~/ISO/oracle_linux_7`
 
 	* Le script `wget_ol74_iso.sh` permet de télécharger l'ISO, les identifiants
 	Oracle sont à saisir :

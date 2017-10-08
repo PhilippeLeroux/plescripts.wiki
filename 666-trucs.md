@@ -262,9 +262,6 @@ _Marche pas ignorer la suite pour le moment._
 
 
 ### Message `net_ratelimit`
-[source](https://bani.com.br/2015/06/linux-getting-rid-of-net_ratelimit-n-callbacks-suppressed-messages/)
-
-Lien conservé, mais le message `kernel: net_ratelimit: 8 callbacks suppressed`
-n'apparaît plus sur les versions OL7.4.
+[ret_ratelimit](https://serverfault.com/questions/277009/what-does-net-ratelimit-44-callbacks-suppressed-mean-on-a-linux)
 
 --------------------------------------------------------------------------------
