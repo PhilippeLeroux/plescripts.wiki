@@ -104,7 +104,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
-		Une fois le téléchargement terminé, déplacer l'ISO dans `~/ISO/oracle_linux_7`
+		Une fois le téléchargement terminé, déplacer l'ISO dans le répertoire `~/ISO/oracle_linux_7`
 
 	* Le script `wget_ol74_iso.sh` permet de télécharger l'ISO, les identifiants
 	Oracle sont à saisir :
@@ -144,8 +144,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	les VMs à communiquer entre elles et le virtual-host.
 
 	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted),
-	ce qui permettra aux VMs de monter des répertoires via NFS, ou de synchroniser
-	leurs horloge sur le virtual-host.
+	ce qui permettra aux VMs de communiquer avec le virtual-host (NFS, NTP & co).
 
 * DNS ajouter un serveur de nom (nameserver) et son domaine :
 	* Domain `orcl`
