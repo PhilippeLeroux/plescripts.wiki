@@ -54,7 +54,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	Dézipper tous les fichiers zip.
 
-	Contenu du répertoire après extraction :
+	Contenu des répertoires après extraction :
 	```
 	$ ls -1  ~/oracle_install/12.1/database
 	install
@@ -82,7 +82,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
-	Contenu du répertoire après extraction :
+	Contenu des répertoires après extraction :
 	```
 	$ ls -1 ~/oracle_install/12.2/database
 	install
