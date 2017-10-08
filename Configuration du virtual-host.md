@@ -181,7 +181,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
 	```
 
-	Recopier le fichier en changeant `/home/kangs`.
+	Recopier le fichier en changeant `/home/kangs` par votre `$HOME`.
 
 	Pour rendre l'export effectif : `sudo exportfs -au && sudo exportfs -a && sudo exportfs`
 
