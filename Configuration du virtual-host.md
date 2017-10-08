@@ -131,12 +131,21 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Firewall, placer l'interface réseau `vboxnet1` dans une zone interne.
 
-	Par défaut l'interface réseau pour communiquer avec les VMs est `vboxnet1`,
-	elle est du type `Host-only`, elle autorise uniquement les VMs à communiquer
-	entre elles et le virtual-host.
+	Créer l'interface réseaux des VMs :
+	```
+	$ cd ~/plescripts/virtualbox
+	$ ./create_iface.sh -force_iface_name=vboxnet1
+	```
+
+	L'interface est `vboxnet1` car si un logiciel comme `genymotion` est installé
+	il détruit toute la configuration existante.
+
+	L'interface réseau `vboxnet1` est du type `Host-only`, elle autorise uniquement
+	les VMs à communiquer entre elles et le virtual-host.
 
 	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted),
-	ce qui permettra aux VMs de monter des répertoires via NFS.
+	ce qui permettra aux VMs de monter des répertoires via NFS, ou de synchroniser
+	leurs horloge sur le virtual-host.
 
 * DNS ajouter un serveur de nom (nameserver) et son domaine :
 	* Domain `orcl`
