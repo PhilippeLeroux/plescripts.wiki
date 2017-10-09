@@ -248,16 +248,16 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_oci on pluggable FOO (db = left).
 
 12h45> srvctl                               \
-		   add service -service pdbFOO_oci  \
-			   -pdb FOO -db left            \
-			   -role           primary      \
-			   -policy         automatic    \
-			   -failovertype   select       \
-			   -failovermethod basic        \
-			   -failoverretry  20           \
-			   -failoverdelay  3            \
-			   -clbgoal        long         \
-			   -rlbgoal        throughput
+            add service -service pdbFOO_oci \
+               -pdb FOO -db left            \
+               -role           primary      \
+               -policy         automatic    \
+               -failovertype   select       \
+               -failovermethod basic        \
+               -failoverretry  20           \
+               -failoverdelay  3            \
+               -clbgoal        long         \
+               -rlbgoal        throughput
 
 12h45> srvctl start service -service pdbFOO_oci -db left
 
@@ -275,14 +275,14 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_java on pluggable FOO (db = left)
 
 12h45> srvctl                                \
-		   add service -service pdbFOO_java  \
-			   -pdb FOO -db left             \
-			   -role             primary     \
-			   -policy           automatic   \
-			   -failovertype     SELECT      \
-			   -failovermethod   basic       \
-			   -failoverretry    30          \
-			   -failoverdelay    1
+            add service -service pdbFOO_java \
+               -pdb FOO -db left             \
+               -role             primary     \
+               -policy           automatic   \
+               -failovertype     SELECT      \
+               -failovermethod   basic       \
+               -failoverretry    30          \
+               -failoverdelay    1
 
 12h45> srvctl start service -service pdbFOO_java -db left
 
@@ -293,16 +293,16 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_stby_oci on pluggable FOO (db = left).
 
 12h45> srvctl                                    \
-		   add service -service pdbFOO_stby_oci  \
-			   -pdb FOO -db left                 \
-			   -role           physical_standby  \
-			   -policy         automatic         \
-			   -failovertype   select            \
-			   -failovermethod basic             \
-			   -failoverretry  20                \
-			   -failoverdelay  3                 \
-			   -clbgoal        long              \
-			   -rlbgoal        throughput
+            add service -service pdbFOO_stby_oci \
+               -pdb FOO -db left                 \
+               -role           physical_standby  \
+               -policy         automatic         \
+               -failovertype   select            \
+               -failovermethod basic             \
+               -failoverretry  20                \
+               -failoverdelay  3                 \
+               -clbgoal        long              \
+               -rlbgoal        throughput
 
 12h45> srvctl start service -service pdbFOO_stby_oci -db left
 
@@ -320,14 +320,14 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_stby_java on pluggable FOO (db = left)
 
 12h46> srvctl                                      \
-		   add service -service pdbFOO_stby_java   \
-			   -pdb FOO -db left                   \
-			   -role             physical_standby  \
-			   -policy           automatic         \
-			   -failovertype     SELECT            \
-			   -failovermethod   basic             \
-			   -failoverretry    30                \
-			   -failoverdelay    1
+            add service -service pdbFOO_stby_java  \
+               -pdb FOO -db left                   \
+               -role             physical_standby  \
+               -policy           automatic         \
+               -failovertype     SELECT            \
+               -failovermethod   basic             \
+               -failoverretry    30                \
+               -failoverdelay    1
 
 12h46> srvctl start service -service pdbFOO_stby_java -db left
 
@@ -343,16 +343,16 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_oci on pluggable FOO (db = right).
 
 12h46> srvctl                               \
-		   add service -service pdbFOO_oci  \
-			   -pdb FOO -db right           \
-			   -role           primary      \
-			   -policy         automatic    \
-			   -failovertype   select       \
-			   -failovermethod basic        \
-			   -failoverretry  20           \
-			   -failoverdelay  3            \
-			   -clbgoal        long         \
-			   -rlbgoal        throughput
+            add service -service pdbFOO_oci \
+               -pdb FOO -db right           \
+               -role           primary      \
+               -policy         automatic    \
+               -failovertype   select       \
+               -failovermethod basic        \
+               -failoverretry  20           \
+               -failoverdelay  3            \
+               -clbgoal        long         \
+               -rlbgoal        throughput
 
 12h46> ~/plescripts/db/add_tns_alias.sh -service_name=pdbFOO_oci -host_name=srvright01
 
@@ -368,14 +368,14 @@ oracle@srvleft01:LEFT:db> ./create_srv_for_dataguard.sh -db=left -pdbName=foo \
 # create service pdbFOO_java on pluggable FOO (db = right)
 
 12h46> srvctl                                \
-		   add service -service pdbFOO_java  \
-			   -pdb FOO -db right            \
-			   -role             primary     \
-			   -policy           automatic   \
-			   -failovertype     SELECT      \
-			   -failovermethod   basic       \
-			   -failoverretry    30          \
-			   -failoverdelay    1
+            add service -service pdbFOO_java \
+               -pdb FOO -db right            \
+               -role             primary     \
+               -policy           automatic   \
+               -failovertype     SELECT      \
+               -failovermethod   basic       \
+               -failoverretry    30          \
+               -failoverdelay    1
 
 Connection to srvright01 closed.
 
@@ -385,16 +385,16 @@ Connection to srvright01 closed.
 # create service pdbFOO_stby_oci on pluggable FOO (db = right).
 
 12h46> srvctl                                    \
-		   add service -service pdbFOO_stby_oci  \
-			   -pdb FOO -db right                \
-			   -role           physical_standby  \
-			   -policy         automatic         \
-			   -failovertype   select            \
-			   -failovermethod basic             \
-			   -failoverretry  20                \
-			   -failoverdelay  3                 \
-			   -clbgoal        long              \
-			   -rlbgoal        throughput
+            add service -service pdbFOO_stby_oci \
+               -pdb FOO -db right                \
+               -role           physical_standby  \
+               -policy         automatic         \
+               -failovertype   select            \
+               -failovermethod basic             \
+               -failoverretry  20                \
+               -failoverdelay  3                 \
+               -clbgoal        long              \
+               -rlbgoal        throughput
 
 12h46> srvctl start service -service pdbFOO_stby_oci -db right
 
@@ -412,14 +412,14 @@ Connection to srvright01 closed.
 # create service pdbFOO_stby_java on pluggable FOO (db = right)
 
 12h46> srvctl                                      \
-		   add service -service pdbFOO_stby_java   \
-			   -pdb FOO -db right                  \
-			   -role             physical_standby  \
-			   -policy           automatic         \
-			   -failovertype     SELECT            \
-			   -failovermethod   basic             \
-			   -failoverretry    30                \
-			   -failoverdelay    1
+            add service -service pdbFOO_stby_java  \
+               -pdb FOO -db right                  \
+               -role             physical_standby  \
+               -policy           automatic         \
+               -failovertype     SELECT            \
+               -failovermethod   basic             \
+               -failoverretry    30                \
+               -failoverdelay    1
 
 12h46> srvctl start service -service pdbFOO_stby_java -db right
 
