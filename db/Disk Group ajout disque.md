@@ -99,7 +99,8 @@ n'est pas détaillé `./add_disk.sh -h` fournit de l'aide.
 	```
 
 	Le script `create_oracleasm_disks_on_new_disks.sh` recherche les disques non utilisés
-	et sans partitions pour les attribuer au grid.
+	et sans partitions pour les attribuer au grid. Avec Oracle 12cR2 utiliser le
+	script `create_afd_disks_on_new_disks.sh`.
 
 	```c
 	[root@srvdaisy01 disk]#

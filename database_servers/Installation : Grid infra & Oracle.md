@@ -22,15 +22,17 @@ peut échouer.
 
 Remplacer `[RELEASE]` par `12cR1` ou `12cR2`.
 
-Depuis le virtual-host :
+Depuis le virtual-host, exécuter :
 ```
 $ cd ~/plescripts/database_servers
 $ ./install_grid[RELEASE].sh -db=daisy
 ```
 
-* Le grid est installé en standalone ou cluster en fonction de la configuration.
-* Les `scripts root` sont exécutés sur l'ensemble des nœuds.
-* Les 2 DGs `DATA` et `FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
+Le grid est installé en standalone ou cluster en fonction de la configuration.
+
+Les `scripts root` sont exécutés sur l'ensemble des nœuds.
+
+Les 2 DGs `DATA` et `FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
 
 Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
 * Réduction de la mémoire d'ASM
@@ -41,7 +43,8 @@ commande `./update_local_cfg.sh MGMTDB_AUTOSTART12(1|2)=enable`.
 
 La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
 si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.
-* Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
+
+Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
 --------------------------------------------------------------------------------
 
