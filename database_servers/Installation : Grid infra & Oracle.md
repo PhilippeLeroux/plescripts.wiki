@@ -87,7 +87,7 @@ Standard ou Enterprise Edition :
 * 12.1 Enterprise Edition uniquement.
 * 12.2 Enterprise Edition par défaut ou Standard Edititon 2 : `-edition=EE|SE2`
 
-Les `scripts root` sont exécutés sur l'ensemble des nœuds.
+Les scripts `root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------
 
