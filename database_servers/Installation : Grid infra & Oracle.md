@@ -50,23 +50,23 @@ Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
 ### Cluster : vérifications des recommandations et "best practices"
 
-* Se connecter avec le comptre `grid` :
+Se connecter avec le comptre `grid` :
 
-	```
-	$ ssh grid@srvdaisy01
-	grid@srvdaisy01:+ASM:~> cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
-	```
-* ou
+```
+$ ssh grid@srvdaisy01
+grid@srvdaisy01:+ASM:~> cluvfy.sh comp healthcheck | tee /tmp/healthcheck.log
+```
+ou
 
-	```
-	$ ssh grid@srvdaisy01
-	grid@srvdaisy01:+ASM:~> cd ~/plescripts/database_servers
-	grid@srvdaisy01:+ASM:database_servers> ./cluster_verify.sh
-	```
+```
+$ ssh grid@srvdaisy01
+grid@srvdaisy01:+ASM:~> cd ~/plescripts/database_servers
+grid@srvdaisy01:+ASM:database_servers> ./cluster_verify.sh
+```
 On obtient ainsi la liste des améliorations restant à faire...
 
 Le script `cluster_verify.sh` lance, par défaut, la vérification :
-- "checks mandatory requirements and/or best practice recommendations"
+"checks mandatory requirements and/or best practice recommendations"
 
 --------------------------------------------------------------------------------
 
@@ -81,11 +81,13 @@ $ cd ~/plescripts/database_servers
 $ ./install_oracle.sh -db=daisy
 ```
 
-* Oracle est installé en standalone ou cluster.
-* Edition par défaut
-	* 12.1 Enterprise Edition uniquement.
-	* 12.2 Enterprise Edition par défaut ou Standard Edititon 2 : `-edition=EE|SE2`
-* Les `scripts root` sont exécutés sur l'ensemble des nœuds.
+Oracle est installé en standalone ou cluster.
+
+Standard ou Enterprise Edition :
+* 12.1 Enterprise Edition uniquement.
+* 12.2 Enterprise Edition par défaut ou Standard Edititon 2 : `-edition=EE|SE2`
+
+Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 
 --------------------------------------------------------------------------------
 
