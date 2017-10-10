@@ -8,6 +8,8 @@
 
 ### Création de nouveaux serveurs
 
+[Temps de référence pour la création de serveurs RAC](https://github.com/PhilippeLeroux/plescripts/wiki/temps_de_r%C3%A9f%C3%A9rence)
+
 Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/Synchronisation-du-d%C3%A9p%C3%B4t-Oracle)
 
 1. Définir la version d'Oracle à utiliser :
