@@ -105,3 +105,20 @@ Commande : `git rm --cached`
 ### Afficher l'historique d'un fichier
 
 Commande : `git log -p filename`
+
+### Tenter de retrouver un fichier effacé
+
+Faire une recherche du fichier effacé :
+```
+git log --diff-filter=D --summary
+```
+
+Une fois le commit trouvé restaurer le fichier :
+```
+git checkout c5d5d674521365ac93959578e0c35815f0f7a571 san/delete_db_lun.sh
+```
+ou
+```
+git checkout c5d5d674521365ac93959578e0c35815f0f7a571^ -- san/delete_db_lun.sh
+```
+**mais rien ne marche :(***

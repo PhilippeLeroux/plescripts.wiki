@@ -180,15 +180,6 @@ base RAC pas de problème.
 
 --------------------------------------------------------------------------------
 
-### Virer tous les disques.
-- `cd plescripts/disk`
-- Si les disques oracleasm sont présents `./clear_oracle_disk_headers.sh -doit`
-- Supprimer les partitions `./remove_unused_partition.sh`
-- Nettoyer les disques `./clear_all_iscsi_header.sh -doit`
-- Vérifier que les disques sont dispo `./check_disks_type.sh`
-
---------------------------------------------------------------------------------
-
 ### Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.
 
 * Se connecter sur le nœud 1, puis :
@@ -227,7 +218,7 @@ base RAC pas de problème.
 
 --------------------------------------------------------------------------------
 
-### ACFS & Linux 7
+### Oracle 12cR1 : ACFS & Linux 7
 
 ACFS avec la 12.1.0.2 n'est pas supporté sur Linux 7
 
@@ -242,8 +233,16 @@ ACFS-9201: Not Supported
 Linux srvdaisy01.orcl 3.8.13-98.7.1.el7uek.x86_64 #2 SMP Wed Nov 25 13:51:41 PST 2015 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
+### Oracle 12cR2 : ACFS & Linux 7
+```
+[root@srvbimbo02 ~]# acfsdriverstate -orahome $GRID_HOME version
+ACFS-9325:     Driver OS kernel version = 4.1.12-32.el7uek.x86_64(x86_64).
+ACFS-9326:     Driver Oracle version = 161110.
+ACFS-9212:     Driver build version = 12.2.0.1 ()..
+```
+
 ACFS fonctionne avec la 12.2.0.1, mais il faut que la VM ait suffisement de
-mémoire.
+mémoire. Avec seulement 2 512Mb pas possible.
 
 _Marche pas ignorer la suite pour le moment._
 - Création d'un FS ACFS
@@ -252,14 +251,13 @@ _Marche pas ignorer la suite pour le moment._
 
 	Puis créer le DG ACFS sur le serveur.
 
-	[La doc](https://docs.oracle.com/cd/E11882_01/server.112/e18951/asmfs_util001.htm#OSTMG94787)
+	[La doc](http://docs.oracle.com/database/122/OSTMG/steps-manage-acfs.htm#GUID-4C98CF06-8CCC-45F1-9316-C40FB3EFF268)
 
-	volcreate -G ACFS -s 10G volume1
+	ASMCMD [+] >volcreate -G ACFS -s 10G volume1
 
-	volinfo -G ACFS volume1
+	ASMCMD [+] >volinfo -G ACFS -a
 
 	/sbin/mkfs -t acfs /dev/asm/volume1-123
-
 
 ### Message `net_ratelimit`
 [ret_ratelimit](https://serverfault.com/questions/277009/what-does-net-ratelimit-44-callbacks-suppressed-mean-on-a-linux)
