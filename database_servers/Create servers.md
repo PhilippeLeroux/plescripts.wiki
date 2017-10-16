@@ -12,14 +12,6 @@
 
 Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLeroux/plescripts/wiki/Synchronisation-du-d%C3%A9p%C3%B4t-Oracle)
 
-1. Définir la version d'Oracle à utiliser :
-
-	Soit la 12.1.0.2 ou la 12.2.0.1 :
-	```
-	$ cd ~/plescripts
-	$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
-	```
-
 1.	Ajustement de la mémoire et du nombre de CPUs des VMs :
 
 	Dès valeurs par défaut sont définies, elles conviennent pour des VMs sur desktop
