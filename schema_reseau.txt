@@ -56,7 +56,7 @@ VM d'infrastructure K2 : créée à partir de la VM orclmaster.
                         |      est le réseau privé iSCSI des VMs.             |
                         |      et/ou le hearbeat OCFS2.                       |
                         |                                                     |
-                        | eth2 192.168.1.Z/24   Bride Adaptater               |
+                        | eth2 192.168.1.Z/24   Brided Adaptater              |
                         |      réseau box internet privé.                     |
                         |                                                     |
                          -----------------------------------------------------
@@ -84,17 +84,17 @@ L'adressage dans RAC 2 nœuds donne :
 |                                                     |   |                                                     |
  -----------------------------------------------------     -----------------------------------------------------
 
-Si OCFS2 est utilisé son heartbeat utilise eth1.
+IP  du serveur U                                           IP  du serveur V   (U+2)
+VIP du serveur U+1                                         VIP du serveur V+1 (U+3)
 
-  IP  du serveur U                                           IP  du serveur V   (U+2)
-  VIP du serveur U+1                                         VIP du serveur V+1 (U+3)
-
-  Les nœuds IPs privées match les nœuds IPs public.
+Les nœuds IPs privées match les nœuds IPs public.
 
 VIPs de la SCAN :
     U+4
     U+5
     U+6
+
+Si OCFS2 est utilisé son heartbeat utilise eth1.
 
 Pour résumer :
 ==============

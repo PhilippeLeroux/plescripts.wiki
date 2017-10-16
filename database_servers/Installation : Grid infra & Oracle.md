@@ -35,14 +35,15 @@ Les `scripts root` sont exécutés sur l'ensemble des nœuds.
 Les 2 DGs `DATA` et `FRA` sont créées, pour un cluster il y a en plus le DG `CRS`.
 
 Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire :
-* Réduction de la mémoire d'ASM
+* Réduction de la mémoire d'ASM (utilisation d'un paramètre caché).
 * Arrêt de certains services.
 * Désactivation de `tfa`.
 * Désactivation de la base `MGMTDB`. Si les VMs ont assez de mémoire exécuter la
 commande `./update_local_cfg.sh MGMTDB_AUTOSTART12(1|2)=enable`.
 
-La variable `hack_asm_memory` du fichier `global.cfg` définie la taille d'ASM,
-si elle vaut 0 la taille mémoire d'ASM n'est pas ajustée.
+Si la variable `asm_allow_small_memory_target` de `global.cfg` vaut `yes` alors
+l'instance ASM est configurée pour une petite configuration en utilisant un
+paramètre caché.
 
 Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
