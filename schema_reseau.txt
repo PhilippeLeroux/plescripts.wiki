@@ -20,13 +20,16 @@ enp3s0 est le nom de ma carte en wired sur LEAP mais elle peut changer et n'a au
 vboxnet1 est une interface 'Host-only', les VMs ne peuvent pas sortir de ce réseau.
 
 Pré requis :
-   Le virtual-host doit avoir la possibilité de faire des exports NFS.
-   Doivent être exportés via NFS les répertoires :
-        - $HOME/plescripts
-        - $HOME/oracle_install/12.1
-        - $HOME/oracle_install/12.2
+============
+L'interface réseau vboxnet1 doit être dans une zone interne (trusted) du firewall du virtual-host.
 
-   Il faut également ajouter un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
+Le virtual-host doit avoir la possibilité de faire des exports NFS.
+Doivent être exportés via NFS les répertoires :
+	- $HOME/plescripts
+	- $HOME/oracle_install/12.1
+	- $HOME/oracle_install/12.2
+
+Il faut également ajouter un second serveur de noms (nameserver) sur K2 pour le domaine orcl.
 
 Le virtual-host héberge donc les VMs :
 ======================================
