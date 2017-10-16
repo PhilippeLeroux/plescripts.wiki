@@ -19,9 +19,6 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 3. Exécution du script `create_db.sh` :
 
-	**Note :** Le `Wallet Manager` n'est pas utilisé avec une standalone 12.2 et
-	le Grid Infra car la base ne peut pas démarrer.
-
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
 	La configuration de la base SINGLE ou RAC est détectée automatiquement.
@@ -175,7 +172,9 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 ### Création d'un PDB
 
-Pour créer d'autre PDBs suivre les instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
+À ce stade le `CDC` est prêt et des `PDB` peuvent être crée.
+
+[Mes scripts et ma documentation.](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
 
 --------------------------------------------------------------------------------
 
