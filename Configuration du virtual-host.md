@@ -129,7 +129,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Le réseau public des VMs est `192.250.240.0/24`
 
-* Firewall, placer l'interface réseau `vboxnet1` dans une zone interne.
+* Firewall : placer l'interface réseau `vboxnet1` dans une zone interne.
 
 	Créer l'interface réseaux des VMs :
 	```
@@ -145,6 +145,8 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted),
 	ce qui permettra aux VMs de communiquer avec le virtual-host (NFS, NTP & co).
+
+	[Configuration pour LEAP](https://github.com/PhilippeLeroux/plescripts/wiki/configuration_firewall)
 
 * DNS ajouter un serveur de nom (nameserver) et son domaine :
 	* Domain `orcl`
