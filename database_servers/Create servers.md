@@ -31,18 +31,18 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 		* VM_NR_CPUS_FOR_SINGLE_DB_122
 		* VM_NR_CPUS_FOR_RAC_DB_122
 
-		*Note :* 2 512 Mb par VM est correcte sauf pour un RAC 12cR2, si vous le
-		pouvez attribuer 4 096 Mb par VM :
-		```
+		Pour un RAC 12cR1 ou 12cR2 la mémoire attribuée aux VMS est vraiment juste (2 512Mb),
+		si possible augmenter la mémoire à 4 096Mb :
+		```c
 		$ cd ~/plescripts
 		$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_RAC_DB_122=4096
 		```
 
-		Il faut 2 CPUs, avec 1 seul plantage et lenteur.
+		Les VMs n'ont par défaut que 2 CPU.
 
 	* Pour supprimer une variable, passer `remove` comme valeur :
 
-		```
+		```c
 		$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_SINGLE_DB_121=remove
 		```
 
@@ -56,7 +56,7 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 	Depuis le virtual-host exécuter les scripts :
 
 	* Pour une base SINGLE
-		```
+		```c
 		$ cd ~/plescripts
 		$ ./define_new_server.sh -db=daisy -rel=12.2
 		$ ./clone_master.sh -db=daisy
@@ -65,7 +65,7 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 	* Pour un cluster RAC 2 nœuds
 
-		```
+		```c
 		$ cd ~/plescripts
 		$ ./define_new_server.sh -db=daisy -rel=12.2 -max_nodes=2
 		$ ./create_database_servers.sh -db=daisy

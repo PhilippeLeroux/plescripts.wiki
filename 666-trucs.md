@@ -173,11 +173,8 @@ memory_target needs larger /dev/shm
 
 Il faut simplement ajuster la mémoire.
 
-__BUG dbca__ paramètre `-totalMemory` ?
-
-`-totalMemory` est ignoré lors de la création d'une base SINGLE, il faut donc
-préciser la valeur de `memory_target` via le paramètre `-initParams`. Pour les
-base RAC pas de problème.
+Avec `dbca` 12.2 le paramètre `-totalMemory` est ignoré, je précise la taille
+de la mémoire avec le paramètre : `-initParams memory_max_target=xxxx ....`
 
 --------------------------------------------------------------------------------
 
