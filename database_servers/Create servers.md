@@ -78,11 +78,9 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 	[Description détaillée des scripts.](#description-des-scripts)
 
-4.	Supprimer serveur
+	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
 
-	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
-
-5.	Installation des logiciels Oracle
+3.	Installation des logiciels Oracle
 
 	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
 	du logiciel Oracle sont mis en œuvres.
@@ -97,6 +95,8 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 		_Note :_ pour l'installation du Grid Infra utiliser le réseau `66.60.20.x`
 		et pas le réseau `66.60.60.x`.
+
+--------------------------------------------------------------------------------
 
 ### Description des scripts
 
