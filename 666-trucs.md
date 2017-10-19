@@ -1,18 +1,18 @@
 Table of Contents
 =================
 
-  * [Configuration de <a href="http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2">snapper</a>](#configuration-de-snapper)
-  * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
-  * [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
-  * [Doc IBM sur Linux](#doc-ibm-sur-linux)
-  * [RedHat Best Practices](#redhat-best-practices)
-  * [Redhat IO scheduler](#redhat-io-scheduler)
-  * [Documentation Datera (targetcli)](#documentation-datera-targetcli)
-  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
-  * [Virer tous les disques.](#virer-tous-les-disques)
-  * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
-  * [ACFS &amp; Linux 7](#acfs--linux-7)
-  * [Message net_ratelimit](#message-net_ratelimit)
+* [Configuration de <a href="http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2">snapper</a>](#configuration-de-snapper)
+* [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
+* [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
+* [Doc IBM sur Linux](#doc-ibm-sur-linux)
+* [RedHat Best Practices](#redhat-best-practices)
+* [Redhat IO scheduler](#redhat-io-scheduler)
+* [Documentation Datera (targetcli)](#documentation-datera-targetcli)
+* [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
+* [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+* [Oracle 12cR1 : ACFS &amp; Linux 7](#oracle-12cr1--acfs--linux-7)
+* [Oracle 12cR2 : ACFS &amp; Linux 7](#oracle-12cr2--acfs--linux-7)
+* [Message net_ratelimit](#message-net_ratelimit)
 
 --------------------------------------------------------------------------------
 
