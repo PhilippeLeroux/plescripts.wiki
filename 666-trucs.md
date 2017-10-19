@@ -125,15 +125,16 @@ de 2007 et concerne le kernel 2.6, mais contient de bonnes explications généri
 
 	Mise en œuvre avec les "tuned profile"
 
-	Sur de vrais serveurs avec de la RAM, ne pas toucher à `vm.swappiness` ou
-	être très prudent.
+	La `swappiness` est positionnée à 60 et nom pas à 1, car j'ai trop peu de RAM.
+	La valeur peut être ajustée en ajoutant dans `local.cfg` la variable `RAC122_FORCE_SWAPPINESS_TO`,
+	qui, comme son nom ne l'indique pas, agit aussi les VMs non RAC.
 
 	```
-	vm.swappiness = 90
 	vm.dirty_background_ratio = 3
 	vm.dirty_ratio = 80
 	vm.dirty_expire_centisecs = 500
 	vm.dirty_writeback_centisecs = 100
+	vm.swappiness = 60
 	```
 
 ### Redhat IO scheduler
