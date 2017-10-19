@@ -51,7 +51,56 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 	Attention aucun contrôle sur la validité des paramètres n'est effectué, si un
 	paramètre est invalide les scripts échoueront.
 
-2.	Définir le serveur : `define_new_server.sh`
+2.	Création serveur
+
+	Depuis le virtual-host exécuter les scripts :
+
+	* Pour une base SINGLE
+		```
+		$ cd ~/plescripts
+		$ ./define_new_server.sh -db=daisy -rel=12.2
+		$ ./clone_master.sh -db=daisy
+		```
+		Pour créer des serveurs en Dataguard, ajouter l'option : `-standby=donald`
+
+	* Pour un cluster RAC 2 nœuds
+
+		```
+		$ cd ~/plescripts
+		$ ./define_new_server.sh -db=daisy -rel=12.2 -max_nodes=2
+		$ ./create_database_servers.sh -db=daisy
+		```
+
+	`daisy` et `donald` sont des identifiants permettant de nommer les serveurs,
+	n'importe quelle nom peut être choisi s'il ne fait pas plus de 8 caractères.
+
+	Pour installer une 12cR1, utilser le paramètre `-rel=12.1`.
+
+	[Description détaillée des scripts.](#description-des-scripts)
+
+4.	Supprimer serveur
+
+	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
+
+5.	Installation des logiciels Oracle
+
+	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
+	du logiciel Oracle sont mis en œuvres.
+
+	2 possibilités :
+
+	* [Suivre les instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
+	qui automatisent l'ensemble des tâches de manière transparente.
+
+	* [DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
+	: pour obtenir des informations sur l'infra (disques, réseau, etc).
+
+		_Note :_ pour l'installation du Grid Infra utilisé le réseau `66.60.20.x`
+		et pas le réseau `66.60.60.x`.
+
+### Description des scripts
+
+1.	`define_new_server.sh`
 
 	La première étape consiste à créer un identifiant, par la suite
 	cet identifiant sera utilisé par tous les autres scripts.
@@ -231,22 +280,3 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 		* Cloner les nœuds d'un RAC    : `./create_database_servers.sh -db=daisy`
 
-6.	Supprimer serveur
-
-	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
-
-7.	Installation des logiciels Oracle
-
-	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
-	du logiciel Oracle sont mis en œuvres.
-
-	2 possibilités :
-
-	* [Suivre les instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
-	qui automatisent l'ensemble des tâches de manière transparente.
-
-	* [DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
-	: pour obtenir des informations sur l'infra (disques, réseau, etc).
-
-		_Note :_ pour l'installation du Grid Infra utilisé le réseau `66.60.20.x`
-		et pas le réseau `66.60.60.x`.
