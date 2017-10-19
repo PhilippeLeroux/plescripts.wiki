@@ -95,7 +95,7 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 	* [DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
 	: pour obtenir des informations sur l'infra (disques, réseau, etc).
 
-		_Note :_ pour l'installation du Grid Infra utilisé le réseau `66.60.20.x`
+		_Note :_ pour l'installation du Grid Infra utiliser le réseau `66.60.20.x`
 		et pas le réseau `66.60.60.x`.
 
 ### Description des scripts
