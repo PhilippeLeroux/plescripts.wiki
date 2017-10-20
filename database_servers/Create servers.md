@@ -187,40 +187,37 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 		$ cd ~/plescripts/database_servers
 		$ ./define_new_server.sh -db=daisy -rel=12.2 -max_nodes=2
 
-		# ==================================================================================================
-		09h24> mkdir $HOME/plescripts/database_servers/daisy
+		# =================================================================================================
+		09h38> mkdir $HOME/plescripts/database_servers/daisy
 
 		# Configuration for daisy exist : [ok]
 
 		# Oracle Release : 12.2.0.1
 
 		# LUNs hosted by : K2 protocol iSCSI
-		# ORACLE_HOME FS : ocfs2 : heartbeat on eth1/66.60.60.100
+		# ORACLE_HOME FS : xfs
 
 		# Node #1 RAC :
-		#       Server name     srvdaisy01       : 192.250.240.100
-		#       VIP             srvdaisy01-vip   : 192.250.240.101
-		#       Interco RAC     srvdaisy01-rac   : 66.60.20.100
-		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.100
+		#       Server name     srvdaisy01       : 192.250.240.102
+		#       VIP             srvdaisy01-vip   : 192.250.240.103
+		#       Interco RAC     srvdaisy01-rac   : 66.60.20.102
+		#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.102
 
 		# Node #2 RAC :
-		#       Server name     srvdaisy02       : 192.250.240.102
-		#       VIP             srvdaisy02-vip   : 192.250.240.103
-		#       Interco RAC     srvdaisy02-rac   : 66.60.20.102
-		#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.102
+		#       Server name     srvdaisy02       : 192.250.240.104
+		#       VIP             srvdaisy02-vip   : 192.250.240.105
+		#       Interco RAC     srvdaisy02-rac   : 66.60.20.104
+		#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.104
 
 		# scan : daisy-scan
-		#        192.250.240.104
-		#        192.250.240.105
 		#        192.250.240.106
+		#        192.250.240.107
+		#        192.250.240.108
 
 		# DG CRS :
-		#       S1DISKDAISY01  6Gb
-		#       S1DISKDAISY02  6Gb
-		#       S1DISKDAISY03  6Gb
-		#             3 disks 18Gb
-
-		# DG GIMR :
+		#       S1DISKDAISY01  4Gb
+		#       S1DISKDAISY02  4Gb
+		#       S1DISKDAISY03  4Gb
 		#       S1DISKDAISY04  4Gb
 		#       S1DISKDAISY05  4Gb
 		#       S1DISKDAISY06  4Gb
@@ -228,31 +225,31 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 		#       S1DISKDAISY08  4Gb
 		#       S1DISKDAISY09  4Gb
 		#       S1DISKDAISY10  4Gb
-		#       S1DISKDAISY11  4Gb
-		#       S1DISKDAISY12  4Gb
-		#       S1DISKDAISY13  4Gb
 		#            10 disks 40Gb
 
 		# DG DATA :
+		#       S1DISKDAISY11  4Gb
+		#       S1DISKDAISY12  4Gb
+		#       S1DISKDAISY13  4Gb
 		#       S1DISKDAISY14  4Gb
-		#       S1DISKDAISY15  4Gb
-		#       S1DISKDAISY16  4Gb
-		#       S1DISKDAISY17  4Gb
 		#             4 disks 16Gb
 
 		# DG FRA :
+		#       S1DISKDAISY15  4Gb
+		#       S1DISKDAISY16  4Gb
+		#       S1DISKDAISY17  4Gb
 		#       S1DISKDAISY18  4Gb
-		#       S1DISKDAISY19  4Gb
-		#       S1DISKDAISY20  4Gb
-		#       S1DISKDAISY21  4Gb
 		#             4 disks 16Gb
 
+		09h38> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=RAC -nodes=2 -cpus=2 -memory=2512
 		# Hypervisor : kangs
 		#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
 		#     cpu    : #4
 
 		# VM type RAC #2 VMs
 		#     VM memory 2 512 Mb, for #2 VMs 5 024 Mb, 83% of 6 032 Mb : [ok]
+		<     Warning Oracle prereq : 8 192Mb/VMs
+
 		#     cpu #2 : [ok]
 
 		# Execute : ./create_database_servers.sh -db=daisy
