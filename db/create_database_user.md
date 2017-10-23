@@ -36,6 +36,10 @@ ple@pdb01>
 ```
 
 #### Enregistrement dans le Wallet Manager
+
+**Documentation obsolète, le paramètre `copy_server_list` du script `add_tns_alias.sh`
+a été supprimé.**
+
 Si le Grid Infra est installé, le Wallet Manager n'est pas activé avec une 12.2.
 La base `BABAR` ne l'utilise pas, on peut donc enregistrer `PLE`.
 * Création d'un alias TNS :
