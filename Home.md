@@ -50,6 +50,12 @@
 
 --------------------------------------------------------------------------------
 
+#### RMAN
+
+* [Image copy sur une base OMF : restauration d'un datafile](https://github.com/PhilippeLeroux/plescripts/wiki/rman_switchback_from_fra)
+
+--------------------------------------------------------------------------------
+
 #### Configuration du virtual-host (sur un desktop pas un serveur)
 
 * [Poste client configuration TNS et problème du cache DNS](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
