@@ -194,7 +194,7 @@ a chaque question une valeur par défaut est proposée, si elle convient appuyer
 sur `enter` sinon saisir une autre valeur.
 
 Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
-utilisé pour le `SAN` est virtuel ou physique (le disque physique sera complètement effacé) :
+utilisé pour le SAN est virtuel ou physique (le disque physique sera complètement effacé) :
 * Pour un disque virtuel : saisir `vdi`
 * Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
 * Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
