@@ -7,10 +7,12 @@ Table of Contents
   * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
   * [Corriger le message du dernier commit pousser sur GitHub](#corriger-le-message-du-dernier-commit-pousser-sur-github)
   * [Annuler le dernier commit local](#annuler-le-dernier-commit-local)
+  * [Annuler le dernier push](#annuler-le-dernier-push)
   * [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
   * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
   * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
   * [Afficher l'historique d'un fichier](#afficher-lhistorique-dun-fichier)
+  * [Tenter de retrouver un fichier effacé](#tenter-de-retrouver-un-fichier-effacé)
 
 --------------------------------------------------------------------------------
 
@@ -62,6 +64,19 @@ git push -f
 ### Annuler le dernier commit local
 ```
 git reset HEAD~1
+```
+
+### Annuler le dernier push
+Le dernier commit à annuler : `6fce7aa3142c8952eabd5ec205638f5ebd5eb280`
+
+Le commit précédent         : `1400d5f1d2ef4fd3efabe10713bb4c8e845f1ef3`
+
+```
+git push origin +1400d5f1d2ef4fd3efabe10713bb4c8e845f1ef3^:master
+
+git reset HEAD^ --hard
+
+git push origin -f
 ```
 
 ###	Corriger le message de plusieurs commit

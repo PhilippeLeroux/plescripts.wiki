@@ -105,7 +105,7 @@ instructions for 12.2 if 12.1 is enable.
 	welcome.html
 	```
 
-* For Oracle 12cR2 copy and extract `linuxx64_12201_database.zip` to `~/oracle_install/12.2/database`
+* For Oracle 12cR2 copy and extract `linuxx64_12201_database.zip` to `~/oracle_install/12.2/`
 
 	Directory content after extraction :
 	```
@@ -132,7 +132,7 @@ instructions for 12.2 if 12.1 is enable.
 
 * Add `~/plescripts/shell` to variable `PATH`
 
-#### Software must be installed on the virtual-host
+####  Softwares to be installed on the virtual-host
 * VirtualBox
 * nc (from the netcat-openbsd package)
 * ssh
