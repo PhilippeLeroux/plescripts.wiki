@@ -92,9 +92,9 @@ Avec le compte `root` exécuter le script `configure_fuse_and_dbfs_mount_point.s
 Le script créé le point de montage `/mnt/pdb01` qui contiendra le FS `staging_area`
 créé avec le script `oracle`.
 
-**Notes :** Après l'exécution du script, il faut se déconnecter du compte `oracle` pour
-exécuter la commande `mount /mnt/pdb01` la configuration du compte étant
-modifiée.
+**Notes :** Après l'exécution du script, si le Grid Infra n'est pas installé,
+il faut se déconnecter du compte `oracle` pour exécuter la commande `mount /mnt/pdb01`
+la configuration du compte étant modifiée.
 
 Une entrée est ajoutée dans `/etc/fstab` qui permet au compte Oracle de monter
 et démonter le FS.
