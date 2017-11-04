@@ -38,12 +38,7 @@ Par défaut des hacks sont mis en œuvres pour diminuer la consommation mémoire
 * Réduction de la mémoire d'ASM (utilisation d'un paramètre caché).
 * Arrêt de certains services.
 * Désactivation de `tfa`.
-* Désactivation de la base `MGMTDB`. Si les VMs ont assez de mémoire exécuter la
-commande `./update_local_cfg.sh MGMTDB_AUTOSTART12(1|2)=enable`.
-
-Si la variable `asm_allow_small_memory_target` de `global.cfg` vaut `yes` alors
-l'instance ASM est configurée pour une petite configuration en utilisant un
-paramètre caché.
+* Désactivation de la base `MGMTDB`. 
 
 Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
