@@ -56,12 +56,21 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 	Depuis le virtual-host exécuter les scripts :
 
 	* Pour une base SINGLE
-		```c
+		```sh
 		$ cd ~/plescripts
 		$ ./define_new_server.sh -db=daisy -rel=12.2
+		```
+
+		Pour créer des serveurs en Dataguard, ajouter l'option `-standby=donald`,
+		une fois que la base sera créée les scripts permettant de créer le
+		second serveur seront indiqués.
+
+		Pour ne pas utiliser le Grid Infra, ajouter l'option : `-storage=FS`
+
+		Cloner le serveur :
+		```sh
 		$ ./clone_master.sh -db=daisy
 		```
-		Pour créer des serveurs en Dataguard, ajouter l'option : `-standby=donald`
 
 	* Pour un cluster RAC 2 nœuds
 
