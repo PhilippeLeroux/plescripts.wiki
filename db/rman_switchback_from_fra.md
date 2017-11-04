@@ -147,10 +147,14 @@ media recovery complete, elapsed time: 00:00:01
 Finished recover at 23-OCT-2017 11:28:30
 ```
 
-Si le tablespace `DEMOS` est mis `online` alors il résidera dans la FRA, ce qui
-n'est pas forcément souhaitable.
+A ce stade le tablespace `DEMOS` est mis `online` et est disponible pour les
+utilisateurs, sauf qu'il réside dans la FRA ce qui n'est pas forcément souhaitable
+sur le long terme.
 
 ##### Switch du tablespace `DEMOS` dans le répertoire des DATA.
+
+Il faut passer le tablespace `offline`, puis :
+
 ```
 RMAN> backup as copy datafile 16 to destination '/u02/database/';
 
@@ -282,6 +286,15 @@ switch datafile 16 to copy;
 
 recover datafile 16;
 
+alter database datafile 16 online;
+
+```
+
+Plus tard lors d'une période adaptée :
+
+```
+alter database datafile 16 offline;
+
 backup as copy datafile 16 to destination '/u02/database/';
 
 switch datafile 16 to copy;
@@ -290,3 +303,5 @@ recover datafile 16;
 
 alter tablespace demos online;
 ```
+
+Puis penser à supprimer l'ancien fichier.
