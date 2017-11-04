@@ -418,10 +418,14 @@ or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
 * Install Oracle software : `./install_oracle.sh -db=daisy`
 
 * Create database :
+
+	Default NLS is French, export variable `NLS_LANG` to select your language, or
+	add parameter `-lang=english`.
+
 	```
 	$ ssh -Y oracle@srvdaisy01
 	$ cd ~/plescripts/db
-	$ ./create_db.sh -db=daisy -lang=english
+	$ ./create_db.sh -db=daisy
 	```
 	`create_db.sh -h` show all parameters.
 
@@ -450,10 +454,14 @@ or `VM_NR_CPUS_FOR_RAC_DB_xxx` see help :
 * Install Oracle software : `./install_oracle.sh -db=daisy`
 
 * Create database :
+
+	Default NLS is French, export variable `NLS_LANG` to select your language, or
+	add parameter `-lang=english`.
+
 	```
 	$ ssh -Y oracle@srvdaisy01
 	$ cd ~/plescripts/db
-	$ ./create_db.sh -db=daisy  -lang=english
+	$ ./create_db.sh -db=daisy
 	```
 	`create_db.sh -h` print all parameters.
 
