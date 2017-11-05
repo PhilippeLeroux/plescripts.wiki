@@ -7,27 +7,6 @@
 * Certains scripts utilisent `sudo` pour effectuer certaines actions, le mot de
 passe `root` du virtual-host sera demandé.
 
-	Pour lister les commandes `root` un `grep` fait l'affaire :
-
-	```
-	$ cd ~/plescripts/setup_first_vms/vbox_scripts/
-	$ ll
-	total 28
-	-rw-rw-r--+ 1 kangs users 1224 23 nov.  22:16 master-ks.cfg
-	-rwxrwxr--  1 kangs users 6842 20 févr. 13:39 00_create_install_iso.sh
-	-rwxrwxr-x+ 1 kangs users 3988 20 févr. 13:53 01_create_vm_and_install_ol7.sh
-	-rwxrwxr-x+ 1 kangs users 5488 20 févr. 13:53 02_install_vm_infra.sh
-	-rwxrwxr-x+ 1 kangs users 3019 20 févr. 13:53 03_install_vm_master.sh
-	$ grep sudo *
-	00_create_install_iso.sh:       exec_cmd sudo mount -o loop -t iso9660 $full_linux_iso_name $working_mp
-	00_create_install_iso.sh:       exec_cmd "sudo umount $working_mp"
-	00_create_install_iso.sh:exec_dynamic_cmd "sudo genisoimage"
-	00_create_install_iso.sh:       exec_cmd "sudo rm -rf $iso_copy"
-	02_install_vm_infra.sh:exec_cmd -ci "sudo systemctl restart nscd.service"
-	```
-
-	Dans tous les cas, la commande exécutée est visible sur le terminal.
-
 --------------------------------------------------------------------------------
 
 ### Création et configuration de l'ISO Oracle Linux 7
