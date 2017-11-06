@@ -198,6 +198,13 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 #### NFS
 * Firewall : put iface `vboxnet1` in a trusted zone.
 
+	To create NIC :
+	```
+	$ cd ~/plescripts/virtualbox
+	$ ./create_iface.sh -force_iface_name=vboxnet1
+	```
+
+
 * Install packages `rcpbind` & `nfs-server`
 
 * Enable NFS server :
