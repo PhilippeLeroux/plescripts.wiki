@@ -2,7 +2,8 @@
 
 Il est préférable de le faire en mode console.
 
-```https://en.opensuse.org/SDB:System_upgrade
+```
+# cp -Rv /etc/zypp/repos.d /etc/zypp/repos.d.Old
 # sed -i 's/42\.1/42.3/g' /etc/zypp/repos.d/*
 # zypper ref
 # zypper dup
