@@ -143,7 +143,7 @@ Le script met à jour :
 #### BUG 12.2 single database + ASM + Wallet Manager.
 Il n'est plus possible de démarrer  une base avec `sqlplus`.
 
-Le CDC `tchouri` contient un PDB `pdb1414`, le compte sys de `pdb1414` est
+Le CDB `tchouri` contient un PDB `pdb1414`, le compte sys de `pdb1414` est
 enregistré dans le Wallet Manager :
 ```
 oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
@@ -151,7 +151,7 @@ oracle@srvtchouri01:TCHOURI:db> ~/db/wallet/list_credentials.sh
 ```
 
 Les connexions suivantes fonctionnent correctement :
-* Sur le CDC
+* Sur le CDB
 	```
 	oracle@srvtchouri01:TCHOURI:db> sqlplus sys/Oracle12 as sysdba
 
