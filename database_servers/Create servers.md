@@ -81,9 +81,10 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 		```
 
 	`daisy` et `donald` sont des identifiants permettant de nommer les serveurs,
-	n'importe quelle nom peut être choisi s'il ne fait pas plus de 8 caractères.
+	n'importe quel nom peut être choisi s'il ne fait pas plus de 8 caractères.
 
-	Pour installer une 12cR1, utilser le paramètre `-rel=12.1`.
+	Les scripts `start_vm` et `stop_vm` permettre de démarrer et d'arrêter les
+	VM, par exemple `stop_vm daisy` arrêtera les 2 VM du RAC.
 
 	[Description détaillée des scripts.](#description-des-scripts)
 
