@@ -77,18 +77,23 @@ virtual-host puisse intéroger 2 serveurs DNS.
 	$ nmcli connection modify Wired\ connection\ 1 ipv4.ignore-auto-dns true
 	```
 
-	Éditer `/etc/resolv.conf` puis ajouter la ligne `options timeout:1 attempts:1`
-	```
-	$ cat /etc/resolv.conf
-	options timeout:1 attempts:1
-	search orcl home
-	nameserver 192.250.240.3
-	nameserver 192.168.1.1
-	```
+	2 Solutions :
+	* [Pour openSUSE suivre les instructions décrites plus bas.](#opensuse-configuration-du-dns)
+
+	* Générique
+
+		Éditer `/etc/resolv.conf` puis ajouter la ligne `options timeout:1 attempts:1`
+		```
+		$ cat /etc/resolv.conf
+		options timeout:1 attempts:1
+		search orcl home
+		nameserver 192.250.240.3
+		nameserver 192.168.1.1
+		```
 
 --------------------------------------------------------------------------------
 
-#### openSUSE sans NetworkManager
+#### openSUSE configuration du DNS
 Éditer le fichier `/etc/sysconfig/network/config` puis modifier :
 * `NETCONFIG_DNS_STATIC_SEARCHLIST="orcl home"`
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
