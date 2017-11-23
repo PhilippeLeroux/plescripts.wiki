@@ -193,7 +193,7 @@ Exécuter le script `configure_global.cfg.sh` qui posera diverses questions,
 a chaque question une valeur par défaut est proposée, si elle convient appuyer
 sur `enter` sinon saisir une autre valeur.
 
-Si vous ne savez pas quoi répondre, accepter la valeur par défaut !
+Si vous ne savez pas quoi répondre, accepter la valeur par défaut.
 
 Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
 utilisé pour le SAN est virtuel ou physique (le disque physique sera complètement effacé) :
