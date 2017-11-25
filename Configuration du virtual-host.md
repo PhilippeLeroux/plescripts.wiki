@@ -121,17 +121,13 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 		$ mv V921569-01.iso ~/ISO/oracle_linux_7
 		```
 
-		Pour les versions 7.3 et 7.2 utiliser le script `wget_ol73_iso.sh` ou `wget_ol72_iso.sh`.
-
-		Avec la 7.2 Oracle 12cR2 ne fonctionne pas.
-
 #### Réseaux
 
 * Le réseau public des VMs est `192.250.240.0/24`
 
 * Firewall : placer l'interface réseau `vboxnet1` dans une zone interne.
 
-	Créer l'interface réseaux des VMs :
+	Si nécessaire créer l'interface réseaux `vboxnet1` :
 	```
 	$ cd ~/plescripts/virtualbox
 	$ ./create_iface.sh -force_iface_name=vboxnet1
@@ -169,23 +165,23 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Exporter, via NFS, les répertoires :
 	* `~/plescripts` en lecture écriture.
-	* `~/oracle_install/12.1` en lecture seule.
-	* `~/oracle_install/12.2` en lecture seule.
+	* `~/oracle_install/12.1` en lecture seule (optionnel).
+	* `~/oracle_install/12.2` en lecture seule (optionnel).
 
 	L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
 	le compte `root` des VMs exécute les scripts présents dans ce répertoire.
 
-	Exemple de configuration (`/home/kangs` correspond à mon répertoire `HOME`) :
+	Mise à jour du fichier `/etc/exports`, exemple si la 12.1 et la 12.2 sont téléchargées :
 	```
-	$ cat /etc/exports
-	/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
-	/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
-	/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
+	$ sudo echo "$HOME/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)" >> /etc/exports
+	$ sudo echo "$HOME/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
+	$ sudo echo "$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
 	```
 
-	Recopier le fichier en changeant `/home/kangs` par votre `$HOME`.
-
-	Pour rendre l'export effectif : `sudo exportfs -au && sudo exportfs -a && sudo exportfs`
+	Pour rendre l'export effectif :
+	```
+	$ sudo exportfs -au && sudo exportfs -a && sudo exportfs
+	```
 
 #### Mise à jour du fichier `global.cfg`
 
