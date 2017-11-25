@@ -165,8 +165,8 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Exporter, via NFS, les répertoires :
 	* `~/plescripts` en lecture écriture.
-	* `~/oracle_install/12.1` en lecture seule (optionnel).
-	* `~/oracle_install/12.2` en lecture seule (optionnel).
+	* `~/oracle_install/12.1` en lecture seule (si la 12.1 est téléchargée).
+	* `~/oracle_install/12.2` en lecture seule (si la 12.2 est téléchargée).
 
 	L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
 	le compte `root` des VMs exécute les scripts présents dans ce répertoire.
