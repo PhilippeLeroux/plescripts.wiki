@@ -118,7 +118,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 		Une fois le téléchargement terminé, déplacer l'ISO :
 		```
 		$ mkdir -p ~/ISO/oracle_linux_7
-		$ mv V921569-01.iso ~/ISO/oracle_linux_7
+		$ mv V921569-01.iso ~/ISO/oracle_linux_7/
 		```
 
 #### Réseaux
