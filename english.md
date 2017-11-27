@@ -34,6 +34,8 @@ Releases 12.1, 12.2 or both
 		
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
+		And move ISO to directory : `~/ISO/oracle_linux_7/`
+
 	* Or use script `wget_ol74_iso.sh` :
 		```
 		$ cd ~/plescripts
@@ -45,7 +47,7 @@ Releases 12.1, 12.2 or both
 		And move ISO :
 		```
 		$ mkdir -p ~/ISO/oracle_linux_7
-		$ mv V921569-01.iso ~/ISO/oracle_linux_7
+		$ mv V921569-01.iso ~/ISO/oracle_linux_7/
 		```
 
 ###	Setup the virtual-host
@@ -127,8 +129,6 @@ instructions for 12.2 if 12.1 is enable.
 	$ ls -1 ~/oracle_install/12.2/grid
 	linuxx64_12201_grid_home.zip
 	```
-
-* Copy to `~/ISO/oracle_linux_7` file `V921569-01.iso` (Oracle Linux 7)
 
 * Add `~/plescripts/shell` to variable `PATH`
 
@@ -217,15 +217,14 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 Export directories :
 * `~/plescripts` read write.
-* `~/oracle_install/12.1` read only.
-* `~/oracle_install/12.2` read only.
+* `~/oracle_install/12.1` read only (If you have downloaded the 12.1).
+* `~/oracle_install/12.2` read only (If you have downloaded the 12.2).
 
-My /etc/exports (`/home/kangs` is my home directory) :
+Update `/etc/exports` :
 ```
-$ cat /etc/exports
-/home/kangs/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)
-/home/kangs/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)
-/home/kangs/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)
+$ sudo echo "$HOME/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)" >> /etc/exports
+$ sudo echo "$HOME/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
+$ sudo echo "$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
 ```
 
 And execute : `sudo exportfs -au` and `sudo exportfs -a`
