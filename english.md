@@ -374,11 +374,11 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	Ex : `./00_create_install_iso.sh -keymap=us -locale=us_US.UTF-8`
 
-	The scripts runs : ~10mn.
+	The script run : ~10mn.
 
 2. Execute script : `./01_create_vm_and_install_ol7.sh`
 
-	The scripts runs ~10mn, wait the reboot to continue.
+	The script run ~10mn, wait the reboot to continue.
 
 	![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
 
@@ -386,13 +386,13 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 3. Execute script : `./02_install_vm_infra.sh`
 
-	The scripts runs : ~1h.
+	The script run : ~1h.
 
 	**Server K2 is ready.**
 
 4. Execute script : `./03_install_vm_master.sh`
 
-	The scripts runs : ~10mn.
+	The script run : ~10mn.
 
 	**Server orclmaster is ready.**
 
