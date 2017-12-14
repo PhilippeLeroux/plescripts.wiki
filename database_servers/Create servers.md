@@ -267,7 +267,7 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 3.	Installation des logiciels Oracle
 
 	Si vous souhaitez uniquement des serveurs prêts à l'emploi n'exécuter pas les
-	scripts `install_grid12c[R1|R2].sh' et `install_oracle.sh`.
+	scripts `install_grid12c[R1|R2].sh` et `install_oracle.sh`.
 
 	[DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
 	: pour obtenir des informations sur l'infra (disques, réseau, etc).
