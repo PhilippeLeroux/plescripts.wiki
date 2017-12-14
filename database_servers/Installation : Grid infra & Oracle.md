@@ -20,6 +20,8 @@ Les VMs `orclmaster & K2` doivent avoir été créées : [instructions](https://
 **Note :** Si la mémoire de la VM est trop faible le link du binaire `oracle`
 peut échouer.
 
+**Note :** Si l'option `-storage=fs` a été précisée aller directement à l'installation d'Oracle.
+
 Remplacer `[RELEASE]` par `12cR1` ou `12cR2`.
 
 Depuis le virtual-host, exécuter :
@@ -27,6 +29,9 @@ Depuis le virtual-host, exécuter :
 $ cd ~/plescripts/database_servers
 $ ./install_grid[RELEASE].sh -db=daisy
 ```
+
+Pour une base dans un cluster dataguard il faudra ajouter l'option `-dg_node=#`,
+le script précédent donne exactement la commande à exécuter.
 
 Le grid est installé en standalone ou cluster en fonction de la configuration.
 
@@ -76,6 +81,9 @@ Depuis le virtual-host :
 $ cd ~/plescripts/database_servers
 $ ./install_oracle.sh -db=daisy
 ```
+
+Pour une base dans un cluster dataguard il faudra ajouter l'option `-dg_node=#`,
+le script précédent donne exactement la commande à exécuter.
 
 Oracle est installé en standalone ou cluster.
 

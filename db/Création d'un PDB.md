@@ -32,7 +32,7 @@ L'espace du DG `DATA` peut donc rapidement être saturé.
 * Pour visualiser l'espace disponible :
 
 	```
-	oracle@srvdaisy01:DAISY1:~> asmcmd lsdg
+	oracle@srvfoo01:FOO1:~> asmcmd lsdg
 	State    Type    Rebal  Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
 	MOUNTED  NORMAL  N         512   4096  1048576     18420    17689             6140            5774              0             Y  CRS/
 	MOUNTED  EXTERN  N         512   4096  1048576     16368     5260                0            5260              0             N  DATA/
@@ -86,8 +86,8 @@ La base est redémarrée.
 
 Pour la création d'un PDB le script `plescripts/db/create_pdb.sh` automatise toutes les tâches.
 ```
-oracle@srvdaisy01:DAISY1:~> cd plescripts/db
-oracle@srvdaisy01:DAISY1:db> ./create_pdb.sh -db=daisy -pdb=pdb12
+oracle@srvfoo01:FOO1:~> cd plescripts/db
+oracle@srvfoo01:FOO1:db> ./create_pdb.sh -db=foo -pdb=pdb12
 ```
 
 **Note :** Le `Wallet` n'est pas utilisé avec la 12cR2 en standalone avec ASM car
@@ -121,15 +121,15 @@ Pour chaque PDB sont créés :
 
 Pour lister les connexions enregistrées dans le `wallet` :
 ```
-oracle@srvdaisy01:DAISY1:~> ~/plescripts/db/wallet/list_credentials.sh
+oracle@srvfoo01:FOO1:~> ~/plescripts/db/wallet/list_credentials.sh
 ```
 Le `wallet` est utilisé pour le compte `sys` d'un PDB et pour le compte utilisateur
 gérant un DBFS (si un DBFS est créé).
 
 Pour effectuer un backup :
 ```
-oracle@srvdaisy01:DAISY1:~> cd ~/plescripts/db
-oracle@srvdaisy01:DAISY1:db> ./image_copy_backup.sh
+oracle@srvfoo01:FOO1:~> cd ~/plescripts/db
+oracle@srvfoo01:FOO1:db> ./image_copy_backup.sh
 ```
 
 #### Suppression d'un PDB

@@ -39,8 +39,8 @@ Deux scripts sont disponibles :
 	l'architecture (SINGLE, RAC ou Dataguard)
 
 	Utilisation :
-	* `tnssqldev.sh -db=daisy` : création d'un alias TNS pour se connecter sur le CDB.
-	* `tnssqldev.sh -db=daisy -pdb=pdb01` : création d'un alias TNS pour se connecter sur la PDB `pdb01`.
+	* `tnssqldev.sh -db=foo` : création d'un alias TNS pour se connecter sur le CDB.
+	* `tnssqldev.sh -db=foo -pdb=pdb01` : création d'un alias TNS pour se connecter sur la PDB `pdb01`.
 
 * `~/plescripts/shell/gen_tns_alias.sh`
 
@@ -49,36 +49,36 @@ Deux scripts sont disponibles :
 Exemple d'utilisation du script `tnssqldev.sh`
 
 ```
-[kangs<<undef>>sqldeveloper]$ tnssqldev.sh -db=philae -pdb=pdb01
-# Configuration for philae exist : [ok]
+[kangs<<undef>>sqldeveloper]$ tnssqldev.sh -db=foo -pdb=pdb01
+# Configuration for foo exist : [ok]
 
-# philae #1 nodes.
+# foo #1 nodes.
 
 # Update /home/kangs/sqldeveloper/tnsnames.ora
-#     alias   PHILAE_PDB01
+#     alias   FOO_PDB01
 #     service pdb01_oci
-#     server  'srvphilae01 srvtchouri01'
+#     server  'srvfoo01 srvtchouri01'
 
-09h23> ~/plescripts/db/delete_tns_alias.sh -tnsalias=PHILAE_PDB01
-# Delete alias PHILAE_PDB01 between lines 100 & $
+09h23> ~/plescripts/db/delete_tns_alias.sh -tnsalias=FOO_PDB01
+# Delete alias FOO_PDB01 between lines 100 & $
 09h23> sed -i '100,$d' ~/sqldeveloper/tnsnames.ora
 
-09h23> ~/plescripts/shell/gen_tns_alias.sh -service=pdb01_oci -server_list='srvphilae01 srvtchouri01' -alias_name=PHILAE_PDB01 >> ~/sqldeveloper/tnsnames.ora
+09h23> ~/plescripts/shell/gen_tns_alias.sh -service=pdb01_oci -server_list='srvfoo01 srvtchouri01' -alias_name=FOO_PDB01 >> ~/sqldeveloper/tnsnames.ora
 
-09h23> sed -i 's/PHILAE_PDB01 =$/PHILAE_PDB01 = #tnssqldev.sh/' ~/sqldeveloper/tnsnames.ora
+09h23> sed -i 's/FOO_PDB01 =$/FOO_PDB01 = #tnssqldev.sh/' ~/sqldeveloper/tnsnames.ora
 ```
 
-La base `philae` étant en dataguard avec la base `tchouri` 2 alias sont crées.
+La base `foo` étant en dataguard avec la base `tchouri` 2 alias sont crées.
 * Le premier permet de se connecter sur la 'Primary' :
 	```
-	PHILAE_PDB01 = #tnssqldev.sh
+	FOO_PDB01 = #tnssqldev.sh
 		(DESCRIPTION =
 			(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
 			(FAILOVER=on)
 			(LOAD_BALANCE=off)
 			(ADDRESS_LIST=
-				(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
-				(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvfoo01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvfoo02) (PORT = 1521) )
 			)
 			(CONNECT_DATA =
 				(SERVER = DEDICATED)
@@ -88,14 +88,14 @@ La base `philae` étant en dataguard avec la base `tchouri` 2 alias sont crées.
 	```
 * Le second permet de se connecter sur la 'Pysical' en lecture seule :
 	```
-	PHILAE_PDB01_STBY = #tnssqldev.sh
+	FOO_PDB01_STBY = #tnssqldev.sh
 		(DESCRIPTION =
 			(CONNECT_TIMEOUT= 4) (RETRY_COUNT=20)(RETRY_DELAY=3)
 			(FAILOVER=on)
 			(LOAD_BALANCE=off)
 			(ADDRESS_LIST=
-				(ADDRESS = (PROTOCOL = TCP) (HOST = srvphilae01) (PORT = 1521) )
-				(ADDRESS = (PROTOCOL = TCP) (HOST = srvtchouri01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvfoo01) (PORT = 1521) )
+				(ADDRESS = (PROTOCOL = TCP) (HOST = srvfoo02) (PORT = 1521) )
 			)
 			(CONNECT_DATA =
 				(SERVER = DEDICATED)
@@ -106,11 +106,11 @@ La base `philae` étant en dataguard avec la base `tchouri` 2 alias sont crées.
 
 Pour un base en RAC l'adresse de scan est utilisée :
 ```
-DAISY_PDB01 = #tnssqldev.sh
+FOO_PDB01 = #tnssqldev.sh
 	(DESCRIPTION =
 		(ADDRESS =
 			(PROTOCOL = TCP)
-			(HOST = daisy-scan)
+			(HOST = foo-scan)
 			(PORT = 1521)
 		)
 		(CONNECT_DATA =

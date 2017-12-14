@@ -36,11 +36,11 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
 
-	Par défaut c'est la version `12.1.0.2` qui est activée, pour activer la version
-	`12.2.0.1` exécuter les commandes suivantes :
+	Par défaut c'est la version `12.2.0.1` qui est activée, pour activer la version
+	`12.1.0.2` exécuter les commandes suivantes :
 	```
 	$ cd ~/plescripts
-	$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
+	$ ./update_local_cfg.sh ORACLE_RELEASE=12.1.0.2
 	```
 
 	Si la `12.2.0.1` est activée, il n'est pas nécessaire de télécharger
@@ -196,6 +196,8 @@ utilisé pour le SAN est virtuel ou physique (le disque physique sera complètem
 * Pour un disque virtuel : saisir `vdi`
 * Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
 * Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
+
+_Note :_ sur un PC peut puissant choisir VirtualBox pour la gestion des disques.
 
 Exécution du script :
 ```

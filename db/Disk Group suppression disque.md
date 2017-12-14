@@ -18,8 +18,8 @@ Il n'existe pas de script pour supprimer les disques, utiliser l'IHM.
 	* Se connecter sur le nœud 1 et sur l'instance ASM.
 
 		```c
-		$ ssh grid@srvdaisy01
-		grid@srvdaisy01:+ASM1:grid> sqlplus / as sysasm
+		$ ssh grid@srvfoo01
+		grid@srvfoo01:+ASM1:grid> sqlplus / as sysasm
 		```
 
 	* Visualiser les disques du DG DATA :
@@ -27,18 +27,18 @@ Il n'existe pas de script pour supprimer les disques, utiliser l'IHM.
 		```c
 		SQL> !asmcmd lsdsk -G DATA
 		Path
-		ORCL:S1DISKDAISY04
-		ORCL:S1DISKDAISY05
-		ORCL:S1DISKDAISY06
-		ORCL:S1DISKDAISY07
-		ORCL:S1DISKDAISY12
-		ORCL:S1DISKDAISY13
+		ORCL:S1DISKFOO04
+		ORCL:S1DISKFOO05
+		ORCL:S1DISKFOO06
+		ORCL:S1DISKFOO07
+		ORCL:S1DISKFOO12
+		ORCL:S1DISKFOO13
 		```
 
-	* Suppression des disques S1DISKDAISY12 et S1DISKDAISY13 d'ASM. (ne pas mettre le préfix ORCL:)
+	* Suppression des disques S1DISKFOO12 et S1DISKFOO13 d'ASM. (ne pas mettre le préfix ORCL:)
 
 		```c
-		SQL> alter diskgroup DATA drop disk S1DISKDAISY12,S1DISKDAISY13;
+		SQL> alter diskgroup DATA drop disk S1DISKFOO12,S1DISKFOO13;
 
 		Diskgroup altered.
 
@@ -66,18 +66,18 @@ Il n'existe pas de script pour supprimer les disques, utiliser l'IHM.
 		```c
 		SQL> !asmcmd lsdsk -G FRA
 		Path
-		ORCL:S1DISKDAISY08
-		ORCL:S1DISKDAISY09
-		ORCL:S1DISKDAISY10
-		ORCL:S1DISKDAISY11
-		ORCL:S1DISKDAISY14
-		ORCL:S1DISKDAISY15
+		ORCL:S1DISKFOO08
+		ORCL:S1DISKFOO09
+		ORCL:S1DISKFOO10
+		ORCL:S1DISKFOO11
+		ORCL:S1DISKFOO14
+		ORCL:S1DISKFOO15
 		```
 
-	* Suppression des disques S1DISKDAISY14 et S1DISKDAISY15 du DG FRA :
+	* Suppression des disques S1DISKFOO14 et S1DISKFOO15 du DG FRA :
 
 		```c
-		SQL> alter diskgroup FRA drop disk S1DISKDAISY14,S1DISKDAISY15;
+		SQL> alter diskgroup FRA drop disk S1DISKFOO14,S1DISKFOO15;
 
 		Diskgroup altered.
 
@@ -116,10 +116,10 @@ Il n'existe pas de script pour supprimer les disques, utiliser l'IHM.
 		--------------------------------------------------------------------------------
 		 Disk          Size Path                                     User     Group
 		================================================================================
-		   1:       8188 Mb ORCL:S1DISKDAISY12
-		   2:       8188 Mb ORCL:S1DISKDAISY13
-		   3:       8188 Mb ORCL:S1DISKDAISY14
-		   4:       8188 Mb ORCL:S1DISKDAISY15
+		   1:       8188 Mb ORCL:S1DISKFOO12
+		   2:       8188 Mb ORCL:S1DISKFOO13
+		   3:       8188 Mb ORCL:S1DISKFOO14
+		   4:       8188 Mb ORCL:S1DISKFOO15
 		--------------------------------------------------------------------------------
 		ORACLE_SID ORACLE_HOME
 		================================================================================
@@ -134,8 +134,8 @@ Il n'existe pas de script pour supprimer les disques, utiliser l'IHM.
 	Se connecter avec le compte root :
 
 	```c
-	[root@srvdaisy01 ~]# cd ~/plescripts/dg
-	[root@srvdaisy01 dg]# ./drop_oracleasm_disks.sh -db=daisy -nr_disk=12 -count=4
+	[root@srvfoo01 ~]# cd ~/plescripts/dg
+	[root@srvfoo01 dg]# ./drop_oracleasm_disks.sh -db=foo -nr_disk=12 -count=4
 	[...]
 	```
 

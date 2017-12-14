@@ -53,40 +53,214 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 2.	Création serveur
 
+	Le script `define_new_server.sh` va définir la configuration des serveurs à
+	partir d'un identifiant. Le nom des serveurs, des disques et des bases de
+	données seront définies à partir de cet identifiant.
+
+	Tous les scripts écrivent leurs logs dans `~/plescripts/log`.
+
 	Depuis le virtual-host exécuter les scripts :
 
-	* Pour une base SINGLE
+	* Création d'une base SINGLE
 		```sh
-		$ cd ~/plescripts
-		$ ./define_new_server.sh -db=daisy -rel=12.2
+		$ cd ~/plescripts/database_servers
+		$ ./define_new_server.sh -db=foo -rel=12.2
+
+		# ======================================================================
+		08h26> mkdir $HOME/plescripts/database_servers/foo
+
+		# Configuration for foo exist : [ok]
+
+		# Oracle Release : 12.2.0.1
+
+		# LUNs hosted by : K2 protocol iSCSI
+		# ORACLE_HOME FS : xfs
+
+		# Node #1 standalone :
+		#       Server name     srvfoo01       : 192.250.240.106
+		#       Interco iSCSI   srvfoo01-iscsi : 66.60.60.106
+
+		# DG DATA :
+		#       S1DISKFOO01  4Gb
+		#       S1DISKFOO02  4Gb
+		#       S1DISKFOO03  4Gb
+		#       S1DISKFOO04  4Gb
+		#           4 disks 16Gb
+
+		# DG FRA :
+		#       S1DISKFOO05  4Gb
+		#       S1DISKFOO06  4Gb
+		#       S1DISKFOO07  4Gb
+		#       S1DISKFOO08  4Gb
+		#           4 disks 16Gb
+
+		08h26> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=single -nodes=1 -cpus=2 -memory=2512
+		# Hypervisor : kangs
+		#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+		#     cpu    : #4
+
+		# VM type SINGLE #1 VMs
+		#     VM memory 2 512 Mb, for #1 VMs 2 512 Mb, 41% of 6 032 Mb : [ok]
+		<     Warning Oracle prereq : 8 192Mb/VMs
+
+		#     cpu #2 : [ok]
+
+		# Execute : ./clone_master.sh -db=foo
 		```
 
-		Pour créer des serveurs en Dataguard, ajouter l'option `-standby=donald`,
-		une fois que la base sera créée les scripts permettant de créer le
-		second serveur seront indiqués.
+		La dernière ligne indique le prochain script à exécuter, tous les scripts
+		indiqueront le prochain script à exécuter.
 
-		Pour ne pas utiliser le Grid Infra, ajouter l'option : `-storage=FS`
+		Options :
+		* -db=id : id ne doit pas faire plus de 8 caractères.
+		* -storage=FS : n'installe pas le Grid Infra, la base est stockée sur un FS.
+		* -rel=12.1|12.2 : Version d'Oracle à installer.
 
-		Cloner le serveur :
+	* Création d'un Active Dataguard avec 2 bases SINGLE
 		```sh
-		$ ./clone_master.sh -db=daisy
+		$ cd ~/plescripts/database_servers
+		$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard              
+																											   
+		# ======================================================================
+		08h31> mkdir $HOME/plescripts/database_servers/bar
+
+		# Configuration for bar exist : [ok]
+
+		# Oracle Release : 12.2.0.1
+
+		# LUNs hosted by : K2 protocol iSCSI
+		# ORACLE_HOME FS : xfs
+
+		# Dataguard 2 members.
+
+		# Node #1 standalone :
+		#       Server name     srvbar01       : 192.250.240.105
+		#       Interco iSCSI   srvbar01-iscsi : 66.60.60.105
+
+		# Node #2 standalone :
+		#       Server name     srvbar02       : 192.250.240.106
+		#       Interco iSCSI   srvbar02-iscsi : 66.60.60.106
+
+		# DG DATA :
+		#       S1DISKBAR01  4Gb
+		#       S1DISKBAR02  4Gb
+		#       S1DISKBAR03  4Gb
+		#       S1DISKBAR04  4Gb
+		#           4 disks 16Gb
+
+		# DG FRA :
+		#       S1DISKBAR05  4Gb
+		#       S1DISKBAR06  4Gb
+		#       S1DISKBAR07  4Gb
+		#       S1DISKBAR08  4Gb
+		#           4 disks 16Gb
+
+		08h31> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=dataguard -nodes=2 -cpus=2 -memory=2512
+		# Hypervisor : kangs
+		#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+		#     cpu    : #4
+
+		# VM type DATAGUARD #2 VMs
+		#     VM memory 2 512 Mb, for #2 VMs 5 024 Mb, 83% of 6 032 Mb : [ok]
+		<     Warning Oracle prereq : 8 192Mb/VMs
+
+		#     cpu #2 : [ok]
+
+		# Execute : ./create_database_servers.sh -db=bar
 		```
+
+		La dernière ligne indique le prochain script à exécuter, tous les scripts
+		indiqueront le prochain script à exécuter.
+
+		Options :
+		* -db=id : id ne doit pas faire plus de 6 caractères.
+		* -storage=FS : n'installe pas le Grid Infra, la base est stockée sur un FS.
+		* -rel=12.1|12.2 : Version d'Oracle à installer.
 
 	* Pour un cluster RAC 2 nœuds
 
-		```c
-		$ cd ~/plescripts
-		$ ./define_new_server.sh -db=daisy -rel=12.2 -max_nodes=2
-		$ ./create_database_servers.sh -db=daisy
+		```sh
+		$ cd ~/plescripts/database_servers
+		$ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
+
+		# ======================================================================
+		08h34> mkdir $HOME/plescripts/database_servers/orion
+
+		# Configuration for orion exist : [ok]
+
+		# Oracle Release : 12.2.0.1
+
+		# LUNs hosted by : K2 protocol iSCSI
+		# ORACLE_HOME FS : xfs
+
+		# Node #1 RAC : 
+		#       Server name     srvorion01       : 192.250.240.119
+		#       VIP             srvorion01-vip   : 192.250.240.120
+		#       Interco RAC     srvorion01-rac   : 66.60.20.119
+		#       Interco iSCSI   srvorion01-iscsi : 66.60.60.119
+
+		# Node #2 RAC : 
+		#       Server name     srvorion02       : 192.250.240.121
+		#       VIP             srvorion02-vip   : 192.250.240.122
+		#       Interco RAC     srvorion02-rac   : 66.60.20.121
+		#       Interco iSCSI   srvorion02-iscsi : 66.60.60.121
+
+		# scan : orion-scan
+		#        192.250.240.123
+		#        192.250.240.124
+		#        192.250.240.125
+
+		# DG CRS :
+		#       S1DISKORION01  4Gb
+		#       S1DISKORION02  4Gb
+		#       S1DISKORION03  4Gb
+		#       S1DISKORION04  4Gb
+		#       S1DISKORION05  4Gb
+		#       S1DISKORION06  4Gb
+		#       S1DISKORION07  4Gb
+		#       S1DISKORION08  4Gb
+		#       S1DISKORION09  4Gb
+		#       S1DISKORION10  4Gb
+		#            10 disks 40Gb
+
+		# DG DATA :
+		#       S1DISKORION11  4Gb
+		#       S1DISKORION12  4Gb
+		#       S1DISKORION13  4Gb
+		#       S1DISKORION14  4Gb
+		#             4 disks 16Gb
+
+		# DG FRA :
+		#       S1DISKORION15  4Gb
+		#       S1DISKORION16  4Gb
+		#       S1DISKORION17  4Gb
+		#       S1DISKORION18  4Gb
+		#             4 disks 16Gb
+
+		08h34> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=RAC -nodes=2 -cpus=2 -memory=2512
+		# Hypervisor : kangs
+		#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+		#     cpu    : #4
+
+		# VM type RAC #2 VMs
+		#     VM memory 2 512 Mb, for #2 VMs 5 024 Mb, 83% of 6 032 Mb : [ok]
+		<     Warning Oracle prereq : 8 192Mb/VMs
+
+		#     cpu #2 : [ok]
+
+		# Execute : ./create_database_servers.sh -db=orion
 		```
 
-	`daisy` et `donald` sont des identifiants permettant de nommer les serveurs,
-	n'importe quel nom peut être choisi s'il ne fait pas plus de 8 caractères.
+		La dernière ligne indique le prochain script à exécuter, tous les scripts
+		indiqueront le prochain script à exécuter.
+
+		Options :
+		* -db=id : id ne doit pas faire plus de 8 caractères.
+		* -max_nodes=2 : nombre de nœuds, les scripts ne fonctionnent pas avec plus de 2 nœuds.
+		* -rel=12.1|12.2 : Version d'Oracle à installer.
 
 	Les scripts `start_vm` et `stop_vm` permettre de démarrer et d'arrêter les
-	VM, par exemple `stop_vm daisy` arrêtera les 2 VM du RAC.
-
-	[Description détaillée des scripts.](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers-detailed-description)
+	VM, par exemple `stop_vm orion` arrêtera les 2 VM du RAC.
 
 	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
 

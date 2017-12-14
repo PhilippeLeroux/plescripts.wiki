@@ -12,12 +12,12 @@ Table of Contents
 
 Les serveurs doivent avoir été créés, instructions [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers)
 
-1. Se connecter sur le serveur : `ssh oracle@srvdaisy01`
+1. Se connecter sur le serveur : `ssh oracle@srvfoo01`
 
 	Les connexions `root`, `oracle` et `grid` ne nécessitent pas de mot de passe, les
 	clefs du poste client ayant été déployées sur tous les comptes.
 
-3. Exécution du script `create_db.sh` :
+3. Création d'une base.
 
 	La base est en `OMF` que le Grid Infra soit utilisé ou non.
 
@@ -26,7 +26,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	Les bases sont créées avec l'option threaded_execution=true, pour se connecter
 	avec le compte sys il faut donc utiliser la syntaxe : `sqlplus sys/Oracle12 as sysbda`
 
-	Paramètres utiles :
+	Paramètres utiles pour une base RAC :
 	 - `-db_type=RACONENODE` : crée un RAC One Node avec le service `ron_'nom_du_serveur ou est crée la base'` (ron = rac one node)
 
 	 - `-policyManaged` : permet, dans le cas d'un RAC, d'utiliser des services 'Policy Managed'
@@ -35,21 +35,21 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	 le nom du 'pool' qui par défaut est `poolAllNodes`.
 
 	```
-	oracle@srvdaisy01:NOSID:~> cd plescripts/db
-	oracle@srvdaisy01:NOSID:db> ./create_db.sh -db=daisy
+	oracle@srvfoo01:NOSID:~> cd plescripts/db
+	oracle@srvfoo01:NOSID:db> ./create_db.sh -db=foo
 	# Remove glogin.sql
 	11h49> rm -f $ORACLE_HOME/sqlplus/admin/glogin.sql
 
 	11h49> rm -rf $ORACLE_BASE/cfgtoollogs/dbca/
 
-	# Create database DAISY
+	# Create database FOO
 	#    - Backup database       : yes
 
 	11h49> dbca                                     \
 	           -createDatabase -silent              \
 	           -databaseConfType RAC                \
-	           -nodelist srvdaisy01,srvdaisy02      \
-	           -gdbName DAISY                       \
+	           -nodelist srvfoo01,srvfoo02          \
+	           -gdbName FOO                         \
 	           -characterSet AL32UTF8               \
 	           -storageType ASM                     \
 	               -diskGroupName     DATA          \
@@ -72,12 +72,12 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	```c
 	# ==============================================================================
 	# Database config :
-	21h30> srvctl config database -db daisy
-	Database unique name: DAISY
-	Database name: DAISY
+	21h30> srvctl config database -db foo
+	Database unique name: FOO
+	Database name: FOO
 	Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
 	Oracle user: oracle
-	Spfile: +DATA/DAISY/PARAMETERFILE/spfile.259.916261895
+	Spfile: +DATA/FOO/PARAMETERFILE/spfile.259.916261895
 	Password file:
 	Domain:
 	Start options: open
@@ -88,25 +88,25 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	Services: pdb01_java,pdb01_oci
 	OSDBA group:
 	OSOPER group:
-	Database instance: DAISY
+	Database instance: FOO
 
 	# ==============================================================================
-	21h30> crsctl stat res ora.daisy.db -t
+	21h30> crsctl stat res ora.foo.db -t
 	--------------------------------------------------------------------------------
 	Name           Target  State        Server                   State details
 	--------------------------------------------------------------------------------
 	Cluster Resources
 	--------------------------------------------------------------------------------
-	ora.daisy.db
-		  1        ONLINE  ONLINE       srvdaisy01              Open,STABLE
+	ora.foo.db
+		  1        ONLINE  ONLINE       srvfoo01              Open,STABLE
 	--------------------------------------------------------------------------------
 	```
 
 	Afficher les DGs :
 
 	```c
-	oracle@srvdaisy01:DAISY:oracle> sugrid
-	grid@srvdaisy01:+ASM:grid> asmcmd lsdg
+	oracle@srvfoo01:FOO:oracle> sugrid
+	grid@srvfoo01:+ASM:grid> asmcmd lsdg
 	State    Type    Rebal  Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
 	MOUNTED  EXTERN  N         512   4096  1048576     32752    27479                0           27479              0             N  DATA/
 	MOUNTED  EXTERN  N         512   4096  1048576     32752    31117                0           31117              0             N  FRA/
@@ -117,13 +117,13 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	```c
 	# ==============================================================================
 	# Database config :
-	00h33> srvctl config database -db daisy
-	Database unique name: DAISY
-	Database name: DAISY
+	00h33> srvctl config database -db foo
+	Database unique name: FOO
+	Database name: FOO
 	Oracle home: /u01/app/oracle/12.1.0.2/dbhome_1
 	Oracle user: oracle
-	Spfile: +DATA/DAISY/PARAMETERFILE/spfile.271.916272881
-	Password file: +DATA/DAISY/PASSWORD/pwddaisy.256.916270231
+	Spfile: +DATA/FOO/PARAMETERFILE/spfile.271.916272881
+	Password file: +DATA/FOO/PASSWORD/pwdfoo.256.916270231
 	Domain:
 	Start options: open
 	Stop options: immediate
@@ -138,28 +138,28 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 	Stop concurrency:
 	OSDBA group: dba
 	OSOPER group: oper
-	Database instances: DAISY1,DAISY2
-	Configured nodes: srvdaisy01,srvdaisy02
+	Database instances: FOO1,FOO2
+	Configured nodes: srvfoo01,srvfoo02
 	Database is administrator managed
 
 	# ==============================================================================
-	00h33> crsctl stat res ora.daisy.db -t
+	00h33> crsctl stat res ora.foo.db -t
 	--------------------------------------------------------------------------------
 	Name           Target  State        Server                   State details
 	--------------------------------------------------------------------------------
 	Cluster Resources
 	--------------------------------------------------------------------------------
-	ora.daisy.db
-		  1        ONLINE  ONLINE       srvdaisy01              Open,STABLE
-		  2        ONLINE  ONLINE       srvdaisy02              Open,STABLE
+	ora.foo.db
+		  1        ONLINE  ONLINE       srvfoo01              Open,STABLE
+		  2        ONLINE  ONLINE       srvfoo02              Open,STABLE
 	--------------------------------------------------------------------------------
 	```
 
 	Afficher les DGs :
 
 	```c
-	oracle@srvdaisy01:DAISY1:oracle> sugrid
-	grid@srvdaisy01:+ASM1:grid> asmcmd lsdg
+	oracle@srvfoo01:FOO1:oracle> sugrid
+	grid@srvfoo01:+ASM1:grid> asmcmd lsdg
 	State    Type    Rebal  Sector  Block       AU  Total_MB  Free_MB  Req_mir_free_MB  Usable_file_MB  Offline_disks  Voting_files  Name
 	MOUNTED  NORMAL  N         512   4096  1048576     18420    17689             6140            5774              0             Y  CRS/
 	MOUNTED  EXTERN  N         512   4096  1048576     32752    26801                0           26801              0             N  DATA/

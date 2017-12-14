@@ -41,6 +41,8 @@ n'est pas détaillé `./add_disk.sh -h` fournit de l'aide.
 	```
 	Le script add_and_export_lv.sh créée 4 LVs dans le VG asm01 puis les exportes vers les serveurs srvbimbo01 et srvbimbo02.
 
+	Pour les serveurs non RAC ne préciser que le nom d'un serveur au paramètre `-export_to="srvfoo01"` par exemple.
+
 	Pour visualiser des LUNs créées :
 	```c
 	[root@srvbimbo01 disk]# ssh K2 -t 'plescripts/san/show_db_info.sh -db=bimbo'

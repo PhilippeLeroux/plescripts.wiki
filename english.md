@@ -1,9 +1,37 @@
+Table of Contents
+=================
+
+  * [Goal](#goal)
+  * [Download/Install software](#downloadinstall-software)
+  * [Setup the virtual-host](#setup-the-virtual-host)
+	* [Choose Oracle version](#choose-oracle-version)
+	* [Directories for Oracle softwares](#directories-for-oracle-softwares)
+	* [Softwares to be installed on the virtual-host](#softwares-to-be-installed-on-the-virtual-host)
+	* [Configure DNS with NetworkManager](#configure-dns-with-networkmanager)
+	* [Configure NFS](#configure-nfs)
+	* [Update local configuration](#update-local-configuration)
+	* [Validate the configuration](#validate-the-configuration)
+  * [Build infrastructure servers](#build-infrastructure-servers)
+	* [Create kickstart file and install Oracle Linux 7.4](#create-kickstart-file-and-install-oracle-linux-74)
+	* [Create server K2](#create-server-k2)
+	* [Create server orclmaster](#create-server-orclmaster)
+  * [Create database server](#create-database-server)
+	* [Create server for a SINGLE database](#create-server-for-a-single-database)
+	* [Create servers for an Active Dataguard with 2 servers.](#create-servers-for-an-active-dataguard-with-2-servers)
+	* [Create servers for a RAC cluster.](#create-servers-for-a-rac-cluster)
+	* [Stop and start VM.](#stop-and-start-vm)
+	* [Database connection.](#database-connection)
+  * [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
+  * [Internet access for database server](#internet-access-for-database-server)
+
+--------------------------------------------------------------------------------
+
 ### Goal
 Build infrastructure to quickly setup Oracle databases.
 
 The main server is named K2, its role :
 - manage DNS.
-- manage SAN (used target), the iSCSI protocol is used to export disks on the network.
+- manage SAN (used targetcli), the iSCSI protocol is used to export disks on the network.
 - manage rpm repository for updates.
 - it's the gateway.
 
@@ -51,17 +79,17 @@ Releases 12.1, 12.2 or both
 		```
 
 ###	Setup the virtual-host
-#### Oracle version
+#### Choose Oracle version
 
-Default release is 12.1. If you want 12.2 enable it :
+Default release is 12.2. If you want 12.1 enable it :
 ```
 $ cd ~/plescripts
-$ ./update_local_cfg.sh ORACLE_RELEASE=12.2.0.1
+$ ./update_local_cfg.sh ORACLE_RELEASE=12.1.0.2
 ```
 You can skip instructions for Oracle 12.1 if 12.2 is enable, and you can skip
 instructions for 12.2 if 12.1 is enable.
 
-#### Directories :
+#### Directories for Oracle softwares
 * Extract zips for Oracle 12.1
 
 	Copy files to `~/oracle_install/12.1/`
@@ -197,7 +225,15 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 
 	Before line `search orcl home` add `options timeout:1 attempts:1`.
 
-#### NFS
+	```
+	$ cat /etc/resolv.conf
+	options timeout:1 attempts:1
+	search orcl home
+	nameserver 192.250.240.3
+	nameserver 192.168.1.1
+	```
+
+#### Configure NFS
 * Firewall : put iface `vboxnet1` in a trusted zone.
 
 	To create NIC :
@@ -205,7 +241,6 @@ Add a second nameserver `192.250.240.3` and search domain `orcl`
 	$ cd ~/plescripts/virtualbox
 	$ ./create_iface.sh -force_iface_name=vboxnet1
 	```
-
 
 * Install packages `rcpbind` & `nfs-server`
 
@@ -231,9 +266,11 @@ $ sudo echo "$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)" >> /e
 
 And execute : `sudo exportfs -au` and `sudo exportfs -a`
 
-#### Update file global.cfg
+#### Update local configuration
 
 If default value it's ok press `return` key or enter appropriate value.
+
+*On a computer with low power choose vbox.*
 
 Execute script `configure_global.cfg.sh`, output sample :
 ```
@@ -349,7 +386,7 @@ $ ./validate_config.sh
 
 If there are **errors**, correct them, **do not continue**.
 
-#### Build servers orclmaster and K2
+### Build infrastructure servers
 * orclmaster used to build database servers.
 * K2 server :
 	* DNS
@@ -357,14 +394,16 @@ If there are **errors**, correct them, **do not continue**.
 	* GATEWAY
 	* SAN (iSCSI with target)
 
-Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
+#### Create kickstart file and install Oracle Linux 7.4
+* Create kiclstart file.
 
-1. Execute script : `./00_create_install_iso.sh`
+	Execute script : `./00_create_install_iso.sh`
 
 	Settings are loaded from your OS, you must confirm them.
 
 	If there are errors, you can override parameters :
 	```
+	$ cd ~/plescripts/setup_first_vms/vbox_scripts
 	$ ./00_create_install_iso.sh -h
 	# Usage :
 			[-keymap=detect]   Keyboard mapping.
@@ -376,7 +415,9 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	The script run : ~10mn.
 
-2. Execute script : `./01_create_vm_and_install_ol7.sh`
+* Install Oracle Linux 7.4
+
+	Execute script : `./01_create_vm_and_install_ol7.sh`
 
 	The script run ~10mn, wait the reboot to continue.
 
@@ -384,19 +425,21 @@ Go to directory `cd ~/plescripts/setup_first_vms/vbox_scripts`
 
 	Wait this screen.
 
-3. Execute script : `./02_install_vm_infra.sh`
+#### Create server K2
+Execute script : `./02_install_vm_infra.sh`
 
-	The script run : ~1h.
+The script run : ~1h.
 
-	**Server K2 is ready.**
+**Server K2 is ready.**
 
-4. Execute script : `./03_install_vm_master.sh`
+#### Create server orclmaster
+Execute script : `./03_install_vm_master.sh`
 
-	The script run : ~10mn.
+The script run : ~10mn.
 
-	**Server orclmaster is ready.**
+**Server orclmaster is ready.**
 
-#### Create standalone database server
+### Create database server
 
 * To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_SINGLE_DB_xxx`
 or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
@@ -406,138 +449,285 @@ or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
 	[ output skipped ]
 	```
 
-* Go to directory : `cd ~/plescripts/database_servers`
-
-* Define the identifier : `./define_new_server.sh -rel=12.1|12.2 -db=daisy`
-
-	Values for parameter `-rel`
-	* `12.1` Install Oracle 12cR1
-	* `12.2` Install Oracle 12cR2
-
-	Others Parameters :
-	* -storage=FS don't install Grid Infra
-	* -standby=donald if you project to build a dataguard
-	* -luns_hosted_by=vbox|san
-
-* Clone and setup the server : `./clone_master.sh -db=daisy`
-
-* Install grid software : `./install_grid.sh -db=daisy`
-
-* Install Oracle software : `./install_oracle.sh -db=daisy`
-
-* Create database :
-
-	Default NLS is French, export variable `NLS_LANG` to select your language, or
-	add parameter `-lang=english`.
-
-	```
-	$ ssh -Y oracle@srvdaisy01
-	$ cd ~/plescripts/db
-	$ ./create_db.sh -db=daisy
-	```
-	`create_db.sh -h` show all parameters.
-
-#### Create RAC database servers
-
-* To change memory or cpu for VM, update variables like `VM_MEMORY_MB_FOR_RAC_DB_xxx`
-or `VM_NR_CPUS_FOR_RAC_DB_xxx` see help :
+	Example to give 6Gb of memory for a RAC :
 	```
 	$ cd ~/plescripts
-	$ ./update_local_cfg.sh -h
-	[ output skipped ]
+	$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_RAC_DB_122=$((6*1024))
 	```
 
-* Go to directory : `cd ~/plescripts/database_servers`
+* Create server
 
-* Define the identifier : `./define_new_server.sh -rel=12.1|12.2 -db=daisy -max_nodes=2`
+	First script to call is `./define_new_server.sh`.
 
-	Values for parameter `-rel`
-	* `12.1` Install Oracle 12cR1
-	* `12.2` Install Oracle 12cR2
+	All scripts write there logs into directory : `~/plescripts/log`
 
-* Clone and setup servers : `./create_database_servers.sh -db=daisy`
+	From the virtual-host execute :
 
-* Install grid software : `./install_grid.sh -db=daisy`
+#### Create server for a SINGLE database
+```sh
+$ cd ~/plescripts/database_servers
+$ ./define_new_server.sh -db=foo -rel=12.2
 
-* Install Oracle software : `./install_oracle.sh -db=daisy`
+# ======================================================================
+08h26> mkdir $HOME/plescripts/database_servers/foo
 
-* Create database :
+# Configuration for foo exist : [ok]
 
-	Default NLS is French, export variable `NLS_LANG` to select your language, or
-	add parameter `-lang=english`.
+# Oracle Release : 12.2.0.1
 
-	```
-	$ ssh -Y oracle@srvdaisy01
-	$ cd ~/plescripts/db
-	$ ./create_db.sh -db=daisy
-	```
-	`create_db.sh -h` print all parameters.
+# LUNs hosted by : K2 protocol iSCSI
+# ORACLE_HOME FS : xfs
+
+# Node #1 standalone :
+#       Server name     srvfoo01       : 192.250.240.106
+#       Interco iSCSI   srvfoo01-iscsi : 66.60.60.106
+
+# DG DATA :
+#       S1DISKFOO01  4Gb
+#       S1DISKFOO02  4Gb
+#       S1DISKFOO03  4Gb
+#       S1DISKFOO04  4Gb
+#           4 disks 16Gb
+
+# DG FRA :
+#       S1DISKFOO05  4Gb
+#       S1DISKFOO06  4Gb
+#       S1DISKFOO07  4Gb
+#       S1DISKFOO08  4Gb
+#           4 disks 16Gb
+
+08h26> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=single -nodes=1 -cpus=2 -memory=2512
+# Hypervisor : kangs
+#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+#     cpu    : #4
+
+# VM type SINGLE #1 VMs
+#     VM memory 2 512 Mb, for #1 VMs 2 512 Mb, 41% of 6 032 Mb : [ok]
+<     Warning Oracle prereq : 8 192Mb/VMs
+
+#     cpu #2 : [ok]
+
+# Execute : ./clone_master.sh -db=foo
+```
+
+The last line give the next script to execute, all scripts give the next
+script to execute.
+
+Options :
+* -db=id : id 8 characters maximum.
+* -storage=FS : Grid Infra not installed.
+* -rel=12.1|12.2 : Oracle version to install.
+
+#### Create servers for an Active Dataguard with 2 servers.
+```sh
+$ cd ~/plescripts/database_servers
+$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard              
+																									   
+# ======================================================================
+08h31> mkdir $HOME/plescripts/database_servers/bar
+
+# Configuration for bar exist : [ok]
+
+# Oracle Release : 12.2.0.1
+
+# LUNs hosted by : K2 protocol iSCSI
+# ORACLE_HOME FS : xfs
+
+# Dataguard 2 members.
+
+# Node #1 standalone :
+#       Server name     srvbar01       : 192.250.240.105
+#       Interco iSCSI   srvbar01-iscsi : 66.60.60.105
+
+# Node #2 standalone :
+#       Server name     srvbar02       : 192.250.240.106
+#       Interco iSCSI   srvbar02-iscsi : 66.60.60.106
+
+# DG DATA :
+#       S1DISKBAR01  4Gb
+#       S1DISKBAR02  4Gb
+#       S1DISKBAR03  4Gb
+#       S1DISKBAR04  4Gb
+#           4 disks 16Gb
+
+# DG FRA :
+#       S1DISKBAR05  4Gb
+#       S1DISKBAR06  4Gb
+#       S1DISKBAR07  4Gb
+#       S1DISKBAR08  4Gb
+#           4 disks 16Gb
+
+08h31> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=dataguard -nodes=2 -cpus=2 -memory=2512
+# Hypervisor : kangs
+#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+#     cpu    : #4
+
+# VM type DATAGUARD #2 VMs
+#     VM memory 2 512 Mb, for #2 VMs 5 024 Mb, 83% of 6 032 Mb : [ok]
+<     Warning Oracle prereq : 8 192Mb/VMs
+
+#     cpu #2 : [ok]
+
+# Execute : ./create_database_servers.sh -db=bar
+```
+
+The last line give the next script to execute, all scripts give the next
+script to execute.
+
+Options :
+* -db=id : id 6 characters maximum.
+* -storage=FS : Grid Infra not installed.
+* -rel=12.1|12.2 : Oracle version to install.
+
+#### Create servers for a RAC cluster.
+```sh
+$ cd ~/plescripts/database_servers
+$ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
+
+# ======================================================================
+08h34> mkdir $HOME/plescripts/database_servers/orion
+
+# Configuration for orion exist : [ok]
+
+# Oracle Release : 12.2.0.1
+
+# LUNs hosted by : K2 protocol iSCSI
+# ORACLE_HOME FS : xfs
+
+# Node #1 RAC : 
+#       Server name     srvorion01       : 192.250.240.119
+#       VIP             srvorion01-vip   : 192.250.240.120
+#       Interco RAC     srvorion01-rac   : 66.60.20.119
+#       Interco iSCSI   srvorion01-iscsi : 66.60.60.119
+
+# Node #2 RAC : 
+#       Server name     srvorion02       : 192.250.240.121
+#       VIP             srvorion02-vip   : 192.250.240.122
+#       Interco RAC     srvorion02-rac   : 66.60.20.121
+#       Interco iSCSI   srvorion02-iscsi : 66.60.60.121
+
+# scan : orion-scan
+#        192.250.240.123
+#        192.250.240.124
+#        192.250.240.125
+
+# DG CRS :
+#       S1DISKORION01  4Gb
+#       S1DISKORION02  4Gb
+#       S1DISKORION03  4Gb
+#       S1DISKORION04  4Gb
+#       S1DISKORION05  4Gb
+#       S1DISKORION06  4Gb
+#       S1DISKORION07  4Gb
+#       S1DISKORION08  4Gb
+#       S1DISKORION09  4Gb
+#       S1DISKORION10  4Gb
+#            10 disks 40Gb
+
+# DG DATA :
+#       S1DISKORION11  4Gb
+#       S1DISKORION12  4Gb
+#       S1DISKORION13  4Gb
+#       S1DISKORION14  4Gb
+#             4 disks 16Gb
+
+# DG FRA :
+#       S1DISKORION15  4Gb
+#       S1DISKORION16  4Gb
+#       S1DISKORION17  4Gb
+#       S1DISKORION18  4Gb
+#             4 disks 16Gb
+
+08h34> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=RAC -nodes=2 -cpus=2 -memory=2512
+# Hypervisor : kangs
+#     Memory : 7 936 Mb, available for VMs 6 032 Mb (76%).
+#     cpu    : #4
+
+# VM type RAC #2 VMs
+#     VM memory 2 512 Mb, for #2 VMs 5 024 Mb, 83% of 6 032 Mb : [ok]
+<     Warning Oracle prereq : 8 192Mb/VMs
+
+#     cpu #2 : [ok]
+
+# Execute : ./create_database_servers.sh -db=orion
+```
+
+The last line give the next script to execute, all scripts give the next
+script to execute.
+
+Options :
+* -db=id : id 8 characters maximum.
+* -max_nodes=2 : number nodes, scripts don't work for more than 2 nodes.
+* -rel=12.1|12.2 : Oracle version to install.
+* -dataguard : not supported with RAC.
+
+#### Stop and start VM.
+
+Execute from the virtual-hosts scripts `stop_vm -db=xxx` or `start_vm -db=xxx`.
+
+All servers for a cluster are started or stopped.
+
+#### Database connection.
+
+If you want to connect from the virtual-host to a database the script `tnssqldev.sh`
+can create the tnsnames.ora.
+
+Ex create alias for CDB :
+```
+$ tnssqldev.sh -db=foo
+```
+
+Ex create alias for PDB :
+```
+$ tnssqldev.sh -db=foo -pdb=pdb01
+```
+
+If variable `TNS_ADMIN` is not defined, the file `tnsnames.ora` is created to : `~/plescripts/tnsadmin`.
+
+The script `sqld` is a wrapper for `sqldevelopper.sh`, if `TNS_ADMIN` is
+not defined the script export the variable with value `~/plescripts/tnsadmin` before
+to launch `sqldevelopper.sh`.
+
+For more information : `sqld -h`.
+
+For RAC database check if scan address work fine :
+```
+$ cd ~/plescripts
+$ ./test_scan.sh orion-scan
+```
+Run the script at least 3 times, if always ping the same ip execute :
+```
+$ cd ~/plescripts
+$ ./update_local_cfg.sh -nocheck DISABLE_DNS_CACHE=yes
+```
+Script `sqld` will disable cache before launch sqldevelopper and enable it when finished.
 
 --------------------------------------------------------------------------------
 
-#### Install Grid and Oracle yourself
+### Install Grid and Oracle yourself
+
+Don't execute scripts `install_grid12cR2.sh` and `install_oracle.sh`.
 
 Step by step :
 
-* With root : `ssh root@srvdaisy01 mount /mnt/oracle_install`
+* With root : `ssh root@srvfoo01 mount /mnt/oracle_install`
 
 * To install grid software :
 	```
-	$ ssh -Y grid@srvdaisy01
+	$ ssh -Y grid@srvfoo01
 	$ cd /mnt/oracle_install/grid
 	...
 	```
 
 * To install Oracle software :
 	```
-	$ ssh -Y oracle@srvdaisy01
+	$ ssh -Y oracle@srvfoo01
 	$ cd /mnt/oracle_install/database
 	...
 	```
 
 To obtain information on the configuration execute the script `show_info_server`
-from your virtual-host :
-```c
-$ show_info_server -db=daisy
-# Test if configuration file for daisy exist : [ok]
-
-# Node #1 RAC :
-#       Server name     srvdaisy01       : 192.250.240.116
-#       VIP             srvdaisy01-vip   : 192.250.240.117
-#       Interco RAC     srvdaisy01-rac   : 66.60.20.116
-#       Interco iSCSI   srvdaisy01-iscsi : 66.60.60.116
-
-# Node #2 RAC :
-#       Server name     srvdaisy02       : 192.250.240.118
-#       VIP             srvdaisy02-vip   : 192.250.240.119
-#       Interco RAC     srvdaisy02-rac   : 66.60.20.118
-#       Interco iSCSI   srvdaisy02-iscsi : 66.60.60.118
-
-# scan : daisy-scan
-#        192.250.240.120
-#        192.250.240.121
-#        192.250.240.122
-
-# DG CRS :
-#       S1DISKDAISY01  6Gb
-#       S1DISKDAISY02  6Gb
-#       S1DISKDAISY03  6Gb
-#             3 disks 18Gb
-
-# DG DATA :
-#       S1DISKDAISY04  4Gb
-#       S1DISKDAISY05  4Gb
-#       S1DISKDAISY06  4Gb
-#       S1DISKDAISY07  4Gb
-#             4 disks 16Gb
-
-# DG FRA :
-#       S1DISKDAISY08  4Gb
-#       S1DISKDAISY09  4Gb
-#       S1DISKDAISY10  4Gb
-#       S1DISKDAISY11  4Gb
-#             4 disks 16Gb
-```
+from your virtual-host.
 
 During the cloning (clone_master.sh) all IPs are registered into the DNS,
 disks are created on the SAN and LUNs are exported and registered on the servers.
@@ -549,7 +739,7 @@ You can show information directly on the server (with root) :
 	* Oracle 12.2 : `cd plescripts/disk && ./check_disks_type.sh` you can used all
 	disks marked `unused`
 
-#### Internet access for database server
+### Internet access for database server
 Be careful the firewall is disabled.
 
 There are 3 NICs per server :
@@ -592,7 +782,7 @@ rtt min/avg/max/mdev = 21.087/21.087/21.087/0.000 ms
 
 To close internet access : `nmcli connection modify eth0 ipv4.gateway ""`
 
-#### English translation for other pages
+### English translation for other pages
 Sorry but there will be no translation for the other pages. This pages are my
 personal documentation (and to write to english it's not easy for me). But I make
 effort to translate help within scripts you can used parameter -h.
