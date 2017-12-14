@@ -461,9 +461,8 @@ or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
 
 	All scripts write there logs into directory : `~/plescripts/log`
 
-	From the virtual-host execute :
-
 #### Create server for a SINGLE database
+From the virtual-host execute :
 ```sh
 $ cd ~/plescripts/database_servers
 $ ./define_new_server.sh -db=foo -rel=12.2
@@ -519,6 +518,7 @@ Options :
 * -rel=12.1|12.2 : Oracle version to install.
 
 #### Create servers for an Active Dataguard with 2 servers.
+From the virtual-host execute :
 ```sh
 $ cd ~/plescripts/database_servers
 $ ./define_new_server.sh -db=bar -rel=12.2 -dataguard              
@@ -580,6 +580,7 @@ Options :
 * -rel=12.1|12.2 : Oracle version to install.
 
 #### Create servers for a RAC cluster.
+From the virtual-host execute :
 ```sh
 $ cd ~/plescripts/database_servers
 $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
