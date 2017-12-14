@@ -266,16 +266,11 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 3.	Installation des logiciels Oracle
 
-	A ce stade tous les prés requis nécessaires pour l'installation du Grid Infra et
-	du logiciel Oracle sont mis en œuvres.
+	Si vous souhaitez uniquement des serveurs prêts à l'emploi n'exécuter pas les
+	scripts `install_grid12c[R1|R2].sh' et `install_oracle.sh`.
 
-	2 possibilités :
-
-	* [Suivre les instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Installation-:-Grid-infra-&-Oracle)
-	qui automatisent l'ensemble des tâches de manière transparente.
-
-	* [DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
+	[DIY](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
 	: pour obtenir des informations sur l'infra (disques, réseau, etc).
 
-		_Note :_ pour l'installation du Grid Infra utiliser le réseau `66.60.20.x`
-		et pas le réseau `66.60.60.x`.
+	_Note :_ pour l'installation du Grid Infra utiliser le réseau `66.60.20.x`
+	et pas le réseau `66.60.60.x`.
