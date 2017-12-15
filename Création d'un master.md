@@ -1,19 +1,6 @@
-#### Création d'un master
-
-* Si l'ISO kickstart n'existe pas là créer.
-	```
-	$ cd ~/plescripts/setup_first_vms/vbox_scripts
-	$ ./00_create_install_iso.sh
-	```
-
-* Une fois l'installation terminée, stopper la VM. Une fois la VM stopper exécuter :
-	```
-	$ cd ~/plescripts/setup_first_vms/vbox_scripts
-	$ ./01_create_vm_and_install_ol7.sh
-	$ ./03_install_vm_master.sh
-	```
-
 #### Création de masters alternatif basés sur le DVD
+
+* Pour recréer le master 'original' aller directement à "Création d'un master"
 
 * Il faut que les dépôts correspondant aux DVD aient été créés sur le serveur K2.
 	```
@@ -29,9 +16,22 @@
 
 	Sourcer le fichier `local_r4master.cfg` à la fin du fichier `local.cfg`
 
-	Puis suivre les instructions "Création d'un master"
-
 	La création des serveurs de base de données se fera ensuite à partir du nouveau master.
 
 	Pour revenir sur le master original supprimer le fichier `local_rXmaster.cfg`
 	de `local.cfg`.
+
+#### Création d'un master
+
+* Il faut créer l'ISO kickstart avec le nom du nouveau master.
+	```
+	$ cd ~/plescripts/setup_first_vms/vbox_scripts
+	$ ./00_create_install_iso.sh
+	```
+
+* Une fois l'installation terminée, stopper la VM. Une fois la VM stopper exécuter :
+	```
+	$ cd ~/plescripts/setup_first_vms/vbox_scripts
+	$ ./01_create_vm_and_install_ol7.sh
+	$ ./03_install_vm_master.sh
+	```
