@@ -92,7 +92,7 @@ else
 	VM_PATH="$HOME/VBoxVMs"
 fi
 #DISABLE_DNS_CACHE=yes
-MASTER_IS=DVD_R2 # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+MASTER_IS=DEFAULT # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
 case "$MASTER_IS" in
 	DVD_R2)
 		. ~/plescripts/local_r2master.cfg
