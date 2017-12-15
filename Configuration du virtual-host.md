@@ -200,8 +200,9 @@ utilisé pour le SAN est virtuel ou physique (le disque physique sera complètem
 _Note :_ sur un PC peut puissant choisir VirtualBox pour la gestion des disques.
 
 Le Grid Infra 12cR1 ne peut être installé sur un dépôt créer depuis le
-DVD OL7.4 non mis à jour, le link du binaire `oracle` échoue. Il faut donc
-répondre `yes` à la question `Update Oracle Linux 7.4 release ? yes no`
+DVD OL7.4 ou OL7.3 non mis à jour, le link du binaire `oracle` échoue. Il faut donc
+répondre `yes` à la question `Update Oracle Linux 7.4 release ? yes no` ou utiliser
+le DVD OL7 R2.
 
 Exécution du script :
 ```
