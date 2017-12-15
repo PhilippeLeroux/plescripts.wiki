@@ -1,4 +1,4 @@
-#### Re-création de la VM orclmaster
+#### Création d'un master
 
 * Si l'ISO kickstart n'existe pas là créer.
 	```
@@ -29,6 +29,9 @@
 
 	Sourcer le fichier `local_r4master.cfg` à la fin du fichier `local.cfg`
 
-	Création du master suivre ces instructions [Re-création de la VM orclmaster](#re-création-de-la-vm-orclmaster)
+	Puis suivre les instructions "Création d'un master"
 
 	La création des serveurs de base de données se fera ensuite à partir du nouveau master.
+
+	Pour revenir sur le master original supprimer le fichier `local_rXmaster.cfg`
+	de `local.cfg`.
