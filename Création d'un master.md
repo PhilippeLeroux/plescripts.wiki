@@ -29,8 +29,17 @@
 	$ ./00_create_install_iso.sh
 	```
 
-* Puis créer la VM et la configurer.
+* Créer la VM et installer Oracle Linux
+
 	```
 	$ ./01_create_vm_and_install_ol7.sh
+	```
+	Ne surtout pas exécuter le script `./02_install_vm_infra.sh`.
+
+	Attendre que la VM ait rebootée avant de continuer.
+	![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
+
+* Configurer le master.
+	```
 	$ ./03_install_vm_master.sh
 	```
