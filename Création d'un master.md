@@ -16,10 +16,8 @@
 
 	Sourcer le fichier `local_r4master.cfg` à la fin du fichier `local.cfg`
 
-	La création des serveurs de base de données se fera ensuite à partir du nouveau master.
-
-	Pour revenir sur le master original supprimer le fichier `local_rXmaster.cfg`
-	de `local.cfg`.
+	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt R4 non mis à jour.
+	Le link du binaire `oracle` échoue.
 
 #### Création d'un master
 
@@ -43,3 +41,21 @@
 	```
 	$ ./03_install_vm_master.sh
 	```
+
+#### Activation d'un master
+Pour activer un master il suffit de sourcer un des 3 fichiers `local_r4master.cfg`
+ou de le retirer pour revenir sur le master original.
+
+La commande `lsvms` indique qu'elle est le master actif.
+```
+11h17> lsvms
+# Infra :
+# Database master :
+#     - orclmaster (1024MB) Inactif
+#     - r4master (1024MB) Actif
+# Server infrastructure K2 (384MB)
+
+# ==============================================================================
+# Databases :
+...
+```

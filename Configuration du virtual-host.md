@@ -199,17 +199,27 @@ utilisé pour le SAN est virtuel ou physique (le disque physique sera complètem
 
 _Note :_ sur un PC peut puissant choisir VirtualBox pour la gestion des disques.
 
+Le Grid Infra 12cR1 ne peut être installé sur un dépôt créer depuis le
+DVD OL7.4 non mis à jour, le link du binaire `oracle` échoue. Il faut donc
+répondre `yes` à la question `Update Oracle Linux 7.4 release ? yes no`
+
 Exécution du script :
 ```
 $ cd ~/plescripts
 $ ./configure_global.cfg.sh
+11h34> touch $HOME/plescripts/local.cfg
+
 # VMs folder :
-# Press <enter> to select : $HOME/VirtualBox VMs
+# Press <enter> to select : $HOME/VBoxVMs
 # Or new value :
-# Exists $HOME/VirtualBox VMs : [ok]
+# Exists $HOME/VBoxVMs : [ok]
 
 # Oracle Linux release : 7.2, 7.3, 7.4 :
 # Press <enter> to select : 7.4
+# Or new value :
+
+# Update Oracle Linux 7.4 release ? yes no
+# Press <enter> to select : yes
 # Or new value :
 
 # Exists $HOME/ISO/oracle_linux_7/V921569-01.iso : [ok]
@@ -219,6 +229,7 @@ $ ./configure_global.cfg.sh
 # Or new value :
 # Ping 192.168.1.1 [ok]
 
+# On a computer with low power choose vbox.
 # Disks managed by san or vbox (vbox = VirtualBox) :
 # Press <enter> to select : san
 # Or new value :
@@ -228,27 +239,24 @@ $ ./configure_global.cfg.sh
 # Or new value :
 
 # Network interfaces
-12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
+11h34> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 
 # Network interface to used for internet access.
 # Press <enter> to select : eth0
 # Or new value :
 
-# =======================================================================================================
-12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
+# Sync time source for VMs.
+# if kangs do not have a ntp server, choose internet.
+# Default kangs, enter internet for internet.
+# Press <enter> to select : kangs
+# Or new value :
 
-12h28> sed -i 's/hostvm=.*$/hostvm=linux_virtualbox/g' ~/plescripts/global.cfg
+# ====================================================================================================
+# Add new variable : VM_PATH="/home/kangs/VBoxVMs"
+11h34> echo "VM_PATH="$HOME/VBoxVMs"" >> /home/kangs/plescripts/local.cfg
 
-12h28> sed -i 's/client_hostname=.*/client_hostname=kangs/g' ~/plescripts/global.cfg
-
-12h28> sed -i 's/common_user_name=.*/common_user_name=kangs/g' ~/plescripts/global.cfg
-12h28> sed -i 's/common_uid=.*/common_uid=1000/g' ~/plescripts/global.cfg
-
-12h28> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=eth0/g' ~/plescripts/global.cfg
-
-12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
-12h28> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
+# Configure repository OL7
 ```
 
 **Ne pas continuer s'il y a des erreurs, les corriger et relancer le script.**
