@@ -8,7 +8,8 @@ Table of Contents
 	  * [Pour une base SINGLE](#pour-une-base-single)
 	  * [Pour un Active Dataguard avec 2 serveurs standalones](#pour-un-active-dataguard-avec-2-serveurs-standalones)
 	  * [Pour un cluster RAC 2 nœuds](#pour-un-cluster-rac-2-nœuds)
-	* [Comment tester si les jumbo frames sont réellement activées](#comment-tester-si-les-jumbo-frames-sont-réellement-activées)
+  * [Comment supprimer les serveurs](#comment-supprimer-les-serveurs)
+  * [Comment tester si les jumbo frames sont réellement activées](#comment-tester-si-les-jumbo-frames-sont-réellement-activées)
   * [Installer soit même les logiciels Oracle](#installer-soit-même-les-logiciels-oracle)
 
 --------------------------------------------------------------------------------
@@ -277,9 +278,22 @@ Options :
 Les scripts `start_vm` et `stop_vm` permettre de démarrer et d'arrêter les
 VM, par exemple `stop_vm orion` arrêtera les 2 VM du RAC.
 
-**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
+### Comment supprimer les serveurs
 
-####	Comment tester si les jumbo frames sont réellement activées
+**Ne pas supprimer les VMs via l'IHM** ou autre.
+
+Depuis virtual-host, exécuter :
+```
+cd ~/plescripts/database_servers
+./cleanup_infra.sh -db=orion
+```
+Le DNS, le SAN, les fichiers de configurations locaux sont mis à jours et les VMs
+sont supprimées.
+
+`orion` correspond à l'identifiant de la base, pour connaître les identifiants
+exécuter la commande `lsvms`.
+
+###	Comment tester si les jumbo frames sont réellement activées
 * Vérifier la configuration des interfaces.
 	```
 	$ ip link show
