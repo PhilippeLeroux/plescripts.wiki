@@ -291,7 +291,32 @@ Le DNS, le SAN, les fichiers de configurations locaux sont mis à jours et les V
 sont supprimées.
 
 `orion` correspond à l'identifiant de la base, pour connaître les identifiants
-exécuter la commande `lsvms`.
+exécuter la commande `lsvms` :
+```
+# Infra :
+# Database master :
+#     - orclmaster (2048MB) Actif
+#     - r2master (1024MB) Inactif
+# Server infrastructure K2 (384MB)
+
+# ===============================================================================
+# Databases :
+
+# asmdb    : Oracle 12.2.0.1, srvasmdb01 (2512MB), storage san/ASM
+
+# asmdg    : Dataguard Oracle 12.2.0.1, srvasmdg01 (2512MB), srvasmdg02 (2512MB), storage san/ASM
+
+# bimbo    : RAC Oracle 12.2.0.1, srvbimbo01 (2512MB), srvbimbo02 (2512MB), storage san/ASM
+
+# daisy    : RAC Oracle 12.1.0.2, srvdaisy01 (2512MB), srvdaisy02 (2512MB), storage san/ASM
+
+# fsdb     : Oracle 12.2.0.1, srvfsdb01 (2512MB), storage san/FS
+
+# ===============================================================================
+# Others VM :
+# leap (2048MB)
+````
+
 
 ###	Comment tester si les jumbo frames sont réellement activées
 * Vérifier la configuration des interfaces.
