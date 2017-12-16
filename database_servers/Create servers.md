@@ -264,7 +264,62 @@ Pour mémoire [synchronisation du dépôt Oracle](https://github.com/PhilippeLer
 
 	**Ne pas supprimer les VMs via l'IHM** ou autre, instructions [ici.](https://github.com/PhilippeLeroux/plescripts/wiki/Suppression-serveur)
 
-3.	Installation des logiciels Oracle
+3.	Comment tester si les jumbo frames sont réellement activées.
+* Vérifier la configuration des interfaces.
+	```
+	$ ip link show
+	1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT
+		link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+	2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:be:41:26 brd ff:ff:ff:ff:ff:ff
+	3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9000 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:58:7b:b8 brd ff:ff:ff:ff:ff:ff
+	4: eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT qlen 1000
+		link/ether 08:00:27:09:a9:14 brd ff:ff:ff:ff:ff:ff
+	```
+	L'interface `eth0` a une MTU de 1500, les 2 autres `eth1` et `eth2` ont une MTU de 9000.
+
+	Donc niveau configuration le Jumbo Frame est activé sur `eth1` et `eth2`.
+
+* Tester la taille réelle des paquets.
+	* Envoie de paquets de 8972 sur `eth0` (réseau public des VMs) :
+		```
+		$ ping -c 4 -M do -s 8972 K2
+		PING K2.orcl (192.250.240.3) 8972(9000) bytes of data.
+		ping: local error: Message too long, mtu=1500
+		ping: local error: Message too long, mtu=1500
+		ping: local error: Message too long, mtu=1500
+		ping: local error: Message too long, mtu=1500
+
+		--- K2.orcl ping statistics ---
+		4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 2999ms
+		```
+		Les paquets ne passent pas.
+
+	* Envoie de paquets de 8972 sur `eth1` (réseau privé iSCSI (san)) :
+
+		L'IP `66.60.60.3` correspond à l'IP iSCSI du serveur `K2`.
+
+		```
+		ping -c 4 -M do -s 8972 66.60.60.3
+		PING 66.60.60.3 (66.60.60.3) 8972(9000) bytes of data.
+		8980 bytes from 66.60.60.3: icmp_seq=1 ttl=64 time=1.33 ms
+		8980 bytes from 66.60.60.3: icmp_seq=2 ttl=64 time=1.13 ms
+		8980 bytes from 66.60.60.3: icmp_seq=3 ttl=64 time=1.37 ms
+		8980 bytes from 66.60.60.3: icmp_seq=4 ttl=64 time=0.645 ms
+
+		--- 66.60.60.3 ping statistics ---
+		4 packets transmitted, 4 received, 0% packet loss, time 3002ms
+		rtt min/avg/max/mdev = 0.645/1.122/1.374/0.291 ms
+		```
+		Les paquets passent.
+
+	* Interco RAC `eth2`
+
+		Dans le cas d'un RAC `eth2` est le réseau privé de l'interco RAC, le même
+		test peut être effectué en pingant l'IP de l'autre nœud.
+
+4.	Installation des logiciels Oracle
 
 	Si vous souhaitez uniquement des serveurs prêts à l'emploi n'exécuter pas les
 	scripts `install_grid12c[R1|R2].sh` et `install_oracle.sh`.
