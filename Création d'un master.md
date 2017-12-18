@@ -1,14 +1,13 @@
 Table of Contents
 =================
 
-* [Création de masters alternatif basés sur le DVD](#création-de-masters-alternatif-basés-sur-le-dvd)
+* [Création des dépôts à partir d'un DVD](#création-des-dépôts-à-partir-dun-dvd)
 * [Création d'un master](#création-dun-master)
 * [Activation d'un master](#activation-dun-master)
-* [Mon fichier local.cfg](#mon-fichier-localcfg)
 
 --------------------------------------------------------------------------------
 
-#### Création de masters alternatif basés sur le DVD
+#### Création des dépôts à partir d'un DVD
 
 * Pour recréer le master 'original' aller directement à "Création d'un master"
 
@@ -40,12 +39,12 @@ répertoire `~/ISO/oracle_linux_7` :
 	Sourcer le fichier `local_r4master.cfg` à la fin du fichier `local.cfg`
 
 	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt crée à partir
-	des DVD OL7 R3 ou R4 non mis à jour.  Le link du binaire `oracle` échoue.
+	des DVD OL7 R3 ou R4. Le link du binaire `oracle` échoue.
 
 
 * Extrait de mon fichier local.cfg
 
-	Ajouter à la fin de votre fichier les lignes après `[...]` :
+	Ajouter à la fin de votre fichier `~/plescripts/local.cfg` les lignes après `[...]` :
 	```
 	$ cat local.cfg
 	# vim: ts=4:sw=4:ft=sh
@@ -67,6 +66,8 @@ répertoire `~/ISO/oracle_linux_7` :
 		;;
 	esac
 	```
+
+	Activer le master en modifiant la variable `MASTER_IS=DEFAULT` en `MASTER_IS=DVD_R4`
 
 #### Création d'un master
 
