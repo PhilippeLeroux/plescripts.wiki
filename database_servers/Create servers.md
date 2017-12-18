@@ -75,9 +75,13 @@ données seront définies à partir de cet identifiant.
 
 Tous les scripts écrivent leurs logs dans `~/plescripts/log`.
 
-Depuis le virtual-host exécuter les scripts :
+Note : il est possible de créer des masters basés sur des version d'Oracle Linux 7
+différentes, description [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-master).
 
 ##### Pour une base SINGLE
+
+Exécuter depuis le virtual-host :
+
 ```sh
 $ cd ~/plescripts/database_servers
 $ ./define_new_server.sh -db=foo -rel=12.2
@@ -133,10 +137,13 @@ Options :
 * -rel=12.1|12.2 : Version d'Oracle à installer.
 
 ##### Pour un Active Dataguard avec 2 serveurs standalones
+
+Exécuter depuis le virtual-host :
+
 ```sh
 $ cd ~/plescripts/database_servers
-$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard              
-																									   
+$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard
+
 # ======================================================================
 08h31> mkdir $HOME/plescripts/database_servers/bar
 
@@ -195,6 +202,8 @@ Options :
 
 ##### Pour un cluster RAC 2 nœuds
 
+Exécuter depuis le virtual-host :
+
 ```sh
 $ cd ~/plescripts/database_servers
 $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
@@ -209,13 +218,13 @@ $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
 # LUNs hosted by : K2 protocol iSCSI
 # ORACLE_HOME FS : xfs
 
-# Node #1 RAC : 
+# Node #1 RAC :
 #       Server name     srvorion01       : 192.250.240.119
 #       VIP             srvorion01-vip   : 192.250.240.120
 #       Interco RAC     srvorion01-rac   : 66.60.20.119
 #       Interco iSCSI   srvorion01-iscsi : 66.60.60.119
 
-# Node #2 RAC : 
+# Node #2 RAC :
 #       Server name     srvorion02       : 192.250.240.121
 #       VIP             srvorion02-vip   : 192.250.240.122
 #       Interco RAC     srvorion02-rac   : 66.60.20.121
@@ -293,6 +302,7 @@ sont supprimées.
 `orion` correspond à l'identifiant de la base, pour connaître les identifiants
 exécuter la commande `lsvms` :
 ```
+$ lsvms
 # Infra :
 # Database master :
 #     - orclmaster (2048MB) Actif
@@ -306,7 +316,7 @@ exécuter la commande `lsvms` :
 
 # asmdg    : Dataguard Oracle 12.2.0.1, srvasmdg01 (2512MB), srvasmdg02 (2512MB), storage san/ASM
 
-# bimbo    : RAC Oracle 12.2.0.1, srvbimbo01 (2512MB), srvbimbo02 (2512MB), storage san/ASM
+# orion    : RAC Oracle 12.2.0.1, srvorion01 (2512MB), srvorion02 (2512MB), storage san/ASM
 
 # daisy    : RAC Oracle 12.1.0.2, srvdaisy01 (2512MB), srvdaisy02 (2512MB), storage san/ASM
 
@@ -355,7 +365,7 @@ exécuter la commande `lsvms` :
 		L'IP `66.60.60.3` correspond à l'IP iSCSI du serveur `K2`.
 
 		```
-		ping -c 4 -M do -s 8972 66.60.60.3
+		$ ping -c 4 -M do -s 8972 66.60.60.3
 		PING 66.60.60.3 (66.60.60.3) 8972(9000) bytes of data.
 		8980 bytes from 66.60.60.3: icmp_seq=1 ttl=64 time=1.33 ms
 		8980 bytes from 66.60.60.3: icmp_seq=2 ttl=64 time=1.13 ms
@@ -382,15 +392,15 @@ Exécuter seulement les scripts `clone_master.sh` ou `create_database_servers.sh
 Une fois ces scripts exécutés l'ensemble des prérequis pour installer les logiciels
 sont appliqués.
 
-Monter les répertoires d'installations Oracle :
-* Se connecter `root` sur le serveur, puis exécuter `mount /mnt/oracle_install`
-* Le répertoire contient les sous-répertoires `grid` et `database` permettant d'installer les logiciels.
+* Monter le répertoire d'installation Oracle :
+	* `$ ssh root@nom_du_server mount /mnt/oracle_install`
+	* Le répertoire contient les sous-répertoires `grid` et `database` permettant d'installer les logiciels.
 
-Se connecter sur un serveur :
-* Pour la connexion `ssh` utiliser l'option `-Y` (`ssh -Y grid@nom_du_server` et/ou
-`ssh -Y oracle@nom_du_server`) pour pouvoir utiliser l'installer graphique.
+* Se connecter sur un serveur en utilisant l'option `-Y` de `ssh` pour pouvoir lancer l'installeur en mode graphique.
+	* `ssh -Y grid@nom_du_server`
+	* `ssh -Y oracle@nom_du_server`
 
 [Pour obtenir des informations sur l'infra (disques, réseau, etc).](https://github.com/PhilippeLeroux/plescripts/wiki/information_infra)
 
-_Note :_ pour l'installation du Grid Infra utiliser le réseau `66.60.20.x`
-et pas le réseau `66.60.60.x`.
+Note : pour l'installation du Grid Infra utiliser le réseau **66.60.20.x**
+et pas le réseau 66.60.60.x.
