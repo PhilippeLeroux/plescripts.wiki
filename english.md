@@ -259,9 +259,9 @@ Export directories :
 
 Update `/etc/exports` :
 ```
-$ sudo echo "$HOME/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)" >> /etc/exports
-$ sudo echo "$HOME/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
-$ sudo echo "$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)" >> /etc/exports
+$ sudo sh -c "echo '$HOME/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)' >> /etc/exports"
+$ sudo sh -c "echo '$HOME/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)' >> /etc/exports"
+$ sudo sh -c "echo '$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)' >> /etc/exports"
 ```
 
 And execute : `sudo exportfs -au` and `sudo exportfs -a`
