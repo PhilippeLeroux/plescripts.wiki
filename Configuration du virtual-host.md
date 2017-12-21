@@ -8,6 +8,24 @@
 
 ### Configuration du virtual-host
 
+#### Timer HPET
+Si le hardware le permet il est vraiment souhaitable que le virtual-host utilise
+le timer HPET, les RAC fonctionneront mieux.
+
+* Lister les timers disponibles :
+	```
+	$ cat /sys/devices/system/clocksource/clocksource0/available_clocksource
+	tsc hpet acpi_pm
+	```
+
+* Timer actif :
+	```
+	$ cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+	hpet
+	```
+
+* Comment activer le timer HPET sous [openSUSE LEAP 4.3](https://github.com/PhilippeLeroux/plescripts/wiki/openSUSE_modify_boot_options)
+
 #### Logiciels utilisés et devant être dans `PATH` :
 * VirtualBox : la commande VBoxManage doit être dans le PATH.
 * nc (from the netcat-openbsd package)
