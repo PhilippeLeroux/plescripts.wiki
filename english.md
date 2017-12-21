@@ -71,7 +71,7 @@ With HPET timer performances are betters.
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html).
 Releases 12.1, 12.2 or both
 
-* `plescripts` must be extracted in your `$HOME` :
+* Repository `plescripts` must be cloned in your `$HOME` :
 	```
 	$ cd $HOME
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
