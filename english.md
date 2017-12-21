@@ -45,7 +45,7 @@ Glossary :
 
 * virtual-guest : virtual machine (server).
 
-*Remark :* if your hardware have a HPET timer check if it enable on your OS.
+*Remark :* if your hardware have a HPET timer check if it enable on your OS. Performances are betters.
 
 ### Download/Install software
 

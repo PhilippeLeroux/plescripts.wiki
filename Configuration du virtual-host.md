@@ -10,7 +10,8 @@
 
 #### Timer HPET
 Si le hardware le permet il est vraiment souhaitable que le virtual-host utilise
-le timer HPET, les RAC fonctionneront mieux.
+le timer HPET, les RAC fonctionneront mieux et les performances seront bien
+meilleurs.
 
 * Lister les timers disponibles :
 	```
