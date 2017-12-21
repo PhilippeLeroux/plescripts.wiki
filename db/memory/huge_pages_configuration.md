@@ -1,7 +1,7 @@
 ### Description des scripts.
 
-__Remarque :__ Les VMs n'utilisent pas de 'Huge pages', il se peut que le gain en
-performance soit null voire dégradé dans ce cas.
+__Remarque :__ Il se peut que le gain en performance soit null voire dégradé, sur
+mon virtual-host aucunne `Huge page` n'est utilisée.
 
 * show_pages.sh
 
@@ -61,10 +61,6 @@ performance soit null voire dégradé dans ce cas.
 * compute_sga_hugepages.sh
 
 	Calcule le nombre de 'Huge pages' nécessaire pour une taille donnée de SGA.
-
-* hugepages_settings.sh : script documentation Oracle 12cR1.
-
-* hugepages_settings_meta.sh : script provenant de MOS.
 
 ### Comment fonctionne la shared memory sous Linux.
 
