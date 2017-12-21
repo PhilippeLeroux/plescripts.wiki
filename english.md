@@ -2,6 +2,7 @@ Table of Contents
 =================
 
   * [Goal](#goal)
+  * [Timer](#timer)
   * [Download/Install software](#downloadinstall-software)
   * [Setup the virtual-host](#setup-the-virtual-host)
 	* [Choose Oracle version](#choose-oracle-version)
@@ -45,7 +46,23 @@ Glossary :
 
 * virtual-guest : virtual machine (server).
 
-*Remark :* if your hardware have a HPET timer check if it enable on your OS. Performances are betters.
+### Timer
+if your hardware have a HPET timer check if it enable on your OS.
+
+* Check available timers :
+	```
+	$ cat /sys/devices/system/clocksource/clocksource0/available_clocksource
+	tsc hpet acpi_pm
+	```
+
+* Current timer :
+	```
+	$ cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+	hpet
+	```
+
+With HPET timer performances are betters.
+
 
 ### Download/Install software
 
