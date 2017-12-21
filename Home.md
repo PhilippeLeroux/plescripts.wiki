@@ -18,6 +18,8 @@
 
 * [Understanding Linux Process States](https://access.redhat.com/sites/default/files/attachments/processstates_20120831.pdf)
 
+* [Timekeeping Virtualization for X86-Based Architectures](https://www.kernel.org/doc/Documentation/virtual/kvm/timekeeping.txt)
+
 --------------------------------------------------------------------------------
 
 #### Gérer des VMs via le DNS de K2
