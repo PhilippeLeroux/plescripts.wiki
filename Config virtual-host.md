@@ -28,15 +28,11 @@ passe `root` :
 ### Extensions du `profile` du compte du virtual-host
 Le fichier `~/plescripts/myconfig/bashrc_extensions` contient quelques extensions
 pouvant être utiles.
-* Copier le fichier dans le répertoire `$HOME`
-	```
-	cp ~/plescripts/myconfig/bashrc_extension ~/.bashrc_extensions
-	```
 
-* Exécuter la commande suivante :
-	```
-	echo "[ -f ~/.bashrc_extensions ] && . ~/.bashrc_extensions || true" >> ~/.bashrc
-	```
+L'ajouter au ~/.bashrc :
+```
+echo "[ -f ~/plescripts/myconfig/bashrc_extensions ] && . ~/plescripts/myconfig/bashrc_extensions || true" >> ~/.bashrc
+```
 
 Extensions ajoutées :
 * Ajoute le répertoire `~/plescripts/shell` à `$PATH`
@@ -81,4 +77,4 @@ Extensions ajoutées :
 		oracle@srvplutot01:PLUTOT:~>
 		```
 
-		Pour se connecter sur le second nœud d'un RAC : `oracle 2`
+		Pour se connecter sur le second nœud d'un RAC ou d'un Dataguard : `oracle 2`

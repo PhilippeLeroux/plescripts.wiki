@@ -62,7 +62,7 @@
 
 * [Poste client configuration TNS et problème du cache DNS](https://github.com/PhilippeLeroux/plescripts/wiki/Gestion-du-tnsname.ora-depuis-le-virtual-host)
 
-* [Ajustement configuration du virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/host-configuration)
+* [Ajustement configuration du virtual-host](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host)
 
 --------------------------------------------------------------------------------
 
