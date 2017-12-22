@@ -39,7 +39,7 @@ répertoire `~/ISO/oracle_linux_7` :
 	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt crée à partir
 	des DVD OL7 R3 ou R4. Le link du binaire `oracle` échoue.
 
-* Extrait de mon fichier local.cfg
+* Configuration du fichier local.cfg
 
 	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
