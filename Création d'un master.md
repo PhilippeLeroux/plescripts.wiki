@@ -9,8 +9,6 @@ Table of Contents
 
 #### Création des dépôts à partir d'un DVD
 
-* Pour recréer le master 'original' aller directement à "Création d'un master"
-
 * Les images ISO des versions d'Oracle Linux doivent être téléchargées dans le
 répertoire `~/ISO/oracle_linux_7` :
 	```
@@ -64,8 +62,13 @@ répertoire `~/ISO/oracle_linux_7` :
 	```
 
 	Activer le master en modifiant la variable `MASTER_IS=DEFAULT` en `MASTER_IS=DVD_R4`
+	par example.
+
+	`DEFAULT` sur ma configuration correspond au dépôt synchronisé chez Oracle.
 
 #### Création d'un master
+
+* Le fichier `local.cfg` doit contenir la configuration souhaitée.
 
 * Il faut créer l'ISO kickstart avec le nom du nouveau master.
 	```
