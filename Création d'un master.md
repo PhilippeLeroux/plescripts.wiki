@@ -20,7 +20,7 @@ répertoire `~/ISO/oracle_linux_7` :
 	V921569-01.iso
 	```
 
-* Il faut que les dépôts correspondant aux DVD aient été créés sur le serveur K2.
+* Clonage du DVD sur le serveur K2
 
 	Pour créér un dépôt depuis l'ISO OL7 R4 :
 	```
@@ -28,6 +28,8 @@ répertoire `~/ISO/oracle_linux_7` :
 	$ ./create_repo_from_dvd.sh -enable_repo=no -release=DVD_R4
 	```
 	Il est important de mettre l'option `-enable_repo=no`
+
+	Pour `-release` les valeurs possibles sont DVD_R2, DVD_R3 ou DVD_R4.
 
 * 3 fichiers de configuration existent :
 	- local_r2master.cfg pour créer un master à partir de OL7 R2
@@ -38,7 +40,6 @@ répertoire `~/ISO/oracle_linux_7` :
 
 	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt crée à partir
 	des DVD OL7 R3 ou R4. Le link du binaire `oracle` échoue.
-
 
 * Extrait de mon fichier local.cfg
 
