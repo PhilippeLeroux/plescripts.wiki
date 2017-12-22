@@ -44,12 +44,8 @@ répertoire `~/ISO/oracle_linux_7` :
 
 * Extrait de mon fichier local.cfg
 
-	Ajouter à la fin de votre fichier `~/plescripts/local.cfg` les lignes après `[...]` :
+	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
-	$ cat local.cfg
-	# vim: ts=4:sw=4:ft=sh
-
-	[...]
 	MASTER_IS=DEFAULT # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
 	case "$MASTER_IS" in
 		DVD_R2)
