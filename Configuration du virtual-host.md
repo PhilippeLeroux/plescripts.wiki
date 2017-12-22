@@ -205,7 +205,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 #### Mise à jour du fichier `global.cfg`
 
 Exécuter le script `configure_global.cfg.sh` qui posera diverses questions,
-a chaque question une valeur par défaut est proposée, si elle convient appuyer
+à chaque question une valeur par défaut est proposée, si elle convient appuyer
 sur `enter` sinon saisir une autre valeur.
 
 Si vous ne savez pas quoi répondre, accepter la valeur par défaut.
