@@ -36,8 +36,6 @@ répertoire `~/ISO/oracle_linux_7` :
 	- local_r3master.cfg pour créer un master à partir de OL7 R3
 	- local_r4master.cfg pour créer un master à partir de OL7 R4
 
-	Sourcer le fichier `local_r4master.cfg` à la fin du fichier `local.cfg`
-
 	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt crée à partir
 	des DVD OL7 R3 ou R4. Le link du binaire `oracle` échoue.
 
