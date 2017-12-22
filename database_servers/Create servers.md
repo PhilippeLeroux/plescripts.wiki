@@ -19,6 +19,7 @@ Table of Contents
 * Toutes les actions sont effectuées depuis le virtual-host.
 * virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous LEAP.
+* [Pour mémoire création de dépôts supplémentaires à partir d'un DVD](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-master)
 
 --------------------------------------------------------------------------------
 
