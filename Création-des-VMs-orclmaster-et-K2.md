@@ -143,6 +143,8 @@ Exécuter : `./03_install_vm_master.sh`
 
 Le script s'exécute en ~10mn.
 
+Les scripts `start_vm` et `stop_vm` permettent de démarrer et d'arrêter les VM.
+
 --------------------------------------------------------------------------------
 
 ### Création du ou dès serveurs Oracle

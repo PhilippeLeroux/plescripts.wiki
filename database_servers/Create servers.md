@@ -8,6 +8,7 @@ Table of Contents
 	  * [Pour une base SINGLE](#pour-une-base-single)
 	  * [Pour un Active Dataguard avec 2 serveurs standalones](#pour-un-active-dataguard-avec-2-serveurs-standalones)
 	  * [Pour un cluster RAC 2 nœuds](#pour-un-cluster-rac-2-nœuds)
+  * [Arrêt et démarrage des VM](#arrêt-et-démarrage-des-vm)
   * [Comment supprimer les serveurs](#comment-supprimer-les-serveurs)
   * [Comment tester si les jumbo frames sont réellement activées](#comment-tester-si-les-jumbo-frames-sont-réellement-activées)
   * [Installer soit même les logiciels Oracle](#installer-soit-même-les-logiciels-oracle)
@@ -285,8 +286,11 @@ Options :
 * -max_nodes=2 : nombre de nœuds, les scripts ne fonctionnent pas avec plus de 2 nœuds.
 * -rel=12.1|12.2 : Version d'Oracle à installer.
 
-Les scripts `start_vm` et `stop_vm` permettre de démarrer et d'arrêter les
-VM, par exemple `stop_vm orion` arrêtera les 2 VM du RAC.
+### Arrêt et démarrage des VM
+* Le script `start_vm` permet de démarrer un VM, par exemple `start_vm orion`
+démarre les 2 VM du RAC et la VM K2 si elle n'est pas démarrée.
+
+* Le script `stop_vm` lui permet d'arrêter les VM, par exemple `stop_vm orion`
 
 ### Comment supprimer les serveurs
 
