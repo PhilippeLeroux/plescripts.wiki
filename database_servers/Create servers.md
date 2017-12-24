@@ -77,9 +77,6 @@ données seront définies à partir de cet identifiant.
 
 Tous les scripts écrivent leurs logs dans `~/plescripts/log`.
 
-Note : il est possible de créer des masters basés sur des version d'Oracle Linux 7
-différentes, description [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-master).
-
 ##### Pour une base SINGLE
 
 Exécuter depuis le virtual-host :
@@ -287,8 +284,10 @@ Options :
 * -rel=12.1|12.2 : Version d'Oracle à installer.
 
 ### Arrêt et démarrage des VM
-* Le script `start_vm` permet de démarrer un VM, par exemple `start_vm orion`
-démarre les 2 VM du RAC et la VM K2 si elle n'est pas démarrée.
+
+* Le script `start_vm` permet de démarrer les VM, pour un RAC ou un Dataguard les
+2 VM seront démarrées, si la VM K2 n'est pas démarrée elle est démarrée.
+Par exemple pour démarrer le RAC orion : `start_vm orion`
 
 * Le script `stop_vm` lui permet d'arrêter les VM, par exemple `stop_vm orion`
 

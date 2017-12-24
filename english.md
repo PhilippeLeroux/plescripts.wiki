@@ -687,9 +687,11 @@ Options :
 
 #### Stop and start VM.
 
-Execute from the virtual-hosts scripts `stop_vm -db=xxx` or `start_vm -db=xxx`.
+Execute from the virtual-hosts :
+* `stop_vm orion` stop all VM srvorion01 & srvorion01
+* `start_vm orion` start all VM srvorion01 & srvorion01, VM K2 is started if needed.
 
-All servers for a cluster are started or stopped.
+This commands start or stop all VM for a RAC or a Dataguard.
 
 #### Database connection.
 
