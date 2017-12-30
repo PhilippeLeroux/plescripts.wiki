@@ -281,7 +281,8 @@ indiqueront le prochain script à exécuter.
 Options :
 * -db=id : id ne doit pas faire plus de 8 caractères.
 * -max_nodes=2 : nombre de nœuds, les scripts ne fonctionnent pas avec plus de 2 nœuds.
-* -rel=12.1|12.2 : Version d'Oracle à installer.
+* -rel=12.1|12.2 : version d'Oracle à installer.
+* -OH_FS=ocfs2 : le répertoire ORACLE_HOME du compte oracle sera partagé sur les 2 nœuds.
 
 ### Arrêt et démarrage des VM
 

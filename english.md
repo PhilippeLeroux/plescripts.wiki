@@ -472,7 +472,7 @@ or `VM_NR_CPUS_FOR_SINGLE_DB_xxx` see help :
 	[ output skipped ]
 	```
 
-	Example to give 6Gb of memory for a RAC :
+	To give 6Gb of memory for a RAC :
 	```
 	$ cd ~/plescripts
 	$ ./update_local_cfg.sh VM_MEMORY_MB_FOR_RAC_DB_122=$((6*1024))
@@ -684,6 +684,7 @@ Options :
 * -max_nodes=2 : number nodes, scripts don't work for more than 2 nodes.
 * -rel=12.1|12.2 : Oracle version to install.
 * -dataguard : not supported with RAC.
+* -OH_FS=ocfs2 : directory ORACLE_HOME for oracle user will be shared between nodes.
 
 #### Stop and start VM.
 
@@ -807,11 +808,6 @@ rtt min/avg/max/mdev = 21.087/21.087/21.087/0.000 ms
 ```
 
 To close internet access : `nmcli connection modify eth0 ipv4.gateway ""`
-
-### English translation for other pages
-Sorry but there will be no translation for the other pages. This pages are my
-personal documentation (and to write to english it's not easy for me). But I make
-effort to translate help within scripts you can used parameter -h.
 
 --------------------------------------------------------------------------------
 
