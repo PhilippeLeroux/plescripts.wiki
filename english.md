@@ -77,6 +77,11 @@ Releases 12.1, 12.2 or both
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
 
+	**Add `~/plescripts/shell` to variable `PATH`, update your `.bash_profile` :**
+	```
+	$ echo "export PATH=\$PATH:$HOME/plescripts/shell" >> ~/.bash_profile
+	```
+
 * Oracle Linux 7.4 :
 	* Download only the ISO [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 		
@@ -177,8 +182,6 @@ instructions for 12.2 if 12.1 is enable.
 	$ ls -1 ~/oracle_install/12.2/grid
 	linuxx64_12201_grid_home.zip
 	```
-
-* Add `~/plescripts/shell` to variable `PATH`
 
 ####  Softwares to be installed on the virtual-host
 * VirtualBox
