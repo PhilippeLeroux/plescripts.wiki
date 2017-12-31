@@ -79,7 +79,7 @@ Releases 12.1, 12.2 or both
 
 	**Add `~/plescripts/shell` to variable `PATH`, update your `.bash_profile` :**
 	```
-	$ echo "export PATH=\$PATH:$HOME/plescripts/shell" >> ~/.bash_profile
+	$ echo "export PATH=\$PATH:\$HOME/plescripts/shell" >> ~/.bash_profile
 	```
 
 * Oracle Linux 7.4 :
