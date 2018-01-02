@@ -14,6 +14,9 @@ Utiliser le script `~/plescripts/virtualbox/restart_vboxdrv.sh`, avant de lui
 confirmer de tout redémarrer être sur que plus aucun processus Virtual Box n'est
 actif.
 
+**Si le hardware le permet**, activer le timer HPET sur le virtual-host, les
+désynchronisations disparaîtront presque.
+
 ###	Aide mémoire ntpq -p
 ```
      remote           refid      st t when poll reach   delay   offset  jitter
