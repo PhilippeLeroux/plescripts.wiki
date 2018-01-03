@@ -43,7 +43,7 @@ répertoire `~/ISO/oracle_linux_7` :
 
 	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
-	MASTER_IS=DEFAULT # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+	MASTER_IS=${MASTER_IS:-DEFAULT} # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
 	case "$MASTER_IS" in
 		DVD_R2)
 			. ~/plescripts/local_r2master.cfg
@@ -60,8 +60,8 @@ répertoire `~/ISO/oracle_linux_7` :
 	esac
 	```
 
-	Activer le master en modifiant la variable `MASTER_IS=DEFAULT` en `MASTER_IS=DVD_R4`
-	par example.
+	Pour activer le master DVD_R2 exporter, avant d'exécuter les scripts, la variable
+	MASTER_IS : `export MASTER_IS=DVD_R2`.
 
 	`DEFAULT` sur ma configuration correspond au dépôt synchronisé chez Oracle.
 
