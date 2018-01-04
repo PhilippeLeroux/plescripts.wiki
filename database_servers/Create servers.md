@@ -284,6 +284,8 @@ Options :
 * -rel=12.1|12.2 : version d'Oracle à installer.
 * -OH_FS=ocfs2 : le répertoire ORACLE_HOME du compte oracle sera partagé sur les 2 nœuds.
 
+	*ocfs2 ne fonctionne pas sur Oracle Linux 7.2*
+
 ### Arrêt et démarrage des VM
 
 * Le script `start_vm` permet de démarrer les VM, pour un RAC ou un Dataguard les

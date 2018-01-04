@@ -689,6 +689,8 @@ Options :
 * -dataguard : not supported with RAC.
 * -OH_FS=ocfs2 : directory ORACLE_HOME for oracle user will be shared between nodes.
 
+	*ocfs2 don't work with Oracle Linux 7.2*
+
 #### Stop and start VM.
 
 Execute from the virtual-hosts :
