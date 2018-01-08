@@ -42,6 +42,12 @@ $ cd $HOME
 $ git clone https://github.com/PhilippeLeroux/plescripts.git
 ```
 
+Pour mettre à jour le dépôt utiliser les commandes suivantes :
+```
+$ cd ~/plescripts
+$ git pull
+```
+
 Si `git` n'est pas installé, télécharger l'archive zip depuis github et
 l'extraire dans le répertoire `~/plescripts`
 
