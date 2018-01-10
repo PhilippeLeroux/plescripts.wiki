@@ -79,7 +79,7 @@ Le script s'exécute en ~10mn.
 
 ### Création de la VM de démarrage
 
-Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actions suivantes :
+Le script `01_create_vm_and_install_ol7.sh` effectuera les actions suivantes :
 
 - Création de la VM.
 - L'installation d'Oracle Linux 7 commence une fois la VM crée.
@@ -88,42 +88,54 @@ Exécuter le script `./01_create_vm_and_install_ol7.sh` qui effectuera les actio
 
 	* Le script s'exécute en ~10mn, attendre le reboot avant de continuer.
 
-	```
-	$ cd ~/plescripts/setup_first_vms/vbox_scripts
-	$ ./01_create_vm_and_install_ol7.sh
-	$ [output skipped]
-	```
-	![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
+Exécuter :
+```
+$ cd ~/plescripts/setup_first_vms/vbox_scripts
+$ ./01_create_vm_and_install_ol7.sh
+$ [output skipped]
+```
+![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screens_install_ol7/last_screen_olinux_install.png)
 
-	**Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
+**Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
 
 --------------------------------------------------------------------------------
 
 ### Création de la VM d'infrastructure : K2
 
-Exécuter : `./02_install_vm_infra.sh`
+* Exécuter :
+	```
+	$ cd ~/plescripts/setup_first_vms/vbox_scripts
+	$ ./02_install_vm_infra.sh
+	```
 
-Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
+	Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
 
-S'il n'y a pas de mise à jour du dépôt Oracle, le temps d'installation sera
-d'environ 15mn, sinon il sera d'environ 1h.
+	S'il n'y a pas de mise à jour du dépôt Oracle, le temps d'installation sera
+	d'environ 15mn, sinon il sera d'environ 1h.
 
-Pour démarrer automatiquement `K2` au démarrage du `virtual-host`, exécuter le script `./create_infra_service.sh`
-dans le répertoire `~/plescripts/setup_first_vms`
+	Ce serveur demande une IP dynamique via `dhcp`.
 
-Ce serveur demande une IP dynamique via `dhcp`.
+* Sur le serveur le firewall est actif est les interfaces réseaux sont dans des zones :
+	```
+	$ ssh root@K2
+	[root@K2 ~]# firewall-cmd --get-active-zones
+	public
+	  interfaces: eth2
+	trusted
+	  interfaces: eth0 eth1
+	```
+	* Zone public : internet
+	* Zone trusted : les réseaux internes des VMs.
 
-Sur le serveur le firewall est actif est les interfaces réseaux sont dans des zones :
-```
-$ ssh root@K2
-[root@K2 ~]# firewall-cmd --get-active-zones
-public
-  interfaces: eth2
-trusted
-  interfaces: eth0 eth1
-```
-* Zone public : internet
-* Zone trusted : les réseaux internes des VMs.
+* Arrêt/Démarrage de K2 avec le virtual-host.
+
+	Le script `create_infra_service.sh` permet de stopper `K2` à l'arrêt du virtual-host
+	qui entraînera l'arrêt de toutes les VM de base de données. Pour démarrer 
+	automatiquement `K2` au démarrage du `virtual-host` ajouter le flag `-start` :
+	```
+	$ cd ~/plescripts/setup_first_vms
+	$ ./create_infra_service.sh
+	```
 
 __Note personnel :__
 
@@ -139,7 +151,11 @@ Exécuter, après la création de `K2`, le script `yum/backup_infra_repository.s
 
 ### Configuration du master : orclmaster
 
-Exécuter : `./03_install_vm_master.sh`
+Exécuter :
+```
+$ cd ~/plescripts/setup_first_vms/vbox_scripts
+$ ./03_install_vm_master.sh
+```
 
 Le script s'exécute en ~10mn.
 
