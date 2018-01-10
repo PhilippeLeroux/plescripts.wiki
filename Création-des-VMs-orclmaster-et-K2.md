@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+  * [Préambule](#préambule)
+  * [Création et configuration de l'ISO Oracle Linux 7](#création-et-configuration-de-liso-oracle-linux-7)
+  * [Création de la VM de démarrage](#création-de-la-vm-de-démarrage)
+  * [Création de la VM d'infrastructure : K2](#création-de-la-vm-dinfrastructure--k2)
+  * [Configuration du master : orclmaster](#configuration-du-master--orclmaster)
+  * [Mise à jour du dépôt Oracle Linux 7](#mise-à-jour-du-dépôt-oracle-linux-7)
+  * [Création du ou dès serveurs Oracle](#création-du-ou-dès-serveurs-oracle)
+
+--------------------------------------------------------------------------------
+
 ### Préambule
 
 * Toutes les actions sont effectuées depuis le virtual-host.
@@ -160,6 +173,43 @@ $ ./03_install_vm_master.sh
 Le script s'exécute en ~10mn.
 
 Les scripts `start_vm` et `stop_vm` permettent de démarrer et d'arrêter les VM.
+
+--------------------------------------------------------------------------------
+
+### Mise à jour du dépôt Oracle Linux 7
+
+* Synchroniser le dépôt du serveur K2 :
+	```
+	$ ssh root@K2
+	[root@K2 ~]# cd plescripts/yum/
+	[root@K2 yum]# ./sync_oracle_repository.sh
+	[...]
+	```
+
+* Mise à jour du serveur K2 :
+	```
+	$ ssh root@K2
+	[root@K2 ~]# cd plescripts/yum/
+	./update_infra_server.sh
+	```
+
+* Mise à jour du master orclmaster.
+
+	Depuis le virtual-host exécuter :
+	```
+	$ cd ~/plescripts/yum/
+	$ ./update_master.sh
+	[...]
+	```
+
+* Mise à jour d'un serveur de base de données.
+
+	Se connecter root sur le serveur, puis exécuter :
+	```
+	$ cd ~/plescripts/yum/
+	$ ./update_db_os.sh
+	[...]
+	```
 
 --------------------------------------------------------------------------------
 
