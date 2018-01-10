@@ -178,6 +178,12 @@ Les scripts `start_vm` et `stop_vm` permettent de démarrer et d'arrêter les VM
 
 ### Mise à jour du dépôt Oracle Linux 7
 
+Après la création du serveur K2 le dépôt est à jour, les 2 serveurs K2 et orclmaster
+ont les derniers patchs et correctifs.
+
+Mais plus tard il peut être nécessaire de mettre à jour le dépôt et d'updater les
+serveurs.
+
 * Synchroniser le dépôt du serveur K2 :
 	```
 	$ ssh root@K2
