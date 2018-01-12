@@ -36,22 +36,23 @@ meilleurs.
 
 #### Téléchargement du dépôt `plescripts`
 
-Cloner le dépôt dans le répertoire `~/plescripts`
-```
-$ cd $HOME
-$ git clone https://github.com/PhilippeLeroux/plescripts.git
-```
+* Cloner le dépôt dans le répertoire `~/plescripts`
+	```
+	$ cd $HOME
+	$ git clone https://github.com/PhilippeLeroux/plescripts.git
+	```
 
-Pour mettre à jour le dépôt utiliser les commandes suivantes :
-```
-$ cd ~/plescripts
-$ git pull
-```
+* Pour savoir si le dépôt a été mis à jour, taper la commande suivante :
+	```
+	$ cd ~/plescripts
+	$ git pull
+	```
+	S'il n'est pas à jour votre dépôt sera mis à jour.
 
-Si `git` n'est pas installé, télécharger l'archive zip depuis github et
+* Si `git` n'est pas installé, télécharger l'archive zip depuis github et
 l'extraire dans le répertoire `~/plescripts`
 
-Ajouter le répertoire `~/plescripts/shell` dans le PATH, ou bien effectuer
+* Ajouter le répertoire `~/plescripts/shell` dans le PATH, ou bien effectuer
 la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wiki/Config-virtual-host#extensions-du-profile-du-compte-du-virtual-host)
 
 
