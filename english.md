@@ -84,7 +84,7 @@ Releases 12.1, 12.2 or both
 
 * Oracle Linux 7.4 :
 	* Download only the ISO [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
-		
+
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
 		And move ISO to directory : `~/ISO/oracle_linux_7/`
@@ -301,30 +301,30 @@ from Oracle repository. No problem with Grid Infra 12cR2 with DVD R3 or R4.
 Execute script `configure_global.cfg.sh`, output sample :
 ```
 $ cd ~/plescripts
-$ ./configure_global.cfg.sh 
+$ ./configure_global.cfg.sh
 # VMs folder :
 # Press <enter> to select : $HOME/VirtualBox VMs
-# Or new value : 
+# Or new value :
 # Exists $HOME/VirtualBox VMs : [ok]
 
 # Oracle Linux release : 7.2, 7.3, 7.4 :
 # Press <enter> to select : 7.2
-# Or new value : 
+# Or new value :
 
 # Exists $HOME/ISO/oracle_linux_7/V100082-01.iso : [ok]
 
 # Gateway IP (Box address) :
 # Press <enter> to select : 192.168.1.1
-# Or new value : 
+# Or new value :
 # Ping 192.168.1.1 [ok]
 
 # Disks managed by san or vbox (vbox = VirtualBox) :
 # Press <enter> to select : san
-# Or new value : 
+# Or new value :
 
-# Use virtual disk (enter vdi) or physical disk (enter full device name) : 
+# Use virtual disk (enter vdi) or physical disk (enter full device name) :
 # Press <enter> to select : vdi
-# Or new value : 
+# Or new value :
 
 # Network interfaces
 12h28> ip link show | grep -vE "(lo|vboxnet)" | grep "state UP"
@@ -332,7 +332,7 @@ $ ./configure_global.cfg.sh
 
 # Network interface to used for internet access.
 # Press <enter> to select : eth0
-# Or new value : 
+# Or new value :
 
 # =======================================================================================================
 12h28> sed -i 's/gateway=.*$/gateway=192.168.1.1/g' ~/plescripts/global.cfg
@@ -547,8 +547,8 @@ Options :
 From the virtual-host execute :
 ```sh
 $ cd ~/plescripts/database_servers
-$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard              
-																									   
+$ ./define_new_server.sh -db=bar -rel=12.2 -dataguard
+
 # ======================================================================
 08h31> mkdir $HOME/plescripts/database_servers/bar
 
@@ -617,53 +617,62 @@ $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
 # Configuration for orion exist : [ok]
 
 # Oracle Release : 12.2.0.1
+# Master : orclmaster
 
 # LUNs hosted by : K2 protocol iSCSI
-# ORACLE_HOME FS : xfs
+# ORACLE_HOME FS : ocfs2 : heartbeat on eth1/66.60.60.126
 
-# Node #1 RAC : 
-#       Server name     srvorion01       : 192.250.240.119
-#       VIP             srvorion01-vip   : 192.250.240.120
-#       Interco RAC     srvorion01-rac   : 66.60.20.119
-#       Interco iSCSI   srvorion01-iscsi : 66.60.60.119
+# Node #1 RAC :
+#     Server name     srvorion01       : 192.250.240.126
+#     VIP             srvorion01-vip   : 192.250.240.127
+#     Interco RAC     srvorion01-rac   : 66.60.20.126
+#     Interco iSCSI   srvorion01-iscsi : 66.60.60.126
 
-# Node #2 RAC : 
-#       Server name     srvorion02       : 192.250.240.121
-#       VIP             srvorion02-vip   : 192.250.240.122
-#       Interco RAC     srvorion02-rac   : 66.60.20.121
-#       Interco iSCSI   srvorion02-iscsi : 66.60.60.121
+# Node #2 RAC :
+#     Server name     srvorion02       : 192.250.240.128
+#     VIP             srvorion02-vip   : 192.250.240.129
+#     Interco RAC     srvorion02-rac   : 66.60.20.128
+#     Interco iSCSI   srvorion02-iscsi : 66.60.60.128
 
 # scan : orion-scan
-#        192.250.240.123
-#        192.250.240.124
-#        192.250.240.125
+#        192.250.240.130
+#        192.250.240.131
+#        192.250.240.132
 
 # DG CRS :
-#       S1DISKORION01  4Gb
-#       S1DISKORION02  4Gb
-#       S1DISKORION03  4Gb
-#       S1DISKORION04  4Gb
-#       S1DISKORION05  4Gb
-#       S1DISKORION06  4Gb
-#       S1DISKORION07  4Gb
-#       S1DISKORION08  4Gb
-#       S1DISKORION09  4Gb
-#       S1DISKORION10  4Gb
-#            10 disks 40Gb
+#     S1DISKORION01  4Gb
+#     S1DISKORION02  4Gb
+#     S1DISKORION03  4Gb
+#     S1DISKORION04  4Gb
+#     S1DISKORION05  4Gb
+#     S1DISKORION06  4Gb
+#     S1DISKORION07  4Gb
+#     S1DISKORION08  4Gb
+#     S1DISKORION09  4Gb
+#     S1DISKORION10  4Gb
+#          10 disks 40Gb
 
 # DG DATA :
-#       S1DISKORION11  4Gb
-#       S1DISKORION12  4Gb
-#       S1DISKORION13  4Gb
-#       S1DISKORION14  4Gb
-#             4 disks 16Gb
+#     S1DISKORION11  4Gb
+#     S1DISKORION12  4Gb
+#     S1DISKORION13  4Gb
+#     S1DISKORION14  4Gb
+#           4 disks 16Gb
 
 # DG FRA :
-#       S1DISKORION15  4Gb
-#       S1DISKORION16  4Gb
-#       S1DISKORION17  4Gb
-#       S1DISKORION18  4Gb
-#             4 disks 16Gb
+#     S1DISKORION15  4Gb
+#     S1DISKORION16  4Gb
+#     S1DISKORION17  4Gb
+#     S1DISKORION18  4Gb
+#     S1DISKORION19  4Gb
+#     S1DISKORION20  4Gb
+#     S1DISKORION21  4Gb
+#     S1DISKORION22  4Gb
+#     S1DISKORION23  4Gb
+#     S1DISKORION24  4Gb
+#     S1DISKORION25  4Gb
+#     S1DISKORION26  4Gb
+#          12 disks 48Gb
 
 08h34> $HOME/plescripts/virtualbox/validate_vm_parameter.sh -type=RAC -nodes=2 -cpus=2 -memory=2512
 # Hypervisor : kangs
