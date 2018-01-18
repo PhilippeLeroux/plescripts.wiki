@@ -291,9 +291,9 @@ Options :
 * -db=id : id ne doit pas faire plus de 8 caractères.
 * -max_nodes=2 : nombre de nœuds, les scripts ne fonctionnent pas avec plus de 2 nœuds.
 * -rel=12.1|12.2 : version d'Oracle à installer.
-* -OH_FS=ocfs2 : le répertoire ORACLE_HOME du compte oracle sera partagé sur les 2 nœuds.
 
-	*ocfs2 ne fonctionne pas sur Oracle Linux 7.2*
+Si l'OS est Oracle Linux 7.2 préciser le paramètre `-OH_FS=xfs`, `ocfs2` ne fonctionne
+pas sur cette version.
 
 ### Arrêt et démarrage des VM
 

@@ -696,9 +696,8 @@ Options :
 * -max_nodes=2 : number nodes, scripts don't work for more than 2 nodes.
 * -rel=12.1|12.2 : Oracle version to install.
 * -dataguard : not supported with RAC.
-* -OH_FS=ocfs2 : directory ORACLE_HOME for oracle user will be shared between nodes.
 
-	*ocfs2 don't work with Oracle Linux 7.2*
+With Oracle Linux 7.2 add parameter `-OH_FS=xfs`, `ocfs2` not work.
 
 #### Stop and start VM.
 

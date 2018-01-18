@@ -51,6 +51,9 @@ Le flag `-no_hacks` permet de ne pas mettre en œuvre ces hacks.
 
 ### Cluster : vérifications des recommandations et "best practices"
 
+*Note* avec la 12cR2 le Grid n'étant pas dézippé il n'est plus possible de vérifier
+les "best practices".
+
 Se connecter avec le comptre `grid` :
 
 ```
