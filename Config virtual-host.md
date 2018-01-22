@@ -43,6 +43,51 @@ Extensions ajoutées :
 		Par exemple : `set_db plutot` défini le/lès serveurs identifiés par `plutot`
 		comme étant actif.
 
+		Le script `lsvms` permet de lister les identifiants :
+		```
+		$ lsvms
+		# Infra :
+		# Database master :
+		#     - orclmaster (1024MB) Actif
+		#     - r2master (1024MB) Inactif
+		#     - r4master (1024MB) Inactif
+		# Server infrastructure K2 (384MB)
+
+		# =================================================================================
+		# Databases :
+
+		# asmdg (orclmaster)
+		  12cR2 (12.2.0.1) Dataguard : srvasmdg01 (2512MB), srvasmdg02 (2512MB), san/ASM
+
+		# bimbo (orclmaster)
+		  12cR2 (12.2.0.1) RAC       : srvbimbo01 (2512MB), srvbimbo02 (2512MB), san/ASM
+
+		# daisy (r2master)
+		  12cR1 (12.1.0.2) RAC       : srvdaisy01 (2512MB), srvdaisy02 (2512MB), san/ASM
+
+		# fsdb (orclmaster)
+		  12cR2 (12.2.0.1) Single    : srvfsdb01 (2512MB), san/FS
+
+		# fsdg (orclmaster)
+		  12cR2 (12.2.0.1) Dataguard : srvfsdg01 (2512MB), srvfsdg02 (2512MB), san/FS
+
+		# jupiter (orclmaster)
+		  12cR2 (12.2.0.1) RAC       : srvjupiter01 (2512MB), srvjupiter02 (2512MB), san/ASM
+
+		# mixedg (orclmaster)
+		  12cR2 (12.2.0.1) Dataguard : srvmixedg01 (2512MB), srvmixedg02 (2512MB), san/FS
+
+		# r1fsdb (r2master)
+		  12cR1 (12.1.0.2) Single    : srvr1fsdb01 (2512MB), san/FS
+
+		# r1fsdg (r2master)
+		  12cR1 (12.1.0.2) Dataguard : srvr1fsdg01 (2512MB), srvr1fsdg02 (2512MB), san/FS
+
+		# =================================================================================
+		# Others VM :
+		# leap (2048MB)
+		```
+
 		Certains scripts n'auront plus besoins de paramètres, ex :
 		* `start_vm` démarre les VMs correspondantes à l'identifiant.
 		* `stop_vm` arrête les VMs correspondantes à l'identifiant.
