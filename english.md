@@ -295,8 +295,8 @@ If default value it's ok press `return` key or enter appropriate value.
 
 *On a computer with low power choose vbox.*
 
-Grid Infra 12cR1 don't work on DVD R3 or R4, the rpm repository need to be updated
-from Oracle repository. No problem with Grid Infra 12cR2 with DVD R3 or R4.
+Grid Infra 12cR1 don't work on DVD R3 or R4 (ok with DVD R2), the rpm repository
+need to be updated from Oracle repository. Grid Infra 12cR2 work fine with DVD R3 or R4.
 
 Execute script `configure_global.cfg.sh`, output sample :
 ```

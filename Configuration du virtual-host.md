@@ -219,11 +219,15 @@ Si vous ne savez pas quoi répondre, accepter la valeur par défaut.
 
 Si les disques ne sont pas gérés par VirtualBox, il faut préciser si le disque
 utilisé pour le SAN est virtuel ou physique (le disque physique sera complètement effacé) :
-* Pour un disque virtuel : saisir `vdi`
-* Pour un disque physique : saisir le nom du disque, par exemple `/dev/sdz`
-* Pour mémoire : [I/O benchmark](https://github.com/PhilippeLeroux/plescripts/wiki/io_benchmarks)
+* Pour un disque virtuel : saisir `vdi`, par défaut la taille du disque `vdi` est
+de 128Gb, pour augmenter ou diminuer ça taille :
+	```
+	$ cd ~/plescripts
+	$ ./update_local_cfg.sh SAN_DISK_SIZE_G=512
+	```
+* Pour un disque physique : saisir le nom du disque ou de la partition, par exemple `/dev/sdz` ou `dev/sdz1`.
 
-_Note :_ sur un PC peut puissant choisir VirtualBox pour la gestion des disques.
+_Note :_ sur un PC peut puissant choisir VirtualBox pour la gestion des disques, ou un disque physique.
 
 Le Grid Infra 12cR1 ne peut être installé sur un dépôt créer depuis le
 DVD OL7.4 ou OL7.3 non mis à jour, le link du binaire `oracle` échoue. Il faut donc

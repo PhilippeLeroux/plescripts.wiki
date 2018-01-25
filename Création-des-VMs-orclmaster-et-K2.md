@@ -6,8 +6,8 @@ Table of Contents
   * [Création de la VM de démarrage](#création-de-la-vm-de-démarrage)
   * [Création de la VM d'infrastructure : K2](#création-de-la-vm-dinfrastructure--k2)
   * [Configuration du master : orclmaster](#configuration-du-master--orclmaster)
+  * [Création du ou dès serveurs de base de données Oracle](#création-du-ou-dès-serveurs-de-base-de-données-oracle)
   * [Mise à jour du dépôt Oracle Linux 7](#mise-à-jour-du-dépôt-oracle-linux-7)
-  * [Création du ou dès serveurs Oracle](#création-du-ou-dès-serveurs-oracle)
 
 --------------------------------------------------------------------------------
 
@@ -119,6 +119,7 @@ $ [output skipped]
 	```
 	$ cd ~/plescripts/setup_first_vms/vbox_scripts
 	$ ./02_install_vm_infra.sh
+	[...]
 	```
 
 	Le mot de passe `root` de la VM sera demandé, lorsque le script se termine la VM est prête.
@@ -143,11 +144,12 @@ $ [output skipped]
 * Arrêt/Démarrage de K2 avec le virtual-host.
 
 	Le script `create_infra_service.sh` permet de stopper `K2` à l'arrêt du virtual-host
-	qui entraînera l'arrêt de toutes les VM de base de données. Pour démarrer 
+	qui entraînera l'arrêt de toutes les VM de base de données. Pour démarrer
 	automatiquement `K2` au démarrage du `virtual-host` ajouter le flag `-start` :
 	```
 	$ cd ~/plescripts/setup_first_vms
 	$ ./create_infra_service.sh
+	[...]
 	```
 
 __Note personnel :__
@@ -168,11 +170,18 @@ Exécuter :
 ```
 $ cd ~/plescripts/setup_first_vms/vbox_scripts
 $ ./03_install_vm_master.sh
+[...]
 ```
 
 Le script s'exécute en ~10mn.
 
 Les scripts `start_vm` et `stop_vm` permettent de démarrer et d'arrêter les VM.
+
+--------------------------------------------------------------------------------
+
+### Création du ou dès serveurs de base de données Oracle
+
+[Instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers)
 
 --------------------------------------------------------------------------------
 
@@ -197,6 +206,7 @@ serveurs.
 	$ ssh root@K2
 	[root@K2 ~]# cd plescripts/yum/
 	./update_infra_server.sh
+	[...]
 	```
 
 * Mise à jour du master orclmaster.
@@ -216,9 +226,3 @@ serveurs.
 	$ ./update_db_os.sh
 	[...]
 	```
-
---------------------------------------------------------------------------------
-
-### Création du ou dès serveurs Oracle
-
-[Instructions](https://github.com/PhilippeLeroux/plescripts/wiki/Create-servers)

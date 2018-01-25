@@ -28,12 +28,6 @@
 
 --------------------------------------------------------------------------------
 
-#### Mise à jour de K2 et des serveurs de BDD
-
-* [Gestion du dépôt et mise à jour](https://github.com/PhilippeLeroux/plescripts/wiki/06-Mise-%C3%A0-Jour-de-lOS)
-
---------------------------------------------------------------------------------
-
 #### Gestion des disques
 
 * [Augmenter la taille disque du SAN](https://github.com/PhilippeLeroux/plescripts/wiki/san_extend_vg)
