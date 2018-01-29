@@ -22,7 +22,7 @@ répertoire `~/ISO/oracle_linux_7` :
 
 * Clonage du DVD sur le serveur K2
 
-	Pour créér un dépôt depuis l'ISO OL7 R4 :
+	Pour créer un dépôt depuis l'ISO OL7 R4, depuis le virtual-host :
 	```
 	$ cd ~/plescripts/yum/
 	$ ./create_repo_from_dvd.sh -enable_repo=no -release=DVD_R4
@@ -43,7 +43,7 @@ répertoire `~/ISO/oracle_linux_7` :
 
 	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
-	MASTER_IS=${MASTER_IS:-DEFAULT} # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+	MASTER_IS=DVD_R4 # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
 	case "$MASTER_IS" in
 		DVD_R2)
 			. ~/plescripts/local_r2master.cfg
@@ -59,9 +59,6 @@ répertoire `~/ISO/oracle_linux_7` :
 		;;
 	esac
 	```
-
-	Pour activer le master DVD_R2 exporter, avant d'exécuter les scripts, la variable
-	MASTER_IS : `export MASTER_IS=DVD_R2`.
 
 	`DEFAULT` sur ma configuration correspond au dépôt synchronisé chez Oracle.
 
@@ -89,6 +86,8 @@ répertoire `~/ISO/oracle_linux_7` :
 	```
 	$ ./03_install_vm_master.sh
 	```
+
+	Le script peut demander d'être exécuter une seconde fois.
 
 #### Activation d'un master
 Pour activer un master modifier la variable `MASTER_IS` du fichier `local.cfg`.

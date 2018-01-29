@@ -21,9 +21,11 @@ Table of Contents
 	* [Create servers for an Active Dataguard with 2 servers.](#create-servers-for-an-active-dataguard-with-2-servers)
 	* [Create servers for a RAC cluster.](#create-servers-for-a-rac-cluster)
 	* [Stop and start VM.](#stop-and-start-vm)
+	* [Remove VM.](#remove-vm)
 	* [Database connection.](#database-connection)
   * [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
   * [Internet access for database server](#internet-access-for-database-server)
+  * [LICENCE](#licence)
 
 --------------------------------------------------------------------------------
 
@@ -80,6 +82,12 @@ Releases 12.1, 12.2 or both
 	**Add `~/plescripts/shell` to variable `PATH`, update your `.bash_profile` :**
 	```
 	$ echo "export PATH=\$PATH:\$HOME/plescripts/shell" >> ~/.bash_profile
+	```
+
+	To refresh an existing repository :
+	```
+	$ cd ~/plescripts
+	$ git pull
 	```
 
 * Oracle Linux 7.4 :
@@ -538,6 +546,10 @@ $ ./define_new_server.sh -db=foo -rel=12.2
 The last line give the next script to execute, all scripts give the next
 script to execute.
 
+Instead of script `clone_master.sh`, you can execute `./install_all.sh -db=foo`,
+all scripts will be executed. Instructions to create the database will be printed
+at the end.
+
 Options :
 * -db=id : id 8 characters maximum.
 * -storage=FS : Grid Infra not installed.
@@ -599,6 +611,10 @@ $ ./define_new_server.sh -db=bar -rel=12.2 -dataguard
 
 The last line give the next script to execute, all scripts give the next
 script to execute.
+
+Instead of script `create_database_servers.sh`, you can execute `./install_all.sh -db=bar`,
+all scripts will be executed. Instructions to create the database will be printed
+at the end.
 
 Options :
 * -db=id : id 6 characters maximum.
@@ -691,6 +707,10 @@ $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
 The last line give the next script to execute, all scripts give the next
 script to execute.
 
+Instead of script `create_database_servers.sh`, you can execute `./install_all.sh -db=orion`,
+all scripts will be executed. Instructions to create the database will be printed
+at the end. Be careful script run between 3h and 4h.
+
 Options :
 * -db=id : id 8 characters maximum.
 * -max_nodes=2 : number nodes, scripts don't work for more than 2 nodes.
@@ -706,6 +726,16 @@ Execute from the virtual-hosts :
 * `start_vm orion` start all VM srvorion01 & srvorion01, VM K2 is started if needed.
 
 This commands start or stop all VM for a RAC or a Dataguard.
+
+#### Remove VM.
+
+From the virtual-host to remove servers `orion` execute :
+```
+$ cd ~/plescripts
+$ ./cleanup_infra.sh -db=orion
+```
+
+`DNS`, `SAN` and ssh configuration will be updated.
 
 #### Database connection.
 
@@ -746,7 +776,8 @@ Script `sqld` will disable cache before launch sqldevelopper and enable it when 
 
 ### Install Grid and Oracle yourself
 
-Don't execute scripts `install_grid12cR2.sh` and `install_oracle.sh`.
+Don't execute scripts `install_all.sh` or `install_grid12cR2.sh` and `install_oracle.sh`,
+only scripts `clone_master.sh` or `create_database_servers.sh`.
 
 Step by step :
 
@@ -774,10 +805,19 @@ disks are created on the SAN and LUNs are exported and registered on the servers
 
 You can show information directly on the server (with root) :
 * To show all IPs : `cat /etc/hosts`
-* To show all disks
-	* Oracle 12.1 : `oracleasm listdisks`
-	* Oracle 12.2 : `cd plescripts/disk && ./check_disks_type.sh` you can used all
-	disks marked `unused`
+* To show all disks.
+	* Oracle 12.1 :
+		```
+		$ ssh root@srvfoo01
+		$ oracleasm listdisks
+		```
+	* Oracle 12.2 or without Grid Infra :
+		```
+		$ ssh root@srvfoo01
+		$ cd plescripts/disk
+		$ ./check_disks_type.sh
+		```
+		you can used all disks marked `unused`
 
 ### Internet access for database server
 Be careful the firewall is disabled.

@@ -130,6 +130,10 @@ $ ./define_new_server.sh -db=foo -rel=12.2
 La dernière ligne indique le prochain script à exécuter, tous les scripts
 indiqueront le prochain script à exécuter.
 
+À la place de `clone_master.sh` vous pouvez exécuter le script `./install_all.sh -db=foo`
+qui exécute tous les scripts nécessaires, il donnera les instructions pour créer
+une base une fois terminé.
+
 Options :
 * -db=id : id ne doit pas faire plus de 8 caractères.
 * -storage=FS : n'installe pas le Grid Infra, la base est stockée sur un FS.
@@ -193,6 +197,10 @@ $ ./define_new_server.sh -db=bar -rel=12.2 -dataguard
 
 La dernière ligne indique le prochain script à exécuter, tous les scripts
 indiqueront le prochain script à exécuter.
+
+À la place de `create_database_servers.sh` vous pouvez exécuter le script `./install_all.sh -db=bar`
+qui exécute tous les scripts nécessaires, il donnera les instructions pour créer
+une base une fois terminé.
 
 Options :
 * -db=id : id ne doit pas faire plus de 6 caractères.
@@ -286,6 +294,10 @@ $ ./define_new_server.sh -db=orion -rel=12.2 -max_nodes=2
 
 La dernière ligne indique le prochain script à exécuter, tous les scripts
 indiqueront le prochain script à exécuter.
+
+À la place de `create_database_servers.sh` vous pouvez exécuter le script `./install_all.sh -db=orion`
+qui exécute tous les scripts nécessaires, il donnera les instructions pour créer
+une base une fois terminé. Attention la durée d'exécution du script est de 3h à 4h.
 
 Options :
 * -db=id : id ne doit pas faire plus de 8 caractères.
