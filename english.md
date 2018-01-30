@@ -83,8 +83,12 @@ Releases 12.1, 12.2 or both
 	```
 	$ echo "export PATH=\$PATH:\$HOME/plescripts/shell" >> ~/.bash_profile
 	```
+	or execute :
+	```
+	echo "[ -f ~/plescripts/myconfig/bashrc_extensions ] && . ~/plescripts/myconfig/bashrc_extensions || true" >> ~/.bashrc
+	```
 
-	To refresh an existing repository :
+* To refresh an existing repository :
 	```
 	$ cd ~/plescripts
 	$ git pull
@@ -864,9 +868,9 @@ To close internet access : `nmcli connection modify eth0 ipv4.gateway ""`
 
 --------------------------------------------------------------------------------
 
-### LICENCE
+### LICENSE
 
-Copyright © 2016,2017 Philippe Leroux <philippe.lrx@gmail.com>
+Copyright © 2016,2017,2018 Philippe Leroux <philippe.lrx@gmail.com>
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
