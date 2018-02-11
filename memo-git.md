@@ -12,6 +12,7 @@ Table of Contents
   * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
   * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
   * [Afficher l'historique d'un fichier](#afficher-lhistorique-dun-fichier)
+  * [Restaurer un fichier depuis un commit](#restaurer-un-fichier-depuis-une-commit)
   * [Tenter de retrouver un fichier effacé](#tenter-de-retrouver-un-fichier-effacé)
 
 --------------------------------------------------------------------------------
@@ -120,6 +121,23 @@ Commande : `git rm --cached`
 ### Afficher l'historique d'un fichier
 
 Commande : `git log -p filename`
+
+### Restaurer un fichier depuis un commit
+
+Afficher l'historique du fichier :
+```
+git log -p filename
+```
+
+Une fois le commit trouvé :
+```
+git checkout 939ed154632f8f049a76a92380d74c5b81df9e84 filename
+```
+
+Le fichier sera indexé pour validation, faire éventuellement un
+```
+git reset HEAD filename
+```
 
 ### Tenter de retrouver un fichier effacé
 
