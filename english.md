@@ -331,7 +331,7 @@ $ ./configure_global.cfg.sh
 # Ping 192.168.1.1 [ok]
 
 # Disks managed by san or vbox (vbox = VirtualBox) :
-# Press <enter> to select : san
+# Press <enter> to select : vbox
 # Or new value :
 
 # Use virtual disk (enter vdi) or physical disk (enter full device name) :

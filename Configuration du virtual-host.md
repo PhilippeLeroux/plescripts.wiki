@@ -262,7 +262,7 @@ $ ./configure_global.cfg.sh
 
 # On a computer with low power choose vbox.
 # Disks managed by san or vbox (vbox = VirtualBox) :
-# Press <enter> to select : san
+# Press <enter> to select : vbox
 # Or new value :
 
 # Use virtual disk (enter vdi) or physical disk (enter full device name) :

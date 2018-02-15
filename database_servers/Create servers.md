@@ -198,6 +198,12 @@ $ ./define_new_server.sh -db=bar -rel=12.2 -dataguard
 La dernière ligne indique le prochain script à exécuter, tous les scripts
 indiqueront le prochain script à exécuter.
 
+Remarque : Il est maintenant possible de créer un Dataguard passif, au moment
+d'exécuter le script `create_dataguard.sh` il faut ajouter le flag `-no_adg`. Si
+le Grid Infra est utilisé il n'y a pas de problème sinon au reboot des serveurs
+la base 'Physical' sera ouverte en RO, le script de démarrage n'étant pas
+adapté et ne le sera pas.
+
 À la place de `create_database_servers.sh` vous pouvez exécuter le script `./install_all.sh -db=bar`
 qui exécute tous les scripts nécessaires, il donnera les instructions pour créer
 une base une fois terminé.
