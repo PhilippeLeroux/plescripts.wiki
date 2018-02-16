@@ -141,17 +141,6 @@ $ [output skipped]
 	* Zone public : internet
 	* Zone trusted : les réseaux internes des VMs.
 
-* Arrêt/Démarrage de K2 avec le virtual-host.
-
-	Le script `create_infra_service.sh` permet de stopper `K2` à l'arrêt du virtual-host
-	qui entraînera l'arrêt de toutes les VM de base de données. Pour démarrer
-	automatiquement `K2` au démarrage du `virtual-host` ajouter le flag `-start` :
-	```
-	$ cd ~/plescripts/setup_first_vms
-	$ ./create_infra_service.sh
-	[...]
-	```
-
 __Note personnel :__
 
 Pour gagner du temps dans les testes de création des 2 VMs il est possible de

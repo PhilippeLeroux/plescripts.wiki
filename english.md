@@ -34,7 +34,6 @@ Build infrastructure to quickly setup Oracle databases.
 
 The main server is named K2, its role :
 - manage DNS.
-- manage SAN (used targetcli), the iSCSI protocol is used to export disks on the network.
 - manage rpm repository for updates.
 - it's the gateway.
 
@@ -358,7 +357,7 @@ $ ./configure_global.cfg.sh
 
 12h28> sed -i 's/if_net_bridgeadapter=.*/if_net_bridgeadapter=eth0/g' ~/plescripts/global.cfg
 
-12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-san}~g' ~/plescripts/global.cfg
+12h28> sed -i 's~disks_hosted_by=.*$~disks_hosted_by=${DISKS_HOSTED_BY:-vbox}~g' ~/plescripts/global.cfg
 12h28> sed -i 's~san_disk=.*$~san_disk=${SAN_DISK_TYPE:-vdi}~g' ~/plescripts/global.cfg
 
 # Configure Oracle Linux 7 release
