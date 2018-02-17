@@ -32,21 +32,22 @@ créer le VG asm01 et d'activer target.
 * Création du VG asm01
 
 	```
-	ssh root@K2
-	~/plescripts/san/create_vg.sh -device=auto -vg=asm01
+	$ start_vm K2
+	$ ssh root@K2
+	[root@K2 ~]# ~/plescripts/san/create_vg.sh -device=auto -vg=asm01
 	```
 
 * Activation et configuration de target
 	```
-	ssh root@K2
-	~/plescripts/san/targetcli_default_cfg.sh
+	$ ssh root@K2
+	[root@K2 ~]# ~/plescripts/san/targetcli_default_cfg.sh
 	```
 
 ### Suppression du VG asm01 de K2 et désactivation de target
 
 ```
-ssh root@K2
-~/plescripts/san/drop_san_disk_and_disable_target.sh
+$ ssh root@K2
+[root@K2 ~]# ~/plescripts/san/drop_san_disk_and_disable_target.sh
 ```
 
 Ensuite depuis VirtualBox Manager supprimer le disque physiquement.
