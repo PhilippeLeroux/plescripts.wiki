@@ -17,7 +17,7 @@ Visualiser les IPs utilisées :
 # kangs              | 192.250.240.1
 # orclmaster         | 192.250.240.2
 # K2                 | 192.250.240.3
-# leap         | 192.250.240.4
+# leap               | 192.250.240.4
 # orclkangs          | 192.250.240.5
 # ubuntu             | 192.250.240.6
 # leap               | 192.250.240.7
