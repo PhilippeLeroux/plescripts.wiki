@@ -1,52 +1,66 @@
+Table of Contents
+=================
+
+* [Cloner un PDB entre 2 serveurs.](#cloner-un-pdb-entre-2-serveurs)
+  * [Serveurs](#serveurs)
+  * [Clonage](#clonage)
+* [Clone rafraîchissable](#clone-rafraîchissable)
+  * [Serveurs](#serveurs-1)
+  * [Clonage avec rafraîchissement](#clonage-avec-rafraîchissement)
+
+--------------------------------------------------------------------------------
+
 ## Cloner un PDB entre 2 serveurs.
 
-### Serveur : srvplutot01 CDB PLUTOT (Pas de Grid Infra)
-```
-oracle@srvplutot01:PLUTOT:~> lspdbs
+### Serveurs
+* Serveur : `srvplutot01` CDB `PLUTOT` (Pas de Grid Infra)
+	```
+	oracle@srvplutot01:PLUTOT:~> lspdbs
 
-SQL*Plus: Release 12.2.0.1.0 Production on Tue May 9 09:40:38 2017
+	SQL*Plus: Release 12.2.0.1.0 Production on Tue May 9 09:40:38 2017
 
-Copyright (c) 1982, 2016, Oracle.  All rights reserved.
-
-
-Connecte a :
-Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
+	Copyright (c) 1982, 2016, Oracle.  All rights reserved.
 
 
-Instance   PDB name     Open mode  Open time         Size (Mb) RECOVERY RES State
----------- ------------ ---------- -------------- ------------ -------- --- --------------
-PLUTOT     CDB$ROOT     READ WRITE 17/05/09 09:38            0 ENABLED  NO  NOT SAVED
-PLUTOT     PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT SAVED
-PLUTOT     PDB01        READ WRITE 17/05/09 09:38          844 ENABLED  NO  OPEN
-```
-
-Sur PDB01 les schémas de démos ont été installés pour faire un peu de volume.
-
-### Serveur : srvplutard01 CDB PLUTARD (Pas de Grid Infra)
-
-```
-oracle@srvplutard01:PLUTARD:~> lspdbs
-
-SQL*Plus: Release 12.2.0.1.0 Production on Tue May 9 09:40:50 2017
-
-Copyright (c) 1982, 2016, Oracle.  All rights reserved.
+	Connecte a :
+	Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
 
 
-Connecte a :
-Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
+	Instance   PDB name     Open mode  Open time         Size (Mb) RECOVERY RES State
+	---------- ------------ ---------- -------------- ------------ -------- --- --------------
+	PLUTOT     CDB$ROOT     READ WRITE 17/05/09 09:38            0 ENABLED  NO  NOT SAVED
+	PLUTOT     PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT SAVED
+	PLUTOT     PDB01        READ WRITE 17/05/09 09:38          844 ENABLED  NO  OPEN
+	```
+
+	Sur `PDB01` les schémas de démos ont été installés pour faire un peu de volume.
+
+* Serveur : `srvplutard01` CDB `PLUTARD` (Pas de Grid Infra)
+	```
+	oracle@srvplutard01:PLUTARD:~> lspdbs
+
+	SQL*Plus: Release 12.2.0.1.0 Production on Tue May 9 09:40:50 2017
+
+	Copyright (c) 1982, 2016, Oracle.  All rights reserved.
 
 
-Instance   PDB name     Open mode  Open time         Size (Mb) RECOVERY RES State
----------- ------------ ---------- -------------- ------------ -------- --- --------------
-PLUTARD    CDB$ROOT     READ WRITE 17/05/09 09:38            0 ENABLED  NO  NOT SAVED
-PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT SAVED
+	Connecte a :
+	Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
 
-2 lignes selectionnees.
-```
 
-### But cloner le PDB01 de PLUTOT sur PLUTARD
+	Instance   PDB name     Open mode  Open time         Size (Mb) RECOVERY RES State
+	---------- ------------ ---------- -------------- ------------ -------- --- --------------
+	PLUTARD    CDB$ROOT     READ WRITE 17/05/09 09:38            0 ENABLED  NO  NOT SAVED
+	PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT SAVED
 
-1. Ajout de l'alias `pdb01_on_plutot` sur le serveur srvplutard01 :
+	2 lignes selectionnees.
+	```
+
+### Clonage
+
+Cloner le `PDB01` de `PLUTOT` sur `PLUTARD`
+
+1. Ajout de l'alias `pdb01_on_plutot` sur le serveur `srvplutard01` :
 
 	J'utilise le service par défaut du PDB.
 	```
@@ -67,8 +81,6 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	Cet alias sera utilisé par le dblink.
 
 2. Test de connexion
-
-	Se positionner dans le répertoire `~/plescripts/db/sql`
 
 	```
 	oracle@srvplutard01:PLUTARD:sql> sqlplus sys/Oracle12@pdb01_on_plutot as sysdba
@@ -168,3 +180,136 @@ PLUTARD    PDB$SEED     READ ONLY  17/05/09 09:38          774 ENABLED  NO  NOT 
 	Les services sont présents mais pas renommés, il faut donc les supprimer.
 
 	Avec le Grid Infra, il faut les supprimer puis les recréer avec `srvctl`.
+
+## Clone rafraîchissable
+### Serveurs
+* paris
+
+	Remarque : j'ai du passer `memory_target` à 900Mb, sinon crash régulier.
+
+	```
+	oracle@srvparis01:PARIS:db> lsdbrole
+
+	DB name    UQ name    Open mode  DB role          Broker   Guard   Logging CDB Flashback
+	---------- ---------- ---------- ---------------- -------- ------- ------- --- ----------
+	PARIS      PARIS      READ WRITE PRIMARY          DISABLED NONE    NO      YES YES
+
+	oracle@srvparis01:PARIS:db> lspdbs
+
+	Instance   PDB name     Open mode  Open time       Size (Mb) Reco sta Save state
+	---------- ------------ ---------- -------------- ---------- -------- --------------
+	PARIS      CDB$ROOT     READ WRITE 18/02/22 08:22          0 ENABLED  NOT SAVED
+	PARIS      PDB$SEED     READ ONLY  18/02/22 08:22        764 ENABLED  NOT SAVED
+	PARIS      PDB01        READ WRITE 18/02/22 08:22        764 ENABLED  NOT SAVED
+
+	oracle@srvparis01:PARIS:db>
+	```
+* Antibes
+	```
+	oracle@srvantibes01:ANTIBES:db> lsdbrole
+
+	DB name    UQ name    Open mode  DB role          Broker   Guard   Logging CDB Flashback
+	---------- ---------- ---------- ---------------- -------- ------- ------- --- ----------
+	ANTIBES    ANTIBES    READ WRITE PRIMARY          DISABLED NONE    NO      YES YES
+
+	oracle@srvantibes01:ANTIBES:db> lspdbs
+
+	Instance   PDB name     Open mode  Open time       Size (Mb) Reco sta Save state
+	---------- ------------ ---------- -------------- ---------- -------- --------------
+	ANTIBES    CDB$ROOT     READ WRITE 18/02/22 08:25          0 ENABLED  NOT SAVED
+	ANTIBES    PDB$SEED     READ ONLY  18/02/22 08:25        754 ENABLED  NOT SAVED
+
+	oracle@srvantibes01:ANTIBES:db>
+	```
+
+### Clonage avec rafraîchissement
+Cloner `PDB01` de `PARIS` sur `ANTIBES` en le rafraîchissant toutes les 10mn
+
+1. Création de l'alias réseau
+	```
+	oracle@srvantibes01:ANTIBES:db> ./add_tns_alias.sh -service=pdb01_oci -host_name=srvparis01 -tnsalias=paris_pdb01
+	# srvantibes01 : Delete TNS alias paris_pdb01 if exists.
+	08:48:46> ~/plescripts/db/delete_tns_alias.sh -tnsalias=paris_pdb01
+	# Alias PARIS_PDB01 not found.
+
+	# srvantibes01 : Append new alias : paris_pdb01
+	08:48:46> ~/plescripts/shell/gen_tns_alias.sh -service=pdb01_oci -alias_name=paris_pdb01 -server_list=srvparis01 >> $TNS_ADMIN/tnsnames.ora
+	# srvantibes01 : $TNS_ADMIN/tnsnames.ora updated.
+
+	oracle@srvantibes01:ANTIBES:db> cat $TNS_ADMIN/tnsnames.ora
+
+
+	PARIS_PDB01 =
+			(DESCRIPTION =
+					(ADDRESS_LIST=
+							(ADDRESS = (PROTOCOL = TCP) (HOST = srvparis01) (PORT = 1521) )
+					)
+					(CONNECT_DATA =
+							(SERVER = DEDICATED)
+							(SERVICE_NAME = pdb01_oci)
+					)
+			)
+	```
+2. Création du dblink
+	```
+	oracle@srvantibes01:ANTIBES:db> sp
+
+	SQL*Plus: Release 12.2.0.1.0 Production on Thu Feb 22 08:50:09 2018
+
+	Copyright (c) 1982, 2016, Oracle.  All rights reserved.
+
+
+	Connecte a :
+	Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
+
+	SQL> drop database link pdb01_paris;
+
+	Lien de base de donnees supprime.
+
+	SQL> create database link paris_pdb01
+	connect to pdbadmin identified by Oracle12 using 'paris_pdb01';
+
+	Lien de base de donnees cree.
+
+	SQL> select 1 from dual@paris_pdb01;
+
+			 1
+	----------
+			 1
+	```
+
+3. Clonage de `PDB01` de la base `PARIS` sur la base `ANTIBES`
+	```
+	SQL> create pluggable database PARIS_PDB01 from pdb01@paris_pdb01
+	refresh mode every 10 minutes;
+
+	Base de donnees pluggable creee.
+
+	SQL> @lspdbs
+
+	Instance   PDB name     Open mode  Open time       Size (Mb) Reco sta Save state
+	---------- ------------ ---------- -------------- ---------- -------- --------------
+	ANTIBES    CDB$ROOT     READ WRITE 18/02/22 08:25          0 ENABLED  NOT SAVED
+	ANTIBES    PARIS_PDB01  MOUNTED                            0 ENABLED  NOT SAVED
+	ANTIBES    PDB$SEED     READ ONLY  18/02/22 08:25        754 ENABLED  NOT SAVED
+	```
+
+4. Création des schémas démo sur `PARIS`
+
+	Pour visuliser les schémas sur `PARIS_PDB01` l'ouvrir en `RO`, le `refresh`
+	est désactivé.
+
+	Relancer le `refresh` :
+	```
+	SQL> alter session set container=paris_pdb01;
+
+	Session modifiee.
+
+	SQL> alter pluggable database close immediate;
+
+	Base de donnees pluggable modifiee.
+
+	SQL> alter pluggable database refresh ;
+
+	Base de donnees pluggable modifiee.
+	```
