@@ -90,7 +90,7 @@ Releases 12.1, 12.2 or both
 * To refresh an existing repository :
 	```
 	$ cd ~/plescripts
-	$ git pull
+	$ git fetch ; git pull
 	```
 
 * Oracle Linux 7.4 :

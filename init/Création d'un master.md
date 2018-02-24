@@ -43,7 +43,15 @@ répertoire `~/ISO/oracle_linux_7` :
 
 	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
-	MASTER_IS=DVD_R4 # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+	# Pour la création d'un master il faut définir la valeur en dure : MASTER_IS=DVD_R4,
+	# le script d'installation étant exécuté sur la VM il n'aura pas connaissance de
+	# la valeur de MASTER_IS si elle est exportée depuis le virtual-host.
+	#
+	# Pour la création d'un serveur de BDD sur un master spécifique il suffit que la
+	# variable soit définie avant le script : $ MASTER_IS=DVD_R3 ./define_new_server.sh ...
+	#MASTER_IS=DVD_R2
+	MASTER_IS=${MASTER_IS:-DEFAULT} # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+
 	case "$MASTER_IS" in
 		DVD_R2)
 			. ~/plescripts/local_r2master.cfg

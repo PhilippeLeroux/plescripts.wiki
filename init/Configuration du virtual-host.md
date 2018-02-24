@@ -45,7 +45,7 @@ meilleurs.
 * Pour savoir si le dépôt a été mis à jour, taper la commande suivante :
 	```
 	$ cd ~/plescripts
-	$ git pull
+	$ git fetch ; git pull
 	```
 	S'il n'est pas à jour votre dépôt sera mis à jour.
 
