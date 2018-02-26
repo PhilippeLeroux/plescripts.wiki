@@ -1,3 +1,11 @@
+Table of Contents
+=================
+
+* [Création du VG asm01 sur le serveur K2](#création-du-vg-asm01-sur-le-serveur-k2)
+* [Suppression du VG asm01 de K2 et désactivation de target](#suppression-du-vg-asm01-de-k2-et-désactivation-de-target)
+
+--------------------------------------------------------------------------------
+
 ### Création du VG asm01 sur le serveur K2
 Si `K2` a été créé sans disque pour le SAN, il est possible de le créer plus tard.
 
