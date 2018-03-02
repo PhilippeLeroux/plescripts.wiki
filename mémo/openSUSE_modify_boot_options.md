@@ -8,5 +8,6 @@ Editer le fichier `/etc/default/grub` puis ajouter à la fin de la variable
 
 Une fois le paramètre positioné, activer la nouvelle configuration : `grub2-mkconfig -o /boot/grub2/grub.cfg`
 
-Les RAC 12cR1 ou 12cR2 fonctionnent mieux si le virtual-host et les virtual-guess ont
-tous les 2 le timer HPET activé.
+Les RAC 12cR1 ou 12cR2 fonctionnent mieux si le virtual-host utilise `hpet`.
+
+Ce timer est également activé sur les VM.
