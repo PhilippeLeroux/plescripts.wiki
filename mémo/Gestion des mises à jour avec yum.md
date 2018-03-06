@@ -22,6 +22,9 @@ serveurs.
 	[...]
 	```
 
+	Si la commande `lsof | awk '$5 == "DEL" { print }'` affiche des lignes il faut
+	rebooter.
+
 * Mise à jour du master orclmaster.
 
 	Depuis le virtual-host exécuter :
@@ -33,9 +36,11 @@ serveurs.
 
 * Mise à jour d'un serveur de base de données.
 
-	Se connecter root sur le serveur, puis exécuter :
+	Se connecter `root` sur le serveur, puis exécuter :
 	```
 	$ cd ~/plescripts/yum/
 	$ ./update_db_os.sh
 	[...]
 	```
+
+	La VM est rebootée.

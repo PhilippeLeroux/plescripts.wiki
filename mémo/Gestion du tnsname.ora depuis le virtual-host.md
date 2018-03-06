@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+* [Problème du cache DNS sur les desktops](#problème-du-cache-dns-sur-les-desktops)
+* [Sql Developper](#sql-developper)
+* [Gestion du fichier tnsnames.ora](#gestion-du-fichier-tnsnamesora)
+* [Exécuter sqldeveloper sur les serveurs de base de données](#exécuter-sqldeveloper-sur-les-serveurs-de-base-de-données)
+* [Augmenter la taille de la font de sqldeveloper](#augmenter-la-taille-de-la-font-de-sqldeveloper)
+* [Premier lancement de sqldevelopper](#premier-lancement-de-sqldevelopper)
+
+--------------------------------------------------------------------------------
+
 #### Problème du cache DNS sur les desktops
 
 Sur `tumbleweed` le ping d'une adresse de scan retournait toujours la même `IP`,
@@ -174,4 +186,15 @@ commande `ssh`.
 	Ide.FontSize=14
 	#
 	[...]
+	```
+
+#### Premier lancement de sqldevelopper
+* Configuration du jdk
+	```
+	$ cat ~/.sqldeveloper/4.2.0/product.conf
+	[ ... ]
+	# SetJavaHome /path/jdk
+	SetJavaHome /usr/lib64/jvm/java-1.8.0-openjdk-1.8.0/jre
+	SetSkipJ2SDKCheck true
+	[ ... ]
 	```

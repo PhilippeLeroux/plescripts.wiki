@@ -10,6 +10,8 @@ Table of Contents
 
 --------------------------------------------------------------------------------
 
+**Fonctionne à partir de la 12cR2**
+
 ## Cloner un PDB entre 2 serveurs.
 
 ### Serveurs
@@ -223,7 +225,9 @@ Cloner le `PDB01` de `PLUTOT` sur `PLUTARD`
 	```
 
 ### Clonage avec rafraîchissement
-Cloner `PDB01` de `PARIS` sur `ANTIBES` en le rafraîchissant toutes les 10mn
+Cloner `PDB01` de `PARIS` sur `ANTIBES` en le rafraîchissant toutes les 10mn.
+
+Note : fonctionne sur une édition `SE2`.
 
 1. Création de l'alias réseau
 	```
@@ -262,10 +266,6 @@ Cloner `PDB01` de `PARIS` sur `ANTIBES` en le rafraîchissant toutes les 10mn
 	Connecte a :
 	Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
 
-	SQL> drop database link pdb01_paris;
-
-	Lien de base de donnees supprime.
-
 	SQL> create database link paris_pdb01
 	connect to pdbadmin identified by Oracle12 using 'paris_pdb01';
 
@@ -296,8 +296,10 @@ Cloner `PDB01` de `PARIS` sur `ANTIBES` en le rafraîchissant toutes les 10mn
 
 4. Création des schémas démo sur `PARIS`
 
+	Le refresh ne fonctionne que quand la base est `MOUNTED`.
+
 	Pour visuliser les schémas sur `PARIS_PDB01` l'ouvrir en `RO`, le `refresh`
-	est désactivé.
+	se désactivera.
 
 	Relancer le `refresh` :
 	```
