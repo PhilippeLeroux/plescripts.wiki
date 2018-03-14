@@ -30,12 +30,13 @@ Table of Contents
 --------------------------------------------------------------------------------
 
 ### Goal
-Build infrastructure to quickly setup Oracle databases.
+Build infrastructure to quickly setup Oracle databases, and other type of VM.
 
 The main server is named K2, its role :
 - manage DNS.
+- manage DHCP, principally to integrate clients VM into the network.
 - manage rpm repository for updates.
-- it's the gateway.
+- the gateway.
 
 No knowledge required to manage the SAN or the DNS, all actions are scripted.
 
