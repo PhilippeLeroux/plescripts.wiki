@@ -11,19 +11,12 @@ Table of Contents
 Autoriser l'utilisateur `kangs` à utiliser `sudo` sans saisir le mot de
 passe `root` :
 
-* Éditer le fichier de configuration : `sudo visudo`
-
-* Rechercher 'User privilege specification'
-
-* Ajouter la ligne : kangs ALL=(root) NOPASSWD: ALL
-
-  ```
-  ##
-  ## User privilege specification
-  ##
-  root ALL=(ALL) ALL
-  kangs ALL=(root) NOPASSWD: ALL
-  ```
+```
+$ sudo sh -c "echo 'kangs ALL=(root) NOPASSWD: ALL' > /etc/sudoers.d/90_kangs"
+[sudo] Mot de passe de root :
+$ sudo visudo -c -f /etc/sudoers.d/90_kangs
+/etc/sudoers.d/90_kangs : analyse grammaticale réussie
+```
 
 ### Extensions du `profile` du compte du virtual-host
 Le fichier `~/plescripts/myconfig/bashrc_extensions` contient quelques extensions
