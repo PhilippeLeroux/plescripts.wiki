@@ -34,6 +34,9 @@ meilleurs.
 * git (optionnel)
 * tmux (optionnel)
 
+#### Groupe `users`
+Le groupe `users` doit exister et l'utilisateur doit être ajouté à ce groupe.
+
 #### Téléchargement du dépôt `plescripts`
 
 * Cloner le dépôt dans le répertoire `~/plescripts`
@@ -208,6 +211,8 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	```
 	$ sudo exportfs -au && sudo exportfs -a && sudo exportfs
 	```
+
+	Pour mémoire, visualiser les répertoires exportés depuis un serveur : `showmount -e kangs`
 
 #### Mise à jour du fichier `global.cfg`
 

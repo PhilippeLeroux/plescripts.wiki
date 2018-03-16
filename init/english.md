@@ -5,6 +5,7 @@ Table of Contents
   * [Timer](#timer)
   * [Download/Install software](#downloadinstall-software)
   * [Setup the virtual-host](#setup-the-virtual-host)
+	* [Group users](#group-users)
 	* [Choose Oracle version](#choose-oracle-version)
 	* [Directories for Oracle softwares](#directories-for-oracle-softwares)
 	* [Softwares to be installed on the virtual-host](#softwares-to-be-installed-on-the-virtual-host)
@@ -25,7 +26,6 @@ Table of Contents
 	* [Database connection.](#database-connection)
   * [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
   * [Internet access for database server](#internet-access-for-database-server)
-  * [LICENCE](#licence)
 
 --------------------------------------------------------------------------------
 
@@ -116,6 +116,10 @@ Releases 12.1, 12.2 or both
 		```
 
 ###	Setup the virtual-host
+
+#### Group `users`
+Group `users` must exists and current user must be added to this group.
+
 #### Choose Oracle version
 
 Default release is 12.2. If you want 12.1 enable it :
