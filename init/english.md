@@ -5,7 +5,6 @@ Table of Contents
   * [Timer](#timer)
   * [Download/Install software](#downloadinstall-software)
   * [Setup the virtual-host](#setup-the-virtual-host)
-	* [Group users](#group-users)
 	* [Choose Oracle version](#choose-oracle-version)
 	* [Directories for Oracle softwares](#directories-for-oracle-softwares)
 	* [Softwares to be installed on the virtual-host](#softwares-to-be-installed-on-the-virtual-host)
@@ -116,9 +115,6 @@ Releases 12.1, 12.2 or both
 		```
 
 ###	Setup the virtual-host
-
-#### Group `users`
-Group `users` must exists and current user must be added to this group.
 
 #### Choose Oracle version
 

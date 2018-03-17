@@ -34,9 +34,6 @@ meilleurs.
 * git (optionnel)
 * tmux (optionnel)
 
-#### Groupe `users`
-Le groupe `users` doit exister et l'utilisateur doit être ajouté à ce groupe.
-
 #### Téléchargement du dépôt `plescripts`
 
 * Cloner le dépôt dans le répertoire `~/plescripts`
