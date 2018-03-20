@@ -159,14 +159,22 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	$ ./create_iface.sh -force_iface_name=vboxnet1
 	```
 
+	Exemple de configuration que je n'ai pas testé moi même, qui fonctionnerait
+	sous `ubuntu` :
+	```
+	$ sudo nmcli connection modify vboxnet1 connection.zone trusted
+	$ sudo firewall-cmd --get-active-zones
+	public
+	  interfaces: enp0s3
+	trusted
+	  interfaces: vboxnet1
+	```
+
 	L'interface est `vboxnet1` car si un logiciel comme `genymotion` est installé
 	il détruit toute la configuration existante.
 
 	L'interface réseau `vboxnet1` est du type `Host-only`, elle autorise uniquement
 	les VMs à communiquer entre elles et le virtual-host.
-
-	Dans le firewall de votre OS, placer cette interface dans une zone interne (trusted),
-	ce qui permettra aux VMs de communiquer avec le virtual-host (NFS, NTP & co).
 
 	[Configuration pour LEAP](https://github.com/PhilippeLeroux/plescripts/wiki/configuration_firewall)
 
