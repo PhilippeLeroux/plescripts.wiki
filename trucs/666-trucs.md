@@ -1,20 +1,58 @@
 Table of Contents
 =================
 
-* [Configuration de <a href="http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2">snapper</a>](#configuration-de-snapper)
-* [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
-* [sugrid (aka sudo -u grid -i) et display](#sugrid-aka-sudo--u-grid--i-et-display)
-* [Doc IBM sur Linux](#doc-ibm-sur-linux)
-* [RedHat Best Practices](#redhat-best-practices)
-* [Redhat IO scheduler](#redhat-io-scheduler)
-* [Documentation Datera (targetcli)](#documentation-datera-targetcli)
-* [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
-* [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
-* [Oracle 12cR1 : ACFS &amp; Linux 7](#oracle-12cr1--acfs--linux-7)
-* [Oracle 12cR2 : ACFS &amp; Linux 7](#oracle-12cr2--acfs--linux-7)
-* [Message net_ratelimit](#message-net_ratelimit)
+  * [Mémo firewall-cmd.](#mémo-firewall-cmd)
+  * [Fedora 27 install Guest Additions](#fedora-27-install-guest-additions)
+  * [Configuration de <a href="http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2" rel="nofollow">snapper</a>](#configuration-de-snapper)
+  * [Limiter la taille du journal de systemd](#limiter-la-taille-du-journal-de-systemd)
+  * [sugrid (aka sudo -iu grid) et display](#sugrid-aka-sudo--iu-grid-et-display)
+  * [Doc IBM sur Linux](#doc-ibm-sur-linux)
+  * [RedHat Best Practices](#redhat-best-practices)
+  * [Redhat IO scheduler](#redhat-io-scheduler)
+  * [Documentation Datera (targetcli)](#documentation-datera-targetcli)
+  * [Message d'erreur inadapté : ORA-00845](#message-derreur-inadapté--ora-00845)
+  * [Supprimer le Grid Infra lors d'un freeze du serveur durant l'installation.](#supprimer-le-grid-infra-lors-dun-freeze-du-serveur-durant-linstallation)
+  * [Oracle 12cR1 : ACFS &amp; Linux 7](#oracle-12cr1--acfs--linux-7)
+  * [Oracle 12cR2 : ACFS &amp; Linux 7](#oracle-12cr2--acfs--linux-7)
+  * [Message net_ratelimit](#message-net_ratelimit)
 
 --------------------------------------------------------------------------------
+
+### Mémo `firewall-cmd`.
+
+[Documentation de base.]( https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-7)
+
+* Lister les zones disponibles :
+	```
+	$ firewall-cmd --get-zones
+
+	Config :
+	eth0 :	ZONE=public
+	eth1 & eth2 : ZONE=trusted
+
+	$ firewall-cmd --get-active-zones
+	public
+	  interfaces: eth0
+	trusted
+	  interfaces: eth1 eth2
+	```
+
+* Ouvrir le port 22
+	```
+	$ firewall-cmd --zone=public --add-port=22/tcp --permanent
+	```
+
+### Fedora 27 install Guest Additions
+
+Paquets à installer :
+```
+$ dnf -y install gcc automake make kernel-headers kernel-devel perl elfutils-libelf-devel
+[ ... ]
+```
+
+Ensuite comme d'habitude.
+
+Pour mémoire version des Guest : `modinfo vboxguest -F version`
 
 ### Configuration de [snapper](http://linuxfr.org/users/ar7/journaux/btrfs-et-opensuse-episode-2-snapper-et-grub2)
 
@@ -88,7 +126,7 @@ SystemMaxUse=16M
 ForwardToSyslog=no
 ```
 
-### sugrid (aka sudo -u grid -i) et display
+### sugrid (aka sudo -iu grid) et display
 
 Avec le compte root :
 
