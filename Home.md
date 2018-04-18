@@ -10,6 +10,8 @@
 
 * [Index définitions](https://jonathanlewis.wordpress.com/index-definitions/)
 
+* [SQL Monitor](https://jonathanlewis.wordpress.com/2018/04/06/sql-monitor/)
+
 * [Upgrade 12c : Avoid Query Regression](https://blogs.oracle.com/optimizer/upgrade-to-oracle-database-12c-and-avoid-query-regression-v2)
 
 * buffer cache or serial direct path
