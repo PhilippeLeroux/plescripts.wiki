@@ -4,6 +4,9 @@
 * virtual-host poste exécutant VirtualBox.
 * Mon virtual-host est mon desktop sous LEAP.
 
+**Ne fonctionne plus depuis au moins Virtual Box 5.1.34, il n'est plus possible
+d'attacher une image ISO à une VM démarrée.**
+
 --------------------------------------------------------------------------------
 
 ### Configuration du virtual-host
