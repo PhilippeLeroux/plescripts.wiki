@@ -5,7 +5,7 @@
 * Mon virtual-host est mon desktop sous LEAP.
 
 **Depuis au moins Virtual Box 5.1.34, il n'est plus possible d'attacher une image ISO
-à une VM démarrée, si elle a été créées avec une version de Virtual Box plus récente.**
+à une VM démarrée.**
 
 --------------------------------------------------------------------------------
 
