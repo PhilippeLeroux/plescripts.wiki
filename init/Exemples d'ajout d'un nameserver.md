@@ -99,6 +99,8 @@ virtual-host puisse intéroger 2 serveurs DNS.
 * `NETCONFIG_DNS_STATIC_SERVERS="192.250.240.3 192.168.X.X"`
 * `NETCONFIG_DNS_RESOLVER_OPTIONS="timeout:1 attempts:1"`
 
+Exécuter : `rm /etc/resolv.conf*`
+
 Redémarrer le réseau : `sudo systemctl restart network`
 
 Visualiser le fichier `/etc/resolv.conf`
