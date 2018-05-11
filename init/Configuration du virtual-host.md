@@ -126,12 +126,12 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	linuxx64_12201_grid_home.zip
 	```
 
-* Oracle Linux 7.4, 2 façons pour récupérer l'image ISO :
+* Oracle Linux 7.5, 2 façons pour récupérer l'image ISO :
 
-	* Télécharger [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+	* Télécharger [V975367-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 	ne sélectionner que la première ISO :
 
-		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
+		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol75_iso_selection.png)
 
 		Une fois le téléchargement terminé, déplacer l'ISO dans le répertoire `~/ISO/oracle_linux_7`
 
@@ -139,7 +139,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	Oracle sont à saisir :
 		```
 		$ cd ~/plescripts
-		$ ./wget_ol74_iso.sh
+		$ ./wget_ol75_iso.sh
 		SSO User Name:xxxxxxxxxxxx@yyyy.zzz
 		SSO Password:
 		[...]
@@ -147,7 +147,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 		Une fois le téléchargement terminé, déplacer l'ISO :
 		```
 		$ mkdir -p ~/ISO/oracle_linux_7
-		$ mv V921569-01.iso ~/ISO/oracle_linux_7/
+		$ mv V975367-01.iso ~/ISO/oracle_linux_7/
 		```
 
 #### Réseaux
@@ -266,7 +266,7 @@ $ ./configure_global.cfg.sh
 # Press <enter> to select : yes
 # Or new value :
 
-# Exists $HOME/ISO/oracle_linux_7/V921569-01.iso : [ok]
+# Exists $HOME/ISO/oracle_linux_7/V975367-01.iso : [ok]
 
 # Gateway IP (Box address) :
 # Press <enter> to select : 192.168.1.1
@@ -324,7 +324,7 @@ $ ./validate_config.sh
 #   - $HOME/oracle_install/12.1 [ok]
 
 # ====================================================================================================
-# ISO Oracle Linux 7.4 exists $HOME/ISO/oracle_linux_7/V921569-01.iso [ok]
+# ISO Oracle Linux 7.5 exists $HOME/ISO/oracle_linux_7/V975367-01.iso [ok]
 
 # ====================================================================================================
 # Validate gateway 192.168.1.1 [ok]

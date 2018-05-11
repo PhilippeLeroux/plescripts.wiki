@@ -18,23 +18,25 @@ répertoire `~/ISO/oracle_linux_7` :
 	V100082-01.iso
 	V834394-01.iso
 	V921569-01.iso
+	V975367-01.iso
 	```
 
 * Clonage du DVD sur le serveur K2
 
-	Pour créer un dépôt depuis l'ISO OL7 R4, depuis le virtual-host :
+	Pour créer un dépôt depuis l'ISO OL7 R5, depuis le virtual-host :
 	```
 	$ cd ~/plescripts/yum/
-	$ ./create_repo_from_dvd.sh -enable_repo=no -release=DVD_R4
+	$ ./create_repo_from_dvd.sh -enable_repo=no -release=DVD_R5
 	```
 	Il est important de mettre l'option `-enable_repo=no`
 
-	Pour `-release` les valeurs possibles sont DVD_R2, DVD_R3 ou DVD_R4.
+	Pour `-release` les valeurs possibles sont DVD_R2, DVD_R3, DVD_R4 ou DVD_R5.
 
 * 3 fichiers de configuration existent :
 	- local_r2master.cfg pour créer un master à partir de OL7 R2
 	- local_r3master.cfg pour créer un master à partir de OL7 R3
 	- local_r4master.cfg pour créer un master à partir de OL7 R4
+	- local_r5master.cfg pour créer un master à partir de OL7 R5
 
 	**Note :** Le Grid Infra 12cR1 ne peut être installé sur un dépôt crée à partir
 	des DVD OL7 R3 ou R4. Le link du binaire `oracle` échoue.
@@ -43,14 +45,14 @@ répertoire `~/ISO/oracle_linux_7` :
 
 	Ajouter à la fin du fichier `~/plescripts/local.cfg` les lignes suivantes :
 	```
-	# Pour la création d'un master il faut définir la valeur en dure : MASTER_IS=DVD_R4,
+	# Pour la création d'un master il faut définir la valeur en dure : MASTER_IS=DVD_R5,
 	# le script d'installation étant exécuté sur la VM il n'aura pas connaissance de
 	# la valeur de MASTER_IS si elle est exportée depuis le virtual-host.
 	#
 	# Pour la création d'un serveur de BDD sur un master spécifique il suffit que la
-	# variable soit définie avant le script : $ MASTER_IS=DVD_R3 ./define_new_server.sh ...
-	#MASTER_IS=DVD_R2
-	MASTER_IS=${MASTER_IS:-DEFAULT} # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
+	# variable soit définie avant le script : $ MASTER_IS=DVD_R5 ./define_new_server.sh ...
+	MASTER_IS=DVD_R5
+	#MASTER_IS=${MASTER_IS:-DEFAULT} # DVD_R2 | DVD_R3 | DVD_R4 | DEFAULT
 
 	case "$MASTER_IS" in
 		DVD_R2)
@@ -61,6 +63,9 @@ répertoire `~/ISO/oracle_linux_7` :
 			;;
 		DVD_R4)
 			. ~/plescripts/local_r4master.cfg
+			;;
+		DVD_R5)
+			. ~/plescripts/local_r5master.cfg
 			;;
 		*)
 			: # Default master
