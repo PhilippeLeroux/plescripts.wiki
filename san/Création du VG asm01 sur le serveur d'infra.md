@@ -51,7 +51,6 @@ créer le VG asm01 et d'activer target.
 	[root@K2 ~]# cd ~/plescripts/san
 	[root@K2 san]# ./setup_targetcli.sh
 	```
-	```
 
 ### Suppression du VG asm01 de K2 et désactivation de target
 
