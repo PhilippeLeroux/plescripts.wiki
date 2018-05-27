@@ -12,8 +12,8 @@ Si `K2` a été créé sans disque pour le SAN, il est possible de le créer plu
 La configuration du réseau est faite, il suffit d'ajouter un disque à la VM, de
 créer le VG asm01 et d'activer target.
 
-* Ajouter un disque 2 méthodes :
-	* Ajout d'une image vdi de 128Gb sur K2.
+* 2 méthodes pour ajouter un disque :
+	* **Ajout d'une image vdi de 128Gb sur K2.**
 		```
 		$ stop_vm K2
 		$ cd ~/plescripts/virtualbox
@@ -21,7 +21,7 @@ créer le VG asm01 et d'activer target.
 		$ start_vm K2
 		```
 
-	* Ajout d'un disque brut.
+	* **Ajout d'un disque brut.**
 
 		L'utilisateur doit appartenir au groupe auquel le disque appartient, j'ai
 		ajouté le groupe `disk` à mon compte :
@@ -32,18 +32,12 @@ créer le VG asm01 et d'activer target.
 
 		Le script `add_raw_disk.sh` vérifie que le compte est dans le bon groupe.
 
+		Le nom de mon disque est `/dev/sda3`, modifier la commande si dessus avec
+		le nom de votre disque.
 		```
 		$ cd ~/plescripts/virtualbox
 		$ ./add_raw_disk.sh -vm_name=K2 -disk_name=asm01_disk01 -os_device=/dev/sda3
 		```
-
-* Création du VG asm01
-
-	```
-	$ start_vm K2
-	$ ssh root@K2
-	[root@K2 ~]# ~/plescripts/san/create_vg.sh -device=auto -vg=asm01
-	```
 
 * Activation et configuration de target
 	```

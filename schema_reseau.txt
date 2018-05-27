@@ -73,7 +73,7 @@ Adressage dynamique pour
 
 Seul la VM K2 peut aller sur le net, les autres VMs doivent passer par K2 qui est la GATEWAY.
 
-L'adressage dans RAC 2 nœuds donne :
+L'adressage d'un RAC 2 nœuds donne :
 ====================================
 
  -----------------------------------------------------     -----------------------------------------------------
