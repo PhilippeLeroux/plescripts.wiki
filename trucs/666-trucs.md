@@ -37,11 +37,11 @@ Table of Contents
 	  interfaces: eth1 eth2
 	```
 
-* Ouvrir le port 22
+* Ajouter l'Iface `vboxnet1` dans une zone `trusted`
 	```
-	$ firewall-cmd --zone=public --add-port=22/tcp --permanent
+	$ firewall-cmd --permanent --zone=trusted --add-interface=vboxnet1
 	```
-
+ 
 ### Fedora 27 install Guest Additions
 
 Paquets à installer :

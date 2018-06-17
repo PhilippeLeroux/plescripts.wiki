@@ -6,6 +6,9 @@
 
 * Exécuter : `/sbin/SuSEfirewall2`
 
-### Configuration du firewall pour openSUSE LEAP 15 et supérieur
+### Configuration du firewall pour openSUSE LEAP 15.
 
-Voir le fichier [666-truc](https://github.com/PhilippeLeroux/plescripts/wiki/666-trucs)
+* Ajouter l'Iface `vboxnet1` dans la zone `trusted`
+	```
+	$ firewall-cmd --permanent --zone=trusted --add-interface=vboxnet1
+	```

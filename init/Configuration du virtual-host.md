@@ -7,6 +7,9 @@
 **Depuis au moins Virtual Box 5.1.34, il n'est plus possible d'attacher une image ISO
 à une VM démarrée.**
 
+**Ne fonctionne plus avec LEAP 15.0, ``firewald`` n'est pas démarré au démarrage.
+La zone ``trusted`` n'est pas honorée.** Enfin bref, c'est le bordel.
+
 --------------------------------------------------------------------------------
 
 ### Configuration du virtual-host
