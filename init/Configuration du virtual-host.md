@@ -104,7 +104,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Oracle [12.2](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle12c-linux-12201-3608234.html)
 
-	* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2/database`
+	* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2/`
 
 	* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
@@ -134,7 +134,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	$ ls -1 ~/oracle_install/18.0/database
 	LINUX.X64_180000_db_home.zip
 
-	ls -1 ~/oracle_install/18.0/grid
+	 $ ls -1 ~/oracle_install/18.0/grid
 	LINUX.X64_180000_grid_home.zip
 	```
 

@@ -72,6 +72,8 @@ With HPET timer performances are betters.
 * [Oracle Database 12c & Grid Infrastructure 12c](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html).
 Releases 12.1, 12.2 or both
 
+* [Oracle Database 18c & Grid Infrastructure 18c](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle18c-linux-180000-5022980.html)
+
 * Repository `plescripts` must be cloned in your `$HOME` :
 	```
 	$ cd $HOME
@@ -93,8 +95,8 @@ Releases 12.1, 12.2 or both
 	$ git fetch ; git pull
 	```
 
-* Oracle Linux 7.4 :
-	* Download only the ISO [V921569-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
+* Oracle Linux 7.5 :
+	* Download only the ISO [V975367-01.iso](https://edelivery.oracle.com/osdc/faces/SearchSoftware)
 
 		![screen](https://github.com/PhilippeLeroux/plescripts/wiki/screenshot_ol74_iso_selection.png)
 
@@ -187,12 +189,25 @@ instructions for 12.2 if 12.1 is enable.
 	```
 
 * For Oracle Grid 12cR2 : copy `linuxx64_12201_grid_home.zip` to directory `~/oracle_install/12.2/grid`
-, don't unzip it.
+don't unzip it.
 
-	Directory content after extraction :
+	Directory content :
 	```
 	$ ls -1 ~/oracle_install/12.2/grid
 	linuxx64_12201_grid_home.zip
+	```
+
+* For Oracle 18c
+	* Database 18c copy `LINUX.X64_180000_db_home.zip` to directory `~/oracle_install/18.0/database`
+	* Grid 18c copy `LINUX.X64_180000_grid_home.zip` to directory `~/oracle_install/18.0/grid`
+
+	Directory content :
+	```
+	$ ls -1 ~/oracle_install/18.0/database
+	LINUX.X64_180000_db_home.zip
+
+	$ ls -1 ~/oracle_install/18.0/grid
+	LINUX.X64_180000_grid_home.zip
 	```
 
 ####  Softwares to be installed on the virtual-host
