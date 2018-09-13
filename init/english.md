@@ -121,13 +121,21 @@ Releases 12.1, 12.2 or both
 
 #### Choose Oracle version
 
-Default release is 12.2. If you want 12.1 enable it :
+Default release is 12.2.
+
+If you want 12.1 do :
 ```
 $ cd ~/plescripts
 $ ./update_local_cfg.sh ORACLE_RELEASE=12.1.0.2
 ```
 You can skip instructions for Oracle 12.1 if 12.2 is enable, and you can skip
 instructions for 12.2 if 12.1 is enable.
+
+If you want 18.0 do :
+```
+$ cd ~/plescripts
+$ ./update_local_cfg.sh ORACLE_RELEASE=18.0.0.0
+```
 
 #### Directories for Oracle softwares
 * Extract zips for Oracle 12.1
