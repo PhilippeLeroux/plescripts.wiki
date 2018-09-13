@@ -13,7 +13,7 @@ Table of Contents
 	* [Update local configuration](#update-local-configuration)
 	* [Validate the configuration](#validate-the-configuration)
   * [Build infrastructure servers](#build-infrastructure-servers)
-	* [Create kickstart file and install Oracle Linux 7.4](#create-kickstart-file-and-install-oracle-linux-74)
+	* [Create kickstart file and install Oracle Linux 7.5](#create-kickstart-file-and-install-oracle-linux-74)
 	* [Create server K2](#create-server-k2)
 	* [Create server orclmaster](#create-server-orclmaster)
   * [Create database server](#create-database-server)
@@ -345,7 +345,7 @@ $ ./configure_global.cfg.sh
 # Exists $HOME/VirtualBox VMs : [ok]
 
 # Oracle Linux release : 7.2, 7.3, 7.4 :
-# Press <enter> to select : 7.2
+# Press <enter> to select : 7.5
 # Or new value :
 
 # Exists $HOME/ISO/oracle_linux_7/V100082-01.iso : [ok]
@@ -457,7 +457,7 @@ If there are **errors**, correct them, **do not continue**.
 	* GATEWAY
 	* SAN (iSCSI with target)
 
-#### Create kickstart file and install Oracle Linux 7.4
+#### Create kickstart file and install Oracle Linux 7.5
 * Create kiclstart file.
 
 	Execute script : `./00_create_install_iso.sh`
@@ -478,7 +478,7 @@ If there are **errors**, correct them, **do not continue**.
 
 	The script run : ~10mn.
 
-* Install Oracle Linux 7.4
+* Install Oracle Linux 7.5
 
 	Execute script : `./01_create_vm_and_install_ol7.sh`
 
