@@ -22,7 +22,7 @@ peut échouer.
 
 **Note :** Si l'option `-storage=fs` a été précisée aller directement à l'installation d'Oracle.
 
-Remplacer `[RELEASE]` par `12cR1` ou `12cR2`.
+Remplacer `[RELEASE]` par `12cR1` ou `12cR2`. Pour la 18c utiliser `12cR2`.
 
 Depuis le virtual-host, exécuter :
 ```

@@ -60,7 +60,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Version d'Oracle
 
-	Les versions `12.1.0.2` et `12.2.0.1` sont supportées.
+	Les versions `12.1.0.2`, `12.2.0.1` et `18.0.0.0` sont supportées.
 
 	Par défaut c'est la version `12.2.0.1` qui est activée, pour activer la version
 	`12.1.0.2` exécuter les commandes suivantes :
@@ -104,7 +104,7 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 * Oracle [12.2](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle12c-linux-12201-3608234.html)
 
-	* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2`
+	* Extraire `linuxx64_12201_database.zip` dans `~/oracle_install/12.2/database`
 
 	* Pour le Grid copier `linuxx64_12201_grid_home.zip` dans `~/oracle_install/12.2/grid`
 
@@ -121,6 +121,21 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 
 	$ ls -1 ~/oracle_install/12.2/grid
 	linuxx64_12201_grid_home.zip
+	```
+
+* Oracle [18c](https://www.oracle.com/technetwork/database/enterprise-edition/downloads/oracle18c-linux-180000-5022980.html)
+
+	* Oracle : copier `LINUX.X64_180000_db_home.zip` dans `~/oracle_install/18.0/database`
+
+	* Grid : copier `LINUX.X64_180000_grid_home.zip` dans `~/oracle_install/18.0/grid`
+
+	Contenu des répertoires après extraction :
+	```
+	$ ls -1 ~/oracle_install/18.0/database
+	LINUX.X64_180000_db_home.zip
+
+	ls -1 ~/oracle_install/18.0/grid
+	LINUX.X64_180000_grid_home.zip
 	```
 
 * Oracle Linux 7.5, 2 façons pour récupérer l'image ISO :
@@ -201,15 +216,17 @@ la configuration décrite [ici](https://github.com/PhilippeLeroux/plescripts/wik
 	* `~/plescripts` en lecture écriture.
 	* `~/oracle_install/12.1` en lecture seule (si la 12.1 est téléchargée).
 	* `~/oracle_install/12.2` en lecture seule (si la 12.2 est téléchargée).
+	* `~/oracle_install/18.0` en lecture seule (si la 18.0 est téléchargée).
 
 	L'option `no_root_squash` est nécessaire pour le répertoire `~/plescripts`,
 	le compte `root` des VMs exécute les scripts présents dans ce répertoire.
 
-	Mise à jour du fichier `/etc/exports`, exemple si la 12.1 et la 12.2 sont téléchargées :
+	Mise à jour du fichier `/etc/exports` :
 	```
 	$ sudo sh -c "echo '$HOME/plescripts 192.250.240.0/24(rw,sync,subtree_check,no_root_squash)' >> /etc/exports"
 	$ sudo sh -c "echo '$HOME/oracle_install/12.1 192.250.240.0/24(ro,subtree_check)' >> /etc/exports"
 	$ sudo sh -c "echo '$HOME/oracle_install/12.2 192.250.240.0/24(ro,subtree_check)' >> /etc/exports"
+	$ sudo sh -c "echo '$HOME/oracle_install/18.0 192.250.240.0/24(ro,subtree_check)' >> /etc/exports"
 	```
 
 	Pour rendre l'export effectif :
