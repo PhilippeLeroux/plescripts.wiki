@@ -13,7 +13,7 @@ Table of Contents
 	* [Update local configuration](#update-local-configuration)
 	* [Validate the configuration](#validate-the-configuration)
   * [Build infrastructure servers](#build-infrastructure-servers)
-	* [Create kickstart file and install Oracle Linux 7.5](#create-kickstart-file-and-install-oracle-linux-74)
+	* [Create kickstart file and install Oracle Linux 7.5](#create-kickstart-file-and-install-oracle-linux-75)
 	* [Create server K2](#create-server-k2)
 	* [Create server orclmaster](#create-server-orclmaster)
   * [Create database server](#create-database-server)
@@ -25,6 +25,7 @@ Table of Contents
 	* [Database connection.](#database-connection)
   * [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
   * [Internet access for database server](#internet-access-for-database-server)
+  * [LICENSE](#license)
 
 --------------------------------------------------------------------------------
 
