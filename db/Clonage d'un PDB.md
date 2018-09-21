@@ -62,6 +62,19 @@ Table of Contents
 
 Cloner le `PDB01` de `PLUTOT` sur `PLUTARD`
 
+0.  A partir de la 18c il faut donner un privilège à l'utisateur `pdbadmin`.
+
+	Se connecter sur la base `PLUTOT` :
+	```
+	SQL> alter session set container=PDB01;
+	SQL> grant create pluggable database to pdbadmin container=current;
+	```
+
+	La commande `grant create pluggable database to pdbadmin container=PDB01;`
+	ne fonctionne pas.
+
+	Pour information : [PDB switchover](https://www.oracle.com/technetwork/database/multitenant/learn-more/multitenantwp18c-4396158.pdf)
+
 1. Ajout de l'alias `pdb01_on_plutot` sur le serveur `srvplutard01` :
 
 	J'utilise le service par défaut du PDB.
@@ -315,3 +328,41 @@ Note : fonctionne sur une édition `SE2`.
 
 	Base de donnees pluggable modifiee.
 	```
+
+5. 18c et plus switchover
+
+```
+oracle@srvpluton01:PLUTON:db> vi $TNS_ADMIN/tnsnames.ora
+oracle@srvpluton01:PLUTON:db> tnsping CLONE_PDB1515_OCI
+
+TNS Ping Utility for Linux: Version 18.0.0.0.0 - Production on 21-SEP-2018 19:29:18
+
+Copyright (c) 1997, 2018, Oracle.  All rights reserved.
+
+Used parameter files:
+/u01/app/oracle/18.0.0.0/dbhome_1/network/admin/sqlnet.ora
+
+
+Used TNSNAMES adapter to resolve the alias
+Attempting to contact (DESCRIPTION = (ADDRESS_LIST= (ADDRESS = (PROTOCOL = TCP) (HOST = srvorion01) (PORT = 1521))) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = pdb1515_oci)))
+OK (0 msec)
+oracle@srvpluton01:PLUTON:db> sp
+
+SQL*Plus: Release 18.0.0.0.0 - Production on Fri Sep 21 19:29:47 2018
+Version 18.3.0.0.0
+
+Copyright (c) 1982, 2018, Oracle.  All rights reserved.
+
+
+Connecte a :
+Oracle Database 18c Enterprise Edition Release 18.0.0.0.0 - Production
+Version 18.3.0.0.0
+
+sys@cdb$root> alter pluggable database pdb1515 refresh mode every 10 minutes from pdb1515@CLONE_PDB1515_OCI switchover;`
+  2
+sys@cdb$root> alter pluggable database pdb1515 refresh mode every 10 minutes from pdb1515@CLONE_PDB1515_OCI switchover;
+alter pluggable database pdb1515 refresh mode every 10 minutes from pdb1515@CLONE_PDB1515_OCI switchover
+*
+ERREUR a la ligne 1 :
+ORA-12754: Feature PDB REFRESH SWITCHOVER is disabled due to missing capability .
+```
