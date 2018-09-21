@@ -111,6 +111,9 @@ $ [output skipped]
 
 **Une fois que la fenêtre ci-dessus apparaît vous pouvez continuer.**
 
+_Note :_ Le screenschot date de la 7.2 et j'ai la flemme d'en refaire un pour la 7.3, 7.4, 7.5 et les suivantes.
+L'idée est que vous devez attendre que ce type de fenêtre apparaisse avant de continuer.
+
 --------------------------------------------------------------------------------
 
 ### Création de la VM d'infrastructure : K2
