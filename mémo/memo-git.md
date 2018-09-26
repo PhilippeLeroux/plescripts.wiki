@@ -80,6 +80,9 @@ git reset HEAD^ --hard
 git push origin -f
 ```
 
+**Remarque :** les modifications du dernier commit seront perdues, il faut donc
+copier les fichiers allieurs si on veut conserver les modifications.
+
 ###	Corriger le message de plusieurs commit
  * Premier cas : les commit n'ont pas été poussé sur GitHub.
    * Annuler le dernier commit : `git reset --soft HEAD~1`
