@@ -9,7 +9,7 @@
 ### Configuration du virtual-host
 
 #### Timer HPET
-Si le hardware le permet il est vraiment souhaitable que le virtual-host utilise
+Si le hardware le permet, il est vraiment souhaitable que le virtual-host utilise
 le timer HPET, les RAC fonctionneront mieux et les performances seront bien
 meilleurs.
 
@@ -42,7 +42,7 @@ meilleurs.
 	$ git clone https://github.com/PhilippeLeroux/plescripts.git
 	```
 
-* Pour savoir si le dépôt a été mis à jour, taper la commande suivante :
+* Pour savoir si le dépôt a été mis à jour, taper les commandes suivantes :
 	```
 	$ cd ~/plescripts
 	$ git fetch && git pull
