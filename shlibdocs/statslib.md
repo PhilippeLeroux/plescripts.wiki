@@ -1,0 +1,33 @@
+
+Table of Contents
+=================
+
+* [statslib.md : 30/09/2018](#statslibmd--30092018)
+  * [Public functions](#public-functions)
+    * [function stats_tt](#function-stats_tt)
+  * [Private functions](#private-functions)
+
+## statslib.md : 30/09/2018
+
+  * Publics functions      : 1
+  * Undocumented functions : 0
+  * Privates functions     : 0
+
+--------------------------------------------------------------------------------
+
+### Public functions
+
+#### function stats_tt
+	Permet d'indiquer les heures d'arrêt/démarrage d'un composant.
+	$1	start|stop
+	$2	nom du composant (ou nom d'un script).
+	Exemple :
+		stats_tt start grid
+		stats_tt stop grid
+
+--------------------------------------------------------------------------------
+
+### Private functions
+
+--------------------------------------------------------------------------------
+

@@ -1,0 +1,31 @@
+
+Table of Contents
+=================
+
+* [lvlib.md : 30/09/2018](#lvlibmd--30092018)
+  * [Public functions](#public-functions)
+    * [function load_lv_info](#function-load_lv_info)
+
+## lvlib.md : 30/09/2018
+
+  * Publics functions      : 1
+  * Undocumented functions : 0
+  * Privates functions     : 0
+
+--------------------------------------------------------------------------------
+
+### Public functions
+
+#### function load_lv_info
+	Ces variables sont initialisées
+	lv_first_no
+	lv_last_no
+	lv_size_gb
+	lv_nb
+	new_lv_number
+	
+	$1 nom du vg
+	$2 préfix du lv
+
+--------------------------------------------------------------------------------
+
