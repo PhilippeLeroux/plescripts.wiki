@@ -4,7 +4,7 @@ Table of Contents
 
 * [lvlib.md : 30/09/2018](#lvlibmd--30092018)
   * [Public functions](#public-functions)
-    * [function load_lv_info](#function-load_lv_info)
+    * [Public function load_lv_info](#public-function-load_lv_info)
 
 ## lvlib.md : 30/09/2018
 
@@ -16,7 +16,7 @@ Table of Contents
 
 ### Public functions
 
-#### function load_lv_info
+#### Public function load_lv_info
 	Ces variables sont initialisées
 	lv_first_no
 	lv_last_no

@@ -4,9 +4,9 @@ Table of Contents
 
 * [misclib.md : 30/09/2018](#misclibmd--30092018)
   * [Public functions](#public-functions)
-    * [function shorten_string](#function-shorten_string)
-    * [function string_fit_on_screen](#function-string_fit_on_screen)
-    * [function yn_to_bool](#function-yn_to_bool)
+    * [Public function shorten_string](#public-function-shorten_string)
+    * [Public function string_fit_on_screen](#public-function-string_fit_on_screen)
+    * [Public function yn_to_bool](#public-function-yn_to_bool)
 
 ## misclib.md : 30/09/2018
 
@@ -18,7 +18,7 @@ Table of Contents
 
 ### Public functions
 
-#### function shorten_string
+#### Public function shorten_string
 	$1 max len
 	$2 string
 	
@@ -29,11 +29,11 @@ Table of Contents
 				XXXXXXXXXXXXXXXXXXX
 	deviendra	XXX...XXX
 
-#### function string_fit_on_screen
+#### Public function string_fit_on_screen
 	$1 gap		(si non précisé vaudra 0)
 	$2 string
 
-#### function yn_to_bool
+#### Public function yn_to_bool
 	D'après mes scripts where_is_used et lib_func_usage.sh la fonction n'est
 	plus utilisée. Comme je suis convaincu l'avoir vue récemment dans un script
 	et que je remets en doute mes talents de scripteur je garde au cas ou.

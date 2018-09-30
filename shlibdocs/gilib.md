@@ -4,14 +4,14 @@ Table of Contents
 
 * [gilib.md : 30/09/2018](#gilibmd--30092018)
   * [Public functions](#public-functions)
-    * [function _get_other_nodes](#function-_get_other_nodes)
-    * [function execute_on_other_nodes](#function-execute_on_other_nodes)
-    * [function execute_on_all_nodes](#function-execute_on_all_nodes)
-    * [function execute_on_all_nodes_v2](#function-execute_on_all_nodes_v2)
-    * [function grid_version](#function-grid_version)
-    * [function grid_release](#function-grid_release)
-    * [function enable_wallet](#function-enable_wallet)
-    * [function wait_if_high_load_average](#function-wait_if_high_load_average)
+    * [Public function _get_other_nodes](#public-function-_get_other_nodes)
+    * [Public function execute_on_other_nodes](#public-function-execute_on_other_nodes)
+    * [Public function execute_on_all_nodes](#public-function-execute_on_all_nodes)
+    * [Public function execute_on_all_nodes_v2](#public-function-execute_on_all_nodes_v2)
+    * [Public function grid_version](#public-function-grid_version)
+    * [Public function grid_release](#public-function-grid_release)
+    * [Public function enable_wallet](#public-function-enable_wallet)
+    * [Public function wait_if_high_load_average](#public-function-wait_if_high_load_average)
 
 ## gilib.md : 30/09/2018
 
@@ -23,38 +23,38 @@ Table of Contents
 
 ### Public functions
 
-#### function _get_other_nodes
+#### Public function _get_other_nodes
 	Retourne tous les nœuds du cluster moins le nœud courant.
 	Si le serveur courant n'appartient pas à un cluster la fonction ne retourne rien.
 
-#### function execute_on_other_nodes
+#### Public function execute_on_other_nodes
 	Exécute la commande "$@" sur tous les autres nœuds du cluster
 	if $1 == -c script not interupted on error.
 	Le profile n'est pas sourcé.
 
-#### function execute_on_all_nodes
+#### Public function execute_on_all_nodes
 	Exécute la commande "$@" sur tous les nœuds du cluster
 	if $1 == -c script not interupted on error.
 
-#### function execute_on_all_nodes_v2
+#### Public function execute_on_all_nodes_v2
 	Exécute la commande "$@" sur tous les nœuds du cluster
 	Source le fichier .bash_profile sur les autres nœuds.
 	if $1 == -c script not interupted on error.
 
-#### function grid_version
+#### Public function grid_version
 	print to stdout Grid Version :
 	12.1.0.2, 12.2.0.1, 18.0.0.0, ...
 
-#### function grid_release
+#### Public function grid_release
 	print to stdout Grid Version :
 	12cR1, 12cR2, 18c, ...
 
-#### function enable_wallet
+#### Public function enable_wallet
 	$1 12.1, 12.2 or 18.0
 	print to stdout yes or no
 	Wallet don't work with standalone 12.2 with ASM
 
-#### function wait_if_high_load_average
+#### Public function wait_if_high_load_average
 	[$1] max load avg default value 3.
 	Si la mémoire de l'OS est inférieur aux pré requis alors il peut y avoir un
 	très fort Load Average (causé par le process gdb), donc dans ce cas la

@@ -4,7 +4,7 @@ Table of Contents
 
 * [walletlib.md : 30/09/2018](#walletlibmd--30092018)
   * [Public functions](#public-functions)
-    * [function wallet_store_on_cfs](#function-wallet_store_on_cfs)
+    * [Public function wallet_store_on_cfs](#public-function-wallet_store_on_cfs)
 
 ## walletlib.md : 30/09/2018
 
@@ -16,7 +16,7 @@ Table of Contents
 
 ### Public functions
 
-#### function wallet_store_on_cfs
+#### Public function wallet_store_on_cfs
 	return 0 if wallet on CFS else return 1
 
 --------------------------------------------------------------------------------

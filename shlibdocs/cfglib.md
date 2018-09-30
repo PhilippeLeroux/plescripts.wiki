@@ -4,10 +4,10 @@ Table of Contents
 
 * [cfglib.md : 30/09/2018](#cfglibmd--30092018)
   * [Public functions](#public-functions)
-    * [function cfg_exists](#function-cfg_exists)
-    * [function cfg_max_nodes](#function-cfg_max_nodes)
-    * [function cfg_load_node_info](#function-cfg_load_node_info)
-    * [function cfg_total_disk_size_gb](#function-cfg_total_disk_size_gb)
+    * [Public function cfg_exists](#public-function-cfg_exists)
+    * [Public function cfg_max_nodes](#public-function-cfg_max_nodes)
+    * [Public function cfg_load_node_info](#public-function-cfg_load_node_info)
+    * [Public function cfg_total_disk_size_gb](#public-function-cfg_total_disk_size_gb)
 
 ## cfglib.md : 30/09/2018
 
@@ -19,15 +19,15 @@ Table of Contents
 
 ### Public functions
 
-#### function cfg_exists
+#### Public function cfg_exists
 	$1 db
 	$2 use_return_code : return 1 instead of exit 1
 
-#### function cfg_max_nodes
+#### Public function cfg_max_nodes
 	$1 db
 	print to stdout max nodes.
 
-#### function cfg_load_node_info
+#### Public function cfg_load_node_info
 	$1 db
 	$2 #node
 	Init variables :
@@ -48,7 +48,7 @@ Table of Contents
 	des serveurs sans passer pas cette fonction : ne pas déplacer le champs
 	contenant le nom du serveur.
 
-#### function cfg_total_disk_size_gb
+#### Public function cfg_total_disk_size_gb
 	$1 db
 	print to stdout total disk size (Gb)
 
