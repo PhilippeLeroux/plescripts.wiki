@@ -1,5 +1,8 @@
 ### Mémos :
 
+#### Documentations de mes [`*lib.sh`](https://github.com/PhilippeLeroux/plescripts/wiki/index)
+
+
 #### Git
 
 * [Aide mémoire git](https://github.com/PhilippeLeroux/plescripts/wiki/memo-git)
