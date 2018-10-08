@@ -1,14 +1,15 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [misclib.md : 30/09/2018](#misclibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function shorten_string](#public-function-shorten_string)
-    * [Public function string_fit_on_screen](#public-function-string_fit_on_screen)
-    * [Public function yn_to_bool](#public-function-yn_to_bool)
+* [misclib.md : 08/10/2018](#misclib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function shorten_string](#public-function-shorten_string)
+		* [Public function string_fit_on_screen](#public-function-string_fit_on_screen)
+		* [Public function yn_to_bool](#public-function-yn_to_bool)
 
-## misclib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## misclib.md : 08/10/2018
 
   * Publics functions      : 3
   * Undocumented functions : 0

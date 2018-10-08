@@ -1,25 +1,26 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [disklib.md : 30/09/2018](#disklibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function disk_size_bytes](#public-function-disk_size_bytes)
-    * [Public function count_partition_for](#public-function-count_partition_for)
-    * [Public function get_uuid_disk](#public-function-get_uuid_disk)
-    * [Public function disk_type](#public-function-disk_type)
-    * [Public function clear_device](#public-function-clear_device)
-    * [Public function add_partition_to](#public-function-add_partition_to)
-    * [Public function delete_partition](#public-function-delete_partition)
-    * [Public function hexa_2_deci](#public-function-hexa_2_deci)
-    * [Public function read_minor_major](#public-function-read_minor_major)
-    * [Public function get_disk_minor_major](#public-function-get_disk_minor_major)
-    * [Public function get_os_disk_used_by_oracleasm](#public-function-get_os_disk_used_by_oracleasm)
-    * [Public function get_unused_disks_without_partitions](#public-function-get_unused_disks_without_partitions)
-  * [Private functions](#private-functions)
-    * [Private function label_of](#private-function-label_of)
+* [disklib.md : 08/10/2018](#disklib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function disk_size_bytes](#public-function-disk_size_bytes)
+		* [Public function count_partition_for](#public-function-count_partition_for)
+		* [Public function get_uuid_disk](#public-function-get_uuid_disk)
+		* [Public function disk_type](#public-function-disk_type)
+		* [Public function clear_device](#public-function-clear_device)
+		* [Public function add_partition_to](#public-function-add_partition_to)
+		* [Public function delete_partition](#public-function-delete_partition)
+		* [Public function hexa_2_deci](#public-function-hexa_2_deci)
+		* [Public function read_minor_major](#public-function-read_minor_major)
+		* [Public function get_disk_minor_major](#public-function-get_disk_minor_major)
+		* [Public function get_os_disk_used_by_oracleasm](#public-function-get_os_disk_used_by_oracleasm)
+		* [Public function get_unused_disks_without_partitions](#public-function-get_unused_disks_without_partitions)
+	* [Private functions](#private-functions)
+		* [Private function label_of](#private-function-label_of)
 
-## disklib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## disklib.md : 08/10/2018
 
   * Publics functions      : 12
   * Undocumented functions : 0

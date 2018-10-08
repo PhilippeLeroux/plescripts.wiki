@@ -1,19 +1,20 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [gilib.md : 30/09/2018](#gilibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function _get_other_nodes](#public-function-_get_other_nodes)
-    * [Public function execute_on_other_nodes](#public-function-execute_on_other_nodes)
-    * [Public function execute_on_all_nodes](#public-function-execute_on_all_nodes)
-    * [Public function execute_on_all_nodes_v2](#public-function-execute_on_all_nodes_v2)
-    * [Public function grid_version](#public-function-grid_version)
-    * [Public function grid_release](#public-function-grid_release)
-    * [Public function enable_wallet](#public-function-enable_wallet)
-    * [Public function wait_if_high_load_average](#public-function-wait_if_high_load_average)
+* [gilib.md : 08/10/2018](#gilib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function _get_other_nodes](#public-function-_get_other_nodes)
+		* [Public function execute_on_other_nodes](#public-function-execute_on_other_nodes)
+		* [Public function execute_on_all_nodes](#public-function-execute_on_all_nodes)
+		* [Public function execute_on_all_nodes_v2](#public-function-execute_on_all_nodes_v2)
+		* [Public function grid_version](#public-function-grid_version)
+		* [Public function grid_release](#public-function-grid_release)
+		* [Public function enable_wallet](#public-function-enable_wallet)
+		* [Public function wait_if_high_load_average](#public-function-wait_if_high_load_average)
 
-## gilib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## gilib.md : 08/10/2018
 
   * Publics functions      : 8
   * Undocumented functions : 0

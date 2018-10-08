@@ -1,25 +1,26 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [networklib.md : 30/09/2018](#networklibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function ping_test](#public-function-ping_test)
-    * [Public function port_open](#public-function-port_open)
-    * [Public function exit_if_cannot_connect_to](#public-function-exit_if_cannot_connect_to)
-    * [Public function right_pad_ip](#public-function-right_pad_ip)
-    * [Public function convert_net_prefix_2_net_mask](#public-function-convert_net_prefix_2_net_mask)
-    * [Public function get_if_hwaddr](#public-function-get_if_hwaddr)
-    * [Public function dns_test_if_ip_exist](#public-function-dns_test_if_ip_exist)
-    * [Public function get_ip_for_host](#public-function-get_ip_for_host)
-    * [Public function remove_ip_from_known_hosts](#public-function-remove_ip_from_known_hosts)
-    * [Public function remove_from_known_hosts](#public-function-remove_from_known_hosts)
-    * [Public function get_server_public_key](#public-function-get_server_public_key)
-    * [Public function add_to_known_hosts](#public-function-add_to_known_hosts)
-  * [Private functions](#private-functions)
-    * [Private function cleanup_know_host](#private-function-cleanup_know_host)
+* [networklib.md : 08/10/2018](#networklib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function ping_test](#public-function-ping_test)
+		* [Public function port_open](#public-function-port_open)
+		* [Public function exit_if_cannot_connect_to](#public-function-exit_if_cannot_connect_to)
+		* [Public function right_pad_ip](#public-function-right_pad_ip)
+		* [Public function convert_net_prefix_2_net_mask](#public-function-convert_net_prefix_2_net_mask)
+		* [Public function get_if_hwaddr](#public-function-get_if_hwaddr)
+		* [Public function dns_test_if_ip_exist](#public-function-dns_test_if_ip_exist)
+		* [Public function get_ip_for_host](#public-function-get_ip_for_host)
+		* [Public function remove_ip_from_known_hosts](#public-function-remove_ip_from_known_hosts)
+		* [Public function remove_from_known_hosts](#public-function-remove_from_known_hosts)
+		* [Public function get_server_public_key](#public-function-get_server_public_key)
+		* [Public function add_to_known_hosts](#public-function-add_to_known_hosts)
+	* [Private functions](#private-functions)
+		* [Private function cleanup_know_host](#private-function-cleanup_know_host)
 
-## networklib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## networklib.md : 08/10/2018
 
   * Publics functions      : 12
   * Undocumented functions : 0

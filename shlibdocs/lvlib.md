@@ -1,12 +1,13 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [lvlib.md : 30/09/2018](#lvlibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function load_lv_info](#public-function-load_lv_info)
+* [lvlib.md : 08/10/2018](#lvlib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function load_lv_info](#public-function-load_lv_info)
 
-## lvlib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## lvlib.md : 08/10/2018
 
   * Publics functions      : 1
   * Undocumented functions : 0

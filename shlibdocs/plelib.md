@@ -1,78 +1,79 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [plelib.md : 30/09/2018](#plelibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function set_terminal_title](#public-function-set_terminal_title)
-    * [Public function move_log_to_server](#public-function-move_log_to_server)
-    * [Public function ple_enable_log](#public-function-ple_enable_log)
-    * [Public function clean_log_file](#public-function-clean_log_file)
-    * [Public function hide_cursor](#public-function-hide_cursor)
-    * [Public function show_cursor](#public-function-show_cursor)
-    * [Public function term_cols](#public-function-term_cols)
-    * [Public function must_be_executed_on_server](#public-function-must_be_executed_on_server)
-    * [Public function must_be_user](#public-function-must_be_user)
-    * [Public function error](#public-function-error)
-    * [Public function warning](#public-function-warning)
-    * [Public function debug](#public-function-debug)
-    * [Public function info](#public-function-info)
-    * [Public function line_separator](#public-function-line_separator)
-    * [Public function LN](#public-function-ln)
-    * [Public function ask_for](#public-function-ask_for)
-    * [Public function confirm_or_exit](#public-function-confirm_or_exit)
-    * [Public function replace_paths_by_shell_vars](#public-function-replace_paths_by_shell_vars)
-    * [Public function fake_exec_cmd](#public-function-fake_exec_cmd)
-    * [Public function unquote](#public-function-unquote)
-    * [Public function exec_cmd](#public-function-exec_cmd)
-    * [Public function add_dynamic_cmd_param](#public-function-add_dynamic_cmd_param)
-    * [Public function exec_dynamic_cmd](#public-function-exec_dynamic_cmd)
-    * [Public function exit_if_file_not_exists](#public-function-exit_if_file_not_exists)
-    * [Public function exit_if_dir_not_exists](#public-function-exit_if_dir_not_exists)
-    * [Public function update_variable](#public-function-update_variable)
-    * [Public function remove_variable](#public-function-remove_variable)
-    * [Public function exit_if_param_undef](#public-function-exit_if_param_undef)
-    * [Public function exit_if_param_invalid](#public-function-exit_if_param_invalid)
-    * [Public function double_symbol_percent](#public-function-double_symbol_percent)
-    * [Public function escape_symbol_nl](#public-function-escape_symbol_nl)
-    * [Public function escape_2xquotes](#public-function-escape_2xquotes)
-    * [Public function escape_slash](#public-function-escape_slash)
-    * [Public function escape_anti_slash](#public-function-escape_anti_slash)
-    * [Public function to_upper](#public-function-to_upper)
-    * [Public function to_lower](#public-function-to_lower)
-    * [Public function initcap](#public-function-initcap)
-    * [Public function fill](#public-function-fill)
-    * [Public function pause_in_secs](#public-function-pause_in_secs)
-    * [Public function timing](#public-function-timing)
-    * [Public function script_start](#public-function-script_start)
-    * [Public function script_stop](#public-function-script_stop)
-    * [Public function compute](#public-function-compute)
-    * [Public function fmt_seconds # $1 seconds](#public-function-fmt_seconds--1-seconds)
-    * [Public function fmt_number](#public-function-fmt_number)
-    * [Public function to_mb](#public-function-to_mb)
-    * [Public function to_bytes](#public-function-to_bytes)
-    * [Public function fmt_bytes_2_better](#public-function-fmt_bytes_2_better)
-    * [Public function is_number](#public-function-is_number)
-    * [Public function command_exists](#public-function-command_exists)
-    * [Public function rpm_update_available](#public-function-rpm_update_available)
-    * [Public function get_os_memory_mb](#public-function-get_os_memory_mb)
-    * [Public function notify](#public-function-notify)
-  * [Private functions](#private-functions)
-    * [Private function enable_markers](#private-function-enable_markers)
-    * [Private function disable_markers](#private-function-disable_markers)
-    * [Private function clean_plelib_log_file](#private-function-clean_plelib_log_file)
-    * [Private function ctrl_c](#private-function-ctrl_c)
-    * [Private function my_echo](#private-function-my_echo)
-    * [Private function simplify_cmd](#private-function-simplify_cmd)
-    * [Private function get_tt](#private-function-get_tt)
-    * [Private function shorten_command](#private-function-shorten_command)
-    * [Private function exists_var](#private-function-exists_var)
-    * [Private function change_value](#private-function-change_value)
-    * [Private function add_new_variable](#private-function-add_new_variable)
-    * [Private function test_pause](#private-function-test_pause)
-    * [Private function get_initiator_for](#private-function-get_initiator_for)
+* [plelib.md : 08/10/2018](#plelib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function set_terminal_title](#public-function-set_terminal_title)
+		* [Public function move_log_to_server](#public-function-move_log_to_server)
+		* [Public function ple_enable_log](#public-function-ple_enable_log)
+		* [Public function clean_log_file](#public-function-clean_log_file)
+		* [Public function hide_cursor](#public-function-hide_cursor)
+		* [Public function show_cursor](#public-function-show_cursor)
+		* [Public function term_cols](#public-function-term_cols)
+		* [Public function must_be_executed_on_server](#public-function-must_be_executed_on_server)
+		* [Public function must_be_user](#public-function-must_be_user)
+		* [Public function error](#public-function-error)
+		* [Public function warning](#public-function-warning)
+		* [Public function debug](#public-function-debug)
+		* [Public function info](#public-function-info)
+		* [Public function line_separator](#public-function-line_separator)
+		* [Public function LN](#public-function-ln)
+		* [Public function ask_for](#public-function-ask_for)
+		* [Public function confirm_or_exit](#public-function-confirm_or_exit)
+		* [Public function replace_paths_by_shell_vars](#public-function-replace_paths_by_shell_vars)
+		* [Public function fake_exec_cmd](#public-function-fake_exec_cmd)
+		* [Public function unquote](#public-function-unquote)
+		* [Public function exec_cmd](#public-function-exec_cmd)
+		* [Public function add_dynamic_cmd_param](#public-function-add_dynamic_cmd_param)
+		* [Public function exec_dynamic_cmd](#public-function-exec_dynamic_cmd)
+		* [Public function exit_if_file_not_exists](#public-function-exit_if_file_not_exists)
+		* [Public function exit_if_dir_not_exists](#public-function-exit_if_dir_not_exists)
+		* [Public function update_variable](#public-function-update_variable)
+		* [Public function remove_variable](#public-function-remove_variable)
+		* [Public function exit_if_param_undef](#public-function-exit_if_param_undef)
+		* [Public function exit_if_param_invalid](#public-function-exit_if_param_invalid)
+		* [Public function double_symbol_percent](#public-function-double_symbol_percent)
+		* [Public function escape_symbol_nl](#public-function-escape_symbol_nl)
+		* [Public function escape_2xquotes](#public-function-escape_2xquotes)
+		* [Public function escape_slash](#public-function-escape_slash)
+		* [Public function escape_anti_slash](#public-function-escape_anti_slash)
+		* [Public function to_upper](#public-function-to_upper)
+		* [Public function to_lower](#public-function-to_lower)
+		* [Public function initcap](#public-function-initcap)
+		* [Public function fill](#public-function-fill)
+		* [Public function pause_in_secs](#public-function-pause_in_secs)
+		* [Public function timing](#public-function-timing)
+		* [Public function script_start](#public-function-script_start)
+		* [Public function script_stop](#public-function-script_stop)
+		* [Public function compute](#public-function-compute)
+		* [Public function fmt_seconds](#public-function-fmt_seconds)
+		* [Public function fmt_number](#public-function-fmt_number)
+		* [Public function to_mb](#public-function-to_mb)
+		* [Public function to_bytes](#public-function-to_bytes)
+		* [Public function fmt_bytes_2_better](#public-function-fmt_bytes_2_better)
+		* [Public function is_number](#public-function-is_number)
+		* [Public function command_exists](#public-function-command_exists)
+		* [Public function rpm_update_available](#public-function-rpm_update_available)
+		* [Public function get_os_memory_mb](#public-function-get_os_memory_mb)
+		* [Public function notify](#public-function-notify)
+	* [Private functions](#private-functions)
+		* [Private function enable_markers](#private-function-enable_markers)
+		* [Private function disable_markers](#private-function-disable_markers)
+		* [Private function clean_plelib_log_file](#private-function-clean_plelib_log_file)
+		* [Private function ctrl_c](#private-function-ctrl_c)
+		* [Private function my_echo](#private-function-my_echo)
+		* [Private function simplify_cmd](#private-function-simplify_cmd)
+		* [Private function get_tt](#private-function-get_tt)
+		* [Private function shorten_command](#private-function-shorten_command)
+		* [Private function exists_var](#private-function-exists_var)
+		* [Private function change_value](#private-function-change_value)
+		* [Private function add_new_variable](#private-function-add_new_variable)
+		* [Private function test_pause](#private-function-test_pause)
+		* [Private function get_initiator_for](#private-function-get_initiator_for)
 
-## plelib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## plelib.md : 08/10/2018
 
   * Publics functions      : 53
   * Undocumented functions : 0
@@ -280,7 +281,7 @@ Table of Contents
 
 #### Public function fill
 	fill <car> <no#>
-	Return a buffer filled with no# characteres car
+	Print to stdout a buffer filled with no# characteres car
 
 #### Public function pause_in_secs
 	pause_in_secs <seconds>
@@ -311,18 +312,14 @@ Table of Contents
 	   -l# : use real numbers with # number decimals
 	   -i : remove all decimals
 
-#### Public function fmt_seconds # $1 seconds
-	fmt_seconds <seconds>
-	<seconds> formate to the better format
+#### Public function fmt_seconds
+	formate $1 seconds to the better format
 
 #### Public function fmt_number
-	fmt_number <number>
-	Format number english or french, use LANG to define the format.
-	
+	Format number $1 english or french, use LANG to define the format.
 
 #### Public function to_mb
-	to_mb string_size
-	Convert string_size in Mb
+	Convert $1 in Mb
 		Last digits is the unit : G, Gb, M, Mb, Kb or K, b or B
 
 #### Public function to_bytes

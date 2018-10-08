@@ -1,25 +1,26 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [targetclilib.md : 30/09/2018](#targetclilibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function set_targetcli_default_settings](#public-function-set_targetcli_default_settings)
-    * [Public function reset](#public-function-reset)
-    * [Public function set_working_vg](#public-function-set_working_vg)
-    * [Public function check_params](#public-function-check_params)
-    * [Public function create_iscsi_initiator](#public-function-create_iscsi_initiator)
-    * [Public function delete_iscsi_initiator](#public-function-delete_iscsi_initiator)
-    * [Public function get_lv_name](#public-function-get_lv_name)
-    * [Public function get_disk_name](#public-function-get_disk_name)
-    * [Public function create_backstore](#public-function-create_backstore)
-    * [Public function delete_backstore](#public-function-delete_backstore)
-    * [Public function create_lun](#public-function-create_lun)
-    * [Public function delete_backstore_range](#public-function-delete_backstore_range)
-    * [Public function create_backstore_range](#public-function-create_backstore_range)
-    * [Public function create_lun_range](#public-function-create_lun_range)
+* [targetclilib.md : 08/10/2018](#targetclilib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function set_targetcli_default_settings](#public-function-set_targetcli_default_settings)
+		* [Public function reset](#public-function-reset)
+		* [Public function set_working_vg](#public-function-set_working_vg)
+		* [Public function check_params](#public-function-check_params)
+		* [Public function create_iscsi_initiator](#public-function-create_iscsi_initiator)
+		* [Public function delete_iscsi_initiator](#public-function-delete_iscsi_initiator)
+		* [Public function get_lv_name](#public-function-get_lv_name)
+		* [Public function get_disk_name](#public-function-get_disk_name)
+		* [Public function create_backstore](#public-function-create_backstore)
+		* [Public function delete_backstore](#public-function-delete_backstore)
+		* [Public function create_lun](#public-function-create_lun)
+		* [Public function delete_backstore_range](#public-function-delete_backstore_range)
+		* [Public function create_backstore_range](#public-function-create_backstore_range)
+		* [Public function create_lun_range](#public-function-create_lun_range)
 
-## targetclilib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## targetclilib.md : 08/10/2018
 
   * Publics functions      : 14
   * Undocumented functions : 0

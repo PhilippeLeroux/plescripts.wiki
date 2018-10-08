@@ -1,12 +1,13 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [walletlib.md : 30/09/2018](#walletlibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function wallet_store_on_cfs](#public-function-wallet_store_on_cfs)
+* [walletlib.md : 08/10/2018](#walletlib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function wallet_store_on_cfs](#public-function-wallet_store_on_cfs)
 
-## walletlib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## walletlib.md : 08/10/2018
 
   * Publics functions      : 1
   * Undocumented functions : 0

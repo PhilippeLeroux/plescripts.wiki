@@ -1,17 +1,18 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [memorylib.md : 30/09/2018](#memorylibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function get_hugepages_size_kb](#public-function-get_hugepages_size_kb)
-    * [Public function get_hugepages_total](#public-function-get_hugepages_total)
-    * [Public function get_hugepages_free](#public-function-get_hugepages_free)
-    * [Public function count_hugepages_for_sga_of](#public-function-count_hugepages_for_sga_of)
-    * [Public function memory_total_kb](#public-function-memory_total_kb)
-    * [Public function memory_free_kb](#public-function-memory_free_kb)
+* [memorylib.md : 08/10/2018](#memorylib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function get_hugepages_size_kb](#public-function-get_hugepages_size_kb)
+		* [Public function get_hugepages_total](#public-function-get_hugepages_total)
+		* [Public function get_hugepages_free](#public-function-get_hugepages_free)
+		* [Public function count_hugepages_for_sga_of](#public-function-count_hugepages_for_sga_of)
+		* [Public function memory_total_kb](#public-function-memory_total_kb)
+		* [Public function memory_free_kb](#public-function-memory_free_kb)
 
-## memorylib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## memorylib.md : 08/10/2018
 
   * Publics functions      : 6
   * Undocumented functions : 0

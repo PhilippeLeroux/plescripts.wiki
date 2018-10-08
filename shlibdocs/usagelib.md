@@ -1,14 +1,15 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [usagelib.md : 30/09/2018](#usagelibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function add_usage](#public-function-add_usage)
-    * [Public function print_usage](#public-function-print_usage)
-    * [Public function reset_usage](#public-function-reset_usage)
+* [usagelib.md : 08/10/2018](#usagelib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function add_usage](#public-function-add_usage)
+		* [Public function print_usage](#public-function-print_usage)
+		* [Public function reset_usage](#public-function-reset_usage)
 
-## usagelib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## usagelib.md : 08/10/2018
 
   * Publics functions      : 3
   * Undocumented functions : 0

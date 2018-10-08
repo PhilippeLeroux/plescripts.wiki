@@ -1,15 +1,16 @@
-
-Table of Contents
+Table of contents
 =================
 
-* [cfglib.md : 30/09/2018](#cfglibmd--30092018)
-  * [Public functions](#public-functions)
-    * [Public function cfg_exists](#public-function-cfg_exists)
-    * [Public function cfg_max_nodes](#public-function-cfg_max_nodes)
-    * [Public function cfg_load_node_info](#public-function-cfg_load_node_info)
-    * [Public function cfg_total_disk_size_gb](#public-function-cfg_total_disk_size_gb)
+* [cfglib.md : 08/10/2018](#cfglib.md-:-08102018)
+	* [Public functions](#public-functions)
+		* [Public function cfg_exists](#public-function-cfg_exists)
+		* [Public function cfg_max_nodes](#public-function-cfg_max_nodes)
+		* [Public function cfg_load_node_info](#public-function-cfg_load_node_info)
+		* [Public function cfg_total_disk_size_gb](#public-function-cfg_total_disk_size_gb)
 
-## cfglib.md : 30/09/2018
+--------------------------------------------------------------------------------
+
+## cfglib.md : 08/10/2018
 
   * Publics functions      : 4
   * Undocumented functions : 0
