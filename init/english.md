@@ -1,10 +1,10 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Goal](#goal)
-  * [Timer](#timer)
-  * [Download/Install software](#downloadinstall-software)
-  * [Setup the virtual-host](#setup-the-virtual-host)
+* [Goal](#goal)
+* [Timer](#timer)
+* [Download/Install software](#downloadinstall-software)
+* [Setup the virtual-host](#setup-the-virtual-host)
 	* [Choose Oracle version](#choose-oracle-version)
 	* [Directories for Oracle softwares](#directories-for-oracle-softwares)
 	* [Softwares to be installed on the virtual-host](#softwares-to-be-installed-on-the-virtual-host)
@@ -12,20 +12,20 @@ Table of Contents
 	* [Configure NFS](#configure-nfs)
 	* [Update local configuration](#update-local-configuration)
 	* [Validate the configuration](#validate-the-configuration)
-  * [Build infrastructure servers](#build-infrastructure-servers)
-	* [Create kickstart file and install Oracle Linux 7.5](#create-kickstart-file-and-install-oracle-linux-75)
+* [Build infrastructure servers](#build-infrastructure-servers)
+	* [Create kickstart file and install Oracle Linux 7.5](#create-kickstart-file-and-install-oracle-linux-7.5)
 	* [Create server K2](#create-server-k2)
 	* [Create server orclmaster](#create-server-orclmaster)
-  * [Create database server](#create-database-server)
+* [Create database server](#create-database-server)
 	* [Create server for a SINGLE database](#create-server-for-a-single-database)
-	* [Create servers for an Active Dataguard with 2 servers.](#create-servers-for-an-active-dataguard-with-2-servers)
-	* [Create servers for a RAC cluster.](#create-servers-for-a-rac-cluster)
-	* [Stop and start VM.](#stop-and-start-vm)
-	* [Remove VM.](#remove-vm)
-	* [Database connection.](#database-connection)
-  * [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
-  * [Internet access for database server](#internet-access-for-database-server)
-  * [LICENSE](#license)
+	* [Create servers for an Active Dataguard with 2 servers.](#create-servers-for-an-active-dataguard-with-2-servers.)
+	* [Create servers for a RAC cluster.](#create-servers-for-a-rac-cluster.)
+	* [Stop and start VM.](#stop-and-start-vm.)
+	* [Remove VM.](#remove-vm.)
+	* [Database connection.](#database-connection.)
+* [Install Grid and Oracle yourself](#install-grid-and-oracle-yourself)
+* [Internet access for database server](#internet-access-for-database-server)
+* [LICENSE](#license)
 
 --------------------------------------------------------------------------------
 

@@ -1,13 +1,13 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Préambule](#préambule)
-  * [Création et configuration de l'ISO Oracle Linux 7](#création-et-configuration-de-liso-oracle-linux-7)
-  * [Création de la VM de démarrage](#création-de-la-vm-de-démarrage)
-  * [Création de la VM d'infrastructure : K2](#création-de-la-vm-dinfrastructure--k2)
-  * [Configuration du master : orclmaster](#configuration-du-master--orclmaster)
-  * [Création du ou dès serveurs de base de données Oracle](#création-du-ou-dès-serveurs-de-base-de-données-oracle)
-  * [Mise à jour du dépôt Oracle Linux 7](#mise-à-jour-du-dépôt-oracle-linux-7)
+* [Préambule](#préambule)
+* [Création et configuration de l'ISO Oracle Linux 7](#création-et-configuration-de-liso-oracle-linux-7)
+* [Création de la VM de démarrage](#création-de-la-vm-de-démarrage)
+* [Création de la VM d'infrastructure : K2](#création-de-la-vm-dinfrastructure-:-k2)
+* [Configuration du master : orclmaster](#configuration-du-master-:-orclmaster)
+* [Création du ou dès serveurs de base de données Oracle](#création-du-ou-dès-serveurs-de-base-de-données-oracle)
+* [Mise à jour du dépôt Oracle Linux 7](#mise-à-jour-du-dépôt-oracle-linux-7)
 
 --------------------------------------------------------------------------------
 

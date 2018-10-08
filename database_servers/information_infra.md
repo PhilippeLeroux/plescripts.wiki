@@ -1,14 +1,14 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Visualiser la configuration :](#visualiser-la-configuration-)
-  * [Monter le répertoire d'installation Oracle](#monter-le-répertoire-dinstallation-oracle)
-  * [Connection aux serveurs](#connection-aux-serveurs)
-  * [Gestion des disques :](#gestion-des-disques-)
-    * [12.1 les disques sont gérés avec oracleasm](#121-les-disques-sont-gérés-avec-oracleasm)
-    * [12.2 lister les disques disponibles](#122-lister-les-disques-disponibles)
-  * [Conformité RAC](#conformité-rac)
-  * [Description du réseau](#description-du-réseau)
+* [Visualiser la configuration :](#visualiser-la-configuration-:)
+* [Monter le répertoire d'installation Oracle](#monter-le-répertoire-dinstallation-oracle)
+* [Connection aux serveurs](#connection-aux-serveurs)
+* [Gestion des disques :](#gestion-des-disques-:)
+	* [12.1 les disques sont gérés avec oracleasm](#12.1-les-disques-sont-gérés-avec-oracleasm)
+	* [12.2 lister les disques disponibles](#12.2-lister-les-disques-disponibles)
+* [Conformité RAC](#conformité-rac)
+* [Description du réseau](#description-du-réseau)
 
 --------------------------------------------------------------------------------
 

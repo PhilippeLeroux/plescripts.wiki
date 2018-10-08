@@ -1,14 +1,14 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Scripts](#scripts)
+* [Scripts](#scripts)
 	* [Espace disque](#espace-disque)
 	* [Ajustement de memory_max_target](#ajustement-de-memory_max_target)
 	* [Création d'un PDB](#création-dun-pdb)
 	* [Suppression d'un PDB](#suppression-dun-pdb)
-	* [BUG 12.2 single database   ASM   Wallet Manager.](#bug-122-single-database--asm--wallet-manager)
-  * [Descriptions des étapes](#descriptions-des-étapes)
-	* [Création d'un PDB](#création-dun-pdb-1)
+	* [BUG 12.2 single database + ASM + Wallet Manager.](#bug-12.2-single-database-+-asm-+-wallet-manager.)
+* [Descriptions des étapes](#descriptions-des-étapes)
+	* [Création d'un PDB](#création-dun-pdb)
 	* [Création des services](#création-des-services)
 	* [Standby problème 'temporary file'](#standby-problème-temporary-file)
 	* [Suppression des services](#suppression-des-services)

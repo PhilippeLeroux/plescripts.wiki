@@ -1,19 +1,19 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Création d'un dépôt](#création-dun-dépôt)
-  * [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
-  * [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
-  * [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
-  * [Corriger le message du dernier commit pousser sur GitHub](#corriger-le-message-du-dernier-commit-pousser-sur-github)
-  * [Annuler le dernier commit local](#annuler-le-dernier-commit-local)
-  * [Annuler le dernier push](#annuler-le-dernier-push)
-  * [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
-  * [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
-  * [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
-  * [Afficher l'historique d'un fichier](#afficher-lhistorique-dun-fichier)
-  * [Restaurer un fichier depuis un commit](#restaurer-un-fichier-depuis-une-commit)
-  * [Tenter de retrouver un fichier effacé](#tenter-de-retrouver-un-fichier-effacé)
+* [Création d'un dépôt](#création-dun-dépôt)
+* [Ajouter le dépôt sur GitHub](#ajouter-le-dépôt-sur-github)
+* [Réinitialiser un dépôt](#réinitialiser-un-dépôt)
+* [Pousser les commit locaux sur GitHub](#pousser-les-commit-locaux-sur-github)
+* [Corriger le message du dernier commit pousser sur GitHub](#corriger-le-message-du-dernier-commit-pousser-sur-github)
+* [Annuler le dernier commit local](#annuler-le-dernier-commit-local)
+* [Annuler le dernier push](#annuler-le-dernier-push)
+* [Corriger le message de plusieurs commit](#corriger-le-message-de-plusieurs-commit)
+* [Annuler les modifications apportées au fichier](#annuler-les-modifications-apportées-au-fichier)
+* [Supprimer un fichier de l'index mais pas sur le disque](#supprimer-un-fichier-de-lindex-mais-pas-sur-le-disque)
+* [Afficher l'historique d'un fichier](#afficher-lhistorique-dun-fichier)
+* [Restaurer un fichier depuis un commit](#restaurer-un-fichier-depuis-un-commit)
+* [Tenter de retrouver un fichier effacé](#tenter-de-retrouver-un-fichier-effacé)
 
 --------------------------------------------------------------------------------
 

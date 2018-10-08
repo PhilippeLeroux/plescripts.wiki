@@ -1,4 +1,4 @@
-Table of Contents
+Table of contents
 =================
 
 * [Création des dépôts à partir d'un DVD](#création-des-dépôts-à-partir-dun-dvd)

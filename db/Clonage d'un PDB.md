@@ -1,12 +1,12 @@
-Table of Contents
+Table of contents
 =================
 
-* [Cloner un PDB entre 2 serveurs.](#cloner-un-pdb-entre-2-serveurs)
-  * [Serveurs](#serveurs)
-  * [Clonage](#clonage)
+* [Cloner un PDB entre 2 serveurs.](#cloner-un-pdb-entre-2-serveurs.)
+	* [Serveurs](#serveurs)
+	* [Clonage](#clonage)
 * [Clone rafraîchissable](#clone-rafraîchissable)
-  * [Serveurs](#serveurs-1)
-  * [Clonage avec rafraîchissement](#clonage-avec-rafraîchissement)
+	* [Serveurs](#serveurs)
+	* [Clonage avec rafraîchissement](#clonage-avec-rafraîchissement)
 
 --------------------------------------------------------------------------------
 

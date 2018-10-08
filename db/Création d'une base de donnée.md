@@ -1,10 +1,10 @@
-Table of Contents
+Table of contents
 =================
 
-* [Création d'une base de donnée.](#création-dune-base-de-donnée)
+* [Création d'une base de donnée.](#création-dune-base-de-donnée.)
 * [Création d'un PDB](#création-dun-pdb)
 * [Connexion depuis un poste client](#connexion-depuis-un-poste-client)
-* [Paramètre memory_target et <code>/dev/shm</code>](#paramètre-memory_target-et-devshm)
+* [Paramètre memory_target et /dev/shm](#paramètre-memory_target-et-devshm)
 
 --------------------------------------------------------------------------------
 

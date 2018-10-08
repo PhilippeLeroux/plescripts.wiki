@@ -1,8 +1,8 @@
-Table of Contents
+Table of contents
 =================
 
- * [Ne plus taper le mot de passe root avec <code>sudo</code>](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
- * [Extensions du profile du compte du virtual-host](#extensions-du-profile-du-compte-du-virtual-host)
+* [Ne plus taper le mot de passe root avec sudo](#ne-plus-taper-le-mot-de-passe-root-avec-sudo)
+* [Extensions du profile du compte du virtual-host](#extensions-du-profile-du-compte-du-virtual-host)
 
 --------------------------------------------------------------------------------
 

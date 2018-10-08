@@ -1,18 +1,17 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Image copy, switchback avec une base OMF](#image-copy-switchback-avec-une-base-omf)
+* [Image copy, switchback avec une base OMF](#image-copy,-switchback-avec-une-base-omf)
 	* [Corruption d'un datafile](#corruption-dun-datafile)
-	  * [Lister les datafiles.](#lister-les-datafiles)
-	  * [Corruption du datafile 16, celui du tablespace DEMOS](#corruption-du-datafile-16-celui-du-tablespace-demos)
-	  * [Lecture de la table region du schéma <code>hr</code>](#lecture-de-la-table-region-du-schéma-hr)
+		* [Lister les datafiles.](#lister-les-datafiles.)
+		* [Corruption du datafile 16, celui du tablespace DEMOS](#corruption-du-datafile-16,-celui-du-tablespace-demos)
+		* [Lecture de la table region du schéma hr](#lecture-de-la-table-region-du-schéma-hr)
 	* [Restauration du tablespace DEMOS](#restauration-du-tablespace-demos)
-	  * [Switch du tablespace DEMOS dans la FRA](#switch-du-tablespace-demos-dans-la-fra)
-	  * [Switch du tablespace DEMOS dans le répertoire des DATA.](#switch-du-tablespace-demos-dans-le-répertoire-des-data)
-	  * [La table region du schéma <code>hr</code> est de nouveau lisible](#la-table-region-du-schéma-hr-est-de-nouveau-lisible)
-	  * [Visualisation des datafiles](#visualisation-des-datafiles)
-  * [Résumer des commandes rman pour effectuer la restauration d'un datafile](#résumer-des-commandes-rman-pour-effectuer-la-restauration-dun-datafile)
-
+		* [Switch du tablespace DEMOS dans la FRA](#switch-du-tablespace-demos-dans-la-fra)
+		* [Switch du tablespace DEMOS dans le répertoire des DATA.](#switch-du-tablespace-demos-dans-le-répertoire-des-data.)
+		* [La table region du schéma hr est de nouveau lisible](#la-table-region-du-schéma-hr-est-de-nouveau-lisible)
+		* [Visualisation des datafiles](#visualisation-des-datafiles)
+* [Résumer des commandes rman pour effectuer la restauration d'un datafile](#résumer-des-commandes-rman-pour-effectuer-la-restauration-dun-datafile)
 
 --------------------------------------------------------------------------------
 

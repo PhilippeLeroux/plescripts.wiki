@@ -1,17 +1,17 @@
-Table of Contents
+Table of contents
 =================
 
-  * [Préambule](#préambule)
-  * [Création de nouveaux serveurs](#création-de-nouveaux-serveurs)
-	* [Ajustement de la mémoire et du nombre de CPUs des VMs :](#ajustement-de-la-mémoire-et-du-nombre-de-cpus-des-vms-)
+* [Préambule](#préambule)
+* [Création de nouveaux serveurs](#création-de-nouveaux-serveurs)
+	* [Ajustement de la mémoire et du nombre de CPUs des VMs :](#ajustement-de-la-mémoire-et-du-nombre-de-cpus-des-vms-:)
 	* [Création serveur](#création-serveur)
-	  * [Pour une base SINGLE](#pour-une-base-single)
-	  * [Pour un Active Dataguard avec 2 serveurs standalones](#pour-un-active-dataguard-avec-2-serveurs-standalones)
-	  * [Pour un cluster RAC 2 nœuds](#pour-un-cluster-rac-2-nœuds)
-  * [Arrêt et démarrage des VM](#arrêt-et-démarrage-des-vm)
-  * [Comment supprimer les serveurs](#comment-supprimer-les-serveurs)
-  * [Comment tester si les jumbo frames sont réellement activées](#comment-tester-si-les-jumbo-frames-sont-réellement-activées)
-  * [Installer soit même les logiciels Oracle](#installer-soit-même-les-logiciels-oracle)
+		* [Pour une base SINGLE](#pour-une-base-single)
+		* [Pour un Active Dataguard avec 2 serveurs standalones](#pour-un-active-dataguard-avec-2-serveurs-standalones)
+		* [Pour un cluster RAC 2 nœuds](#pour-un-cluster-rac-2-nœuds)
+* [Arrêt et démarrage des VM](#arrêt-et-démarrage-des-vm)
+* [Comment supprimer les serveurs](#comment-supprimer-les-serveurs)
+* [Comment tester si les jumbo frames sont réellement activées](#comment-tester-si-les-jumbo-frames-sont-réellement-activées)
+* [Installer soit même les logiciels Oracle](#installer-soit-même-les-logiciels-oracle)
 
 --------------------------------------------------------------------------------
 
