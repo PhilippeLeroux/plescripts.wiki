@@ -73,7 +73,7 @@ Table of contents
 
 --------------------------------------------------------------------------------
 
-## `plelib.sh last modified : 08/10/2018`
+## plelib.sh last modified : 08/10/2018
 
   * Publics functions      : 53
   * Undocumented functions : 0
