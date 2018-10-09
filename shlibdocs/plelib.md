@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [plelib.sh last modified : 08/10/2018](#plelib.sh-last-modified--08102018)
+* [plelib.sh last modified : 08/10/2018](#plelibsh-last-modified--08102018)
 	* [Public functions](#public-functions)
 		* [Public function set_terminal_title](#public-function-set_terminal_title)
 		* [Public function move_log_to_server](#public-function-move_log_to_server)
