@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [plelib.md : 08/10/2018](#plelib.md-:-08102018)
+* [plelib.sh last modified : 08/10/2018](#plelib.sh-last-modified-:-08102018)
 	* [Public functions](#public-functions)
 		* [Public function set_terminal_title](#public-function-set_terminal_title)
 		* [Public function move_log_to_server](#public-function-move_log_to_server)
@@ -73,7 +73,7 @@ Table of contents
 
 --------------------------------------------------------------------------------
 
-## plelib.md : 08/10/2018
+## `plelib.sh last modified : 08/10/2018`
 
   * Publics functions      : 53
   * Undocumented functions : 0
@@ -280,8 +280,8 @@ Table of contents
 	Upper case the first caractere of $1
 
 #### Public function fill
-	fill <car> <no#>
-	Print to stdout a buffer filled with no# characteres car
+	fill <car> <#>
+	Print to stdout a buffer filled with #characteres car
 
 #### Public function pause_in_secs
 	pause_in_secs <seconds>
