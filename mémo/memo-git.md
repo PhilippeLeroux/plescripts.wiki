@@ -68,6 +68,8 @@ git reset HEAD~1
 ```
 
 ### Annuler le dernier push
+Si les modifications des fichiers doivent être conservées, faire une sauvegarde.
+
 Le dernier commit à annuler : `6fce7aa3142c8952eabd5ec205638f5ebd5eb280`
 
 Le commit précédent         : `1400d5f1d2ef4fd3efabe10713bb4c8e845f1ef3`
