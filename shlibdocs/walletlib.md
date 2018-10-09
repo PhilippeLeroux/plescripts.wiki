@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [walletlib.sh last modified : 17/03/2018](#walletlibsh-last-modified--17032018)
+* [walletlib.sh last modified : 17/03/2018](#walletlibsh-last-modified-17032018)
 	* [Public functions](#public-functions)
 		* [Public function wallet_store_on_cfs](#public-function-wallet_store_on_cfs)
 

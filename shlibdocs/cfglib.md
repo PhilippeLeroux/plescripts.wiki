@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [cfglib.sh last modified : 29/09/2018](#cfglibsh-last-modified--29092018)
+* [cfglib.sh last modified : 29/09/2018](#cfglibsh-last-modified-29092018)
 	* [Public functions](#public-functions)
 		* [Public function cfg_exists](#public-function-cfg_exists)
 		* [Public function cfg_max_nodes](#public-function-cfg_max_nodes)

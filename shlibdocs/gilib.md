@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [gilib.sh last modified : 29/09/2018](#gilibsh-last-modified--29092018)
+* [gilib.sh last modified : 29/09/2018](#gilibsh-last-modified-29092018)
 	* [Public functions](#public-functions)
 		* [Public function _get_other_nodes](#public-function-_get_other_nodes)
 		* [Public function execute_on_other_nodes](#public-function-execute_on_other_nodes)

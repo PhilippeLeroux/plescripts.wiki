@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [dblib.sh last modified : 29/09/2018](#dblibsh-last-modified--29092018)
+* [dblib.sh last modified : 29/09/2018](#dblibsh-last-modified-29092018)
 	* [Public functions](#public-functions)
 		* [Public function sqlplus_init_spool](#public-function-sqlplus_init_spool)
 		* [Public function load_oraenv_for](#public-function-load_oraenv_for)

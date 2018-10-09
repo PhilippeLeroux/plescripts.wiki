@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [lvlib.sh last modified : 30/09/2018](#lvlibsh-last-modified--30092018)
+* [lvlib.sh last modified : 30/09/2018](#lvlibsh-last-modified-30092018)
 	* [Public functions](#public-functions)
 		* [Public function load_lv_info](#public-function-load_lv_info)
 

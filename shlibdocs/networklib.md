@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [networklib.sh last modified : 29/09/2018](#networklibsh-last-modified--29092018)
+* [networklib.sh last modified : 29/09/2018](#networklibsh-last-modified-29092018)
 	* [Public functions](#public-functions)
 		* [Public function ping_test](#public-function-ping_test)
 		* [Public function port_open](#public-function-port_open)

@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [misclib.sh last modified : 17/03/2018](#misclibsh-last-modified--17032018)
+* [misclib.sh last modified : 17/03/2018](#misclibsh-last-modified-17032018)
 	* [Public functions](#public-functions)
 		* [Public function shorten_string](#public-function-shorten_string)
 		* [Public function string_fit_on_screen](#public-function-string_fit_on_screen)

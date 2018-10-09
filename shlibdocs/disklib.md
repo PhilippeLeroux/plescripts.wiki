@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [disklib.sh last modified : 28/09/2018](#disklibsh-last-modified--28092018)
+* [disklib.sh last modified : 28/09/2018](#disklibsh-last-modified-28092018)
 	* [Public functions](#public-functions)
 		* [Public function disk_size_bytes](#public-function-disk_size_bytes)
 		* [Public function count_partition_for](#public-function-count_partition_for)

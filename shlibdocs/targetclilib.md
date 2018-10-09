@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [targetclilib.sh last modified : 30/09/2018](#targetclilibsh-last-modified--30092018)
+* [targetclilib.sh last modified : 30/09/2018](#targetclilibsh-last-modified-30092018)
 	* [Public functions](#public-functions)
 		* [Public function set_targetcli_default_settings](#public-function-set_targetcli_default_settings)
 		* [Public function reset](#public-function-reset)

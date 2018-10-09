@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [memorylib.sh last modified : 30/09/2018](#memorylibsh-last-modified--30092018)
+* [memorylib.sh last modified : 30/09/2018](#memorylibsh-last-modified-30092018)
 	* [Public functions](#public-functions)
 		* [Public function get_hugepages_size_kb](#public-function-get_hugepages_size_kb)
 		* [Public function get_hugepages_total](#public-function-get_hugepages_total)

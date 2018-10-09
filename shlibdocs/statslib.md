@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [statslib.sh last modified : 30/09/2018](#statslibsh-last-modified--30092018)
+* [statslib.sh last modified : 30/09/2018](#statslibsh-last-modified-30092018)
 	* [Public functions](#public-functions)
 		* [Public function stats_tt](#public-function-stats_tt)
 	* [Private functions](#private-functions)
