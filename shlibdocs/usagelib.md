@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [usagelib.md : 08/10/2018](#usagelib.md-:-08102018)
+* [usagelib.sh last modified : 29/09/2018](#usagelibsh-last-modified--29092018)
 	* [Public functions](#public-functions)
 		* [Public function add_usage](#public-function-add_usage)
 		* [Public function print_usage](#public-function-print_usage)
@@ -9,7 +9,7 @@ Table of contents
 
 --------------------------------------------------------------------------------
 
-## usagelib.md : 08/10/2018
+## usagelib.sh last modified : 29/09/2018
 
   * Publics functions      : 3
   * Undocumented functions : 0

@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [cfglib.md : 08/10/2018](#cfglib.md-:-08102018)
+* [cfglib.sh last modified : 29/09/2018](#cfglibsh-last-modified--29092018)
 	* [Public functions](#public-functions)
 		* [Public function cfg_exists](#public-function-cfg_exists)
 		* [Public function cfg_max_nodes](#public-function-cfg_max_nodes)
@@ -10,7 +10,7 @@ Table of contents
 
 --------------------------------------------------------------------------------
 
-## cfglib.md : 08/10/2018
+## cfglib.sh last modified : 29/09/2018
 
   * Publics functions      : 4
   * Undocumented functions : 0

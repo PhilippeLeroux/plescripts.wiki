@@ -1,7 +1,7 @@
 Table of contents
 =================
 
-* [vboxlib.md : 08/10/2018](#vboxlib.md-:-08102018)
+* [vboxlib.sh last modified : 29/09/2018](#vboxlibsh-last-modified--29092018)
 	* [Public functions](#public-functions)
 		* [Public function vm_running](#public-function-vm_running)
 		* [Public function vm_exists](#public-function-vm_exists)
@@ -9,7 +9,7 @@ Table of contents
 
 --------------------------------------------------------------------------------
 
-## vboxlib.md : 08/10/2018
+## vboxlib.sh last modified : 29/09/2018
 
   * Publics functions      : 3
   * Undocumented functions : 0

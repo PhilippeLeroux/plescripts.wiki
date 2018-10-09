@@ -1,14 +1,14 @@
 Table of contents
 =================
 
-* [statslib.md : 08/10/2018](#statslib.md-:-08102018)
+* [statslib.sh last modified : 30/09/2018](#statslibsh-last-modified--30092018)
 	* [Public functions](#public-functions)
 		* [Public function stats_tt](#public-function-stats_tt)
 	* [Private functions](#private-functions)
 
 --------------------------------------------------------------------------------
 
-## statslib.md : 08/10/2018
+## statslib.sh last modified : 30/09/2018
 
   * Publics functions      : 1
   * Undocumented functions : 0
