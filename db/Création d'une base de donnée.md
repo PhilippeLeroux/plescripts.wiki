@@ -172,7 +172,7 @@ Les serveurs doivent avoir été créés, instructions [ici](https://github.com/
 
 ### Création d'un PDB
 
-À ce stade le `CDC` est prêt et des `PDB` peuvent être crée.
+À ce stade le `CDB` est prêt et des `PDB` peuvent être crée.
 
 [Mes scripts et ma documentation.](https://github.com/PhilippeLeroux/plescripts/wiki/Cr%C3%A9ation-d'un-PDB)
 
